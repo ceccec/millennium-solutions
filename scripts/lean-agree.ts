@@ -23,7 +23,7 @@ import { P as ED_P, L as ED_L } from '../src/iso/iec-18033-cryptography/sign/ed2
 import { vortexOrder, vortexOrderReversed } from '../src/7/rays.ts'
 import { refused } from '../src/honesty/claims.ts'
 import { execSync } from 'node:child_process'
-import { writeFileSync, unlinkSync, statSync, readFileSync } from 'node:fs'
+import { writeFileSync, unlinkSync, statSync, readFileSync, mkdirSync } from 'node:fs'
 
 // `mod` is the MODULE (which Lean derives from the file name) and `expr` uses the NAMESPACE declared inside
 // it — index.lean is the module `Index` and the namespace `Windows` (it was `MillenniumFloor` until the floor was purged), and conflating the two is why
@@ -170,10 +170,17 @@ const newest = (file: string, seen = new Set<string>()): number => {
     t = Math.max(t, newest(m[1].toLowerCase() + '.lean', seen))
   return t
 }
+// THE OLEAN GOES WHERE LEAN LOOKS. LEAN_PATH is OLEAN_DIR, so a module compiled here must land at
+// OLEAN_DIR/<Module>.olean, as scripts/lean.ts writes its own. It was written to `${leanPathOf(m)}.olean`, and
+// since the sources moved under src/iso/<standard>/ that resolves a bare module name to src/<Module>.olean —
+// outside the search path. Every module some .lean file imports was still found, because scripts/lean.ts had
+// built it into OLEAN_DIR first; Merkaba, which no file imports, never was, and on a cold runner the probe
+// failed with `unknown module prefix 'Merkaba'` (release run 43987770824, 2026-11-17).
+mkdirSync(OLEAN_DIR, { recursive: true })
 let built = 0, reused = 0
 for (const m of mods) {
   const file = m.toLowerCase() + '.lean'
-  const olean = `${leanPathOf(m)}.olean`
+  const olean = `${OLEAN_DIR}/${m}.olean`
   let fresh = false
   if (!FULL) { try { fresh = statSync(olean).mtimeMs > newest(file) } catch { fresh = false } }
   if (fresh) { reused++; continue }
