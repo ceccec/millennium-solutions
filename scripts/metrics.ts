@@ -127,9 +127,18 @@ add('coin-unlock', 'a 128-bit seal affords 64 payments of two coins = one turn o
 // A gate's PASS is a measurement like any other, so it is taken by running the gate, not by asserting that
 // it passed. A gate that fails is reported as failing; this face does not refuse to publish a red result.
 const GATES = ['contradictions', 'latex-gate', 'prior-art', 'verify', 'trial-all', 'gates']
+// WHY A GATE FAILED IS KEPT, NOT ONLY THAT IT DID. The pre-push refused three times on 2026-12-05 with "gates failed"
+// while `npm run gates` alone passed; with the output dropped, the cause could only be guessed. The exit status, the signal
+// (a killed process is not a red gate) and the last lines are kept for --enforce to print.
+const why = new Map<string, string>()
 for (const g of GATES) {
   let ok = false
-  try { execSync(`npm run -s ${g}`, { stdio: 'pipe' }); ok = true } catch { ok = false }
+  try { execSync(`npm run -s ${g}`, { stdio: 'pipe', maxBuffer: 64 << 20 }); ok = true } catch (e) {
+    ok = false
+    const x = e as { status?: number | null; signal?: string | null; stdout?: Buffer; stderr?: Buffer; message?: string }
+    const tail = `${x.stdout ?? ''}${x.stderr ?? ''}`.split('\n').filter(Boolean).slice(-15).join('\n      ')
+    why.set(g, `exit ${x.status ?? '-'}${x.signal ? `, signal ${x.signal}` : ''}\n      ${tail || x.message || ''}`)
+  }
   add('gate:' + g, `the ${g} gate, run now rather than remembered`, ok ? 'pass' : 'FAIL', `npm run ${g}`)
 }
 
@@ -192,7 +201,7 @@ if (!process.env.METRICS_OUT && existsSync(SHARED)) {
 // the chain runs once. Nothing is checked less; it is checked the same number of times as before, minus one.
 if (arg === '--enforce') {
   const failing = rows.filter((r) => r.key.startsWith('gate:') && r.value === 'FAIL')
-  for (const r of failing) console.error(`  ✗ ${r.key.replace('gate:', '')} failed — recompute with: ${r.command}`)
+  for (const r of failing) console.error(`  ✗ ${r.key.replace('gate:', '')} failed (${why.get(r.key.replace('gate:', '')) ?? 'no detail'}) — recompute with: ${r.command}`)
   console.log(failing.length
     ? `\n✗ metrics --enforce: ${failing.length} gate(s) red in the face just written`
     : `\n✓ metrics --enforce: every gate in the face passed; the face is published either way and this is what stops a red build`)
