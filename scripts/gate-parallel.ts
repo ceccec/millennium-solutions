@@ -9,12 +9,16 @@
 // Phase 2 (the court, which asks a remote server) runs only when phase 1 passed. Every stream's output is prefixed
 // with its name, so interleaved output stays readable.
 //
-// A GREEN RUN IS SEALED UNDER WHAT IT CHECKED, AND THE SAME CONTENT IS NOT CHECKED TWICE. The key is the content address
-// of the inputs: the mode, the git tree the checks read (the staged tree for a commit, HEAD's tree for a push), the tag
-// list (generators read the released versions from tags), whether the clone is shallow (reconcile reads history), and the
-// node version. A key is computed only when the working directory IS that tree — nothing unstaged, nothing untracked —
-// so every file the checks open is covered by it. Only a full green is sealed, in .git/gate-cache/, never committed.
-// A red result is never cached: it re-runs every time. GATE_CACHE=0 ignores the seals and runs everything.
+// EACH GREEN STEP IS SEALED UNDER WHAT IT CHECKED, AND THE SAME CONTENT IS NOT CHECKED TWICE. The key is the content
+// address of the inputs: the mode, the git tree the checks read (the staged tree for a commit, HEAD's tree for a push),
+// the tag list (generators read the released versions from tags), whether the clone is shallow (reconcile reads history),
+// the node version, and the step's own name and command. A key is computed only when the working directory IS that tree —
+// nothing unstaged, nothing untracked — so every file the checks open is covered by it. A step is sealed the moment it
+// passes, in .git/gate-cache/, never committed; a red or stopped step is never sealed and runs again next time. This is
+// the per-step rule of the qpu `repository {steps}` door (theorem textbook_hook_steps_monotone): reuse a step whose key
+// matches a green record, run every step whose last record is not green. So one red step among twelve re-runs one step,
+// not twelve. A step that reads another step's output (`needs`) runs with it: metrics reads the site deploy-e2e builds,
+// and that build is an ignored folder the key does not cover. GATE_CACHE=0 ignores the seals and runs everything.
 // Measured on 2026-12-05: three commit attempts of one tree each re-ran the full ~40-minute chain.
 import { spawn, execFileSync, type ChildProcess } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -25,7 +29,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const git = (...args: string[]): string => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim()
 
-type Check = { name: string; cmd: string[] }
+type Check = { name: string; cmd: string[]; needs?: string[] }
 const COMMIT_PHASE1: Check[] = [
   { name: 'anti-fake', cmd: ['node', 'scripts/anti-fake.ts', '--staged'] },
   { name: 'constants', cmd: ['node', 'scripts/constants-gate.ts'] },
@@ -70,7 +74,7 @@ const COURT: Check = { name: 'court', cmd: ['node', 'scripts/pre-commit-court.ts
 // build had just removed and died with ENOENT (scandir '.vitepress/dist/bg/paper'), so the push was refused for a race,
 // not a red gate: four pushes on 2026-12-05, each passing when nothing rebuilt the site underneath it. Phase 2 starts
 // only when every phase-1 stream (deploy-e2e among them) has finished, so the build is complete when it is read.
-const METRICS: Check = { name: 'metrics-enforce', cmd: ['sh', '-c', 'mkdir -p "${TMPDIR:-/tmp}/metrics-face" && METRICS_OUT="${TMPDIR:-/tmp}/metrics-face/" node scripts/metrics.ts --enforce'] }
+const METRICS: Check = { name: 'metrics-enforce', needs: ['deploy-e2e'], cmd: ['sh', '-c', 'mkdir -p "${TMPDIR:-/tmp}/metrics-face" && METRICS_OUT="${TMPDIR:-/tmp}/metrics-face/" node scripts/metrics.ts --enforce'] }
 
 const mode = process.argv.includes('--push') ? 'push' : process.argv.includes('--commit') ? 'commit' : ''
 if (!mode) {
@@ -85,10 +89,38 @@ const phase2: Check[] = mode === 'commit' ? [COURT] : [METRICS]
 // keep the default: at commit time the page is for the commit being made, whose parent is HEAD. Inherited by every spawn.
 if (mode === 'push') process.env.PAGE_COMMIT = 'HEAD'
 
+// The inputs every step shares, or null when the working directory is not exactly the tree being checked.
+const baseKey = (): { inputs: string; tree: string } | null => {
+  if (process.env.GATE_CACHE === '0') return null
+  try {
+    const status = git('status', '--porcelain', '--untracked-files=normal')
+    // commit: staged changes only (index column set, worktree column clean, nothing untracked); push: fully clean.
+    const exact = mode === 'push'
+      ? status === ''
+      : status.split('\n').filter(Boolean).every((l) => l[0] !== '?' && l[1] === ' ')
+    if (!exact) return null
+    const tree = mode === 'push' ? git('rev-parse', 'HEAD^{tree}') : git('write-tree')
+    const tags = createHash('sha256').update(git('tag', '-l')).digest('hex')
+    return { tree, inputs: [mode, tree, tags, git('rev-parse', '--is-shallow-repository'), process.version].join('\n') }
+  } catch { return null }
+}
+const BASE = baseKey()
+const CACHE = BASE ? join(git('rev-parse', '--absolute-git-dir'), 'gate-cache') : ''
+const stepKey = (c: Check) => createHash('sha256').update(`${BASE!.inputs}\n${c.name}\n${c.cmd.join('\0')}`).digest('hex')
+const sealOf = (c: Check) => join(CACHE, `${mode}-${c.name}-${stepKey(c)}.json`)
+const sealed = (c: Check): { at: string } | null => {
+  if (!BASE || !existsSync(sealOf(c))) return null
+  try { return JSON.parse(readFileSync(sealOf(c), 'utf8')) as { at: string } } catch { return null }
+}
+const seal = (c: Check) => {
+  if (!BASE) return
+  mkdirSync(CACHE, { recursive: true })
+  writeFileSync(sealOf(c), JSON.stringify({ mode, step: c.name, tree: BASE.tree, at: new Date().toISOString() }) + '\n')
+}
+
 const runAll = (checks: Check[]): Promise<{ ok: boolean; failed?: string }> =>
   new Promise((done) => {
     const children: ChildProcess[] = []
-    const tails = new Map<string, string[]>()
     let remaining = checks.length
     let settled = false
     const finish = (r: { ok: boolean; failed?: string }) => {
@@ -101,14 +133,8 @@ const runAll = (checks: Check[]): Promise<{ ok: boolean; failed?: string }> =>
     for (const check of checks) {
       const child = spawn(check.cmd[0]!, check.cmd.slice(1), { cwd: ROOT })
       children.push(child)
-      tails.set(check.name, [])
       const keep = (chunk: Buffer) => {
-        for (const line of chunk.toString().split('\n').filter(Boolean)) {
-          const t = tails.get(check.name)!
-          t.push(line)
-          if (t.length > 12) t.shift()
-          console.log(`[${check.name}] ${line}`)
-        }
+        for (const line of chunk.toString().split('\n').filter(Boolean)) console.log(`[${check.name}] ${line}`)
       }
       child.stdout.on('data', keep)
       child.stderr.on('data', keep)
@@ -119,61 +145,46 @@ const runAll = (checks: Check[]): Promise<{ ok: boolean; failed?: string }> =>
           finish({ ok: false, failed: check.name })
           return
         }
-        console.log(`✓ ${check.name} passed`)
+        seal(check)
+        console.log(`✓ ${check.name} passed${BASE ? ' — sealed' : ''}`)
         remaining -= 1
         if (remaining === 0) finish({ ok: true })
       })
     }
   })
 
-// The seal's key, or null when the working directory is not exactly the tree being checked (then nothing is reused).
-const sealKey = (): string | null => {
-  if (process.env.GATE_CACHE === '0') return null
-  try {
-    const status = git('status', '--porcelain', '--untracked-files=normal')
-    // commit: staged changes only (index column set, worktree column clean, nothing untracked); push: fully clean.
-    const exact = mode === 'push'
-      ? status === ''
-      : status.split('\n').filter(Boolean).every((l) => l[0] !== '?' && l[1] === ' ')
-    if (!exact) return null
-    const tree = mode === 'push' ? git('rev-parse', 'HEAD^{tree}') : git('write-tree')
-    const tags = createHash('sha256').update(git('tag', '-l')).digest('hex')
-    const inputs = [mode, tree, tags, git('rev-parse', '--is-shallow-repository'), process.version].join('\n')
-    return createHash('sha256').update(inputs).digest('hex')
-  } catch { return null }
+// Which steps of a phase run: those without a green seal, plus every step a running later step `needs`.
+const plan = (checks: Check[], forced: Set<string>): { run: Check[]; reused: string[] } => {
+  const run: Check[] = []
+  const reused: string[] = []
+  for (const c of checks) {
+    const s = sealed(c)
+    if (s && !forced.has(c.name)) reused.push(`✓ ${c.name} reused — green on tree ${BASE!.tree.slice(0, 12)} (sealed ${s.at})`)
+    else run.push(c)
+  }
+  return { run, reused }
 }
-const sealPath = (key: string) => join(git('rev-parse', '--absolute-git-dir'), 'gate-cache', `${mode}-${key}.json`)
 
 const main = async () => {
-  const key = sealKey()
-  if (key && existsSync(sealPath(key))) {
-    const seal = JSON.parse(readFileSync(sealPath(key), 'utf8')) as { tree: string; at: string }
-    console.log(`✓ gate-parallel ${mode}: tree ${seal.tree.slice(0, 12)} already passed every check (sealed ${seal.at}) — reused, not re-run. GATE_CACHE=0 re-runs.`)
-    process.exit(0)
-  }
-  const seal = () => {
-    if (!key) return
-    mkdirSync(dirname(sealPath(key)), { recursive: true })
-    writeFileSync(sealPath(key), JSON.stringify({ mode, tree: mode === 'push' ? git('rev-parse', 'HEAD^{tree}') : git('write-tree'), at: new Date().toISOString() }) + '\n')
-  }
-  console.log(`gate-parallel ${mode}: ${phase1.length} check(s) in parallel${phase2.length ? `, then ${phase2.map((c) => c.name).join(', ')}` : ''}`)
-  const first = await runAll(phase1)
+  if (!BASE) console.log(`gate-parallel ${mode}: the working directory is not exactly the checked tree (or GATE_CACHE=0) — every step runs, none is sealed`)
+  const p2 = plan(phase2, new Set())
+  const p1 = plan(phase1, new Set(p2.run.flatMap((c) => c.needs ?? [])))
+  for (const line of [...p1.reused, ...p2.reused]) console.log(line)
+  const toRun1 = p1.run
+  const toRun2 = p2.run
+  const names = (cs: Check[]) => cs.map((c) => c.name).join(', ') || 'none'
+  console.log(`gate-parallel ${mode}: ${toRun1.length} of ${phase1.length} phase-1 step(s) to run (${names(toRun1)}), then ${toRun2.length} of ${phase2.length} (${names(toRun2)})`)
+  const first = await runAll(toRun1)
   if (!first.ok) {
-    console.log(`\n✗ gate-parallel: refused by ${first.failed}. ${phase2.map((c) => c.name).join(', ')} did not run.`)
+    console.log(`\n✗ gate-parallel: refused by ${first.failed}. ${names(toRun2)} did not run. Steps that passed stay sealed; only the rest run next time.`)
     process.exit(1)
   }
-  if (phase2.length === 0) {
-    seal()
-    console.log('\n✓ gate-parallel: every check passed')
-    process.exit(0)
-  }
-  const second = await runAll(phase2)
+  const second = await runAll(toRun2)
   if (!second.ok) {
-    console.log(`\n✗ gate-parallel: refused by ${second.failed}`)
+    console.log(`\n✗ gate-parallel: refused by ${second.failed}. The steps that passed stay sealed; ${second.failed} and the steps it needs run next time.`)
     process.exit(1)
   }
-  seal()
-  console.log(`\n✓ gate-parallel: every check and ${phase2.map((c) => c.name).join(', ')} cleared`)
+  console.log(`\n✓ gate-parallel: every step green (${toRun1.length + toRun2.length} run, ${phase1.length + phase2.length - toRun1.length - toRun2.length} reused)`)
   process.exit(0)
 }
 
