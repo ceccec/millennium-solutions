@@ -8,11 +8,22 @@
 // with that check's last lines, so a broken tree is reported in seconds rather than after the slowest check.
 // Phase 2 (the court, which asks a remote server) runs only when phase 1 passed. Every stream's output is prefixed
 // with its name, so interleaved output stays readable.
-import { spawn, type ChildProcess } from 'node:child_process'
-import { dirname, resolve } from 'node:path'
+//
+// A GREEN RUN IS SEALED UNDER WHAT IT CHECKED, AND THE SAME CONTENT IS NOT CHECKED TWICE. The key is the content address
+// of the inputs: the mode, the git tree the checks read (the staged tree for a commit, HEAD's tree for a push), the tag
+// list (generators read the released versions from tags), whether the clone is shallow (reconcile reads history), and the
+// node version. A key is computed only when the working directory IS that tree — nothing unstaged, nothing untracked —
+// so every file the checks open is covered by it. Only a full green is sealed, in .git/gate-cache/, never committed.
+// A red result is never cached: it re-runs every time. GATE_CACHE=0 ignores the seals and runs everything.
+// Measured on 2026-12-05: three commit attempts of one tree each re-ran the full ~40-minute chain.
+import { spawn, execFileSync, type ChildProcess } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const git = (...args: string[]): string => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim()
 
 type Check = { name: string; cmd: string[] }
 const COMMIT_PHASE1: Check[] = [
@@ -110,7 +121,36 @@ const runAll = (checks: Check[]): Promise<{ ok: boolean; failed?: string }> =>
     }
   })
 
+// The seal's key, or null when the working directory is not exactly the tree being checked (then nothing is reused).
+const sealKey = (): string | null => {
+  if (process.env.GATE_CACHE === '0') return null
+  try {
+    const status = git('status', '--porcelain', '--untracked-files=normal')
+    // commit: staged changes only (index column set, worktree column clean, nothing untracked); push: fully clean.
+    const exact = mode === 'push'
+      ? status === ''
+      : status.split('\n').filter(Boolean).every((l) => l[0] !== '?' && l[1] === ' ')
+    if (!exact) return null
+    const tree = mode === 'push' ? git('rev-parse', 'HEAD^{tree}') : git('write-tree')
+    const tags = createHash('sha256').update(git('tag', '-l')).digest('hex')
+    const inputs = [mode, tree, tags, git('rev-parse', '--is-shallow-repository'), process.version].join('\n')
+    return createHash('sha256').update(inputs).digest('hex')
+  } catch { return null }
+}
+const sealPath = (key: string) => join(git('rev-parse', '--absolute-git-dir'), 'gate-cache', `${mode}-${key}.json`)
+
 const main = async () => {
+  const key = sealKey()
+  if (key && existsSync(sealPath(key))) {
+    const seal = JSON.parse(readFileSync(sealPath(key), 'utf8')) as { tree: string; at: string }
+    console.log(`✓ gate-parallel ${mode}: tree ${seal.tree.slice(0, 12)} already passed every check (sealed ${seal.at}) — reused, not re-run. GATE_CACHE=0 re-runs.`)
+    process.exit(0)
+  }
+  const seal = () => {
+    if (!key) return
+    mkdirSync(dirname(sealPath(key)), { recursive: true })
+    writeFileSync(sealPath(key), JSON.stringify({ mode, tree: mode === 'push' ? git('rev-parse', 'HEAD^{tree}') : git('write-tree'), at: new Date().toISOString() }) + '\n')
+  }
   console.log(`gate-parallel ${mode}: ${phase1.length} check(s) in parallel${phase2.length ? ', then the court' : ''}`)
   const first = await runAll(phase1)
   if (!first.ok) {
@@ -118,6 +158,7 @@ const main = async () => {
     process.exit(1)
   }
   if (phase2.length === 0) {
+    seal()
     console.log('\n✓ gate-parallel: every check passed')
     process.exit(0)
   }
@@ -126,6 +167,7 @@ const main = async () => {
     console.log(`\n✗ gate-parallel: refused by ${second.failed}`)
     process.exit(1)
   }
+  seal()
   console.log('\n✓ gate-parallel: every check and the court cleared')
   process.exit(0)
 }
