@@ -61,11 +61,16 @@ const PUSH_PHASE1: Check[] = [
   // ONE CHECK, IN ORDER: the site chain rebuilds the generated prose, and only then is it compared with the committed text.
   // Two parallel streams would compare before the rebuild finished, so the order lives inside one command.
   { name: 'site-chain', cmd: ['sh', '-c', 'npm run --silent predocs:build && { git diff --quiet -- README.md index.md ACCOUNTING.md paper.md paper.tex PRIOR-ART.md CHALLENGES.md solutions.md speedup.md || { echo "generated prose differs from the committed text: commit the regenerated files"; git --no-pager diff --stat -- README.md index.md ACCOUNTING.md paper.md paper.tex PRIOR-ART.md CHALLENGES.md solutions.md speedup.md; git --no-pager diff -U0 -- README.md index.md ACCOUNTING.md paper.md paper.tex PRIOR-ART.md CHALLENGES.md solutions.md speedup.md | grep -E "^[-+][^-+]" | head -12; exit 1; }; }'] },
-  { name: 'metrics-enforce', cmd: ['sh', '-c', 'mkdir -p "${TMPDIR:-/tmp}/metrics-face" && METRICS_OUT="${TMPDIR:-/tmp}/metrics-face/" node scripts/metrics.ts --enforce'] },
   // DEPLOY E2E — cannot push a tag/commit whose deploy path is red. Same script as pre-commit; fatal.
   { name: 'deploy-e2e', cmd: ['node', 'scripts/deploy-path.ts'] },
 ]
 const COURT: Check = { name: 'court', cmd: ['node', 'scripts/pre-commit-court.ts'] }
+// METRICS RUNS AFTER THE SITE IS BUILT, NOT BESIDE THE BUILD. It runs `npm run gates`, whose import-gate scans
+// .vitepress/dist — the directory deploy-e2e's `docs:build` deletes and rewrites. Side by side, the scan met a folder the
+// build had just removed and died with ENOENT (scandir '.vitepress/dist/bg/paper'), so the push was refused for a race,
+// not a red gate: four pushes on 2026-12-05, each passing when nothing rebuilt the site underneath it. Phase 2 starts
+// only when every phase-1 stream (deploy-e2e among them) has finished, so the build is complete when it is read.
+const METRICS: Check = { name: 'metrics-enforce', cmd: ['sh', '-c', 'mkdir -p "${TMPDIR:-/tmp}/metrics-face" && METRICS_OUT="${TMPDIR:-/tmp}/metrics-face/" node scripts/metrics.ts --enforce'] }
 
 const mode = process.argv.includes('--push') ? 'push' : process.argv.includes('--commit') ? 'commit' : ''
 if (!mode) {
@@ -73,7 +78,7 @@ if (!mode) {
   process.exit(2)
 }
 const phase1 = mode === 'push' ? PUSH_PHASE1 : COMMIT_PHASE1
-const phase2: Check[] = mode === 'commit' ? [COURT] : []
+const phase2: Check[] = mode === 'commit' ? [COURT] : [METRICS]
 // THE PUSH CHECKS A COMMITTED PAGE. Every generator that names "the release before this commit" (src/api releasedBefore)
 // must read it for the page committed at HEAD — whose parent is HEAD^ — and not for a page about to be committed, or a
 // release commit regenerated at push time names the tag it is minting and refuses its own push. The pre-commit checks
@@ -151,10 +156,10 @@ const main = async () => {
     mkdirSync(dirname(sealPath(key)), { recursive: true })
     writeFileSync(sealPath(key), JSON.stringify({ mode, tree: mode === 'push' ? git('rev-parse', 'HEAD^{tree}') : git('write-tree'), at: new Date().toISOString() }) + '\n')
   }
-  console.log(`gate-parallel ${mode}: ${phase1.length} check(s) in parallel${phase2.length ? ', then the court' : ''}`)
+  console.log(`gate-parallel ${mode}: ${phase1.length} check(s) in parallel${phase2.length ? `, then ${phase2.map((c) => c.name).join(', ')}` : ''}`)
   const first = await runAll(phase1)
   if (!first.ok) {
-    console.log(`\n✗ gate-parallel: refused by ${first.failed}. The court did not run.`)
+    console.log(`\n✗ gate-parallel: refused by ${first.failed}. ${phase2.map((c) => c.name).join(', ')} did not run.`)
     process.exit(1)
   }
   if (phase2.length === 0) {
@@ -168,7 +173,7 @@ const main = async () => {
     process.exit(1)
   }
   seal()
-  console.log('\n✓ gate-parallel: every check and the court cleared')
+  console.log(`\n✓ gate-parallel: every check and ${phase2.map((c) => c.name).join(', ')} cleared`)
   process.exit(0)
 }
 
