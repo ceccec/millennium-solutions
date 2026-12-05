@@ -202,7 +202,10 @@ for (const f of leanFiles()) {
 // tree with a bake beside it counted 0. An absent bake on this machine is not 30 open items: it is a measurement this
 // machine cannot make. The area is then reported UNBUILT — not closable here, not the depositor's — and the published
 // surface is measured where it exists: publish.yml installs the packed tarball and asks it.
-const bakeIndex = (() => { try { return JSON.parse(readFileSync('dist/data/baked/index.json', 'utf8')) as { baked: string[] } } catch { return null } })()
+// A NO_BAKE INDEX IS NO MEASUREMENT EITHER. The pre-commit smoke (mcp-check, NO_BAKE=1) writes an index that bakes nothing
+// by construction and marks itself `bakedFrom: 'NO_BAKE'`; dist/ is ignored, so it stays behind, and the next push read it as
+// 30 closable leads on a tree that passes with no dist/ at all (2026-12-05). An index that never tried to bake is an absent one.
+const bakeIndex = (() => { try { const i = JSON.parse(readFileSync('dist/data/baked/index.json', 'utf8')) as { baked: string[]; bakedFrom?: string }; return i.bakedFrom === 'NO_BAKE' ? null : i } catch { return null } })()
 const bakedNow: string[] = bakeIndex?.baked ?? []
 const derivedNow = Object.entries(FROM_BAKE).filter(([, src]) => bakedNow.includes(src)).map(([n]) => n)
 const unreachable = TOOL_NAMES.filter((n) => !SERVED_BY_PACKAGE.includes(n) && !bakedNow.includes(n) && !derivedNow.includes(n))

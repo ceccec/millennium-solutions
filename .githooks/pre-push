@@ -1,4 +1,17 @@
 #!/bin/sh
 # HARD ENFORCE on every push: parallel gates including deploy-e2e (build + e2e + deploy path) — no push while deploy is red.
+# A PUSH THAT ONLY DELETES SENDS NO COMMIT, SO THERE IS NOTHING TO GATE. git hands the hook one line per ref:
+# "<local ref> <local sha> <remote ref> <remote sha>", and a deleted ref has an all-zero local sha. When every line is a
+# deletion, no tree leaves this machine; running the ~20-minute site build for it checked nothing (2026-12-05).
+only_deletes=1
+any=0
+while read -r _lref lsha _rref _rsha; do
+  any=1
+  case "$lsha" in *[!0]*) only_deletes=0 ;; esac
+done
+if [ "$any" = 1 ] && [ "$only_deletes" = 1 ]; then
+  echo "✓ pre-push: deletions only — no commit leaves this machine, nothing to gate"
+  exit 0
+fi
 node scripts/gate-parallel.ts --push || { echo "✗ pre-push: refused — see the stream named above"; exit 1; }
 echo "✓ pre-push: gates + deploy-e2e green — safe to push"
