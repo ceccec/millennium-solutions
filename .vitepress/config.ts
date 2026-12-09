@@ -180,7 +180,7 @@ export default defineConfig({
   // run — and a receipt built as a page is a duplicate of the homepage wearing the excluded README's title,
   // which scripts/seo.ts refuses at 70 characters. Excluding the root README and building its copies was the
   // domain being narrower than the defect: 31 folders, 31 refused pages, and no ship past the SEO gate.
-  srcExclude: ['README.md', 'DEPLOY.md', 'src/**', 'packages/**', 'evidence/**'],
+  srcExclude: ['README.md', 'AGENTS.md', 'DEPLOY.md', 'src/**', 'packages/**', 'evidence/**'],
 
   themeConfig: {
     // Navigation pyramid (structure borrowed from ceccec.github.io's vortexGatewayPyramids —

@@ -22,7 +22,8 @@ for (const m of held) console.log('  ○ withheld from /compute on the author\'s
 gaps += om.length
 // (2) site page coverage
 const cfg = readFileSync('.vitepress/config.ts', 'utf8')
-const EXCL = new Set(['README.md', 'DEPLOY.md'])
+// the pages the site leaves out, read from the config's srcExclude, so this check and the site never disagree
+const EXCL = new Set([...(cfg.match(/srcExclude:\s*\[([^\]]*)\]/)?.[1] ?? '').matchAll(/'([^'/]+\.md)'/g)].map((m) => m[1]))
 const rootMd = readdirSync('.').filter(f => f.endsWith('.md') && !EXCL.has(f))
 const op = rootMd.filter(f => { const s = '/' + f.replace(/\.md$/, ''); const a = f === 'index.md' ? '/' : s; return !cfg.includes("'" + s + "'") && !cfg.includes("'" + a + "'") })
 console.log('site pages:', rootMd.length, op.length ? '— GAP (unlinked): ' + op.join(', ') : '✓ all navigable')
