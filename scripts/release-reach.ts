@@ -34,6 +34,8 @@ const remote = q('git', ['remote', 'get-url', 'origin']) ?? ''
 const repo = remote.match(/github\.com[:/]([^/]+\/[^/.]+)/)?.[1] ?? ''
 const pkg = (JSON.parse(readFileSync('package.json', 'utf8')) as { name: string }).name
 const since = (process.argv.find((a) => a.startsWith('--since=')) ?? '--since=v9.8.0').split('=')[1]
+// a since that is not a version tag cannot be ordered against one: refuse it by name, never crash in the comparison
+if (!semverOf(since)) { console.error(`REFUSED — --since=${since} is not a version tag (vMAJOR.MINOR.PATCH, e.g. v9.9.7)`); process.exit(2) }
 if (!repo) { console.log('NOT MEASURED — origin is not a GitHub repository, so there is no release to read'); process.exit(0) }
 
 const tags = publishedTags().filter((t) => semverOf(t) && byVersion(t, since) >= 0)

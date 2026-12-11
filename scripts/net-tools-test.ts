@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process'
 import { probe, skipOrFail } from './environment.ts'
 import { NEEDS } from '../src/mcp/index.ts'
 import { readFileSync } from 'node:fs'
-import { leanPathOf } from '../src/api/index.ts'
+import { leanPathOf, releasedBefore } from '../src/api/index.ts'
 
 // the constants qpu.lean pins (def name : Nat := value), for the live clay reading to be compared with
 const LEAN_QPU = new Map([...readFileSync(leanPathOf('qpu.lean'), 'utf8').matchAll(/^def\s+([a-z]+)\s*:\s*Nat\s*:=\s*(\d+)/gm)].map((m) => [m[1]!, Number(m[2])]))
@@ -64,6 +64,16 @@ const CASES: Case[] = [
   // readers — the scientific sources, listed (the live list is the answer)
   { tool: 'readers', name: 'the live reader list answers', args: { list: true },
     check: (t) => need(t.trim().length > 0 && !t.startsWith('FAILED'), 'no answer from readers') },
+
+  // release_reach — the newest released tag (the one HEAD descends from, read from git, never typed) is read at all
+  // three places a release is for, each column a reading or NOT MEASURED, never missing
+  { tool: 'release_reach', name: 'the newest released tag is read at GitHub, npm and Zenodo', args: { json: true, since: releasedBefore() },
+    check: (t) => { const j = json(t) as { since?: string; rows?: { tag: string; release?: unknown; npm?: unknown; zenodo?: unknown; reached?: unknown }[] } | null
+      const rows = j?.rows ?? []
+      const unread = rows.filter((r) => ![r.release, r.npm, r.zenodo].every((c) => typeof c === 'string' && c.length > 0) || typeof r.reached !== 'boolean')
+      return need(rows.length >= 1 && rows[0]!.tag === j?.since && unread.length === 0, `since ${j?.since}; ${rows.length} rows; unread: ${unread.map((r) => r.tag).join(', ')} · ${t.slice(0, 160)}`) } },
+  { tool: 'release_reach', name: 'a since that is not a version tag is refused, not a crash', args: { since: 'v10' },
+    check: (t) => need(/REFUSED/.test(t) && !/TypeError/.test(t), t.slice(0, 200)) },
 
   // live — what the deposit has shipped, asked of the registries
   { tool: 'live', name: 'the registries answer for the shipped version', args: {},
