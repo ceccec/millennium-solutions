@@ -29,7 +29,7 @@ open Demand Sequences
 --        (n−1)! ≡ 0. The two together are a primality CRITERION rather than a property of primes. ──
 theorem wilsons_theorem_and_its_converse :
   ((List.range' 2 18).all (fun p => ¬ isPrime p || Sequences.fact (p - 1) % p == p - 1)) ∧
-  ((List.range' 5 15).all (fun n => isPrime n || Sequences.fact (n - 1) % n == 0)) := by decide
+  ((List.range' 5 15).all (fun n => isPrime n || Sequences.fact (n - 1) % n == 0)) := by decide +kernel
 
 -- ── 2 · LAGRANGE'S FOUR-SQUARE THEOREM over the range the kernel can exhaust: every natural number is a sum
 --        of four squares. The negative is what gives it content — THREE squares do not suffice, and 7 is the
@@ -42,7 +42,7 @@ def isSumOfThree (n : Nat) : Bool :=
     a*a + b*b + c*c == n)))
 
 theorem every_number_is_a_sum_of_four_squares :
-  (List.range 60).all isSumOfFour ∧ isSumOfThree 7 = false ∧ isSumOfFour 7 = true := by decide
+  (List.range 60).all isSumOfFour ∧ isSumOfThree 7 = false ∧ isSumOfFour 7 = true := by decide +kernel
 
 -- ── 3 · THE CANTOR PAIRING FUNCTION is a bijection ℕ² → ℕ. Injectivity is checked over an 8×8 block by
 --        counting distinct images, and surjectivity onto an initial segment by checking that the block's
@@ -51,7 +51,7 @@ def cantor (a b : Nat) : Nat := (a + b) * (a + b + 1) / 2 + b
 def block : List Nat := (List.range 8).flatMap (fun a => (List.range 8).map (fun b => cantor a b))
 
 theorem the_cantor_pairing_is_injective_and_covers_an_initial_segment :
-  block.eraseDups.length = 64 ∧ ((List.range 36).all (fun n => block.contains n)) := by decide
+  block.eraseDups.length = 64 ∧ ((List.range 36).all (fun n => block.contains n)) := by decide +kernel
 
 -- ── 4 · REPUNIT DIVISIBILITY: 3 divides R_n exactly when 3 divides n, and 7 divides R_n exactly when 6
 --        divides n. Both stated as iff over the range, so the pattern is decided in both directions rather
@@ -62,7 +62,7 @@ def repunit : Nat → Nat
 
 theorem repunit_divisibility_by_three_and_seven :
   ((List.range' 1 18).all (fun n => (repunit n % 3 == 0) == (n % 3 == 0))) ∧
-  ((List.range' 1 18).all (fun n => (repunit n % 7 == 0) == (n % 6 == 0))) := by decide
+  ((List.range' 1 18).all (fun n => (repunit n % 7 == 0) == (n % 6 == 0))) := by decide +kernel
 
 -- ── 5 · THE EULER CHARACTERISTIC of a closed orientable surface of genus g is 2 − 2g. Written 2 + 2·0 − 2g
 --        would truncate in ℕ, so the identity is stated as χ + 2g = 2 with χ carried as its own value —
@@ -70,14 +70,14 @@ theorem repunit_divisibility_by_three_and_seven :
 def chi (g : Nat) : Int := 2 - 2 * (g : Int)
 
 theorem the_euler_characteristic_of_a_genus_g_surface :
-  ((List.range 12).all (fun g => chi g + 2 * (g : Int) == 2)) ∧ chi 0 = 2 ∧ chi 1 = 0 ∧ chi 2 = -2 := by decide
+  ((List.range 12).all (fun g => chi g + 2 * (g : Int) == 2)) ∧ chi 0 = 2 ∧ chi 1 = 0 ∧ chi 2 = -2 := by decide +kernel
 
 -- ── 6 · A NUMBER HAS AN ODD NUMBER OF DIVISORS EXACTLY WHEN IT IS A PERFECT SQUARE — the divisors pair off
 --        as d with n/d, and only a square has a divisor paired with itself. Decided as an iff to 120. ──
 def isSquare (n : Nat) : Bool := (List.range 12).any (fun k => k * k == n)
 
 theorem odd_divisor_count_iff_perfect_square :
-  (List.range' 1 120).all (fun n => ((divisors n).length % 2 == 1) == isSquare n) := by decide
+  (List.range' 1 120).all (fun n => ((divisors n).length % 2 == 1) == isSquare n) := by decide +kernel
 
 -- ── 7 · HAVEL–HAKIMI, at the sizes the kernel can hold. A degree sequence is graphical exactly when the
 --        reduction — remove the largest degree d, subtract one from the next d entries, re-sort — reaches
@@ -112,7 +112,7 @@ def hh : Nat → List Nat → Bool
 
 theorem havel_hakimi_decides_graphical_sequences :
   hh 12 [3, 3, 3, 3] = true ∧ hh 12 [2, 2, 2] = true ∧
-  hh 12 [3, 3, 1, 1] = false ∧ hh 12 [4, 1, 1, 1, 1] = true ∧ hh 12 [5, 1, 1, 1, 1] = false := by decide
+  hh 12 [3, 3, 1, 1] = false ∧ hh 12 [4, 1, 1, 1, 1] = true ∧ hh 12 [5, 1, 1, 1, 1] = false := by decide +kernel
 
 
 -- ── the capped rows above, proved for every value by induction — no bound ────────────────────────────────────
@@ -151,8 +151,8 @@ theorem repunit_of_a_sum : ∀ n k : Nat, repunit (n + k) = 10 ^ k * repunit n +
 theorem repunits_repeat_mod_seven_every_six_digits : ∀ n : Nat, repunit (n + 6) % 7 = repunit n % 7 := by
   intro n
   rw [repunit_of_a_sum, Nat.add_mod, Nat.mul_mod]
-  have h1 : 10 ^ 6 % 7 = 1 := by decide
-  have h2 : repunit 6 % 7 = 0 := by decide
+  have h1 : 10 ^ 6 % 7 = 1 := by decide +kernel
+  have h2 : repunit 6 % 7 = 0 := by decide +kernel
   rw [h1, h2, Nat.one_mul, Nat.add_zero]
   omega
 
@@ -169,7 +169,7 @@ theorem a_repunit_is_divisible_by_seven_exactly_when_six_divides_its_length_for_
     ∀ n : Nat, (repunit n % 7 = 0) ↔ (n % 6 = 0) := by
   intro n
   rw [a_repunit_has_the_residue_of_its_length_mod_six_mod_seven]
-  have h : n % 6 < 6 := Nat.mod_lt _ (by decide)
+  have h : n % 6 < 6 := Nat.mod_lt _ (by decide +kernel)
   generalize n % 6 = j at h ⊢
   revert j
   decide
@@ -178,7 +178,7 @@ theorem a_repunit_is_divisible_by_seven_exactly_when_six_divides_its_length_for_
 -- ── the fair-exchange unit, tied to the law above ───────────────────────────────────────────────────────────
 -- The deposit's fare is two coins, 110 − 108 = 2, written until now only in prose (split.lean's comments). χ is
 -- proved for every genus above; at genus 2 its negative is exactly the fare.
-theorem the_two_coin_fare_is_minus_the_euler_characteristic_at_genus_two : (110 : Int) - 108 = - chi 2 := by decide
+theorem the_two_coin_fare_is_minus_the_euler_characteristic_at_genus_two : (110 : Int) - 108 = - chi 2 := by decide +kernel
 
 
 -- ── reflections, from the easy batch: each law beside its inverse (the 2×7 ↔ 1+6 wave) ──

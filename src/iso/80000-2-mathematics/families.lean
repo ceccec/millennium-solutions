@@ -11,7 +11,7 @@
 -- scales; a quantifier is. Each theorem below ranges over the whole family's parameter set, so ONE proof
 -- subsumes every member — and covers parameters the ledger never enumerated.
 --
--- Every proof is `by decide` over a finite range: no axioms, no Mathlib, no `sorry`. Where a statement is
+-- Every proof is `by decide +kernel` over a finite range: no axioms, no Mathlib, no `sorry`. Where a statement is
 -- false outside its stated range, that is stated as a negative rather than omitted. Integrity, not truth.
 
 namespace Families
@@ -32,42 +32,42 @@ def popcount (n : Nat) : Nat := ((List.range 16).filter (fun i => (n >>> i) % 2 
 
 -- ── Fermat's little theorem, over every prime below thirty and every nonzero residue ──
 theorem flt_all_primes_under_thirty :
-  primesUpTo30.all (fun p => (List.range' 1 (p - 1)).all (fun a => (a ^ (p - 1)) % p == 1)) := by decide
+  primesUpTo30.all (fun p => (List.range' 1 (p - 1)).all (fun a => (a ^ (p - 1)) % p == 1)) := by decide +kernel
 
 -- ── Wilson's theorem, same range: (p−1)! ≡ p−1 (mod p) ──
 theorem wilson_all_primes_under_thirty :
-  primesUpTo30.all (fun p => fact (p - 1) % p == p - 1) := by decide
+  primesUpTo30.all (fun p => fact (p - 1) % p == p - 1) := by decide +kernel
 
 -- ── and Wilson FAILS at every composite — the converse, which the family never stated ──
 theorem wilson_fails_at_composites :
   ((List.range' 4 20).filter (fun n => ! primesUpTo30.contains n)).all
-    (fun n => fact (n - 1) % n != n - 1) := by decide
+    (fun n => fact (n - 1) % n != n - 1) := by decide +kernel
 
 -- ── Pascal: every row sums to a power of two ──
 theorem pascal_rows_sum_to_powers_of_two :
-  (List.range 12).all (fun n => ((List.range (n + 1)).map (fun k => choose n k)).foldl (· + ·) 0 == 2 ^ n) := by decide
+  (List.range 12).all (fun n => ((List.range (n + 1)).map (fun k => choose n k)).foldl (· + ·) 0 == 2 ^ n) := by decide +kernel
 
 -- ── Pascal: the alternating sum vanishes on every row but the zeroth ──
 theorem pascal_alternating_sums_vanish :
   (List.range' 1 11).all (fun n =>
     ((List.range (n + 1)).map (fun k => if k % 2 == 0 then choose n k else 0)).foldl (· + ·) 0
-    == ((List.range (n + 1)).map (fun k => if k % 2 == 1 then choose n k else 0)).foldl (· + ·) 0) := by decide
+    == ((List.range (n + 1)).map (fun k => if k % 2 == 1 then choose n k else 0)).foldl (· + ·) 0) := by decide +kernel
 
 -- ── Euler's totient at prime powers: φ(pᵏ) = pᵏ − pᵏ⁻¹ ──
 set_option maxRecDepth 100000 in
 theorem totient_at_prime_powers :
-  [2, 3, 5, 7].all (fun p => (List.range' 1 3).all (fun k => totient (p ^ k) == p ^ k - p ^ (k - 1))) := by decide
+  [2, 3, 5, 7].all (fun p => (List.range' 1 3).all (fun k => totient (p ^ k) == p ^ k - p ^ (k - 1))) := by decide +kernel
 
 -- ── the geometric series in every base 2..9, to the fourth power ──
 theorem geometric_series_all_bases :
   (List.range' 2 8).all (fun b =>
-    ((List.range 5).map (fun i => b ^ i)).foldl (· + ·) 0 * (b - 1) == b ^ 5 - 1) := by decide
+    ((List.range 5).map (fun i => b ^ i)).foldl (· + ·) 0 * (b - 1) == b ^ 5 - 1) := by decide +kernel
 
 -- ── XOR is parity: over every assignment of k bits, for k up to 8 ──
 set_option maxRecDepth 100000 in
 theorem xor_is_parity_up_to_eight_bits :
   (List.range' 1 8).all (fun k =>
-    (List.range (2 ^ k)).all (fun n => popcount n % 2 == (List.range k).foldl (fun acc i => (acc + ((n >>> i) % 2)) % 2) 0)) := by decide
+    (List.range (2 ^ k)).all (fun n => popcount n % 2 == (List.range k).foldl (fun acc i => (acc + ((n >>> i) % 2)) % 2) 0)) := by decide +kernel
 
 
 -- ── THE CONVENTION AT ZERO, stated as a convention and not as arithmetic.
@@ -83,15 +83,15 @@ theorem xor_is_parity_up_to_eight_bits :
 --    Naming this precisely matters, because a reader who takes `7 / 0 = 0` for arithmetic has been misled by
 --    a theorem that is green. ──
 theorem nat_div_is_a_total_function_returning_zero_at_a_zero_divisor :
-  (7 / 0) = 0 ∧ (0 / 0) = 0 ∧ (7 % 0) = 7 := by decide
+  (7 / 0) = 0 ∧ (0 / 0) = 0 ∧ (7 % 0) = 7 := by decide +kernel
 
 -- the division identity holds across a range INCLUDING zero — but at zero it is carried entirely by the
 -- remainder, because the quotient was supplied by the convention rather than computed
 theorem division_identity_holds_across_the_range :
-  (List.range 13).all (fun d => (12 / d) * d + (12 % d) == 12) := by decide
+  (List.range 13).all (fun d => (12 / d) * d + (12 % d) == 12) := by decide +kernel
 
 theorem at_a_zero_divisor_the_identity_is_carried_by_the_remainder :
-  (12 / 0) = 0 ∧ (12 % 0) = 12 ∧ (12 / 0) * 0 + (12 % 0) == 12 := by decide
+  (12 / 0) = 0 ∧ (12 % 0) = 12 ∧ (12 / 0) * 0 + (12 % 0) == 12 := by decide +kernel
 
 -- ── SEVEN FAMILIES THE LEDGER HELD AS SINGLETONS, QUANTIFIED — 2026-09-07 ───────────────────────────────
 --
@@ -123,18 +123,18 @@ def gaussCyclic (m : Nat) : Bool :=
 
 -- ── primality across the range, decided — and agreeing with the list this file already used ──
 theorem primality_is_decided_across_the_range :
-  (List.range' 2 17).all (fun m => isPrime m == primesUpTo30.contains m) := by decide
+  (List.range' 2 17).all (fun m => isPrime m == primesUpTo30.contains m) := by decide +kernel
 
 -- ── the units are cyclic at exactly the moduli Gauss says, and at no others ──
 set_option maxRecDepth 100000 in
 theorem the_units_are_cyclic_at_exactly_the_gauss_moduli :
-  (List.range' 2 17).all (fun m => hasPrimitiveRoot m == gaussCyclic m) := by decide
+  (List.range' 2 17).all (fun m => hasPrimitiveRoot m == gaussCyclic m) := by decide +kernel
 
 -- ── De Morgan at every arity to eight, over every assignment of its inputs ──
 set_option maxRecDepth 100000 in
 theorem demorgan_holds_at_every_arity_to_eight :
   (List.range' 2 7).all (fun k => (List.range (2 ^ k)).all (fun n =>
-    (! (List.range k).all (fun i => (n >>> i) % 2 == 1)) == (List.range k).any (fun i => (n >>> i) % 2 == 0))) := by decide
+    (! (List.range k).all (fun i => (n >>> i) % 2 == 1)) == (List.range k).any (fun i => (n >>> i) % 2 == 0))) := by decide +kernel
 
 def permutesZ9 (k : Nat) : Bool := (List.range 9).all (fun y => (List.range 9).any (fun d => k * d % 9 == y))
 -- the orbit of repeated ADDITION — d ↦ d + k applied t times, which is what "generates additively" means;
@@ -145,19 +145,19 @@ def invOf (d : Nat) : Option Nat := (List.range 9).find? (fun e => d * e % 9 == 
 
 -- ── multiplication permutes ℤ/9 at exactly the units — the failing parameters stated, not omitted ──
 theorem multiplication_permutes_z9_at_exactly_the_units :
-  (List.range' 1 8).all (fun k => permutesZ9 k == (gcd' k 9 == 1)) := by decide
+  (List.range' 1 8).all (fun k => permutesZ9 k == (gcd' k 9 == 1)) := by decide +kernel
 
 -- ── repeated addition reaches all of ℤ/9 at exactly the same parameters, by a different computation ──
 theorem addition_generates_z9_at_exactly_the_units :
-  (List.range' 1 8).all (fun k => addGeneratesZ9 k == (gcd' k 9 == 1)) := by decide
+  (List.range' 1 8).all (fun k => addGeneratesZ9 k == (gcd' k 9 == 1)) := by decide +kernel
 
 -- ── an inverse mod 9 exists at exactly the units, across the whole ring including zero ──
 theorem an_inverse_mod_nine_exists_at_exactly_the_units :
-  (List.range 9).all (fun d => (invOf d).isSome == (gcd' d 9 == 1)) := by decide
+  (List.range 9).all (fun d => (invOf d).isSome == (gcd' d 9 == 1)) := by decide +kernel
 
 -- ── and where it exists it is the fifth power: u · u⁵ ≡ 1, since |units mod 9| = 6 ──
 theorem the_inverse_of_a_unit_mod_nine_is_its_fifth_power :
-  (unitsMod 9).all (fun u => u * (powMod u 5 9) % 9 == 1) := by decide
+  (unitsMod 9).all (fun u => u * (powMod u 5 9) % 9 == 1) := by decide +kernel
 
 -- ── A SECOND OCTAVE OF FAMILIES, 2026-09-07 ─────────────────────────────────────────────────────────────
 --
@@ -193,7 +193,7 @@ def digitalRoot (n : Nat) : Nat := if n == 0 then 0 else 1 + (n - 1) % 9
 -- ── the closed forms for the power sums, k = 1…5, against the loop they replace ──
 set_option maxRecDepth 100000 in
 theorem power_sums_match_their_closed_forms :
-  (List.range' 1 5).all (fun k => (List.range 41).all (fun n => powSum k n == faulhaber k n)) := by decide
+  (List.range' 1 5).all (fun k => (List.range 41).all (fun n => powSum k n == faulhaber k n)) := by decide +kernel
 
 -- ── the digital root survives writing the number backwards, for every number below ten thousand ──
 --    Reversal permutes the digits, the digit sum is invariant under permutation, and the digital root is a
@@ -209,18 +209,18 @@ set_option maxRecDepth 400000 in
 set_option maxHeartbeats 2000000 in
 theorem the_digital_root_is_invariant_under_digit_reversal :
   (List.range 100).all (fun a => (List.range 100).all (fun b =>
-    digitalRoot (a * 100 + b) == digitalRoot (reverseDigits (a * 100 + b)))) := by decide
+    digitalRoot (a * 100 + b) == digitalRoot (reverseDigits (a * 100 + b)))) := by decide +kernel
 
 -- ── the geometric series across bases 2…12 and every exponent to six, not one exponent at one base ──
 set_option maxRecDepth 100000 in
 theorem geometric_series_across_bases_and_exponents :
   (List.range' 2 11).all (fun b => (List.range 7).all (fun n =>
-    ((List.range (n + 1)).map (fun i => b ^ i)).foldl (· + ·) 0 * (b - 1) == b ^ (n + 1) - 1)) := by decide
+    ((List.range (n + 1)).map (fun i => b ^ i)).foldl (· + ·) 0 * (b - 1) == b ^ (n + 1) - 1)) := by decide +kernel
 
 -- ── Euler's totient at prime powers, out to thirteen ──
 set_option maxRecDepth 400000 in
 theorem totient_at_prime_powers_through_thirteen :
-  [2, 3, 5, 7, 11, 13].all (fun p => (List.range' 1 3).all (fun k => totient (p ^ k) == p ^ k - p ^ (k - 1))) := by decide
+  [2, 3, 5, 7, 11, 13].all (fun p => (List.range' 1 3).all (fun k => totient (p ^ k) == p ^ k - p ^ (k - 1))) := by decide +kernel
 
 -- ── ROOTS OF UNITY IN A RING, AND THE CONVERSE THAT DOES NOT HOLD ───────────────────────────────────────
 --
@@ -242,10 +242,10 @@ def rootSum (g m : Nat) : Nat := ((List.range (ordMod g m)).map (fun k => powMod
 set_option maxRecDepth 100000 in
 theorem the_powers_of_a_unit_sum_to_zero_when_g_minus_one_is_invertible :
   (List.range' 2 19).all (fun m => (unitsMod m).all (fun g =>
-    !(gcd' (g - 1) m == 1) || (rootSum g m % m == 0))) := by decide
+    !(gcd' (g - 1) m == 1) || (rootSum g m % m == 0))) := by decide +kernel
 
 theorem and_the_converse_fails_at_six :
-  ordMod 5 6 = 2 ∧ rootSum 5 6 % 6 = 0 ∧ gcd' 4 6 = 2 := by decide
+  ordMod 5 6 = 2 ∧ rootSum 5 6 % 6 = 0 ∧ gcd' 4 6 = 2 := by decide +kernel
 
 -- ── A THIRD OCTAVE: THE CLASSICAL SUMS, EACH QUANTIFIED OVER ITS RANGE ──────────────────────────────────
 --
@@ -278,48 +278,48 @@ def polyRec : Nat → Nat → Nat
 -- ── the odd numbers build the squares, one gnomon at a time ──
 set_option maxRecDepth 400000 in
 theorem the_first_n_odd_numbers_sum_to_n_squared :
-  (List.range 201).all (fun n => ((List.range n).map (fun i => 2 * i + 1)).foldl (· + ·) 0 == n * n) := by decide
+  (List.range 201).all (fun n => ((List.range n).map (fun i => 2 * i + 1)).foldl (· + ·) 0 == n * n) := by decide +kernel
 
 -- ── the powers of two fall one short of the next power ──
 set_option maxRecDepth 400000 in
 theorem the_powers_of_two_sum_to_one_less_than_the_next :
   (List.range 41).all (fun n =>
-    ((List.range (n + 1)).map (fun i => 2 ^ i)).foldl (· + ·) 0 == 2 ^ (n + 1) - 1) := by decide
+    ((List.range (n + 1)).map (fun i => 2 ^ i)).foldl (· + ·) 0 == 2 ^ (n + 1) - 1) := by decide +kernel
 
 -- ── stacking triangles gives tetrahedra ──
 set_option maxRecDepth 400000 in
 theorem the_sums_of_triangular_numbers_are_the_tetrahedral_numbers :
   (List.range 101).all (fun n =>
-    ((List.range' 1 n).map (fun i => i * (i + 1) / 2)).foldl (· + ·) 0 == n * (n + 1) * (n + 2) / 6) := by decide
+    ((List.range' 1 n).map (fun i => i * (i + 1) / 2)).foldl (· + ·) 0 == n * (n + 1) * (n + 2) / 6) := by decide +kernel
 
 -- ── a Pascal row squared sums to the central binomial ──
 set_option maxRecDepth 100000 in
 theorem the_squares_of_a_pascal_row_sum_to_the_central_binomial :
   (List.range 13).all (fun n =>
-    ((List.range (n + 1)).map (fun k => choose n k * choose n k)).foldl (· + ·) 0 == choose (2 * n) n) := by decide
+    ((List.range (n + 1)).map (fun k => choose n k * choose n k)).foldl (· + ·) 0 == choose (2 * n) n) := by decide +kernel
 
 -- ── every polygonal family: the closed form and the recurrence are the same sequence, for s = 3…10 ──
 set_option maxRecDepth 400000 in
 theorem polygonal_closed_forms_match_their_recurrences :
   (List.range' 3 8).all (fun s => (List.range 51).all (fun n =>
-    ((s - 2) * n * n + 4 * n - s * n) / 2 == polyRec s n)) := by decide
+    ((s - 2) * n * n + 4 * n - s * n) / 2 == polyRec s n)) := by decide +kernel
 
 -- ── Lagrange in the one group this deposit is built on: every unit's order divides the group's ──
 --    ordMod finds the LEAST positive exponent, so minimality is by construction and not asserted here.
 theorem the_order_of_every_unit_mod_nine_divides_six :
-  (unitsMod 9).all (fun u => ordMod u 9 > 0 && 6 % ordMod u 9 == 0 && powMod u (ordMod u 9) 9 == 1) := by decide
+  (unitsMod 9).all (fun u => ordMod u 9 > 0 && 6 % ordMod u 9 == 0 && powMod u (ordMod u 9) 9 == 1) := by decide +kernel
 
 -- ── the digit-square iteration is a dichotomy: every start below 201 lands on 1 or on 4 ──
 --    4 is the entry to the eight-cycle, so "not happy" is a single decidable destination rather than a
 --    negative that would need the whole cycle enumerating.
 set_option maxRecDepth 400000 in
 theorem the_digit_square_iteration_reaches_one_or_four :
-  (List.range' 1 200).all (fun n => iterF 60 n == 1 || iterF 60 n == 4) := by decide
+  (List.range' 1 200).all (fun n => iterF 60 n == 1 || iterF 60 n == 4) := by decide +kernel
 
 -- ── Fermat's two-squares theorem, decided both ways over the first two hundred ──
 set_option maxRecDepth 400000 in
 theorem a_number_is_a_sum_of_two_squares_exactly_when_fermats_condition_holds :
-  (List.range' 1 200).all (fun n => isSumOfTwoSquares n == everyThreeModFourPrimeIsEven n) := by decide
+  (List.range' 1 200).all (fun n => isSumOfTwoSquares n == everyThreeModFourPrimeIsEven n) := by decide +kernel
 
 -- ── AND THE POWER SUMS OUT TO TWO HUNDRED, WHICH IS THE RANGE THE ROWS ACTUALLY CLAIM ───────────────────
 --    power_sums_match_their_closed_forms decides k = 1…5 at every n to forty. `the_sum_of_the_first_n_squares`
@@ -329,7 +329,7 @@ theorem a_number_is_a_sum_of_two_squares_exactly_when_fermats_condition_holds :
 --    the same way — to 200, 40, 100 and 50 — rather than the claims being trimmed to fit what I had written.
 set_option maxRecDepth 400000 in
 theorem the_first_three_power_sums_hold_to_two_hundred :
-  (List.range' 1 3).all (fun k => (List.range 201).all (fun n => powSum k n == faulhaber k n)) := by decide
+  (List.range' 1 3).all (fun k => (List.range 201).all (fun n => powSum k n == faulhaber k n)) := by decide +kernel
 
 -- ── A FOURTH OCTAVE: FIBONACCI, COUNTING, AND THE FIVE SOLIDS ───────────────────────────────────────────
 
@@ -382,13 +382,13 @@ theorem there_are_exactly_five_platonic_solids_and_each_satisfies_eulers_formula
   schlafli.length = 5 ∧ schlafli.all (fun x =>
     let d := 2 * x.1 + 2 * x.2 - x.1 * x.2
     4 * x.1 % d == 0 && 2 * x.1 * x.2 % d == 0 && 4 * x.2 % d == 0 &&
-    4 * x.1 / d + 4 * x.2 / d == 2 * x.1 * x.2 / d + 2) := by decide
+    4 * x.1 / d + 4 * x.2 / d == 2 * x.1 * x.2 / d + 2) := by decide +kernel
 
 -- ── Cassini: F(n−1)·F(n+1) − F(n)² alternates, so it is stated as the two cases Nat can express ──
 theorem cassinis_identity_holds_across_the_range :
   (List.range' 1 30).all (fun n =>
     if n % 2 == 0 then fib (n - 1) * fib (n + 1) == fib n * fib n + 1
-    else fib (n - 1) * fib (n + 1) + 1 == fib n * fib n) := by decide
+    else fib (n - 1) * fib (n + 1) + 1 == fib n * fib n) := by decide +kernel
 
 -- ── the golden continued fraction: its convergents ARE the Fibonacci ratios, and the determinant is ±1 ──
 --    More than Cassini restated: it identifies pₙ and qₙ, which is the part a determinant identity alone
@@ -400,18 +400,18 @@ theorem the_golden_convergents_are_fibonacci_ratios_with_unit_determinant :
     -- qₙ₊₁ = pₙ and pₙ₊₁ = pₙ + qₙ. My first attempt compared pₙqₙ against pₙ² and the kernel refused it —
     -- the identity was misremembered, not the arithmetic.
     (if n % 2 == 0 then (cfPair n).1 * (cfPair n).1 + 1 == (cfPair n).1 * (cfPair n).2 + (cfPair n).2 * (cfPair n).2
-     else (cfPair n).1 * (cfPair n).1 == (cfPair n).1 * (cfPair n).2 + (cfPair n).2 * (cfPair n).2 + 1)) := by decide
+     else (cfPair n).1 * (cfPair n).1 == (cfPair n).1 * (cfPair n).2 + (cfPair n).2 * (cfPair n).2 + 1)) := by decide +kernel
 
 -- ── Catalan: the convolution recurrence and the binomial formula are the same sequence ──
 set_option maxRecDepth 100000 in
 theorem the_catalan_recurrence_matches_the_binomial_formula :
-  (List.range 13).all (fun n => (catalanList 12).getD n 0 == choose (2 * n) n / (n + 1)) := by decide
+  (List.range 13).all (fun n => (catalanList 12).getD n 0 == choose (2 * n) n / (n + 1)) := by decide +kernel
 
 -- ── the Pisano period: 24 at nine, and every modulus to twelve has one ──
 set_option maxRecDepth 100000 in
 theorem the_pisano_period_of_nine_is_twenty_four_and_every_modulus_to_twelve_has_one :
   pisano 9 = 24 ∧ (List.range' 2 11).all (fun m =>
-    pisano m > 0 && fib (pisano m) % m == 0 && fib (pisano m + 1) % m == 1) := by decide
+    pisano m > 0 && fib (pisano m) % m == 0 && fib (pisano m + 1) % m == 1) := by decide +kernel
 
 -- ── the digit-sum rules for three and nine, over every number below ten thousand ──
 set_option maxRecDepth 400000 in
@@ -419,14 +419,14 @@ set_option maxHeartbeats 2000000 in
 theorem the_digit_sum_rules_for_three_and_nine_hold_below_ten_thousand :
   (List.range 100).all (fun a => (List.range 100).all (fun b =>
     (digitSum (a * 100 + b) % 3 == 0) == ((a * 100 + b) % 3 == 0) &&
-    ((digitSum (a * 100 + b) % 9 == 0) == ((a * 100 + b) % 9 == 0)))) := by decide
+    ((digitSum (a * 100 + b) % 9 == 0) == ((a * 100 + b) % 9 == 0)))) := by decide +kernel
 
 -- ── the involutions of a finite set are counted by the telephone numbers ──
 --    Counted by ENUMERATING the permutations and filtering the self-inverse ones, so the recurrence is
 --    checked against the objects it claims to count rather than against another recurrence.
 set_option maxRecDepth 100000 in
 theorem the_involutions_are_counted_by_the_telephone_numbers :
-  (List.range 6).all (fun n => ((permsN (List.range n)).filter isInvolution).length == telephone n) := by decide
+  (List.range 6).all (fun n => ((permsN (List.range n)).filter isInvolution).length == telephone n) := by decide +kernel
 
 -- ── the unit inverse, stated AS an inverse. That invOf finds something at exactly the units was proved above;
 --    this proves what it finds: the residue multiplies back to one, and inverting twice returns the unit — so
@@ -435,13 +435,13 @@ theorem the_involutions_are_counted_by_the_telephone_numbers :
 theorem invOf_is_an_inverse_and_an_involution_on_the_units :
   (List.range 9).all (fun d => match invOf d with
     | some e => d * e % 9 == 1 && invOf e == some d
-    | none => gcd' d 9 != 1) := by decide
+    | none => gcd' d 9 != 1) := by decide +kernel
 
 -- ── the binomial coefficient does not see the involution k ↦ n − k: choosing k is choosing the n − k left
 --    behind, and applying the involution twice returns k, at every n to twelve and every k ──
 theorem choose_is_invariant_under_the_involution_k_to_n_minus_k :
   (List.range 13).all (fun n => (List.range (n + 1)).all (fun k =>
-    choose n k == choose n (n - k) && n - (n - k) == k)) := by decide
+    choose n k == choose n (n - k) && n - (n - k) == k)) := by decide +kernel
 
 -- ── what these settle ──
 def settledHere : Nat := 42
@@ -617,15 +617,15 @@ theorem power_sums_match_their_closed_forms_for_every_n :
   have c : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 := by omega
   rcases c with rfl | rfl | rfl | rfl | rfl
   · show powSum 1 n = n * (n + 1) / 2
-    rw [← the_numbers_sum_to_their_closed_form_for_every_n n, Nat.mul_div_cancel_left _ (by decide)]
+    rw [← the_numbers_sum_to_their_closed_form_for_every_n n, Nat.mul_div_cancel_left _ (by decide +kernel)]
   · show powSum 2 n = n * (n + 1) * (2 * n + 1) / 6
-    rw [← the_squares_sum_to_their_closed_form_for_every_n n, Nat.mul_div_cancel_left _ (by decide)]
+    rw [← the_squares_sum_to_their_closed_form_for_every_n n, Nat.mul_div_cancel_left _ (by decide +kernel)]
   · show powSum 3 n = n * n * (n + 1) * (n + 1) / 4
-    rw [← the_cubes_sum_to_their_closed_form_for_every_n n, Nat.mul_div_cancel_left _ (by decide)]
+    rw [← the_cubes_sum_to_their_closed_form_for_every_n n, Nat.mul_div_cancel_left _ (by decide +kernel)]
   · show powSum 4 n = n * (n + 1) * (2 * n + 1) * (3 * n * n + 3 * n - 1) / 30
-    rw [← the_fourth_powers_sum_to_their_closed_form_for_every_n n, Nat.mul_div_cancel_left _ (by decide)]
+    rw [← the_fourth_powers_sum_to_their_closed_form_for_every_n n, Nat.mul_div_cancel_left _ (by decide +kernel)]
   · show powSum 5 n = n * n * (n + 1) * (n + 1) * (2 * n * n + 2 * n - 1) / 12
-    rw [← the_fifth_powers_sum_to_their_closed_form_for_every_n n, Nat.mul_div_cancel_left _ (by decide)]
+    rw [← the_fifth_powers_sum_to_their_closed_form_for_every_n n, Nat.mul_div_cancel_left _ (by decide +kernel)]
 
 theorem the_sums_of_triangular_numbers_are_the_tetrahedral_numbers_for_every_n :
     ∀ n : Nat, ((List.range' 1 n).map (fun i => i * (i + 1) / 2)).foldl (· + ·) 0 = n * (n + 1) * (n + 2) / 6 := by
@@ -646,7 +646,7 @@ theorem the_sums_of_triangular_numbers_are_the_tetrahedral_numbers_for_every_n :
       try simp only [Nat.mul_comm _ (OfNat.ofNat _), Nat.mul_left_comm _ (OfNat.ofNat _), Nat.reduceMul] at *
       all_goals omega
   intro n
-  rw [← six n, Nat.mul_div_cancel_left _ (by decide)]
+  rw [← six n, Nat.mul_div_cancel_left _ (by decide +kernel)]
 
 
 -- ── reflections, from the easy batch: each law beside its inverse (the 2×7 ↔ 1+6 wave) ──

@@ -44,7 +44,7 @@ theorem nicomachus_sum_of_cubes_is_the_square_of_the_triangular_number :
   (List.range' 1 40).all (fun n => sumPow 3 n == tri n * tri n) ∧
   (List.range' 1 40).all (fun n => sumPow 3 n == sumPow 1 n * sumPow 1 n) ∧
   (List.range' 2 19).all (fun n => ¬ isSquareBelow 900 (sumPow 4 n)) ∧
-  isSquareBelow 900 (sumPow 4 1) = true := by decide
+  isSquareBelow 900 (sumPow 4 1) = true := by decide +kernel
 
 -- ── 2 · Pick's theorem — 7 impressions across five phrasings. Area = I + B/2 − 1 for a lattice polygon;
 --        halves do not live in ℤ, so it is stated in its doubled form 2·Area = 2I + B − 2, with 2·Area read
@@ -73,7 +73,7 @@ theorem picks_theorem_holds_for_every_lattice_triangle_in_the_four_grid :
     cross a b c > 0 && cross a b c == 2 * interiorCount a b c + boundaryCount a b c))) ∧
   (triples.filter (fun t => cross t.1 t.2.1 t.2.2 > 0)).length = 1548 ∧
   (triples.filter (fun t => cross t.1 t.2.1 t.2.2 > 0 && interiorCount t.1 t.2.1 t.2.2 > 0)).length = 516
-    := by decide
+    := by decide +kernel
 
 -- ── 3 · Bézout's identity — 6 impressions across three phrasings. Both halves of the statement are decided,
 --        because only together do they say that gcd is the LEAST positive combination rather than merely
@@ -90,7 +90,7 @@ theorem bezouts_identity_is_attained_and_no_smaller_combination_exists :
   (List.range' 1 20).all (fun a => (List.range' 1 20).all (fun b =>
     (List.range 21).all (fun x => (List.range 21).all (fun y =>
       a * x < b * y || (a * x - b * y) % Families.gcd' a b == 0)))) ∧
-  Families.gcd' 240 46 = 2 ∧ 46 * 47 = 240 * 9 + 2 := by decide
+  Families.gcd' 240 46 = 2 ∧ 46 * 47 = 240 * 9 + 2 := by decide +kernel
 
 -- ── 4 · There are 576 Latin squares of order 4 — 6 impressions across four phrasings. Counted, not quoted:
 --        every permutation of {0,1,2,3} is generated, and rows are added one at a time subject to the column
@@ -114,7 +114,7 @@ def latinSquares (n : Nat) : Nat := countRows n n (permsOf n) []
 
 theorem the_latin_squares_of_order_four_number_five_hundred_and_seventy_six :
   latinSquares 4 = 576 ∧ latinSquares 3 = 12 ∧ latinSquares 2 = 2 ∧ latinSquares 1 = 1 ∧
-  ¬ (latinSquares 4 = 24 * 24 * 24) := by decide
+  ¬ (latinSquares 4 = 24 * 24 * 24) := by decide +kernel
 
 -- ── 5 · The closed form for the sum of fifth powers — 5 impressions across two phrasings, both of which
 --        quote it as n²(n+1)²(2n²+2n−1)/12. The division is cleared rather than performed, so the statement
@@ -124,7 +124,7 @@ theorem the_latin_squares_of_order_four_number_five_hundred_and_seventy_six :
 theorem the_sum_of_fifth_powers_has_the_closed_form_asked_for :
   (List.range' 1 20).all (fun n => 12 * sumPow 5 n == n * n * (n + 1) * (n + 1) * (2 * n * n + 2 * n - 1)) ∧
   (List.range' 2 19).all (fun n => ¬ (sumPow 5 n == tri n * tri n * tri n)) ∧
-  sumPow 5 1 = 1 ∧ sumPow 5 2 = 33 ∧ sumPow 5 4 = 1300 := by decide
+  sumPow 5 1 = 1 ∧ sumPow 5 2 = 33 ∧ sumPow 5 4 = 1300 := by decide +kernel
 
 -- ── 6 · The Chinese remainder theorem — 5 impressions across five phrasings, including Sunzi's by name.
 --        Stated as an IFF over every pair of moduli from 1 to 9, which is what makes the coprimality
@@ -139,7 +139,7 @@ def crtCoversAllPairs (m n : Nat) : Bool :=
 theorem the_chinese_remainder_theorem_holds_exactly_when_the_moduli_are_coprime :
   (List.range' 1 9).all (fun m => (List.range' 1 9).all (fun n =>
     crtCoversAllPairs m n == (Families.gcd' m n == 1))) ∧
-  (List.range 105).filter (fun x => x % 3 == 2 && x % 5 == 3 && x % 7 == 2) = [23] := by decide
+  (List.range 105).filter (fun x => x % 3 == 2 && x % 5 == 3 && x % 7 == 2) = [23] := by decide +kernel
 
 -- ── 7 · Catalan's conjecture, Mihăilescu's theorem — 4 impressions across three phrasings. 8 and 9 are the
 --        only consecutive perfect powers. The general statement is Mihăilescu's and is not decidable; what is
@@ -153,7 +153,7 @@ def pp2000 : List Nat := perfectPowersUpTo 2000
 
 theorem eight_and_nine_are_the_only_consecutive_perfect_powers_below_two_thousand :
   (List.range' 1 1999).filter (fun n => pp2000.contains n && pp2000.contains (n + 1)) = [8] ∧
-  pp2000.length = 55 ∧ pp2000.contains 8 = true ∧ pp2000.contains 9 = true := by decide
+  pp2000.length = 55 ∧ pp2000.contains 8 = true ∧ pp2000.contains 9 = true := by decide +kernel
 
 -- ── 8 · 220 and 284 are amicable, and they are the smallest such pair — 4 impressions across four phrasings
 --        ("220 and 284", "220 284", "divisors of 284", "smallest amicable numbers"). The aliquot sum is
@@ -166,7 +166,7 @@ def aliquot (n : Nat) : Nat := ((List.range' 1 (n - 1)).filter (fun d => n % d =
 theorem two_twenty_and_two_eighty_four_are_the_smallest_amicable_pair :
   aliquot 220 = 284 ∧ aliquot 284 = 220 ∧
   (List.range' 2 218).all (fun a => ¬ (aliquot (aliquot a) == a && ¬ (aliquot a == a))) ∧
-  (List.range' 2 218).filter (fun a => aliquot a == a) = [6, 28] := by decide
+  (List.range' 2 218).filter (fun a => aliquot a == a) = [6, 28] := by decide +kernel
 
 
 -- ── the capped rows above, proved for every value — no bound ─────────────────────────────────────────────────
@@ -196,7 +196,7 @@ theorem nicomachus_sum_of_cubes_is_the_square_of_the_triangular_number_for_every
     try simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm, Nat.reduceMul] at *
     try simp only [Nat.mul_comm _ (OfNat.ofNat _), Nat.mul_left_comm _ (OfNat.ofNat _), Nat.reduceMul] at *
     all_goals omega
-  exact Nat.eq_of_mul_eq_mul_left (by decide) q
+  exact Nat.eq_of_mul_eq_mul_left (by decide +kernel) q
 
 theorem the_sum_of_fifth_powers_has_the_closed_form_for_every_n :
     ∀ n : Nat, 12 * sumPow 5 n = n * n * (n + 1) * (n + 1) * (2 * n * n + 2 * n - 1) := by

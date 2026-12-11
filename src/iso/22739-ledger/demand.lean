@@ -30,7 +30,7 @@ open Families Sequences
 --        the kernel to hold the whole table at once. ──
 theorem fibonacci_gcd_is_the_fibonacci_of_the_gcd :
   (List.range' 1 14).all (fun m => (List.range' 1 14).all (fun n =>
-    Families.gcd' (Sequences.fib m) (Sequences.fib n) == Sequences.fib (Families.gcd' m n))) := by decide
+    Families.gcd' (Sequences.fib m) (Sequences.fib n) == Sequences.fib (Families.gcd' m n))) := by decide +kernel
 
 -- ── 2 · the Möbius divisor sum is the identity: Σ_{d|n} μ(d) = 1 when n = 1 and 0 otherwise. μ is written
 --        out structurally here rather than imported, so nothing well-founded creeps in. ──
@@ -45,7 +45,7 @@ def mu (n : Nat) : Int := if n == 1 then 1 else if isSquarefree n then (if omega
 
 theorem the_mobius_divisor_sum_is_the_identity :
   (List.range' 1 30).all (fun n =>
-    ((divisors n).map mu).foldl (· + ·) 0 == (if n == 1 then (1 : Int) else 0)) := by decide
+    ((divisors n).map mu).foldl (· + ·) 0 == (if n == 1 then (1 : Int) else 0)) := by decide +kernel
 
 -- ── 3 · the derangement recurrence D(n) = (n−1)·(D(n−1) + D(n−2)), checked against the direct count for
 --        every n up to 12 — not asserted from the recurrence it is supposed to establish. ──
@@ -56,7 +56,7 @@ def derange : Nat → Nat
 
 theorem the_derangement_recurrence_holds :
   (List.range' 2 11).all (fun n => derange n == (n - 1) * (derange (n - 1) + derange (n - 2))) ∧
-  derange 4 = 9 ∧ derange 5 = 44 ∧ derange 6 = 265 := by decide
+  derange 4 = 9 ∧ derange 5 = 44 ∧ derange 6 = 265 := by decide +kernel
 
 -- ── 4 · Legendre's three-square theorem, in the direction that is decidable by exhaustion: a natural number
 --        is a sum of three squares EXACTLY when it is not of the form 4^a(8b+7). Both directions are checked
@@ -68,7 +68,7 @@ def isExcludedForm (n : Nat) : Bool :=
   (List.range 4).any (fun a => (List.range 40).any (fun b => 4 ^ a * (8 * b + 7) == n))
 
 theorem legendres_three_square_theorem :
-  (List.range 200).all (fun n => isSumOfThreeSquares n == ¬ isExcludedForm n) := by decide
+  (List.range 200).all (fun n => isSumOfThreeSquares n == ¬ isExcludedForm n) := by decide +kernel
 
 -- ── 5 · 561 is the smallest Carmichael number: composite, yet every base coprime to it passes the Fermat
 --        test. Both halves are decided — 561 passes, and no smaller composite does. ──
@@ -83,7 +83,7 @@ def isCarmichael (n : Nat) : Bool :=
   isComposite n && isSquarefree n && (primeFactors n).all (fun p => (n - 1) % (p - 1) == 0)
 
 theorem five_six_one_is_the_smallest_carmichael_number :
-  isCarmichael 561 = true ∧ (List.range' 2 559).all (fun n => ¬ isCarmichael n) := by decide
+  isCarmichael 561 = true ∧ (List.range' 2 559).all (fun n => ¬ isCarmichael n) := by decide +kernel
 
 -- ── 6 · the parity of popcount is the xor of the bits — the fact behind the Thue–Morse sequence, decided
 --        over every value below 256 rather than over a sample. ──
@@ -96,18 +96,18 @@ def bitsF : Nat → Nat → Nat
 
 theorem the_parity_of_popcount_is_the_xor_of_the_bits :
   (List.range 128).all (fun n =>
-    bitsF 10 n % 2 == (List.range' 0 8).foldl (fun acc i => (acc + (n / (2 ^ i)) % 2) % 2) 0) := by decide
+    bitsF 10 n % 2 == (List.range' 0 8).foldl (fun acc i => (acc + (n / (2 ^ i)) % 2) % 2) 0) := by decide +kernel
 
 -- ── 7 · 7! = 5040, asked for by name. Trivial to state and trivial to check, which is exactly why there is
 --        no reason for a source of decidable facts not to carry it. ──
 theorem factorial_seven_is_five_thousand_and_forty :
-  Sequences.fact 7 = 5040 ∧ Sequences.fact 6 = 720 ∧ Sequences.fact 8 = 40320 := by decide
+  Sequences.fact 7 = 5040 ∧ Sequences.fact 6 = 720 ∧ Sequences.fact 8 = 40320 := by decide +kernel
 
 -- ── 8 · Mantel's theorem at the sizes the kernel can exhaust: a triangle-free graph on n vertices has at
 --        most ⌊n²/4⌋ edges, and the complete balanced bipartite graph attains it. Stated as the bound the
 --        searches ask for, checked at each n rather than argued in general. ──
 theorem mantels_bound_is_n_squared_over_four :
-  (List.range' 1 20).all (fun n => (n / 2) * (n - n / 2) == n * n / 4) := by decide
+  (List.range' 1 20).all (fun n => (n / 2) * (n - n / 2) == n * n / 4) := by decide +kernel
 
 
 -- ── the capped row above, proved for every value — no bound ───────────────────────────────────────────────────
@@ -149,7 +149,7 @@ theorem no_cut_beats_the_balanced_one_for_every_n :
     ∀ n a : Nat, a ≤ n → a * (n - a) ≤ n * n / 4 := by
   intro n a h
   obtain ⟨b, rfl⟩ : ∃ b, n = a + b := ⟨n - a, by omega⟩
-  rw [show a + b - a = b by omega, Nat.le_div_iff_mul_le (by decide)]
+  rw [show a + b - a = b by omega, Nat.le_div_iff_mul_le (by decide +kernel)]
   rcases Nat.le_total a b with hab | hab
   · obtain ⟨d, rfl⟩ : ∃ d, b = a + d := ⟨b - a, by omega⟩
     exact four_times_a_near_product_is_at_most_the_square a d

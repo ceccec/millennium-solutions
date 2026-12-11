@@ -39,26 +39,26 @@ def properDivisorSum (n : Nat) : Nat := ((List.range' 1 (n - 1)).filter (fun d =
 set_option maxRecDepth 2000000 in
 theorem euclids_form_is_perfect_at_every_mersenne_prime_to_seven :
   [2, 3, 5, 7].all (fun p =>
-    !(isPrime (2 ^ p - 1)) || properDivisorSum (2 ^ (p - 1) * (2 ^ p - 1)) == 2 ^ (p - 1) * (2 ^ p - 1)) := by decide
+    !(isPrime (2 ^ p - 1)) || properDivisorSum (2 ^ (p - 1) * (2 ^ p - 1)) == 2 ^ (p - 1) * (2 ^ p - 1)) := by decide +kernel
 
 -- ── and the hypothesis is not decoration: at p = 11 the Mersenne number is composite ─────────────────────
 --    Without this, the theorem above is four cases where the guard happens to be true, and a reader has no
 --    way to see that the guard ever does anything. 2^11 − 1 = 2047 = 23 · 89.
 theorem the_mersenne_hypothesis_is_real_at_eleven :
-  isPrime (2 ^ 11 - 1) = false ∧ 23 * 89 = 2 ^ 11 - 1 := by decide
+  isPrime (2 ^ 11 - 1) = false ∧ 23 * 89 = 2 ^ 11 - 1 := by decide +kernel
 
 -- ── the amicable pair: each is the other's proper-divisor sum, and NEITHER is its own ────────────────────
 set_option maxRecDepth 2000000 in
 theorem the_amicable_pair_is_mutual_and_neither_is_perfect :
   properDivisorSum 220 = 284 ∧ properDivisorSum 284 = 220 ∧
-  properDivisorSum 220 ≠ 220 ∧ properDivisorSum 284 ≠ 284 := by decide
+  properDivisorSum 220 ≠ 220 ∧ properDivisorSum 284 ≠ 284 := by decide +kernel
 
 -- ── the primitive roots mod nine are exactly two and five ────────────────────────────────────────────────
 --    families.lean decides that a primitive root EXISTS at 9. Which ones they are is a different statement,
 --    and the ledger's row claims the stronger one: a residue is a primitive root exactly when its powers
 --    run through all six units, and only 2 and 5 do.
 theorem the_primitive_roots_mod_nine_are_exactly_two_and_five :
-  (unitsMod 9).filter (fun g => ordMod g 9 == 6) = [2, 5] := by decide
+  (unitsMod 9).filter (fun g => ordMod g 9 == 6) = [2, 5] := by decide +kernel
 
 /-- the norm on the Eisenstein integers a + bω, where ω is a primitive cube root of unity -/
 def eisensteinNorm (a b : Int) : Int := a * a - a * b + b * b
@@ -70,7 +70,7 @@ def eisensteinNorm (a b : Int) : Int := a * a - a * b + b * b
 theorem the_eisenstein_units_are_exactly_six :
   (((List.range 7).flatMap (fun (i : Nat) =>
       (List.range 7).map (fun (j : Nat) => (((i : Int) - 3, (j : Int) - 3) : Int × Int)))).filter
-    (fun p => eisensteinNorm p.1 p.2 == 1)).length = 6 := by decide
+    (fun p => eisensteinNorm p.1 p.2 == 1)).length = 6 := by decide +kernel
 
 -- ── the subtraction game {1,2,3}: the mover loses exactly at the multiples of four ───────────────────────
 --    Both halves, which is what makes it the theorem rather than a pattern: from a multiple of four every
@@ -78,7 +78,7 @@ theorem the_eisenstein_units_are_exactly_six :
 theorem the_subtraction_game_loses_exactly_at_the_multiples_of_four :
   (List.range 41).all (fun n =>
     if n % 4 == 0 then [1, 2, 3].all (fun m => !(m ≤ n) || (n - m) % 4 != 0)
-    else [1, 2, 3].any (fun m => m ≤ n && (n - m) % 4 == 0)) := by decide
+    else [1, 2, 3].any (fun m => m ≤ n && (n - m) % 4 == 0)) := by decide +kernel
 
 -- ── THE UNIT GROUP OF ℤ/9, WHICH IS THE GROUP THIS WHOLE DEPOSIT IS BUILT ON ────────────────────────────
 --
@@ -90,7 +90,7 @@ theorem the_subtraction_game_loses_exactly_at_the_multiples_of_four :
 -- ── the six units fall into three additive-inverse pairs, each summing to nine ───────────────────────────
 theorem the_units_of_z9_form_three_pairs_summing_to_nine :
   ((unitsMod 9).filter (fun u => u < 9 - u)).length = 3 ∧
-  (unitsMod 9).all (fun u => (unitsMod 9).contains (9 - u) && u + (9 - u) == 9) := by decide
+  (unitsMod 9).all (fun u => (unitsMod 9).contains (9 - u) && u + (9 - u) == 9) := by decide +kernel
 
 -- ── the Cayley table is a Latin square: every row AND every column is a permutation of the units ─────────
 --    Rows alone would suffice in an abelian group, but only if commutativity were already stated. Both are
@@ -101,7 +101,7 @@ theorem the_multiplication_table_of_the_z9_units_is_a_latin_square :
     ((unitsMod 9).map (fun b => a * b % 9)).all (fun x => (unitsMod 9).contains x)) ∧
   (unitsMod 9).all (fun b =>
     ((unitsMod 9).map (fun a => a * b % 9)).eraseDups.length == (unitsMod 9).length &&
-    ((unitsMod 9).map (fun a => a * b % 9)).all (fun x => (unitsMod 9).contains x)) := by decide
+    ((unitsMod 9).map (fun a => a * b % 9)).all (fun x => (unitsMod 9).contains x)) := by decide +kernel
 
 -- ── the count of primitive roots is φ(φ(n)), wherever a primitive root exists at all ────────────────────
 --    Range 2…60, because the row it carries says "over the moduli up to 60" and 18 is not 60. The theorem
@@ -110,7 +110,7 @@ set_option maxRecDepth 2000000 in
 set_option maxHeartbeats 2000000 in
 theorem the_count_of_primitive_roots_is_phi_of_phi :
   (List.range' 2 59).all (fun n => !(hasPrimitiveRoot n) ||
-    ((unitsMod n).filter (fun g => ordMod g n == (unitsMod n).length)).length == totient (totient n)) := by decide
+    ((unitsMod n).filter (fun g => ordMod g n == (unitsMod n).length)).length == totient (totient n)) := by decide +kernel
 
 -- ── the order spectrum realises Gauss's divisor sum: φ(d) units of order d, and the φ's sum to the group ─
 --    The divisors are computed, not listed: a typed [1, 2, 3, 6] would be the answer written into the
@@ -118,7 +118,7 @@ theorem the_count_of_primitive_roots_is_phi_of_phi :
 theorem the_order_spectrum_of_the_z9_units_realises_gauss_divisor_sum :
   ((List.range' 1 6).filter (fun d => 6 % d == 0)).all (fun d =>
     ((unitsMod 9).filter (fun g => ordMod g 9 == d)).length == totient d) ∧
-  (((List.range' 1 6).filter (fun d => 6 % d == 0)).map totient).foldl (· + ·) 0 = 6 := by decide
+  (((List.range' 1 6).filter (fun d => 6 % d == 0)).map totient).foldl (· + ·) 0 = 6 := by decide +kernel
 
 -- ── Gauss's generalisation of Wilson: the product of the units is −1 exactly where a primitive root exists,
 --    and +1 everywhere else. Wilson's theorem is the prime case of this, and the split is Gauss's. ────────
@@ -126,11 +126,11 @@ set_option maxRecDepth 2000000 in
 set_option maxHeartbeats 2000000 in
 theorem the_product_of_the_units_is_minus_one_exactly_where_gauss_says :
   (List.range' 2 59).all (fun n =>
-    ((unitsMod n).foldl (fun a u => a * u % n) 1) == (if gaussCyclic n then n - 1 else 1)) := by decide
+    ((unitsMod n).foldl (fun a u => a * u % n) 1) == (if gaussCyclic n then n - 1 else 1)) := by decide +kernel
 
 -- ── three is a primitive root mod seven, and seven is six units plus the one non-unit ────────────────────
 theorem three_is_a_primitive_root_mod_seven_and_seven_is_six_plus_one :
-  ordMod 3 7 = 6 ∧ (unitsMod 7).length = 6 ∧ (List.range 7).length = (unitsMod 7).length + 1 := by decide
+  ordMod 3 7 = 6 ∧ (unitsMod 7).length = 6 ∧ (List.range 7).length = (unitsMod 7).length + 1 := by decide +kernel
 
 -- ── the order-six unit group splits as a reflection times a trinity ──────────────────────────────────────
 --    u ↦ (u³, u⁴) is the splitting, and it works because 3 + 4 = 7 ≡ 1 in the exponent group of order six.
@@ -138,7 +138,7 @@ theorem three_is_a_primitive_root_mod_seven_and_seven_is_six_plus_one :
 theorem the_z9_unit_group_splits_as_reflection_times_trinity :
   (unitsMod 9).all (fun u => powMod u 3 9 * powMod u 4 9 % 9 == u) ∧
   ((unitsMod 9).map (fun u => powMod u 3 9)).eraseDups.length = 2 ∧
-  ((unitsMod 9).map (fun u => powMod u 4 9)).eraseDups.length = 3 := by decide
+  ((unitsMod 9).map (fun u => powMod u 4 9)).eraseDups.length = 3 := by decide +kernel
 
 -- ── A SIXTH WAVE, AND THE RULE THAT DECIDES WHICH OF THEM CARRY A LEDGER ROW ────────────────────────────
 --
@@ -153,26 +153,26 @@ def invUnit (u : Nat) : Nat := ((List.range 9).find? (fun e => u * e % 9 == 1)).
 set_option maxRecDepth 2000000 in
 theorem an_odd_prime_is_a_sum_of_two_squares_exactly_when_it_is_one_mod_four :
   isSumOfTwoSquares 2 ∧
-  ((List.range' 3 197).filter isPrime).all (fun p => isSumOfTwoSquares p == (p % 4 == 1)) := by decide
+  ((List.range' 3 197).filter isPrime).all (fun p => isSumOfTwoSquares p == (p % 4 == 1)) := by decide +kernel
 
 -- ── the area of an integer right triangle is a multiple of six ──────────────────────────────────────────
 set_option maxRecDepth 2000000 in
 set_option maxHeartbeats 2000000 in
 theorem the_area_of_an_integer_right_triangle_is_a_multiple_of_six :
   (List.range' 1 40).all (fun a => (List.range' 1 40).all (fun b =>
-    !((List.range' 1 60).any (fun c => a * a + b * b == c * c)) || (a * b / 2) % 6 == 0)) := by decide
+    !((List.range' 1 60).any (fun c => a * a + b * b == c * c)) || (a * b / 2) % 6 == 0)) := by decide +kernel
 
 -- ── the inverse map permutes the units and is its own inverse ───────────────────────────────────────────
 theorem the_inverse_map_permutes_the_units_and_is_an_involution :
   ((unitsMod 9).map invUnit).eraseDups.length = (unitsMod 9).length ∧
   ((unitsMod 9).map invUnit).all (fun x => (unitsMod 9).contains x) ∧
-  (unitsMod 9).all (fun u => invUnit (invUnit u) == u) := by decide
+  (unitsMod 9).all (fun u => invUnit (invUnit u) == u) := by decide +kernel
 
 -- ── the hockey stick: a diagonal run of binomials folds into the entry just past its end ────────────────
 set_option maxRecDepth 2000000 in
 theorem the_hockey_stick_identity_holds_across_the_range :
   (List.range 11).all (fun r => (List.range 19).all (fun m =>
-    ((List.range' r (m + 1)).map (fun i => choose i r)).foldl (· + ·) 0 == choose (r + m + 1) (r + 1))) := by decide
+    ((List.range' r (m + 1)).map (fun i => choose i r)).foldl (· + ·) 0 == choose (r + m + 1) (r + 1))) := by decide +kernel
 
 -- ── three is the only prime one less than a square, and the reason is the factorisation ─────────────────
 --    n² − 1 = (n−1)(n+1), and above n = 2 both factors exceed one. Decided over a range; the row claims it
@@ -180,11 +180,11 @@ theorem the_hockey_stick_identity_holds_across_the_range :
 --    the check that the argument has no small counterexample.
 theorem three_is_the_only_prime_one_less_than_a_square_in_this_range :
   ((List.range' 2 40).filter (fun n => isPrime (n * n - 1))) = [2] ∧
-  (List.range' 3 39).all (fun n => (n - 1) * (n + 1) == n * n - 1 && n - 1 > 1) := by decide
+  (List.range' 3 39).all (fun n => (n - 1) * (n + 1) == n * n - 1 && n - 1 > 1) := by decide +kernel
 
 -- ── eight triangular numbers and one make an odd square ─────────────────────────────────────────────────
 theorem eight_times_a_triangular_number_plus_one_is_an_odd_square :
-  (List.range 60).all (fun n => 8 * (n * (n + 1) / 2) + 1 == (2 * n + 1) * (2 * n + 1)) := by decide
+  (List.range 60).all (fun n => 8 * (n * (n + 1) / 2) + 1 == (2 * n + 1) * (2 * n + 1)) := by decide +kernel
 
 -- ── the vortex and the rosette carry the same group: 2^k mod 9 ↦ 3^k mod 7 is an isomorphism ────────────
 --    Both power maps are bijections onto their unit groups, and the map through the exponent sends a
@@ -197,7 +197,7 @@ theorem the_powers_of_two_mod_nine_and_of_three_mod_seven_are_isomorphic :
   ((List.range 6).map (fun k => powMod 3 k 7)).all (fun x => (unitsMod 7).contains x) ∧
   (List.range 6).all (fun i => (List.range 6).all (fun j =>
     powMod 2 i 9 * powMod 2 j 9 % 9 == powMod 2 ((i + j) % 6) 9 &&
-    powMod 3 i 7 * powMod 3 j 7 % 7 == powMod 3 ((i + j) % 6) 7)) := by decide
+    powMod 3 i 7 * powMod 3 j 7 % 7 == powMod 3 ((i + j) % 6) 7)) := by decide +kernel
 
 -- ── LUCAS, PELL, AND THE FAREY SEQUENCE ─────────────────────────────────────────────────────────────────
 
@@ -227,17 +227,17 @@ def farey (n : Nat) : List (Nat × Nat) :=
 -- ── the Lucas numbers: the recurrence, and the two values the row names ─────────────────────────────────
 theorem the_lucas_numbers_follow_their_recurrence_and_reach_their_named_values :
   lucas 0 = 2 ∧ lucas 1 = 1 ∧ lucas 5 = 11 ∧ lucas 7 = 29 ∧
-  (List.range' 2 28).all (fun n => lucas n == lucas (n - 1) + lucas (n - 2)) := by decide
+  (List.range' 2 28).all (fun n => lucas n == lucas (n - 1) + lucas (n - 2)) := by decide +kernel
 
 -- ── and Lucas is Fibonacci's neighbours added: L(n) = F(n−1) + F(n+1) ───────────────────────────────────
 --    Two independently defined sequences meeting, which is more than either recurrence says on its own.
 theorem the_lucas_numbers_are_the_sum_of_the_neighbouring_fibonaccis :
-  (List.range' 1 28).all (fun n => lucas n == fib (n - 1) + fib (n + 1)) := by decide
+  (List.range' 1 28).all (fun n => lucas n == fib (n - 1) + fib (n + 1)) := by decide +kernel
 
 -- ── the Pell numbers: doubling recurrence, and the two values the row names ─────────────────────────────
 theorem the_pell_numbers_follow_their_recurrence_and_reach_their_named_values :
   pell 5 = 29 ∧ pell 6 = 70 ∧
-  (List.range' 2 24).all (fun n => pell n == 2 * pell (n - 1) + pell (n - 2)) := by decide
+  (List.range' 2 24).all (fun n => pell n == 2 * pell (n - 1) + pell (n - 2)) := by decide +kernel
 
 -- ── Farey: neighbours have unit determinant, and their mediant falls strictly between them ──────────────
 --    F_4 for the determinant and F_6 for the mediant, which are the two rows this carries. Both statements
@@ -251,7 +251,7 @@ theorem consecutive_farey_neighbours_have_unit_determinant_and_bracket_their_med
   (List.range ((farey 6).length - 1)).all (fun i =>
     let x := (farey 6).getD i (0, 1); let y := (farey 6).getD (i + 1) (0, 1)
     let m := (x.1 + y.1, x.2 + y.2)
-    x.1 * m.2 < m.1 * x.2 && m.1 * y.2 < y.1 * m.2) := by decide
+    x.1 * m.2 < m.1 * x.2 && m.1 * y.2 < y.1 * m.2) := by decide +kernel
 
 -- ── IS THIS SPACE VERTEX-TRANSITIVE? A PEER SESSION ASKED, AND THE ANSWER IS HALF YES ───────────────────
 --
@@ -275,7 +275,7 @@ def degreeSet (S : List Nat) : List Nat := (S.map (fun d => (nbrs S d).length)).
 
 -- ── on the units the graph is regular: every unit has exactly three neighbours ──────────────────────────
 theorem the_units_are_three_regular_under_doubling_halving_and_reflection :
-  degreeSet (unitsMod 9) = [3] := by decide
+  degreeSet (unitsMod 9) = [3] := by decide +kernel
 
 -- ── and on the whole ring it is not, with the triad as the exact obstruction ────────────────────────────
 --    Zero is fixed by all three maps and has no neighbours at all; three and six see only each other. The
@@ -283,7 +283,7 @@ theorem the_units_are_three_regular_under_doubling_halving_and_reflection :
 theorem the_whole_ring_is_not_regular_and_the_triad_is_why :
   degreeSet (List.range 9) ≠ [3] ∧
   (nbrs (List.range 9) 0).length = 0 ∧
-  ([3, 6] : List Nat).all (fun d => (nbrs (List.range 9) d).length == 1) := by decide
+  ([3, 6] : List Nat).all (fun d => (nbrs (List.range 9) d).length == 1) := by decide +kernel
 
 -- ── FOUR CLAIMS THE LEDGER HELD AND ONE ORPHANED THEOREM RESTORED PROPERLY ──────────────────────────────
 
@@ -330,7 +330,7 @@ def bellOf (n : Nat) : Nat := (bellRow n).headD 0
 --    n straight angles. That identity needs no division and holds at every n.
 theorem the_interior_and_exterior_angles_are_n_straight_angles :
   (List.range' 3 30).all (fun n => (n - 2) * 180 + 360 == n * 180) ∧
-  180 * (3 - 2) / 3 = 60 ∧ 180 * (5 - 2) / 5 = 108 ∧ 180 * (8 - 2) / 8 = 135 := by decide
+  180 * (3 - 2) / 3 = 60 ∧ 180 * (5 - 2) / 5 = 108 ∧ 180 * (8 - 2) / 8 = 135 := by decide +kernel
 
 -- ── a knight has exactly eight leaps, and every one changes the colour of its square ────────────────────
 --    Colour is the parity of row + column, and the offsets are written as 0…4 for −2…2. |a−2| ≡ a (mod 2),
@@ -338,11 +338,11 @@ theorem the_interior_and_exterior_angles_are_n_straight_angles :
 --    the encoding.
 theorem a_knight_has_exactly_eight_leaps_and_every_one_flips_the_colour :
   knightSteps.length = 8 ∧ knightSteps.eraseDups.length = 8 ∧
-  knightSteps.all (fun p => (p.1 + p.2) % 2 == 1) := by decide
+  knightSteps.all (fun p => (p.1 + p.2) % 2 == 1) := by decide +kernel
 
 -- ── the Wythoff pair: ⌊nφ²⌋ − ⌊nφ⌋ = n, the golden Beatty identity ──────────────────────────────────────
 theorem the_golden_beatty_identity_holds_across_the_range :
-  (List.range' 1 40).all (fun n => upperWythoff n - lowerWythoff n == n) := by decide
+  (List.range' 1 40).all (fun n => upperWythoff n - lowerWythoff n == n) := by decide +kernel
 
 -- ── and the two sequences PARTITION the positive integers: every m up to fifty is hit by exactly one of the
 --    lower and upper Wythoff sequences, never both, never neither (Beatty's theorem, 1926, at φ and φ²). The
@@ -350,7 +350,7 @@ theorem the_golden_beatty_identity_holds_across_the_range :
 set_option maxRecDepth 2000000 in
 theorem the_wythoff_sequences_partition_the_integers :
   (List.range' 1 50).all (fun m =>
-    ((List.range' 1 40).map lowerWythoff).count m + ((List.range' 1 40).map upperWythoff).count m == 1) := by decide
+    ((List.range' 1 40).map lowerWythoff).count m + ((List.range' 1 40).map upperWythoff).count m == 1) := by decide +kernel
 
 -- ── the partition numbers count the partitions, and the Bell numbers count the set partitions ───────────
 --    Both are checked against an ENUMERATION of the objects rather than against another recurrence, which
@@ -359,7 +359,7 @@ set_option maxRecDepth 2000000 in
 theorem the_partition_and_bell_numbers_count_what_they_claim_to_count :
   (partitionsOf 5).length = 7 ∧ (partitionsOf 7).length = 15 ∧ (partitionsOf 10).length = 42 ∧
   (List.range 6).all (fun n => (rgs n).length == bellOf n) ∧
-  bellOf 3 = 5 ∧ bellOf 4 = 15 ∧ bellOf 5 = 52 := by decide
+  bellOf 3 = 5 ∧ bellOf 4 = 15 ∧ bellOf 5 = 52 := by decide +kernel
 
 -- ── WHICH GRAPH, NOT JUST WHAT DEGREE — THE TEST A PEER'S MISTAKE MADE ME RUN ───────────────────────────
 --
@@ -392,7 +392,7 @@ theorem the_unit_graph_is_complete_bipartite_between_the_two_tetrahedra :
     (nbrs (unitsMod 9) d).all (fun t => (tetOf 1).contains t)) ∧
   -- and every neighbourhood is an INDEPENDENT set: three vertices, no edge among them
   (unitsMod 9).all (fun d => (nbrs (unitsMod 9) d).all (fun x =>
-    (nbrs (unitsMod 9) d).all (fun y => x == y || !((nbrs (unitsMod 9) x).contains y)))) := by decide
+    (nbrs (unitsMod 9) d).all (fun y => x == y || !((nbrs (unitsMod 9) x).contains y)))) := by decide +kernel
 
 -- ── what these settle ──
 def settledHere : Nat := 32
