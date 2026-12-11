@@ -19,7 +19,7 @@ separate row asserting the same theorem at one more parameter. A row per paramet
 scales; a quantifier is. Each theorem below ranges over the whole family's parameter set, so ONE proof
 subsumes every member — and covers parameters the ledger never enumerated.
 
-Every proof is `by decide` over a finite range: no axioms, no Mathlib, no `sorry`. Where a statement is
+Every proof is `by decide +kernel` over a finite range: no axioms, no Mathlib, no `sorry`. Where a statement is
 false outside its stated range, that is stated as a negative rather than omitted. Integrity, not truth.
 
 <p class="paper-h">Definitions</p>
