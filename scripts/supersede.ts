@@ -20,7 +20,7 @@
 import { execSync } from 'node:child_process'
 import { leanPathOf } from '../src/api/index.ts'
 import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs'
-import { ledger as ledgerRows, carrierOf, leanFiles } from '../src/api/index.ts'
+import { ledger as ledgerRows, carrierOf, leanFiles, leanTheorems } from '../src/api/index.ts'
 
 // THE JOIN IS ON WHAT THE STATEMENT COMPUTES, NOT ON HOW IT IS SPELLED — and the first version of this was
 // character-exact, which is the right conservatism and the wrong instrument. It carried 56 names and left 35
@@ -226,10 +226,15 @@ if (recited) console.log(`  ✓ ${recited} citation(s) repointed to the carrier 
 // does not exist answers it falsely, which is worse than leaving it unanswered, because the ledger then
 // reports the fact as carried. Every carrier is checked against the live corpus before the file is written,
 // and one that is not a theorem is dropped with its name said out loud.
-const liveNames = new Set(after.keys())
+// EVERY THEOREM, NOT ONLY THE ONES `parse` READS. `after` holds the theorems whose proof is a bare `by decide`,
+// because those are the ones whose statement can be joined on; a carrier proved `by decide +kernel` is just as
+// live and was dropped as "no such theorem" — `roots_of_unity_cancel` and the primitives chain lost their
+// carriers that way, and imagine.ts restored only the one it generates. The live set is the one covered-gate
+// checks against, so the two can never disagree about which theorems exist.
+const liveNames = new Set((leanTheorems() as { name: string }[]).map((t) => t.name))
 let dropped = 0
 for (const [k, v] of Object.entries(covered))
-  if (!liveNames.has(v)) { console.log(`  ○ dropped carrier ${k} → ${v} — no such theorem in src/proof`); delete covered[k]; dropped++ }
+  if (!liveNames.has(v)) { console.log(`  ○ dropped carrier ${k} → ${v} — no such theorem in the Lean corpus`); delete covered[k]; dropped++ }
 if (dropped) console.log(`  ✓ ${dropped} entr(ies) named a theorem that does not exist and were removed`)
 writeFileSync('src/ledger/covered.json', JSON.stringify(covered, null, 2) + '\n')
 console.log(`before ${before.size} · after ${after.size}`)
