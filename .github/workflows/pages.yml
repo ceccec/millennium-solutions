@@ -67,6 +67,8 @@ jobs:
             node scripts/attribution-gate.ts
             node scripts/zenodo-gate.ts
             npm run catalog:check
+            node scripts/locale-fold.ts
+            node scripts/sitemap-mesh.ts
             node scripts/iso-audit.ts
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
