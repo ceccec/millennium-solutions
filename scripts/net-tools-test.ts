@@ -116,7 +116,7 @@ const CASES: Case[] = [
       const ok = [...f].sort().join('·') === '13·7'
       return need(ok && (!j.via || (/^github:uuidna\/qpu@[0-9a-f]{9}$/.test(j.via) && j.served?.status === 'REFUSED')), `factors ${f.join(' × ')}; via ${j.via}; served ${j.served?.status}`) } },
   { tool: 'connect', name: 'a door nobody has is refused by the served endpoint and by the source alike', args: { connector: 'qpu', tool: 'no_such_tool_zz', arguments: {} },
-    check: (t) => need(json(t)?.status === 'REFUSED' && /no tool no_such_tool_zz/.test(String(json(t)?.why)), `status ${json(t)?.status}: ${json(t)?.why}`) },
+    check: (t) => need(json(t)?.status === 'REFUSED' && /(?:no tool|Tool) no_such_tool_zz/i.test(String(json(t)?.why)), `status ${json(t)?.status}: ${json(t)?.why}`) },
 
   // answer — the routed answer tool: an integer goes to the arithmetic verifier and returns its certificate
   { tool: 'answer', name: 'an integer is answered FALSE with its witness', args: { question: '91' },

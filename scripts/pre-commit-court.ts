@@ -41,7 +41,7 @@ const main = async () => {
     // THE DOOR MOVED (2026-11-02): qpu.uuidna.com 1.4.0 serves no `court`; its `audit` replays every example and every
     // toolbox selftest and answers passed/total/failed with each check named — the same question under the name the
     // unit serves. A door the unit does not serve is SKIPPED, not FAIL: a moved door is not a defect in this tree.
-    ? viaMcpAsync('connect', { connector: 'qpu', tool: 'audit', arguments: {} })
+    ? viaMcpAsync('connect', { connector: 'qpu', tool: 'audit', arguments: {}, timeout: 10 })
     : Promise.resolve('')
   const results = await Promise.all(SUITES.map(async (suite) => ({ suite, text: await viaMcpAsync('run_suite', { suite }) })))
   for (const { suite, text } of results) {

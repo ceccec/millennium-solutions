@@ -25,6 +25,8 @@ jobs:
       # INCONCLUSIVE with no cause printed (2026-11-03). The tool is installed here, where the suite that needs it runs.
       - name: pdftotext (poppler), for the PDF cases
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && pdftotext -v 2>&1 | head -1
+      - name: Build the site (for pre_commit_e2e / import-gate)
+        run: npm run docs:build
       - name: Network suites, each must PASS — through the MCP server (thin client)
         # CI runs each suite the way pre-commit-court does: as a `run_suite` call to the dev MCP server via
         # scripts/mcp-call.ts, not by invoking scripts/suite-run.ts itself. The server is the one place that

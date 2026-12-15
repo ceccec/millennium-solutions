@@ -62,7 +62,6 @@ export const CONNECTORS: Connector[] = [
       + 'passed", and `pass` is a separate field that can be false beside it. Read its glossary before its verdicts.',
     readOnly: true,
     source: { github: 'uuidna/qpu', ref: 'main', entry: 'src/quantum/processing/mcp.ts' },
-    down: { since: '2026-11-13', why: 'the served endpoint answers HTTP 503 (Cloudflare 1105, temporarily unavailable) and the source entry src/quantum/processing/mcp.ts no longer imports from uuidna/qpu@main (the MCP handler moved) — both connector paths are broken. The unit is NOT gone: its novelty is its Lean and TeX, read directly from the qpu checkout by scripts/textbooks.ts, not through this MCP connector. The deposit\'s own verdicts are its Lean (interference.lean, qpu_crypto.lean, qpu.lean); the connector was only corroboration.' },
   },
 ]
 

@@ -95,7 +95,12 @@ const shorCheck = async (n: string, bases: (string | undefined)[] = [undefined])
       try {
         const r = JSON.parse(reply) as { status?: string; why?: string; answer?: { result?: { content?: { text?: string }[] } } }
         if (r.status !== 'ANSWERED') { door = `refused: ${r.why ?? r.status}`; continue }
-        const t = JSON.parse(String(r.answer?.result?.content?.[0]?.text ?? '')) as { summary?: [string, string][] }
+        const t = JSON.parse(String(r.answer?.result?.content?.[0]?.text ?? '')) as { factors?: string[]; summary?: [string, string][] }
+        if (Array.isArray(t.factors) && t.factors.length >= 2 && t.factors.every((f) => /^\d+$/.test(String(f)))) {
+          doorFactors = t.factors.map(String)
+          door = `answered ${doorFactors.join(' × ')}`
+          break
+        }
         const pair = (t.summary ?? []).find(([k]) => k === 'Factors')?.[1] ?? ''
         const m = /^(\d+)\s*×\s*(\d+)$/.exec(pair)
         if (m) { doorFactors = [m[1]!, m[2]!]; door = `answered ${pair}`; break }
@@ -230,8 +235,11 @@ export const HANDLERS: Record<string, (a: any) => string | Promise<string>> = {
       })
       const text = await res.text()
       if (!res.ok) { const served = { connector: c.name, status: res.status, note: `${c.name} answered HTTP ${res.status} — NOT MEASURED, never read as "it has no answer"` }; return JSON.stringify(a?.source === 'served' || !c.source ? served : await fallback(served), null, 1) }
-      // A reply that is not JSON is named UNPARSED with its text, never passed off as an answer.
-      const parsed = (() => { try { return JSON.parse(text) as { error?: { message?: string; data?: { tools?: string[] } }; result?: unknown } } catch { return { unparsed: true, text: text.slice(0, 40_000) } } })() as { error?: { message?: string; data?: { tools?: string[] } }; result?: unknown; unparsed?: boolean; text?: string }
+      // A reply that is not JSON (nor a Streamable HTTP SSE frame carrying JSON) is named UNPARSED with its text, never passed off as an answer.
+      const rawPayload = res.headers.get('content-type')?.includes('text/event-stream')
+        ? (text.split('\n').filter((l) => l.startsWith('data:')).pop()?.slice(5).trim() ?? text)
+        : text
+      const parsed = (() => { try { return JSON.parse(rawPayload) as { error?: { message?: string; data?: { tools?: string[] } }; result?: unknown } } catch { return { unparsed: true, text: text.slice(0, 40_000) } } })() as { error?: { message?: string; data?: { tools?: string[] } }; result?: unknown; unparsed?: boolean; text?: string }
       // A JSON-RPC error is the server REFUSING the name, not an answer. It is reported as REFUSED, with the server's own
       // list of tools, and the note says the list may be narrower than what the server accepts.
       if (parsed?.error) {
