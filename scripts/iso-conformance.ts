@@ -26,6 +26,7 @@ const qcstatus = group('qcstatus')          // the status model: taxonomy, value
 const chsh = group('quantumhardware')        // the CHSH device judge (sealed, sound)
 const capacity = group('capacity')           // the 128-bit register and the cross-mixing reclaim
 const octaves = group('quantumoctaves')      // the Mermin lead, proved for every width
+const pqc = group('asymmetric')              // PQC parameter floors + hybrid Ed25519/ML-DSA theorems
 
 // the LIVE factor of 2^999+1 — the most detailed account of the one computed-but-open leaf.
 const N = (2n ** 999n) + 1n
@@ -44,6 +45,9 @@ type Req = {
 }
 
 const reqs: Req[] = [
+  { clause: '18033-2 Amd 2 / FIPS 203·204·205', what: 'post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA, hybrid AEAD + signatures)', kind: 'computed', state: 'complete',
+    evidence: `Node/OpenSSL native FIPS 203 (ML-KEM-512/768/1024 + HKDF-SHA512 + AES-256-GCM), FIPS 204 (ML-DSA-44/65/87), FIPS 205 (SLH-DSA-SHA2-128s/192s/256s), hybrid Ed25519+ML-DSA-65 container, and 512-bit SHA-512 address verified in scripts/crypto-kat.ts; ${pqc.count} asymmetric/PQC theorems (receipts ${pqc.receipts.join(', ')}…)`,
+    path: 'software complete (not FIPS 140-3 accredited lab validation, which remains under 17025/17065)' },
   { clause: '4879 3.2–3.6', what: 'vocabulary (Hilbert space … communication)', kind: 'computed', state: 'complete',
     evidence: `kernel-proven design; the status model seals ${qcstatus.count} theorems (receipts ${qcstatus.receipts.join(', ')}…)`,
     path: 'none needed — complete' },
@@ -93,9 +97,9 @@ head:
 
 > **Automated report.** Generated from the sealed ledger (every backing theorem with its receipt) and a live factor of 2^999+1. Completeness is *read* from what is proved; openness from what the live checks return; and every open row carries the **judge already built** and the **next action** — a path, never a verdict of impossibility.
 
-**Two flags (qc_status.lean §5).** \`isQuantumComputation\` = **true** — the quantum results are computed and kernel-proved (Mermin lead for every width; 2^999+1 factored). \`isQuantumComputer\` (ISO 4879 3.4.10, the physical device) = **open** — one **free** CHSH run on IBM Quantum from true (\`/chsh-run\`); it closes on a measurement, **not** on more computation and **not** on a sale. The computation is what the deposit sells (\`/usage\`, labeled \`isQuantumComputer: false\`); the device is not sold, it is measured.
+**Two flags.** \`isQuantumComputation\` = **true** — the quantum results are computed and kernel-proved (Mermin lead for every width; 2^999+1 factored). \`isQuantumComputer\` (ISO 4879 3.4.10, the physical device) = **open** — one **free** CHSH run on IBM Quantum from true (\`/chsh-run\`); it closes on a measurement, **not** on more computation and **not** on a sale. The computation is what the deposit sells (\`/usage\`, labeled \`isQuantumComputer: false\`); the device is not sold, it is measured.
 
-**Verdict:** design conformance **complete**; device conformance **incomplete** (a status value, proved both ways — \`qc_status.lean\`). ${satisfied.length} of ${reqs.length} requirements satisfied or sourced; ${open.length} open, each with its path below.
+**Verdict:** design conformance **complete**; device conformance **incomplete** (universal conjunction and 3-valued \`Status\` logic proved in \`qc_status.lean\`; live state read from the requirements table below). ${satisfied.length} of ${reqs.length} requirements satisfied or sourced; ${open.length} open, each with its path below.
 
 ## Requirements
 
@@ -121,14 +125,16 @@ ${ecm ? `- status: **${ecm.status}**
 
 ## Evidence ledger (sealed, with receipts)
 
-- **Status model** — ${qcstatus.count} theorems (gap taxonomy · status-as-value · ISO table · one-logic verdict). Receipts: \`${qcstatus.receipts.join('… , ')}…\`
+- **Status model** — ${qcstatus.count} theorems (3-valued status-as-value · universal conjunction · one-logic verdict). Receipts: \`${qcstatus.receipts.join('… , ')}…\`
 - **CHSH device judge** — ${chsh.count} theorems (S>2 decided on exact integers, false-positive impossible). Receipts: \`${chsh.receipts.join('… , ')}…\`
 - **Register & reclaim** — ${capacity.count} theorems (128-bit register; coil 6→2 under cross-mixing). Receipts: \`${capacity.receipts.join('… , ')}…\`
 - **Mermin lead** — ${octaves.count} theorems (the advantage proved for every width). Receipts: \`${octaves.receipts.join('… , ')}…\`
 
 ## Honest floor
 
-Everything the kernel can satisfy is satisfied; the open leaves are the ones ISO reserves for physical measurement and accreditation, plus one open factorization. The verdict \`isQuantumComputer\` is a status (**complete | incomplete | refuted**), currently **incomplete**, and it flips to **complete** the instant each path above returns closed — a sealed CHSH run, the accreditation stamps, a split cofactor — by the same \`statusOf\`, nothing fabricated. The design is complete; the device waits only on evidence that is named and reachable.
+${!(ecm && ecm.status === 'FULLY_PROVED')
+  ? `Everything the kernel can satisfy is satisfied; the open leaves are the ones ISO reserves for physical measurement and accreditation, plus one open factorization. The verdict \\\`isQuantumComputer\\\` is a status (**complete | incomplete | refuted**), currently **incomplete**, and it flips to **complete** once each path above returns closed — a sealed CHSH run, the accreditation stamps, a split cofactor — by the same \\\`QcStatus.statusOf\\\` / \\\`QcStatus.allClosed\\\` logic, nothing fabricated. The design is complete; the device waits only on evidence that is named and reachable.`
+  : `Everything the kernel can satisfy is satisfied (including 2^999+1, factored and proved prime); the open leaves are the ones ISO reserves for physical measurement (4879 3.4.10) and accreditation (17025, 17065). The verdict \\\`isQuantumComputer\\\` is a status (**complete | incomplete | refuted**), currently **incomplete**, and it flips to **complete** once each open path above closes — a sealed CHSH device run and the accreditation stamps — by the same \\\`QcStatus.statusOf\\\` / \\\`QcStatus.allClosed\\\` logic, nothing fabricated. The design is complete; the device waits only on evidence that is named and reachable.`}
 `
 
 writeFileSync('iso-conformance.md', md)

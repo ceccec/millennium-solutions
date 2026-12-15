@@ -17,8 +17,9 @@ const wheel = Array.from({ length: 9 }, (_, i) => {
 })
 import { withBase } from 'vitepress'
 import ledger from './src/ledger/discovered.json'
-const theoremCount = ledger.length
-const latest = ledger.slice(-5).reverse()
+const live = ledger.filter((e) => !e.revoked)
+const theoremCount = live.length
+const latest = live.slice(-5).reverse()
 </script>
 
 # The hero's guide
@@ -55,7 +56,7 @@ const latest = ledger.slice(-5).reverse()
 
 ## Set up — two minutes, all local
 
-Prerequisites: **Node ≥ 18** (or bun). Then clone, install, and verify — everything recomputes on your
+Prerequisites: **Node ≥ 22.12** (or bun). Then clone, install, and verify — everything recomputes on your
 machine, nothing is fetched:
 
 ```bash
@@ -74,7 +75,7 @@ A clean status (chain **intact**) means the deposit re-verified on your hardware
 2. **Gate.** Every statement (and every theorem *name*) must hold the honesty floor: no named over-reach — no conjecture declared settled, no physical or cryptographic limit declared beaten, no fake certainty. A bounded refusal ("this is **not** faster than light") passes. Passing means *no over-reach shape was found* — a floor, not a proof of truth.
 3. **Receipt.** To record a statement, sign it: `npm run receipt "<agent>" "<role>" "<message>"`. Signing **is** agreeing — your acknowledgment of the license and this sequence is part of the receipt itself. A receipt proves integrity, not authorship.
 4. **Append.** Discoveries chain, each receipt seeded by the last. Evidence is append-only — destroying it is treason, even by chance, and the forensics reads intention from deeds, not claims.
-5. **Recompute.** Run `npm run next`: the wave discovers, gates, seals, and re-verifies every recorded fact. A regression fails the build, not production. Green cannot be faked.
+5. **Recompute.** Run `npm run next`: the wave discovers, gates, seals, and re-verifies every recorded fact. Every recorded theorem is re-checked by the Lean 4 kernel and ledger gates; a green build verifies reproducibility and citation integrity, not external truth.
 
 ## Use uuidna in your own project
 

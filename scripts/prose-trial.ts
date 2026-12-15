@@ -30,8 +30,9 @@
 // comment with `--`. The number of sentences trialled is the first thing on the line.
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { claimsIn, DETECTORS } from '../src/honesty/claims.ts'
+import { claimsIn, underclaimsIn, DETECTORS, UNDERCLAIM_DETECTORS } from '../src/honesty/claims.ts'
 import { TAG } from '../src/html/index.ts'
+import { passedBefore, recordPasses } from './verified-cache.ts'
 
 // THE SAME CORPUS scripts/contradictions.ts READS, and for the same reason. This asked `git ls-files`, so a
 // file that existed but had never been added was invisible — and the first file that happened to was
@@ -50,10 +51,13 @@ const walk = (dir: string): void => {
 }
 walk('.')
 // A FILE THAT HOLDS THE DETECTORS QUOTES WHAT THEY CATCH. Derived from the import graph rather than named:
-// the module that exports them, and anything importing it. Printed below, never silently applied.
-const machinery = all.filter((f) => {
-  try { return f === 'src/honesty/claims.ts' || readFileSync(f, 'utf8').includes('honesty/claims.ts') } catch { return false }
-})
+// the module that exports them, and anything importing it. Read each file ONCE so unchanged passing files
+// are skipped via `.verified.json` content hash while edited files re-run both overclaim and underclaim sweeps.
+const texts = new Map<string, string>()
+for (const f of all) {
+  try { texts.set(f, readFileSync(f, 'utf8')) } catch { /* unreadable */ }
+}
+const machinery = all.filter((f) => f === 'src/honesty/claims.ts' || (texts.get(f) ?? '').includes('honesty/claims.ts'))
 const files = all.filter((f) => !machinery.includes(f))
 
 /** The file's OWN VOICE: prose it asserts, never a string it merely carries. */
@@ -93,10 +97,14 @@ const clean = (s: string): string => s
   .trim()
 
 let trialled = 0
+let cachedFiles = 0
 const drained: string[] = []
+const passes: { path: string; text: string }[] = []
 for (const f of files) {
-  let src = ''
-  try { src = readFileSync(f, 'utf8') } catch { continue }
+  const src = texts.get(f)
+  if (src === undefined) continue
+  if (passedBefore('prose-trial@2', f, src)) { cachedFiles++; continue }
+  let fileBad = false
   for (const [n, line] of voiceOf(f, src)) {
     for (const raw of clean(line).split(/(?<=[.!?])\s+/)) {
       const s = raw.trim()
@@ -104,20 +112,26 @@ for (const f of files) {
       // an identifier rather than prose. Both are counted out loud below rather than silently skipped.
       if (s.split(/\s+/).length < 6 || !/[a-z]{3}/.test(s)) continue
       trialled++
-      const claims = claimsIn(s)
-      if (claims.length) drained.push(`${f}:${n} makes ${claims.join(' and ')} — ${s.slice(0, 130)}`)
+      const hits = [...claimsIn(s), ...underclaimsIn(s)]
+      if (hits.length) {
+        fileBad = true
+        drained.push(`${f}:${n} makes ${hits.join(' and ')} — ${s.slice(0, 130)}`)
+      }
     }
   }
+  if (!fileBad) passes.push({ path: f, text: src })
 }
+recordPasses('prose-trial@2', passes)
 
 for (const d of drained.slice(0, 20)) console.log('  ✗ ' + d)
 if (drained.length > 20) console.log(`  …and ${drained.length - 20} more`)
 
+const detectorCount = DETECTORS.length + UNDERCLAIM_DETECTORS.length
 console.log(`  ○ ${machinery.length} file(s) exempt as detector machinery, which quote what they catch: ${machinery.join(', ')}`)
 console.log(drained.length
   ? `\n✗ prose-trial: ${drained.length} of ${trialled.toLocaleString('en')} sentences this deposit asserts in its own `
     + `voice make a claim its own detectors catch`
-  : `\n✓ prose-trial: ${trialled.toLocaleString('en')} sentences put to all ${DETECTORS.length} detectors — every sentence `
+  : `\n✓ prose-trial: ${trialled.toLocaleString('en')} sentences across ${files.length - cachedFiles} file(s) (${cachedFiles} cached unchanged) put to all ${detectorCount} overclaim+underclaim detectors — every sentence `
     + `this deposit asserts in its own voice, markdown outside fences and comments in .ts, .lean and .vue, never a string `
     + `literal. None makes a claim they catch. The count is printed so a clean corpus cannot be confused with a reader that stopped.`)
 process.exit(drained.length ? 1 : 0)

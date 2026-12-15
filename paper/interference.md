@@ -25,7 +25,7 @@ branches, |000⟩ and |111⟩, and they add on s when their signs agree and canc
 Everything is Nat and Bool, so each theorem is closed by `decide` and carries no axiom beyond the kernel's.
 
 <div class="thm" id="thm-interference-ghz_cancels_exactly_on_odd_parity">
-<p class="thm-label"><strong>Theorem 400</strong> (<code>ghz_cancels_exactly_on_odd_parity</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_interference_ghz_cancels_exactly_on_odd_parity.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 393</strong> (<code>ghz_cancels_exactly_on_odd_parity</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_interference_ghz_cancels_exactly_on_odd_parity.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>∀</mo><mi>s</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>7</mn><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mi>ghzCancels</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mrow><mrow><mi>par3</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></mrow></mrow><mo>=</mo><mi>true</mi></mrow></math></div>
 <pre class="thm-statement"><code>(List.range 8).all (fun s =&gt; ghzCancels s == (par3 s == 1)) = true</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall s \in \{0,\dots,7\},\; \mathrm{ghzCancels}\mathopen{}\left(s\right) = \mathrm{par3}\mathopen{}\left(s\right) = 1 = \mathrm{true}</code></pre></details>
@@ -34,12 +34,12 @@ Everything is Nat and Bool, so each theorem is closed by `decide` and carries no
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 8 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-interference-ghz_reaches_exactly_the_four_even_outcomes">
-<p class="thm-label"><strong>Theorem 401</strong> (<code>ghz_reaches_exactly_the_four_even_outcomes</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_interference_ghz_reaches_exactly_the_four_even_outcomes.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 394</strong> (<code>ghz_reaches_exactly_the_four_even_outcomes</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_interference_ghz_reaches_exactly_the_four_even_outcomes.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>s</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>7</mn><mo>}</mo></mrow><mo>∣</mo><mrow><mo>¬</mo><mrow><mi>ghzCancels</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>4</mn></mrow><mo>∧</mo><mrow><mrow><mo>∀</mo><mi>s</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>7</mn><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mo>¬</mo><mrow><mi>ghzCancels</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mrow><mi>par3</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></mrow></mrow><mo>=</mo><mi>true</mi></mrow></mrow></math></div>
 <pre class="thm-statement"><code>((List.range 8).filter (fun s =&gt; !ghzCancels s)).length = 4 ∧ (List.range 8).all (fun s =&gt; !ghzCancels s == (par3 s == 0)) = true</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, s \in \{0,\dots,7\} \mid \lnot \mathrm{ghzCancels}\mathopen{}\left(s\right) \,\}\right| = 4 \land \forall s \in \{0,\dots,7\},\; \lnot \mathrm{ghzCancels}\mathopen{}\left(s\right) = \mathrm{par3}\mathopen{}\left(s\right) = 0 = \mathrm{true}</code></pre></details>
 </div>
 <p class="thm-remark">── 2 · THE OUTCOMES GHZ REACHES ───────────────────────────────────────────────────────────────────────── Over the eight outcomes, GHZ reaches exactly the four even-parity ones. Its X-basis support is half the space, and the four it misses are the odd-parity strings.</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 64 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 16 cases. <span class="qed">□</span></p>
 
 </div>

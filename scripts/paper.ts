@@ -360,7 +360,7 @@ o += `Every printed theorem by name: [index of theorems](/paper/theorem-index) (
 o += '\n<h2 class="paper-h">Verification</h2>\n\n'
 o += 'Clone the repository and run `node scripts/lean.ts` to re-check every statement above against the Lean 4 kernel, '
 o += 'or `npm run forensics` to re-verify the append-only receipt chain. The sources are '
-o += '[src/proof/](https://github.com/ceccec/millennium-solutions/tree/main/src/proof), and each sealed theorem also has its own '
+o += '[src/iso/](https://github.com/ceccec/millennium-solutions/tree/main/src/iso), and each sealed theorem also has its own '
 o += 'page carrying the same statement. A content-address proves integrity, not truth.\n\n'
 o += '</div>\n'
 

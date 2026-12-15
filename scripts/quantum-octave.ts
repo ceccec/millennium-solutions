@@ -26,9 +26,8 @@
 import { mermin, cluster, qubitsOf } from '../src/iso/iec-4879-quantum/hardware/hardware.ts'
 import { expectation, q2str, tCount, particle, particles, ofParticle, FREE_BITS, type Gate, type Pauli } from '../src/iso/iec-4879-quantum/pauli/paulipath.ts'
 import { toUuid } from '../src/0/index.ts'
+import { arg, flag } from '../src/cli/index.ts'
 
-const arg = (name: string) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined }
-const has = (name: string) => process.argv.includes(name)
 const uuid = arg('--uuid')
 const fromUuid = uuid ? qubitsOf(uuid) : undefined
 const n = Number(arg('--qubits') ?? fromUuid?.minusVersionHex ?? 124)
@@ -63,7 +62,7 @@ const report = (circuit: Gate[], obs: Pauli, label: string, extra: Record<string
   }, null, 1))
 }
 
-if (has('--ghz')) {
+if (flag('--ghz')) {
   if (!stream.length) throw new Error('--ghz needs a stream: --stream N or --uuids a,b,…')
   const all = stream.flatMap(particles)
   const k = Number(arg('--t') ?? 0)

@@ -7,10 +7,10 @@
     "authorship beyond the git author field (every commit here carries the repository owner)"
   ],
   "ledgerNow": {
-    "entries": 28776,
+    "entries": 28802,
     "carried": 826,
-    "withdrawn": 1593,
-    "standing": 26357
+    "withdrawn": 1626,
+    "standing": 26350
   },
   "chainRecomputed": {
     "breaks": 0,
@@ -39,7 +39,7 @@
     ],
     [
       "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or rena",
-      108
+      141
     ],
     [
       "revoked in place: circular by construction AND dependent on the removed lexical gate.",
@@ -63,5 +63,5 @@
     ]
   ],
   "totalStateChangingCommits": 1,
-  "address": "f0ccc34a-12d8-82d6-8a8c-290dbd39dc3a"
+  "address": "912e1742-cc53-8251-a49d-7f6b2e6f3c7b"
 }

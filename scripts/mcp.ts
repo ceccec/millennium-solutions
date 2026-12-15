@@ -7,13 +7,12 @@ import { createInterface } from 'node:readline'
 import { execSync, execFileSync, spawn, spawnSync } from 'node:child_process'
 import { readFileSync, existsSync, readdirSync, appendFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { factor, factorWitnessed, parseInteger } from '../src/iso/iec-18033-cryptography/factor/index.ts'
+import { factorWitnessed, parseInteger } from '../src/iso/iec-18033-cryptography/factor/index.ts'
 import { generate as generateTrapdoor } from '../src/iso/iec-18033-cryptography/factor/generate.ts'
 import { understand, searchDocs } from '../src/understand/index.ts'
 import { split as shareSplit, join as shareJoin } from '../src/iso/iec-18033-cryptography/split/index.ts'
 import { verifyFactors } from '../src/iso/iec-18033-cryptography/factor/verify.ts'
 import { decide as policyDecide } from '../src/policy/index.ts'
-import { factor as factorFull, millerRabin } from '../src/iso/iec-18033-cryptography/factor/index.ts'
 import { mirror as digitMirror, semiprimes as searchSemiprimes } from '../src/mirror/index.ts'
 import { readdirSync as __readdir, readFileSync as __read, statSync as __stat } from 'node:fs'
 import { join as joinPath } from 'node:path'
@@ -209,7 +208,7 @@ export const HANDLERS: Record<string, (a: any) => string | Promise<string>> = {
     const fallback = async (served: Record<string, unknown>) => {
       const { fromSource } = await import('../src/mcp/connectors.ts')
       const src = await fromSource(c)
-      if (src.via === null) return { ...served, fallback: { status: 'NOT MEASURED', why: src.why } }
+      if ('why' in src) return { ...served, fallback: { status: 'NOT MEASURED', why: src.why } }
       try {
         const r = src.handle(body) as { result?: unknown; error?: { message?: string } }
         if (r?.error) return { connector: c.name, status: 'REFUSED', via: src.via, tool: a?.tool ?? null, why: r.error.message ?? 'refused', served }

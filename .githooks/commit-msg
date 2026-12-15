@@ -1,0 +1,37 @@
+#!/bin/sh
+# QPU commit-msg gate (textbook_cl_described): imperative subject <= 72 chars, no unapproved AI/co-author trailers.
+MSG_FILE="$1"
+[ -n "$MSG_FILE" ] && [ -f "$MSG_FILE" ] || { echo "✗ commit-msg: missing message file"; exit 1; }
+
+FIRST_LINE=""
+BODY=""
+while IFS= read -r line || [ -n "$line" ]; do
+  case "$line" in
+    \#*) continue ;;
+  esac
+  if [ -z "$FIRST_LINE" ]; then
+    [ -n "$line" ] && FIRST_LINE="$line"
+  fi
+  BODY="$BODY
+$line"
+done < "$MSG_FILE"
+
+[ -n "$FIRST_LINE" ] || { echo "✗ commit-msg: empty commit message"; exit 1; }
+
+case "$FIRST_LINE" in
+  Merge\ *|Revert\ \"*) ;;
+  *)
+    LEN=$(printf '%s' "$FIRST_LINE" | wc -m | tr -d ' ')
+    if [ "$LEN" -gt 72 ]; then
+      echo "✗ commit-msg: subject line is $LEN characters (max 72): $FIRST_LINE"
+      exit 1
+    fi
+    ;;
+esac
+
+if printf '%s\n' "$BODY" | grep -qiE '(^Co-Authored-By:|Generated with|Claude Code)'; then
+  echo "✗ commit-msg: unapproved co-author or generator trailer found — refused"
+  exit 1
+fi
+
+exit 0

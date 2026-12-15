@@ -150728,42 +150728,58 @@
   {
     "key": "lean_qcstatus_the_status_has_ten_gaps_two_of_them_world",
     "name": "lean qc_status.lean: the_status_has_ten_gaps_two_of_them_world — gaps.length = 10 ∧ (gaps.filter isWorld).length = 2 — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "714d47e5-954e-80c6-9881-f043ed70f945"
+    "receipt": "714d47e5-954e-80c6-9881-f043ed70f945",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_every_software_gap_is_closeable_by_code",
     "name": "lean qc_status.lean: every_software_gap_is_closeable_by_code — (gaps.filter (fun g => !isWorld g)).length = 8 ∧ (gaps.filter (fun g => !isWorld g)).all isClosed = true — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "54b285c2-1cf7-80c4-a5ad-be391ca10fc4"
+    "receipt": "54b285c2-1cf7-80c4-a5ad-be391ca10fc4",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_no_world_gap_is_closed_here",
     "name": "lean qc_status.lean: no_world_gap_is_closed_here — (gaps.filter isWorld).all (fun g => !isClosed g) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "5212d337-0079-8cec-ac8a-103bb413338e"
+    "receipt": "5212d337-0079-8cec-ac8a-103bb413338e",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_verdict_conjunction_is_open",
     "name": "lean qc_status.lean: the_verdict_conjunction_is_open — verdict = false ∧ gaps.all isClosed = false — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "503ff16c-aa7b-8891-bb54-1ed456ed098e"
+    "receipt": "503ff16c-aa7b-8891-bb54-1ed456ed098e",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_closing_every_software_gap_leaves_the_verdict_open",
     "name": "lean qc_status.lean: closing_every_software_gap_leaves_the_verdict_open — (gaps.filter (fun g => !isWorld g)).all isClosed = true ∧ verdict = false — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "18f2070d-e2ec-8dc4-a2f5-2204b3142f0c"
+    "receipt": "18f2070d-e2ec-8dc4-a2f5-2204b3142f0c",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_world_gaps_dominate_the_verdict",
     "name": "lean qc_status.lean: the_world_gaps_dominate_the_verdict — verdict = (gaps.filter isWorld).all isClosed — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "f59fc354-b07b-8908-995f-f669f96acad0"
+    "receipt": "f59fc354-b07b-8908-995f-f669f96acad0",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_status_is_incomplete_not_refused",
     "name": "lean qc_status.lean: the_status_is_incomplete_not_refused — (gaps.any (fun g => !isClosed g) = true) ∧ ((gaps.filter (fun g => !isWorld g)).all isClosed = true) ∧ (gaps.all isClosed = false) — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "fe16b3cc-2854-8b28-862d-d538f4a84b4a"
+    "receipt": "fe16b3cc-2854-8b28-862d-d538f4a84b4a",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_software_completion_is_necessary_not_sufficient",
     "name": "lean qc_status.lean: software_completion_is_necessary_not_sufficient — (verdict = true ↔ (gaps.filter isWorld).all isClosed = true) ∧ ((gaps.filter (fun g => !isWorld g)).all isClosed = true ∧ verdict = false) — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "8bfda375-5a73-8838-8d7b-410e3afc074e"
+    "receipt": "8bfda375-5a73-8838-8d7b-410e3afc074e",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_status_function_covers_its_three_cases",
@@ -150773,7 +150789,9 @@
   {
     "key": "lean_qcstatus_the_current_status_is_incomplete",
     "name": "lean qc_status.lean: the_current_status_is_incomplete — statusOf false verdict = Status.incomplete ∧ verdict = false — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "13c4ced4-bf4a-8793-ab34-9cb98d36fefa"
+    "receipt": "13c4ced4-bf4a-8793-ab34-9cb98d36fefa",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_three_states_are_distinct",
@@ -150793,57 +150811,79 @@
   {
     "key": "lean_qcstatus_complete_exactly_when_every_gap_closed",
     "name": "lean qc_status.lean: complete_exactly_when_every_gap_closed — (statusOf false (gaps.all isClosed) = Status.complete) ↔ (gaps.all isClosed = true) — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "d1047cf5-22d2-8a41-a9f1-50cfcb01f032"
+    "receipt": "d1047cf5-22d2-8a41-a9f1-50cfcb01f032",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_software_complete_still_reads_incomplete",
     "name": "lean qc_status.lean: software_complete_still_reads_incomplete — (gaps.filter (fun g => !isWorld g)).all isClosed = true ∧ statusOf false verdict = Status.incomplete — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "c1540941-567f-8fa7-abe2-a26b03b81e71"
+    "receipt": "c1540941-567f-8fa7-abe2-a26b03b81e71",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_honest_value_is_incomplete_not_a_false_boolean",
     "name": "lean qc_status.lean: the_honest_value_is_incomplete_not_a_false_boolean — statusOf false verdict = Status.incomplete ∧ statusOf false verdict ≠ Status.complete ∧ toBool (statusOf false verdict) = false — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "03d2fb6a-7fba-84f6-8d54-790c9628f700"
+    "receipt": "03d2fb6a-7fba-84f6-8d54-790c9628f700",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_iso_conformance_documents_ten_requirements",
     "name": "lean qc_status.lean: the_iso_conformance_documents_ten_requirements — iso.length = 10 ∧ (iso.filter isoSatisfied).length = 5 ∧ (iso.filter (fun r => !isoSatisfied r)).length = 5 — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "da68e5b8-fc06-8d25-b47d-051fe334a4e6"
+    "receipt": "da68e5b8-fc06-8d25-b47d-051fe334a4e6",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_satisfied_requirements_are_the_computed_design",
     "name": "lean qc_status.lean: the_satisfied_requirements_are_the_computed_design — (iso.filter isoSatisfied).all (fun r => kindIsComputed r.1) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "de903894-1415-8ea9-9e75-94a2ee8a03b4"
+    "receipt": "de903894-1415-8ea9-9e75-94a2ee8a03b4",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_no_measured_or_accredited_requirement_is_satisfied",
     "name": "lean qc_status.lean: no_measured_or_accredited_requirement_is_satisfied — (iso.filter (fun r => kindIsMeasured r.1 || kindIsAccredited r.1)).all (fun r => !isoSatisfied r) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "0f424453-4e34-820a-8868-d1dea39412a8"
+    "receipt": "0f424453-4e34-820a-8868-d1dea39412a8",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_open_gaps_are_one_computed_one_measured_three_accredited",
     "name": "lean qc_status.lean: the_open_gaps_are_one_computed_one_measured_three_accredited — (iso.filter (fun r => !isoSatisfied r && kindIsComputed r.1)).length = 1 ∧ (iso.filter (fun r => !isoSatisfied r && kindIsMeasured r.1)).length = 1 ∧ (iso.filter (fun r => !isoSatisfied r && kindIsAccredited r.1)).length = 3 — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "d559ad79-dba6-8b23-8dea-fab57776670b"
+    "receipt": "d559ad79-dba6-8b23-8dea-fab57776670b",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_everything_satisfiable_now_is_satisfied",
     "name": "lean qc_status.lean: everything_satisfiable_now_is_satisfied — (iso.filter (fun r => kindIsComputed r.1)).length = 6 ∧ (iso.filter (fun r => kindIsComputed r.1 && isoSatisfied r)).length = 5 ∧ (iso.filter (fun r => kindIsComputed r.1 && !isoSatisfied r)).length = 1 — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "7099973a-055b-8fcb-b90c-085c7bcfe5ad"
+    "receipt": "7099973a-055b-8fcb-b90c-085c7bcfe5ad",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_design_conformance_is_complete",
     "name": "lean qc_status.lean: the_design_conformance_is_complete — (iso.filter (fun r => kindIsComputed r.1 && isoSatisfied r)).length = 5 ∧ (iso.filter (fun r => kindIsComputed r.1 && isoSatisfied r)).all isoSatisfied = true — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "449cf082-c6b1-879f-be9d-bb1515c21eeb"
+    "receipt": "449cf082-c6b1-879f-be9d-bb1515c21eeb",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_device_conformance_is_incomplete",
     "name": "lean qc_status.lean: the_device_conformance_is_incomplete — iso.all isoSatisfied = false ∧ statusOf false (iso.all isoSatisfied) = Status.incomplete — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "8ca7bf76-696a-8e75-a171-4f02a2547063"
+    "receipt": "8ca7bf76-696a-8e75-a171-4f02a2547063",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_iso_says_design_complete_device_incomplete",
     "name": "lean qc_status.lean: iso_says_design_complete_device_incomplete — statusOf false (iso.all isoSatisfied) = Status.incomplete ∧ (iso.filter isoSatisfied).all (fun r => kindIsComputed r.1) = true ∧ (iso.filter (fun r => !isoSatisfied r)).length = 5 — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "bc7f033d-d778-82cb-bd1e-3aa1e764e80d"
+    "receipt": "bc7f033d-d778-82cb-bd1e-3aa1e764e80d",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_verdict_has_four_cases",
@@ -150863,27 +150903,37 @@
   {
     "key": "lean_qcstatus_current_evidence_proves_incomplete",
     "name": "lean qc_status.lean: current_evidence_proves_incomplete — current.all id = false ∧ statusOf false (current.all id) = Status.incomplete — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "bdf50837-1511-8643-9704-3aa028f125b7"
+    "receipt": "bdf50837-1511-8643-9704-3aa028f125b7",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_full_evidence_proves_complete",
     "name": "lean qc_status.lean: full_evidence_proves_complete — full.all id = true ∧ statusOf false (full.all id) = Status.complete — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "59d344b0-3070-86f5-a5b2-129daaaab3bd"
+    "receipt": "59d344b0-3070-86f5-a5b2-129daaaab3bd",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_neither_pole_is_a_default",
     "name": "lean qc_status.lean: neither_pole_is_a_default — statusOf false (current.all id) = Status.incomplete ∧ statusOf false (full.all id) = Status.complete ∧ statusOf false (current.all id) ≠ statusOf false (full.all id) — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "2b4e5ab1-5124-8f49-81da-9f708e1ac6c1"
+    "receipt": "2b4e5ab1-5124-8f49-81da-9f708e1ac6c1",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_closing_the_gaps_flips_incomplete_to_complete",
     "name": "lean qc_status.lean: closing_the_gaps_flips_incomplete_to_complete — (current.all id = false ∧ statusOf false (current.all id) = Status.incomplete) ∧ (full.all id = true ∧ statusOf false (full.all id) = Status.complete) ∧ current ≠ full — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "937d98f2-f2ad-89f8-8b11-4ccee655ed0e"
+    "receipt": "937d98f2-f2ad-89f8-8b11-4ccee655ed0e",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_either_side_proved_by_the_same_logic",
     "name": "lean qc_status.lean: either_side_proved_by_the_same_logic — statusOf false (current.all id) = Status.incomplete ∧ statusOf false (full.all id) = Status.complete ∧ statusOf false true = Status.complete ∧ statusOf false false = Status.incomplete — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "fbd37b95-736c-8c51-b0c4-da89d5c7c88b"
+    "receipt": "fbd37b95-736c-8c51-b0c4-da89d5c7c88b",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_sdkcorrespondence_verify_is_one_step",
@@ -150928,41 +150978,187 @@
   {
     "key": "lean_qcstatus_the_computation_flag_is_true",
     "name": "lean qc_status.lean: the_computation_flag_is_true — isQuantumComputation = true — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "1a2041ab-b173-8753-8e5d-407e40a7d7eb"
+    "receipt": "1a2041ab-b173-8753-8e5d-407e40a7d7eb",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_device_flag_is_open",
     "name": "lean qc_status.lean: the_device_flag_is_open — isQuantumComputer = false — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "6e811920-6ae5-8568-adb9-685ea7b0ae60"
+    "receipt": "6e811920-6ae5-8568-adb9-685ea7b0ae60",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_two_flags_are_distinct",
     "name": "lean qc_status.lean: the_two_flags_are_distinct — isQuantumComputation ≠ isQuantumComputer — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "151df8c0-f8a4-8f16-9e81-7e620f76a0d1"
+    "receipt": "151df8c0-f8a4-8f16-9e81-7e620f76a0d1",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_computing_the_result_is_not_being_the_device",
     "name": "lean qc_status.lean: computing_the_result_is_not_being_the_device — isQuantumComputation = true ∧ isQuantumComputer = false — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "b452531a-ca33-8f21-aed9-3e2cb1116bf6"
+    "receipt": "b452531a-ca33-8f21-aed9-3e2cb1116bf6",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_computation_needs_no_world_evidence",
     "name": "lean qc_status.lean: the_computation_needs_no_world_evidence — isQuantumComputation = true ∧ (gaps.filter isWorld).any (fun g => !isClosed g) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "3922bfe6-ed31-8ebe-bd56-d6a8059fc1ba"
+    "receipt": "3922bfe6-ed31-8ebe-bd56-d6a8059fc1ba",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_device_requires_computation_and_the_world_gaps",
     "name": "lean qc_status.lean: the_device_requires_computation_and_the_world_gaps — isQuantumComputer = (isQuantumComputation && (gaps.filter isWorld).all isClosed) — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "848bf321-0b77-898f-acf2-d3f51c75426d"
+    "receipt": "848bf321-0b77-898f-acf2-d3f51c75426d",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_device_flips_only_when_the_world_gaps_close",
     "name": "lean qc_status.lean: the_device_flips_only_when_the_world_gaps_close — (isQuantumComputation && true) = true ∧ (isQuantumComputation && false) = false — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "7133f029-a009-848e-b05e-576ab2c392b6"
+    "receipt": "7133f029-a009-848e-b05e-576ab2c392b6",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
   },
   {
     "key": "lean_qcstatus_the_deposit_computes_and_is_not_yet_the_device",
     "name": "lean qc_status.lean: the_deposit_computes_and_is_not_yet_the_device — isQuantumComputation = true ∧ isQuantumComputer = false ∧ isQuantumComputation ≠ isQuantumComputer ∧ isQuantumComputer = (isQuantumComputation && (gaps.filter isWorld).all isClosed) — decided by the Lean kernel over its whole finite domain, axiom-free",
-    "receipt": "0994f26f-c188-8c1d-9359-6b6497e901a4"
+    "receipt": "0994f26f-c188-8c1d-9359-6b6497e901a4",
+    "revoked": true,
+    "reason": "orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or renamed, so nothing recomputes it and no kernel run confirms it. Revoked in place — the receipt stays in the append-only chain, the claim does not stand."
+  },
+  {
+    "key": "lean_qcstatus_all_closed_iff_software_and_world_closed",
+    "name": "lean qc_status.lean: all_closed_iff_software_and_world_closed — ∀ (gs : List (Bool × Bool)), allClosed gs = (softwareClosed gs && worldClosed gs) — proved by the Lean kernel for every value (by\n  intro), standard axioms only — checked by lean.ts",
+    "receipt": "f07ed9d9-b0c3-8417-9dd5-61089554b0b9"
+  },
+  {
+    "key": "lean_qcstatus_open_world_gap_keeps_all_closed_false",
+    "name": "lean qc_status.lean: open_world_gap_keeps_all_closed_false — ∀ (gs : List (Bool × Bool)), worldClosed gs = false → allClosed gs = false — proved by the Lean kernel for every value (by\n  intro), standard axioms only — checked by lean.ts",
+    "receipt": "886d3f98-b14a-8cff-9295-328424c083eb"
+  },
+  {
+    "key": "lean_qcstatus_open_software_gap_keeps_all_closed_false",
+    "name": "lean qc_status.lean: open_software_gap_keeps_all_closed_false — ∀ (gs : List (Bool × Bool)), softwareClosed gs = false → allClosed gs = false — proved by the Lean kernel for every value (by\n  intro), standard axioms only — checked by lean.ts",
+    "receipt": "3f3fcec5-3c1c-81be-a808-fcae635b1df9"
+  },
+  {
+    "key": "lean_qcstatus_complete_iff_not_disproven_and_done",
+    "name": "lean qc_status.lean: complete_iff_not_disproven_and_done — ∀ (disproven done : Bool), statusOf disproven done = Status.complete ↔ disproven = false ∧ done = true — proved by the Lean kernel for every value (by\n  intro), standard axioms only — checked by lean.ts",
+    "receipt": "f3bbca87-559e-8f44-a128-4f7be783f61d"
+  },
+  {
+    "key": "lean_qcstatus_toBool_true_iff_complete",
+    "name": "lean qc_status.lean: toBool_true_iff_complete — ∀ (s : Status), toBool s = true ↔ s = Status.complete — proved by the Lean kernel for every value (by\n  intro), standard axioms only — checked by lean.ts",
+    "receipt": "63152032-e9e4-8fc6-b298-9ff4b5398b2e"
+  },
+  {
+    "key": "lean_windows_riemann_gap_involution_admits_off_center_symmetric_pair",
+    "name": "lean index.lean: riemann_gap_involution_admits_off_center_symmetric_pair — refl 2 = 8 ∧ refl 8 = 2 ∧ 2 ≠ 5 ∧ 8 ≠ 5 ∧ (List.range 10).all (fun d => refl (refl d) == d) ∧ ((List.range 10).filter (fun d => refl d == d)).length = 1 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "cf672b1d-ec47-8ad3-9792-a249274383c2"
+  },
+  {
+    "key": "lean_windows_p_vs_np_gap_one_step_check_does_not_force_one_step_search",
+    "name": "lean index.lean: p_vs_np_gap_one_step_check_does_not_force_one_step_search — (8 * 8) % 9 = 1 ∧ (List.range 9).findIdx (fun e => (8 * e) % 9 == 1) = 8 ∧ (18 * 18) % 19 = 1 ∧ (List.range 19).findIdx (fun e => (18 * e) % 19 == 1) = 18 ∧ 8 < 18 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "a1de990c-8fa4-83f5-88cc-7e2289b964b2"
+  },
+  {
+    "key": "lean_windows_navier_stokes_gap_bounded_mod_nine_projection_lifts_to_unbounded_growth",
+    "name": "lean index.lean: navier_stokes_gap_bounded_mod_nine_projection_lifts_to_unbounded_growth — (List.range 16).all (fun k => orbit k < 9 && 2 ^ k < 2 ^ (k + 1)) ∧ 2 ^ 15 > 1000 ∧ orbit 15 < 9 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "c6660956-3628-81c6-909b-a9b5ccf6542b"
+  },
+  {
+    "key": "lean_windows_yang_mills_gap_cyclic_period_six_does_not_exclude_vanishing_reciprocal_steps",
+    "name": "lean index.lean: yang_mills_gap_cyclic_period_six_does_not_exclude_vanishing_reciprocal_steps — orbit 6 = 1 ∧ (List.range' 1 100).all (fun m => m < m + 1) ∧ 100 < 101 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "4d1a8ae8-4535-8e1f-827d-c2fdc19a4873"
+  },
+  {
+    "key": "lean_windows_hodge_gap_doubling_span_misses_units_already_at_mod_fifteen",
+    "name": "lean index.lean: hodge_gap_doubling_span_misses_units_already_at_mod_fifteen — isUnit15 11 = true ∧ !span15.contains 11 ∧ ((List.range 15).filter isUnit15).length = 8 ∧ span15.eraseDups.length = 4 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "5f5ae924-6d15-8253-83f3-415e9976586a"
+  },
+  {
+    "key": "lean_windows_bsd_gap_zero_sum_mod_nine_admits_distinct_multiplicities",
+    "name": "lean index.lean: bsd_gap_zero_sum_mod_nine_admits_distinct_multiplicities — sumMod9 [9] = 0 ∧ sumMod9 [3, 6] = 0 ∧ sumMod9 span = 0 ∧ [9].length ≠ [3, 6].length ∧ [3, 6].length ≠ span.length — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "9dfc72bc-f891-8614-a722-a92cb1cf30e5"
+  },
+  {
+    "key": "lean_windows_poincare_gap_six_cycle_has_zero_euler_characteristic_not_sphere_two",
+    "name": "lean index.lean: poincare_gap_six_cycle_has_zero_euler_characteristic_not_sphere_two — orbit 6 = orbit 0 ∧ 6 - 6 = 0 ∧ 6 - 6 ≠ 2 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "e08bf018-2ee3-8c7c-baa7-9069cdd0937b"
+  },
+  {
+    "key": "lean_windows_all_seven_clay_gaps_are_witnessed_separations",
+    "name": "lean index.lean: all_seven_clay_gaps_are_witnessed_separations — (refl 2 == 8 && 2 != 5) ∧ ((List.range 19).findIdx (fun e => (18 * e) % 19 == 1) > (List.range 9).findIdx (fun e => (8 * e) % 9 == 1)) ∧ (2 ^ 15 > 1000 && orbit 15 < 9) ∧ (orbit 6 == 1 && 100 < 101) ∧ (isUnit15 11 && !span15.contains 11) ∧ … — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "d9ec56f3-a186-8046-82cc-a9616bce11b8"
+  },
+  {
+    "key": "lean_asymmetric_ml_kem_ciphertext_and_key_sizes_exceed_one_uuid",
+    "name": "lean asymmetric.lean: ml_kem_ciphertext_and_key_sizes_exceed_one_uuid — mlKemSizes.all (fun (_, _, pk, ct, ss) => uuidBytes < pk && uuidBytes < ct && uuidBytes < ss && containersOf ss = 2) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "48b4e356-4a94-8f98-98f1-d8878791bece"
+  },
+  {
+    "key": "lean_asymmetric_ml_dsa_signature_and_key_sizes_grow_strictly_across_categories",
+    "name": "lean asymmetric.lean: ml_dsa_signature_and_key_sizes_grow_strictly_across_categories — 1312 < 1952 ∧ 1952 < 2592 ∧ 2420 < 3309 ∧ 3309 < 4627 ∧ mlDsaSizes.all (fun (_, _, pk, sig) => uuidBytes < pk && uuidBytes < sig) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "38feb0aa-02e5-8e85-b53c-51e7ef194fd1"
+  },
+  {
+    "key": "lean_asymmetric_slh_dsa_stateless_hash_signatures_trade_tiny_keys_for_large_signatures",
+    "name": "lean asymmetric.lean: slh_dsa_stateless_hash_signatures_trade_tiny_keys_for_large_signatures — slhDsaSizes.all (fun (_, _, pk, sig) => 32 ≤ pk && pk ≤ 64 && pk < sig && 7856 ≤ sig) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "27f6e97d-6bd8-878a-a6ed-aa8817378d28"
+  },
+  {
+    "key": "lean_asymmetric_symmetric_and_hash_grover_floors_clear_one_hundred_twenty_eight_bits",
+    "name": "lean asymmetric.lean: symmetric_and_hash_grover_floors_clear_one_hundred_twenty_eight_bits — 256 / 2 = isoFloor ∧ 256 / 3 < isoFloor ∧ 512 / 2 ≥ isoFloor ∧ 512 / 3 ≥ isoFloor — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "626c932e-21db-8fef-b497-b43cac53a335"
+  },
+  {
+    "key": "lean_asymmetric_hybrid_ed25519_plus_ml_dsa_65_escort_container_count",
+    "name": "lean asymmetric.lean: hybrid_ed25519_plus_ml_dsa_65_escort_container_count — containersOf (publicKeyBytes + signatureBytes + 1952 + 3309) = 335 ∧ publicKeyBytes + signatureBytes + 1952 + 3309 = 5357 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "b76fbcf1-1fd0-8d0b-b413-22200c5cbe3b"
+  },
+  {
+    "key": "lean_asymmetric_ml_kem_shared_secret_halved_by_grover_meets_the_iso_floor",
+    "name": "lean asymmetric.lean: ml_kem_shared_secret_halved_by_grover_meets_the_iso_floor — bitsOf 32 / 2 = isoFloor ∧ bitsOf 16 / 2 < isoFloor — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "286641f9-e597-88cb-a5dd-956c8041a2b7"
+  },
+  {
+    "key": "lean_asymmetric_classical_ed25519_alone_fails_post_quantum_and_hybrid_preserves_both",
+    "name": "lean asymmetric.lean: classical_ed25519_alone_fails_post_quantum_and_hybrid_preserves_both — ([false, true].foldl (fun acc c => [false, true].foldl (fun n q => n + if !c then 1 else 0) acc) 0 = 2) ∧ ([false, true].foldl (fun acc c => [false, true].foldl (fun n q => n + if !(c && q) then 1 else 0) acc) 0 = 3) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "7b8d85a2-6a28-8100-bb25-b646cf41ae9c"
+  },
+  {
+    "key": "lean_asymmetric_all_three_nist_pqc_standards_exceed_classical_uuid_and_clear_floor",
+    "name": "lean asymmetric.lean: all_three_nist_pqc_standards_exceed_classical_uuid_and_clear_floor — mlKemSizes.length = 3 ∧ mlDsaSizes.length = 3 ∧ slhDsaSizes.length = 3 ∧ 512 / 2 = 256 ∧ isoFloor ≤ 256 / 2 ∧ isoFloor ≤ 512 / 3 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "dfccb41a-e27b-8ba3-bbe8-ab3fcf1f3dcb"
+  },
+  {
+    "key": "lean_hexbit_route_rfc9562_free_payload_partition_is_one_hundred_twenty_two",
+    "name": "lean hexbit_route.lean: rfc9562_free_payload_partition_is_one_hundred_twenty_two — 32 + 42 + 48 = 122 ∧ 128 - 6 = 122 ∧ (List.range 32).foldl (fun acc idx => acc + (if idx == 12 then 0 else if idx == 16 then 2 else 4)) 0 = 122 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "39d3dcc1-9557-86b6-85e8-00f8d59c72c8"
+  },
+  {
+    "key": "lean_hexbit_route_program_free_slots_are_ten_distinct_nibbles",
+    "name": "lean hexbit_route.lean: program_free_slots_are_ten_distinct_nibbles — progSlots.length = 10 ∧ progSlots.eraseDups.length = 10 ∧ !progSlots.contains 12 ∧ !progSlots.contains 16 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "6cee71fa-324b-8e99-9026-83e531f1a6be"
+  },
+  {
+    "key": "lean_hexbit_route_cuboctahedron_six_square_rotations_invert_over_every_slot",
+    "name": "lean hexbit_route.lean: cuboctahedron_six_square_rotations_invert_over_every_slot — (List.range' 1 6).all (fun k => (List.range 10).all (fun j => ((j + k) % 10 + (10 - k % 10)) % 10 == j)) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "44c5cba0-c01e-83a5-a7b8-61b4e4677474"
+  },
+  {
+    "key": "lean_hexbit_route_cuboctahedron_eight_triangle_nibble_reflections_are_involutions",
+    "name": "lean hexbit_route.lean: cuboctahedron_eight_triangle_nibble_reflections_are_involutions — (List.range 16).all (fun d => 15 - (15 - d) == d && 15 - d != d) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "2e815681-70c0-8158-9143-f5e8eae96a6b"
+  },
+  {
+    "key": "lean_hexbit_route_cuboctahedron_has_fourteen_invertible_address_faces",
+    "name": "lean hexbit_route.lean: cuboctahedron_has_fourteen_invertible_address_faces — 6 + 8 = 14 ∧ 14 < 16 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "fb7ace5e-71b0-873b-a45b-85f1c32b3e09"
   }
 ]

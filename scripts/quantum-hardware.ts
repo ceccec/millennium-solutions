@@ -14,6 +14,7 @@
 // with its raw shape — never guessed into counts.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { ACCEPTED_HARDWARE, SETTINGS, chshGates, toQasm, chshVerdict, countsOf, type MeasurementCounts } from '../src/iso/iec-4879-quantum/hardware/hardware.ts'
+import { arg } from '../src/cli/index.ts'
 
 const HW = ACCEPTED_HARDWARE.find((h) => h.name === 'ibm-quantum')!
 const OUT = 'evidence/quantum-hardware'
@@ -43,8 +44,7 @@ const iam = await fetch('https://iam.cloud.ibm.com/identity/token', {
 if (!iam.ok) { console.log(JSON.stringify({ status: 'REFUSED', hardware: HW.name, note: `IBM Cloud IAM refused the key: ${iam.status}` })); process.exit(2) }
 const bearer = ((await iam.json()) as { access_token: string }).access_token
 
-const resume = process.argv.indexOf('--job')
-let jobId = resume > 0 ? process.argv[resume + 1] : ''
+let jobId = arg('--job') ?? ''
 let backend = '', pair: [number, number] = [0, 0]
 
 if (!jobId) {

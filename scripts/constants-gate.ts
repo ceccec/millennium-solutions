@@ -18,7 +18,7 @@
  *  not stored anywhere. A gate whose true-positive rate is 1 in 39 does not protect a surface, it retrains
  *  the reader to skip it. The honest scope is this one, and the peer-message surface stays a discipline
  *  rather than a check: send the PATH and the FIELD, never the value. */
-import { execSync } from 'node:child_process'
+import { execSync, spawn } from 'node:child_process'
 import { readFileSync, mkdirSync } from 'node:fs'
 import { toUuid } from '../src/0/index.ts'
 
@@ -47,8 +47,15 @@ const inputs = readFileSync('scripts/pages.ts', 'utf8') + readFileSync('scripts/
 const handle = toUuid(inputs).replace(/-/g, '').slice(0, 8)
 const gen = `evidence/constants/${handle}`
 mkdirSync(gen, { recursive: true })
-execSync('node scripts/pages.ts', { stdio: 'ignore', env: { ...process.env, PAGES_OUT: gen } })
-execSync('node scripts/paper.ts', { stdio: 'ignore', env: { ...process.env, PAPER_OUT: gen } })
+const runNode = (script: string, extraEnv: Record<string, string>): Promise<void> => new Promise((res, rej) => {
+  const p = spawn('node', [script], { stdio: 'ignore', env: { ...process.env, ...extraEnv } })
+  p.on('error', rej)
+  p.on('close', (code) => (code === 0 ? res() : rej(new Error(`${script} exited ${code}`))))
+})
+await Promise.all([
+  runNode('scripts/pages.ts', { PAGES_OUT: gen }),
+  runNode('scripts/paper.ts', { PAPER_OUT: gen }),
+])
 const generated = new Map(GENERATED.map((f) => [f, readFileSync(`${gen}/${f}`, 'utf8')]))
 const unexpected = GENERATED.filter((f) => generated.get(f) !== before.get(f))
 

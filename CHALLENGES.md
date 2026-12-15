@@ -18,13 +18,13 @@ title: Challenges
 
 **Humanity: 1 / 7** (6 open). The author's own claim, that the seven are solved through involution, is stated in his name on the front page.
 
-## Discovered theorems (decidable, over ℤ/9) — 28776 standing in 1 families
+## Discovered theorems (decidable, over ℤ/9) — 28802 standing in 1 families
 
 Computed by exhaustion, each a monograph with its own page (`/theorem/<key>`) and chained receipt. Grouped by family (largest first) — easy to spot; use the search box for any keyword:
 
-### lean (26357)
+### lean (26350)
 
-This family has **26357** members, enumerated over a derived vocabulary and each decided by the kernel on every run. They are counted here rather than listed: the statement of each follows from its name, and the laws they instantiate are in `src/iso/80000-2-mathematics/group.lean`. The first 200 are shown; every one is in `src/ledger/discovered.json` with its receipt.
+This family has **26350** members, enumerated over a derived vocabulary and each decided by the kernel on every run. They are counted here rather than listed: the statement of each follows from its name, and the laws they instantiate are in `src/iso/80000-2-mathematics/group.lean`. The first 200 are shown; every one is in `src/ledger/discovered.json` with its receipt.
 
 - `lean_address_raw_bytes_of_a` — lean address.lean: raw_bytes_of_a — rawBytes A = [88, 118, 248, 251, 63, 149, 14, 202, 10, 251, 189, 97, 221, 134, 206, 204] — decided by the Lean kernel over its whole finite domain, axiom-free  ·  `211de25d-e843…`
 - `lean_address_to_uuid_bytes_of_a` — lean address.lean: to_uuid_bytes_of_a — toUuidBytes A = [88, 118, 248, 251, 63, 149, 142, 202, 138, 251, 189, 97, 221, 134, 206, 204] — decided by the Lean kernel over its whole finite domain, axiom-free  ·  `c3f88cb7-dd38…`
@@ -231,13 +231,13 @@ This family has **26357** members, enumerated over a derived vocabulary and each
 
 
 
-## Revoked — 1593 entries that no longer stand
+## Revoked — 1626 entries that no longer stand
 
 The ledger is append-only: an entry that stops holding is marked in place, never deleted — deleting would break the receipt chain, and rewriting a receipt is tamper. These keep their receipts and stay in the record, but they are **not citable** and have no `/theorem/` page. Grouped by the reason they went:
 
 - **1011** — dirty: not backed by a Lean proof
 - **443** — revoked in place: its test asserted a lexical drain (computes(boast)
-- **108** — orphaned: the theorem this key was sealed from is no longer in src/proof
+- **141** — orphaned: the theorem this key was sealed from is no longer in src/proof
 - **12** — revoked in place: circular by construction AND dependent on the removed lexical gate
 - **10** — revoked in place: circular by construction — the test defines the answer it checks, proving a declaration rather than a fact
 - **7** — renamed to what it decides (2026-09-18, by the author's order)
@@ -291,7 +291,7 @@ Each was withdrawn for want of a Lean proof and has since been given one, at a n
 
 …and 786 more.
 
-<details><summary>List all 1593 withdrawn keys — nothing proves these</summary>
+<details><summary>List all 1626 withdrawn keys — nothing proves these</summary>
 
 - ~~`qr_u7`~~  ·  `2a422f9b-761a…`
 - ~~`powinv_k5`~~  ·  `8e327990-c88f…`
@@ -1886,7 +1886,40 @@ Each was withdrawn for want of a Lean proof and has since been given one, at a n
 - ~~`lean_speed_hexbits_are_slower_than_hex`~~  ·  `cf4672e4-0be3…`
 - ~~`lean_speed_an_encoding_changes_width_not_the_count_of_operations`~~  ·  `9227b54d-7b6f…`
 - ~~`lean_quantum_the_witness_is_about_the_state_not_the_machine`~~  ·  `850e2e33-ed0d…`
+- ~~`lean_qcstatus_the_status_has_ten_gaps_two_of_them_world`~~  ·  `714d47e5-954e…`
+- ~~`lean_qcstatus_every_software_gap_is_closeable_by_code`~~  ·  `54b285c2-1cf7…`
+- ~~`lean_qcstatus_no_world_gap_is_closed_here`~~  ·  `5212d337-0079…`
+- ~~`lean_qcstatus_the_verdict_conjunction_is_open`~~  ·  `503ff16c-aa7b…`
+- ~~`lean_qcstatus_closing_every_software_gap_leaves_the_verdict_open`~~  ·  `18f2070d-e2ec…`
+- ~~`lean_qcstatus_the_world_gaps_dominate_the_verdict`~~  ·  `f59fc354-b07b…`
+- ~~`lean_qcstatus_the_status_is_incomplete_not_refused`~~  ·  `fe16b3cc-2854…`
+- ~~`lean_qcstatus_software_completion_is_necessary_not_sufficient`~~  ·  `8bfda375-5a73…`
+- ~~`lean_qcstatus_the_current_status_is_incomplete`~~  ·  `13c4ced4-bf4a…`
+- ~~`lean_qcstatus_complete_exactly_when_every_gap_closed`~~  ·  `d1047cf5-22d2…`
+- ~~`lean_qcstatus_software_complete_still_reads_incomplete`~~  ·  `c1540941-567f…`
+- ~~`lean_qcstatus_the_honest_value_is_incomplete_not_a_false_boolean`~~  ·  `03d2fb6a-7fba…`
+- ~~`lean_qcstatus_the_iso_conformance_documents_ten_requirements`~~  ·  `da68e5b8-fc06…`
+- ~~`lean_qcstatus_the_satisfied_requirements_are_the_computed_design`~~  ·  `de903894-1415…`
+- ~~`lean_qcstatus_no_measured_or_accredited_requirement_is_satisfied`~~  ·  `0f424453-4e34…`
+- ~~`lean_qcstatus_the_open_gaps_are_one_computed_one_measured_three_accredited`~~  ·  `d559ad79-dba6…`
+- ~~`lean_qcstatus_everything_satisfiable_now_is_satisfied`~~  ·  `7099973a-055b…`
+- ~~`lean_qcstatus_the_design_conformance_is_complete`~~  ·  `449cf082-c6b1…`
+- ~~`lean_qcstatus_the_device_conformance_is_incomplete`~~  ·  `8ca7bf76-696a…`
+- ~~`lean_qcstatus_iso_says_design_complete_device_incomplete`~~  ·  `bc7f033d-d778…`
+- ~~`lean_qcstatus_current_evidence_proves_incomplete`~~  ·  `bdf50837-1511…`
+- ~~`lean_qcstatus_full_evidence_proves_complete`~~  ·  `59d344b0-3070…`
+- ~~`lean_qcstatus_neither_pole_is_a_default`~~  ·  `2b4e5ab1-5124…`
+- ~~`lean_qcstatus_closing_the_gaps_flips_incomplete_to_complete`~~  ·  `937d98f2-f2ad…`
+- ~~`lean_qcstatus_either_side_proved_by_the_same_logic`~~  ·  `fbd37b95-736c…`
+- ~~`lean_qcstatus_the_computation_flag_is_true`~~  ·  `1a2041ab-b173…`
+- ~~`lean_qcstatus_the_device_flag_is_open`~~  ·  `6e811920-6ae5…`
+- ~~`lean_qcstatus_the_two_flags_are_distinct`~~  ·  `151df8c0-f8a4…`
+- ~~`lean_qcstatus_computing_the_result_is_not_being_the_device`~~  ·  `b452531a-ca33…`
+- ~~`lean_qcstatus_the_computation_needs_no_world_evidence`~~  ·  `3922bfe6-ed31…`
+- ~~`lean_qcstatus_the_device_requires_computation_and_the_world_gaps`~~  ·  `848bf321-0b77…`
+- ~~`lean_qcstatus_the_device_flips_only_when_the_world_gaps_close`~~  ·  `7133f029-a009…`
+- ~~`lean_qcstatus_the_deposit_computes_and_is_not_yet_the_device`~~  ·  `0994f26f-c188…`
 
 </details>
 
-Page content-address: `013fca22-8589-82e7-9188-41fa277341f5`. Integrity, not truth.
+Page content-address: `dc3efe19-ebab-822f-8981-e08d954d69c8`. Integrity, not truth.

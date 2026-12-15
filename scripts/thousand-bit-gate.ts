@@ -9,6 +9,7 @@
 //   3 · the cofactor the route reports as composite is composite by a witness this script recomputes
 // A PARTIAL answer is RED: it is an honest account, and the gate does not accept an account in place of a factorisation.
 import { factor, millerRabin } from '../src/iso/iec-18033-cryptography/factor/index.ts'
+import { arg, flag } from '../src/cli/index.ts'
 import { randomBytes } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 
@@ -24,14 +25,14 @@ import { execFileSync } from 'node:child_process'
 //                       as green, never as a defect in this tree
 // `npm run cycle:ship` runs this after its push and its CI watch. `--from <path>` exercises a local unit's handler
 // by argument instead of the served door — an instrument check, not a chain step.
-if (process.argv.includes('--decode')) {
+if (flag('--decode')) {
   const want = 1000
-  const fromIdx = process.argv.indexOf('--from')
+  const fromDir = arg('--from')
   const VIA = new Set<string>()
   type Answer = Record<string, unknown> & { integer?: string; witness?: string; bits?: number; factors?: string[]; decoded?: boolean; receipt?: string; address?: string }
   const ask = async (args: Record<string, unknown>): Promise<{ ok: true; a: Answer } | { ok: false; why: string }> => {
-    if (fromIdx > 0) {
-      const { handle } = await import(process.argv[fromIdx + 1] + '/src/quantum/processing/mcp.ts') as { handle: (m: unknown) => { result?: { content?: { text?: string }[] }; error?: unknown } }
+    if (fromDir) {
+      const { handle } = await import(fromDir + '/src/quantum/processing/mcp.ts') as { handle: (m: unknown) => { result?: { content?: { text?: string }[] }; error?: unknown } }
       const r = handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'algorithm', arguments: args } })
       const t = r?.result?.content?.[0]?.text
       if (!t) return { ok: false, why: 'the local unit returned no text: ' + JSON.stringify(r?.error ?? r).slice(0, 160) }
@@ -53,10 +54,10 @@ if (process.argv.includes('--decode')) {
   // here as a decimal string — never a constant, never the same mint twice
   const seed = BigInt('0x' + randomBytes(32).toString('hex')).toString()
   const made = await ask({ name: 'factor', create: { bits: want, seed } })
-  if (!made.ok) { console.log(`○ thousand-bit decode: NOT MEASURED — ${made.why}`); process.exit(2) }
+  if ('why' in made) { console.log(`○ thousand-bit decode: NOT MEASURED — ${made.why}`); process.exit(2) }
   if (!made.a.integer || !made.a.witness) { console.log('○ thousand-bit decode: NOT MEASURED — the unit minted no integer/witness pair: ' + JSON.stringify(made.a).slice(0, 160)); process.exit(2) }
   const dec = await ask({ name: 'factor', integer: made.a.integer, witness: made.a.witness })
-  if (!dec.ok) { console.log(`○ thousand-bit decode: NOT MEASURED — minted, but the decode did not answer: ${dec.why}`); process.exit(2) }
+  if ('why' in dec) { console.log(`○ thousand-bit decode: NOT MEASURED — minted, but the decode did not answer: ${dec.why}`); process.exit(2) }
   const N = BigInt(made.a.integer), fs = (dec.a.factors ?? []).map((f) => BigInt(f)), bits = N.toString(2).length
   const prod = fs.reduce((x, y) => x * y, 1n)
   const primality = fs.map((f) => millerRabin(f))
@@ -83,7 +84,7 @@ const N = '777837470563092890142638518829526106447229343976758445056476290478009
 // trial-division CAP giving up, not the floor; a theorem factors a structured number, and any cap on the way makes
 // that proof impossible. The floor — the only honest RED — is N: an unknown 1000-bit semiprime no route here splits,
 // which is the trapdoor's security, not a bound we imposed.
-if (process.argv.includes('--control')) {
+if (flag('--control')) {
   const judge = (x: bigint) => {
     const res = factor(x.toString())
     if (res.status !== 'FACTORED') return 'RED'

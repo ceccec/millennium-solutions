@@ -42,6 +42,8 @@ const L = LOCALES.en
 // landing, then link into the English deep pages until those are translated. Honest boundary:
 // fixed UI + landing localize deterministically; prose stays English until a translator provides it.
 const REPO = 'https://github.com/ceccec/millennium-solutions'
+const COMPANION = 'https://ceccec.psg.bg'
+const COMPANION_REPO = 'https://github.com/ceccec/ceccec.github.io'
 const NON_ROOT = ['bg', 'de', 'fr', 'es', 'ru', 'zh'] as const
 const i18nLocales = {
   root: { label: 'English', lang: 'en' },
@@ -52,6 +54,7 @@ const i18nLocales = {
       title: T.title, description: T.description,
       themeConfig: {
         nav: [
+          { text: 'ceccec ↗', link: code === 'bg' ? `${COMPANION}/bg/` : `${COMPANION}/` },
           { text: T.nav.paper, link: `/${code}/` },
           { text: T.nav.compute, link: '/compute' },
           { text: T.nav.research, link: '/RESEARCH' },
@@ -192,7 +195,17 @@ export default defineConfig({
       // apex → the parent site (same origin: this deposit lives at /millennium-solutions/ under
       // ceccec). Mirrors ceccec.github.io's "Home + 3 doors" pyramid; the two sites are two faces
       // of one genus-2 whole, navigable seamlessly.
-      { text: 'ceccec ↗', link: 'https://ceccec.psg.bg/' },
+      { text: 'ceccec ↗', items: [
+        { text: 'Double Torus Feed ↗', link: `${COMPANION}/` },
+        { text: 'Riemann monograph ↗', link: `${COMPANION}/riemann` },
+        { text: 'P vs NP monograph ↗', link: `${COMPANION}/p-vs-np` },
+        { text: 'Navier–Stokes monograph ↗', link: `${COMPANION}/navier-stokes` },
+        { text: 'Yang–Mills monograph ↗', link: `${COMPANION}/yang-mills` },
+        { text: 'Hodge monograph ↗', link: `${COMPANION}/hodge` },
+        { text: 'BSD monograph ↗', link: `${COMPANION}/bsd` },
+        { text: 'Poincaré monograph ↗', link: `${COMPANION}/poincare` },
+        { text: 'ceccec.github.io Repo ↗', link: COMPANION_REPO },
+      ] },
       { text: 'Read', items: [
         { text: 'Abstract', link: '/ABSTRACT' },
         { text: 'How it folds', link: '/folds' },
@@ -338,11 +351,25 @@ export default defineConfig({
           { text: 'Physics scales', link: '/PHYSICS-SCALES' },
         ],
       },
+      {
+        text: 'Companion · Double Torus (ceccec)',
+        items: [
+          { text: 'Double Torus Feed ↗', link: `${COMPANION}/` },
+          { text: 'Riemann monograph ↗', link: `${COMPANION}/riemann` },
+          { text: 'P vs NP monograph ↗', link: `${COMPANION}/p-vs-np` },
+          { text: 'Navier–Stokes monograph ↗', link: `${COMPANION}/navier-stokes` },
+          { text: 'Yang–Mills monograph ↗', link: `${COMPANION}/yang-mills` },
+          { text: 'Hodge monograph ↗', link: `${COMPANION}/hodge` },
+          { text: 'BSD monograph ↗', link: `${COMPANION}/bsd` },
+          { text: 'Poincaré monograph ↗', link: `${COMPANION}/poincare` },
+          { text: 'ceccec.github.io Repo ↗', link: COMPANION_REPO },
+        ],
+      },
     ],
 
     footer: {
       message: 'computed: self-seal = 1 · reflection involutive · CC BY-NC-ND 4.0 — free for non-commercial use (attribution Tsvetan Rouschev); commercial = the two coins (110 − 108 = 2 = −χ genus-2)',
-      copyright: 'Source: <a href="https://github.com/ceccec/millennium-solutions" target="_blank" rel="noopener">github.com/ceccec/millennium-solutions</a> · Support: <a href="https://revolut.me/ceccec?note=uuid" target="_blank" rel="noopener">revolut.me/ceccec</a> · <a href="mailto:ceccec@psg.bg">ceccec@psg.bg</a> · © Tsvetan Rouschev',
+      copyright: 'Companion: <a href="https://ceccec.psg.bg/" target="_blank" rel="noopener">ceccec.psg.bg</a> · <a href="https://github.com/ceccec/ceccec.github.io" target="_blank" rel="noopener">ceccec.github.io</a> · Source: <a href="https://github.com/ceccec/millennium-solutions" target="_blank" rel="noopener">github.com/ceccec/millennium-solutions</a> · Support: <a href="https://revolut.me/ceccec?note=uuid" target="_blank" rel="noopener">revolut.me/ceccec</a> · <a href="mailto:ceccec@psg.bg">ceccec@psg.bg</a> · © Tsvetan Rouschev',
     },
   },
 

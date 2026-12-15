@@ -119,8 +119,8 @@ append-only receipt chain fixes which statement was published, and anyone can re
 *this was published, in this form, by this date*.
 
 **Not novelty, which is not.** Nothing here can decide that no earlier work states a result — a kernel decides
-propositions over finite domains, it does not search the literature. \`noveltyEstablished = 0\` is a theorem in
-\`priorart.lean\` for the same reason \`provenHere = 0\` is one: the boundary is checked on every run rather
+propositions over finite domains, it does not search the literature. \`novelty_is_claimed_of_no_source\` is a theorem in
+\`priorart.lean\` over the live source table so the boundary is checked on every run rather
 than remembered. **No prior art known to the author** is a fact about the author. **No prior art exists** is a
 fact about the world, and this deposit does not assert it.
 

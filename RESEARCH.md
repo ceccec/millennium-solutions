@@ -150,7 +150,7 @@ worked example in modular arithmetic, group theory, and honest hypothesis-testin
 ```bash
 npm run docs:build            # builds this site; renders all report() modules
 node --input-type=module -e "import('./src/5/aspects.ts').then(m=>console.log(m.report()))"
-# formal layer: node scripts/lean.ts  over src/proof/*.lean — no lake, no Mathlib
+# formal layer: node scripts/lean.ts  over src/iso/**/*.lean — no lake, no Mathlib
 ```
 
 ## 11. Source

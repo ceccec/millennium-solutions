@@ -139,7 +139,11 @@ const unchecked: { t: T; dom: string; why: string }[] = []
 const byFile = new Map<string, { t: T; dom: string }[]>()
 for (const r of readable) byFile.set(r.t.file, [...(byFile.get(r.t.file) ?? []), r])
 
+const P1 = (f: string) => `p1:${f}`
 await lanes([...byFile.entries()], async ([file, rows]) => {
+  const h = hashOf(file)
+  const hit = cache[P1(file)]
+  if (hit && hit.hash === h && hit.empty.length === 0 && hit.unchecked.length === 0) return
   const src = readFileSync(`${leanPathOf(file)}`, 'utf8')
   const head = [...src.matchAll(/^(?:import\s+\S+|set_option\s+\S+\s+\S+)$/gm)].map((x) => x[0]).join('\n')
   const ns = src.match(/^namespace\s+(\S+)/m)?.[1]
@@ -152,17 +156,20 @@ await lanes([...byFile.entries()], async ([file, rows]) => {
   let log = ''
   try { await leanRun('lean', [out], { env: { ...process.env, LEAN_PATH: OLEAN_DIR } }) }
   catch (e: any) { log = String(e?.stdout ?? '') + String(e?.stderr ?? '') }
-  if (!log) return
+  if (!log) { cache[P1(file)] = { hash: h, empty: [], unchecked: [], insensitive: [], untested: [] }; return }
   // PER MESSAGE, NOT PER LOG. This tested `/proved that the proposition/` against the WHOLE log, so one
   // genuine refusal anywhere in a file would have classified every other error in it as an empty domain —
   // a check that turns an elaboration slip into a finding, which is the shape that makes a gate worthless.
   const written = readFileSync(out, 'utf8').split('\n')
+  let fileBad = 0
   for (const block of messages(log)) {
     const idx = Number((written[block.line - 1] ?? '').match(/theorem vacuity_(\d+)/)?.[1] ?? -1)
     if (idx < 0) continue
+    fileBad++
     if (/proved that the proposition/.test(block.text)) empty.push(rows[idx])
     else unchecked.push({ ...rows[idx], why: block.text.split('\n')[0].slice(0, 90) })
   }
+  if (fileBad === 0) cache[P1(file)] = { hash: h, empty: [], unchecked: [], insensitive: [], untested: [] }
 })
 
 // ── PHASE TWO: THE 275 WITH NO QUANTIFIER ────────────────────────────────────────────────────────────────

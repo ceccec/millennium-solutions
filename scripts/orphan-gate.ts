@@ -64,19 +64,32 @@ if (orphans.length) {
 // which is what mod.core.ts is for.
 const tracked = execSync('git ls-files "*.ts" "*.vue" "*.md" "*.json" "*.yml"', { encoding: 'utf8' })
   .split('\n').filter(Boolean).filter((f) => !f.startsWith('packages/') && !f.startsWith('dist/'))
-const corpus = tracked.map((f) => { try { return readFileSync(f, 'utf8') } catch { return '' } }).join('\n')
-const dead: string[] = []
+const fileTexts = new Map<string, string>()
+for (const f of tracked) { try { fileTexts.set(f, readFileSync(f, 'utf8')) } catch { /* unreadable */ } }
 // A COMPILE-TIME CHECK IS REACHED BY THE COMPILER, not by an import. A file whose exports are rules the typecheck verifies
 // (each refused answer is a `@ts-expect-error` that the compiler must keep honouring) has no runtime consumer by design, and
 // the typecheck is its consumer: a rule that stops holding fails `npm run typecheck`. Those files are skipped here, and only
 // those: any other export nothing names is still reported.
+const candidates: { file: string; name: string }[] = []
+const exportedNames = new Set<string>()
 for (const f of tracked.filter((x) => x.endsWith('.ts') || x.endsWith('.vue'))) {
-  const body = readFileSync(f, 'utf8')
+  const body = fileTexts.get(f) ?? ''
   if (body.includes('@ts-expect-error') && /COMPILE-TIME|compile-time/.test(body)) continue
   for (const m of body.matchAll(/^export (?:const|function|class|interface|type) (\w+)/gm)) {
-    const hits = (corpus.match(new RegExp('\\b' + m[1] + '\\b', 'g')) ?? []).length
-    if (hits <= 1) dead.push(`${f}  ${m[1]}`)
+    candidates.push({ file: f, name: m[1]! })
+    exportedNames.add(m[1]!)
   }
+}
+const wordCounts = new Map<string, number>()
+for (const body of fileTexts.values()) {
+  for (const w of body.matchAll(/\b\w+\b/g)) {
+    if (exportedNames.has(w[0])) wordCounts.set(w[0], (wordCounts.get(w[0]) ?? 0) + 1)
+  }
+}
+const dead: string[] = []
+for (const c of candidates) {
+  const hits = wordCounts.get(c.name) ?? 0
+  if (hits <= 1) dead.push(`${c.file}  ${c.name}`)
 }
 if (dead.length) {
   for (const d of dead) console.log(`  ✗ ${d} — exported, and named nowhere else in the tree`)

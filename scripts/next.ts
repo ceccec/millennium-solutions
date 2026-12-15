@@ -63,7 +63,6 @@ if (message === 'forensics' || message === 'lineage') {
 // AUTOMATE — next is the full loop. DEPLOY + E2E ARE FATAL AND FIRST: no tag, no push, no "shipped"
 // without a green `docs:build` (includes e2e) and a green `deploy:pages`. A tag without a live site is
 // not a release — v9.9.6 proved that. Failures surface and abort; they are never swallowed as non-fatal.
-const firstLine = (e: unknown) => { const m = e instanceof Error ? e.message : String(e); return m.split('\n')[0] }
 const pushAll = () => {
   execSync('git push origin main', { stdio: 'inherit' })
   const tag = execSync('git describe --tags --abbrev=0', { encoding: 'utf8' }).trim()

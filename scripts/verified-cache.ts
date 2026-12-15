@@ -12,9 +12,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const FILE = join(ROOT, '.verified.json')
 
 type Cache = Record<string, string>
+let mem: Cache | null = null
 const load = (): Cache => {
-  if (!existsSync(FILE)) return {}
-  try { return JSON.parse(readFileSync(FILE, 'utf8')) as Cache } catch { return {} }
+  if (mem !== null) return mem
+  if (!existsSync(FILE)) { mem = {}; return mem }
+  try { mem = JSON.parse(readFileSync(FILE, 'utf8')) as Cache; return mem } catch { mem = {}; return mem }
 }
 
 export const contentHash = (text: string): string => createHash('sha256').update(text).digest('hex')
@@ -27,7 +29,9 @@ export const passedBefore = (check: string, path: string, text: string): boolean
 
 /** Record the passes of one run. Failures are passed in nowhere, so they are never recorded. */
 export const recordPasses = (check: string, passes: { path: string; text: string }[]): void => {
+  if (!passes.length) return
   const cache = load()
   for (const p of passes) cache[`${check}|${p.path}`] = contentHash(p.text)
+  mem = cache
   writeFileSync(FILE, JSON.stringify(cache, null, 1) + '\n')
 }

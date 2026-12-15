@@ -8,7 +8,6 @@
 import { writeFileSync } from 'node:fs'
 import { releasedBefore } from '../src/api/index.ts'
 import { hue, A432_STEP } from '../src/0/index.ts'
-import { execSync } from 'node:child_process'
 
 // the release BEFORE this commit (src/api releasedBefore): a committed page cannot name the tag its own release mints
 const version = releasedBefore()

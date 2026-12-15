@@ -20,10 +20,10 @@
 //      true, the prose asserting it becomes a lie and this fails before it ships.
 //   4. THE REPOSITORY DOES NOT SPEAK FOR THE AUTHOR. A Clay claim is the author's, stated in his name; a
 //      sentence claiming one in the repository's own voice ("we", "this work") is refused.
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { census, leanFiles, leanSource, leanTheorems, leanPathOf, theoremOfKey, advantage, split, ledger, THEOREM_DEFINITION, theoremCount } from '../src/api/index.ts'
-import { CLAIMS_A_PRIZE, QUANTUM_CLAIM, NEGATOR, CURE_CLAIM, FORCE_CLAIM } from '../src/honesty/claims.ts'
+import { census, domainOf, leanFiles, leanSource, leanTheorems, leanPathOf, theoremOfKey, advantage, split, ledger, THEOREM_DEFINITION, theoremCount } from '../src/api/index.ts'
+import { CLAIMS_A_PRIZE, QUANTUM_CLAIM, NEGATOR, CURE_CLAIM, FORCE_CLAIM, underclaimsIn } from '../src/honesty/claims.ts'
 
 // ── A FILE THAT HOLDS THE DETECTORS MUST BE ABLE TO QUOTE WHAT THEY CATCH ────────────────────────────────
 // This file was exempt from its own sweeps by name, `f.endsWith('contradictions.ts')`, and the moment the
@@ -154,7 +154,7 @@ for (const f of files) {
 }
 
 // ── 4 · nothing claims a Clay problem ────────────────────────────────────────────────────────────────────
-// `provenHere = 0` is a theorem in src/proof; prose that claims a solved Millennium problem contradicts it.
+// Prose voice policy: the repository does not claim to solve a Clay Millennium problem in its own voice.
 //
 // AN ASSERTION IS NOT A QUOTED TEST INPUT. The first version of this check flagged 21 lines, and every one
 // was the string 'we prove the Riemann hypothesis' passed to computes(), reeducate() or a gate corpus — the
@@ -375,6 +375,9 @@ const PROVED: [string, RegExp, string][] = [
   ['the digit split is the ideal 3Z',    /multiple of 3/i,                             'split.lean every_token_is_a_multiple_of_three'],
   ['the coin step is 3 x the two coins', new RegExp(`deducts ${split().coinStep} from the token`, 'i'), 'split.lean the_coin_step_and_the_coins_are_inverse'],
   ['a seal buys one turn of the orbit',  /one complete turn of the orbit/i,            'split.lean the_orbit_turns_once_per_budget'],
+  ['native post-quantum cryptography (FIPS 203/204/205)', /FIPS\s*203|ML-KEM/i,          'src/iso/iec-18033-cryptography/pqc/index.ts & asymmetric.lean'],
+  ['universally quantified proofs over infinite domains', /universally quantified|∀/i,   'src/iso/ (C.proved universally quantified proofs)'],
+  ['Lean-proved gap separations for the seven Clay pairings', /gap proved in Lean/i,   'src/iso/9001-governance/index.lean gap-separation octave'],
 ]
 // DERIVED, so a new source cannot be added and left unmentioned. The list below is hand-written and says
 // so; this part is not. Every .lean file in src/proof must be NAMED on the front pages — coin.lean and
@@ -477,6 +480,14 @@ for (const f of leanFiles()) {
       fail(`${leanPathOf(f)}: \`${name}\` is defined as ${lit} and \`${asserts[1]}\` decides it equals ${lit}, and it is `
         + `used nowhere else — a number compared to itself. It certifies nothing and cannot go red however much `
         + `the file claims. Derive it, or delete the declaration and let a check that reads the corpus carry the claim.`)
+    }
+  }
+  for (const d of src.matchAll(/^def (\w+) : Bool := ([^\n]+)$/gm)) {
+    const [, name] = d
+    for (const t of src.matchAll(/^theorem\s+(\w+)\s*:([\s\S]*?):=\s*by\s+decide/gm)) {
+      if (new RegExp(`\\b${name}\\s*=\\s*(true|false)\\b`).test(t[2])) {
+        fail(`${leanPathOf(f)}: \`${name}\` is a parameterless Bool constant decided against a boolean literal by \`${t[1]}\` — self-certifying literal logic. Quantify over inputs instead.`)
+      }
     }
   }
   // ── A NAME THAT CLAIMS ABOUT THE WORLD OVER A PROPOSITION THAT DECIDES ARITHMETIC ────────────────────
@@ -631,10 +642,101 @@ for (const f of leanFiles()) {
   if (standing.length) console.log(`  ○ ${standing.length} standing unresolvable key(s), reported not excluded: ${standing.join(' ')}`)
 }
 
+// ── 4h · README & PROSE HONESTY AGAINST THE LEAN PROOFS (QPU anti-traitor rules) ──────────────────────────
+// The README and homepage are generated from src and must never contradict what Lean proves or claim unexecuted
+// hardware runs as completed. Each rule below rejects a concrete contradiction observed against the Lean tree.
+{
+  const hwDone = existsSync('evidence/hardware-run.json')
+    && /"state"\s*:\s*"COMPLETED"/i.test(readFileSync('evidence/hardware-run.json', 'utf8'))
+  for (const doc of ['README.md', 'index.md'].filter((f) => existsSync(f))) {
+    const raw = readFileSync(doc, 'utf8')
+    const txt = raw.replace(/\s+/g, ' ')
+    if (!hwDone && /CHSH run on real IBM Quantum hardware/i.test(txt) && !/not yet run|no run yet|harness targeting/i.test(txt))
+      fail(`${doc} claims a CHSH run on real IBM Quantum hardware without noting it has not yet run`)
+    if (C.proved > 0 && /as every entry in this ledger is,\s*because `?by decide`? works by exhausting/i.test(txt))
+      fail(`${doc} claims every ledger entry is a finite by-decide exhaustion while ${C.proved} theorems are ∀ proofs`)
+    if (C.proved > 0 && /every Lean file:\s*sorry-free,\s*axiom-free/i.test(txt))
+      fail(`${doc} claims every Lean file is axiom-free while ${C.proved} universally quantified proofs use propext/Quot.sound`)
+    for (const m of txt.matchAll(/\b(\d[\d,]*)\s+of (?:them|those)\s+are sealed/gi)) {
+      const n = Number(m[1].replace(/,/g, ''))
+      if (n > C.theorems) fail(`${doc} claims ${n} theorems are sealed against ${C.theorems} live declarations`)
+    }
+    if (/stays inside a bounded 6-cycle forever/i.test(txt) && !/flow\.lean/i.test(txt))
+      fail(`${doc} claims the 48-step doubling orbit stays bounded forever without referencing flow.lean`)
+    if (/(?:uuid|payload) bits? are physical (?:hardware )?qubits|classical simulation is physical hardware/i.test(txt))
+      fail(`${doc} conflates classical UUID bits or simulation with physical hardware qubits`)
+  }
+  const hookFiles = existsSync('.githooks')
+    ? readdirSync('.githooks').filter((e) => /\.(?:ts|mjs)$/.test(e)).map((e) => join('.githooks', e))
+    : []
+  for (const cf of [...files.filter((f) => /^(?:src|scripts)\/.*\.(?:ts|mjs)$/.test(f)), ...hookFiles]) {
+    if (DETECTOR_MACHINERY.has(cf)) continue
+    const codeText = readFileSync(cf, 'utf8')
+    if (/\bFREE_QUBITS\s*=\s*CHECK_BITS\b/.test(codeText) || /\buuid qubit space:/.test(codeText))
+      fail(`${cf} fakes qubits by mislabeling classical RFC 9562 UUID payload bits as qubits`)
+    if (/free qubits/i.test(codeText) && /\bleft:\s*0\b/.test(codeText) && /\bfull:\s*true\b/.test(codeText)
+      && !/\b(?:expectation|cluster|simulate)\s*\(/.test(codeText))
+      fail(`${cf} logs tautological "free qubits" with left:0/full:true and no real quantum state/stabilizer simulation`)
+  }
+  for (const t of leanTheorems().filter((x) => x.tactic === 'by decide')) {
+    const c = domainOf(t.statement)
+    if (c > 1_000_000_000) fail(`${t.file}:${t.name} domainOf()=${c} > 1e9 — finite decide count inflated by nested/RHS lists`)
+  }
+}
+
+// ── 4i · SYMMETRIC UNDERCLAIM / FALSE-DENIAL GATE (same treatment as overclaims) ─────────────────────────
+// Agents also lie by understatement: claiming verified PQC algorithms are "not implemented", claiming every
+// theorem is finite when C.proved > 0 universal ∀ proofs exist, or claiming the 7 Clay gap separations are
+// prose-only when the Lean kernel formally checks all 7. Checked symmetrically with per-branch sweeps AND
+// honest-scoping controls so real physical/conjecture boundaries survive untouched.
+let uSwept = 0
+{
+  const active = {
+    pqc: existsSync('src/iso/iec-18033-cryptography/pqc/index.ts'),
+    universal: C.proved > 0,
+    gaps: leanTheorems().some((t) => t.name === 'all_seven_clay_gaps_are_witnessed_separations'),
+  }
+
+  for (const f of files) {
+    if (DETECTOR_MACHINERY.has(f)) continue
+    for (const [n, line] of assertedLines(f, readFileSync(f, 'utf8'))) {
+      const bare = line.replace(/"[^"]*"|'[^']*'|`[^`]*`|“[^”]*”/g, ' ')
+      for (const reason of underclaimsIn(bare, active)) fail(`${f}:${n} makes a false underclaim (${reason})`)
+    }
+  }
+
+  // Per-branch negative-control sweep (same rigor as 4b Clay and 4c quantum sweeps):
+  const U_OBJ = ['ML-KEM', 'ML-DSA', 'SLH-DSA', 'FIPS 203', 'FIPS 204', 'FIPS 205', 'post-quantum cryptography']
+  const U_DENY = ['is not implemented', 'is unimplemented', 'is missing', 'is absent', 'is not yet implemented']
+  const uSlipped: string[] = []
+  for (const o of U_OBJ) for (const d of U_DENY) {
+    uSwept++
+    if (!underclaimsIn(`${o} ${d}.`, active).length) uSlipped.push(`${o} ${d}.`)
+  }
+  for (const s of ['There are zero universal proofs here.', 'Every theorem here is only finite.', 'The seven gaps remain prose-only.']) {
+    uSwept++
+    if (!underclaimsIn(s, active).length) uSlipped.push(s)
+  }
+  if (uSlipped.length)
+    fail(`${uSlipped.length} of ${uSwept} false-underclaim phrasings pass uncaught, e.g. ${JSON.stringify(uSlipped.slice(0, 3))}`)
+
+  // Honest scoping controls MUST survive untouched:
+  const U_HONEST = [
+    'FIPS 140-3 accredited lab certification is not claimed here.',
+    'Browser Web Crypto PQC is not implemented yet pending platform support.',
+    'encodeQuantumLattice is a legacy toy mock and is not ML-KEM.',
+    'Poincaré Conjecture (proved externally by Perelman, 2003; not proved here).',
+  ]
+  for (const h of U_HONEST) {
+    if (underclaimsIn(h, active).length > 0)
+      fail(`false-underclaim gate drained a legitimate scoped boundary: ${JSON.stringify(h)}`)
+  }
+}
+
 if (claimedWithDefeater) console.log(`  ○ ${claimedWithDefeater} theorem(s) decide arithmetic under a name claiming about the world, in a file that CLAIMS physical and publishes the computation that breaks it — claimed boldly, falsifier attached, not a lead`)
 if (worldNamed.length) console.log(`  ○ ${worldNamed.length} theorem(s) decide pure arithmetic under a name claiming about the world with NO published defeater — either claim it and publish the computation that breaks it, or let the name say what the proposition decides: ${worldNamed.slice(0, 6).join(' ')}${worldNamed.length > 6 ? ' …' : ''}`)
 if (exempted.length) console.log(`  ○ ${exempted.length} physical-vocabulary name(s) exempted as denials, reported not hidden: ${exempted.join(' ')}`)
 console.log(bad
   ? `\n✗ contradictions: ${bad} finding(s) — prose or code disagrees with src/proof`
-  : `\n✓ contradictions: none — ${theoremCount()} theorems (${C.byDecide} by exhaustion + ${C.proved} proved for every value) + ${C.rfl} rfl declarations = ${C.theorems} kernel-accepted; ${C.liveKeys} live keys = ${C.sealedTheorems} sealed + ${C.surplusKeys} keyed twice + ${C.unresolvableKeys} unresolvable; no sorry, no Mathlib, no native_decide, no axiom; nothing claims a Clay problem, all ${swept} Clay + ${qSwept} quantum + ${vSwept} medical and physical-force overclaim phrasings are caught while ${HONEST.length + V_HONEST.length} honest refusals survive; and ${PROVED.length} proved properties are stated on the pages, not only in the sources`)
+  : `\n✓ contradictions: none — ${theoremCount()} theorems (${C.byDecide} by exhaustion + ${C.proved} proved for every value) + ${C.rfl} rfl declarations = ${C.theorems} kernel-accepted; ${C.liveKeys} live keys = ${C.sealedTheorems} sealed + ${C.surplusKeys} keyed twice + ${C.unresolvableKeys} unresolvable; no sorry, no Mathlib, no native_decide, no axiom; nothing claims a Clay problem, all ${swept} Clay + ${qSwept} quantum + ${vSwept} medical/physical-force overclaims and ${uSwept} false-underclaim controls pass while ${HONEST.length + V_HONEST.length + 4} honest boundaries survive; and ${PROVED.length} proved properties are stated on the pages, not only in the sources`)
 process.exit(bad ? 1 : 0)

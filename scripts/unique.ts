@@ -14,15 +14,47 @@
 // duplicate is bad; silently merging two distinct results because their text matched would be worse.
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { leanTheorems, leanSource } from '../src/api/index.ts'
+import { leanTheorems, leanSource, normalizeStatement } from '../src/api/index.ts'
 import { statementAddress, STATEMENT_ADDRESS_SPEC, ownFiles, mergeKey } from '../src/publication/index.ts'
 
 const T = leanTheorems()
 const own = new Set(ownFiles())
 
 // ── within this repository ──────────────────────────────────────────────────────────────────────────────
+const fileBindersCache = new Map<string, Map<string, string>>()
+const bindersMapOf = (file: string): Map<string, string> => {
+  const hit = fileBindersCache.get(file)
+  if (hit) return hit
+  const map = new Map<string, string>()
+  const src = leanSource(file)
+  for (const h of src.matchAll(/^theorem\s+(\w+)\b/gm)) {
+    const name = h[1]!
+    if (map.has(name)) continue
+    let depth = 0
+    for (let i = h.index! + h[0].length; i < src.length; i++) {
+      const c = src[i]
+      if (c === '(' || c === '[' || c === '{') depth++
+      else if (c === ')' || c === ']' || c === '}') depth--
+      else if (c === ':' && depth === 0 && src[i + 1] !== '=') {
+        map.set(name, normalizeStatement(src.slice(h.index! + h[0].length, i)))
+        break
+      }
+    }
+    if (!map.has(name)) map.set(name, '')
+  }
+  fileBindersCache.set(file, map)
+  return map
+}
+const bindersOf = (t: { file: string; name: string }): string => bindersMapOf(t.file).get(t.name) ?? ''
+const fullStatement = (t: (typeof T)[number]): string => {
+  const b = bindersOf(t)
+  return b ? `${b} : ${t.statement}` : t.statement
+}
 const byAddr = new Map<string, typeof T>()
-for (const t of T) byAddr.set(statementAddress(t.statement), [...(byAddr.get(statementAddress(t.statement)) ?? []), t])
+for (const t of T) {
+  const addr = statementAddress(fullStatement(t))
+  byAddr.set(addr, [...(byAddr.get(addr) ?? []), t])
+}
 const dupes = [...byAddr.values()].filter((g) => g.length > 1)
 
 // ── THE FIXTURE IS THE SPECIFICATION ────────────────────────────────────────────────────────────────────

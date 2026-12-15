@@ -66,7 +66,7 @@ what the instruments say, drafted from their texts; it is not legal advice, and 
 settledHere := 8</code></pre>
 
 <div class="thm" id="thm-rights-claims_exactly_what_arises_without_formality">
-<p class="thm-label"><strong>Theorem 1473</strong> (<code>claims_exactly_what_arises_without_formality</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_claims_exactly_what_arises_without_formality.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1466</strong> (<code>claims_exactly_what_arises_without_formality</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_claims_exactly_what_arises_without_formality.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>r</mi><mo>∈</mo><mi>instruments</mi><mo>,</mo><mrow><mrow><mi>auto</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi>claim</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>instruments.all (fun r =&gt; auto r == claim r)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall r \in \mathrm{instruments},\; \mathrm{auto}\mathopen{}\left(r\right) = \mathrm{claim}\mathopen{}\left(r\right)</code></pre></details>
@@ -75,33 +75,33 @@ settledHere := 8</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-rights-the_claimed_are_copyright_moral_rights_and_the_database">
-<p class="thm-label"><strong>Theorem 1474</strong> (<code>the_claimed_are_copyright_moral_rights_and_the_database</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_the_claimed_are_copyright_moral_rights_and_the_database.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1467</strong> (<code>the_claimed_are_copyright_moral_rights_and_the_database</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_the_claimed_are_copyright_moral_rights_and_the_database.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>i</mi><mo>∈</mo><mrow><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>]</mo></mrow><mo>:</mo><mrow><mi>List</mi><mo>(</mo><mi>Nat</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>,</mo><mrow><mi>i</mi><mo>∈</mo><mrow><mi>idOf</mi><mo>[</mo><mrow><mo>{</mo><mi>x</mi><mo>∈</mo><mi>instruments</mi><mo>∣</mo><mi>claim</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo></mrow><mo>]</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>([1, 2, 3] : List Nat).all (fun i =&gt; ((instruments.filter claim).map idOf).contains i)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall i \in \left([1,\,2,\,3] : \mathrm{List}\mathopen{}\left(\mathrm{Nat}\right)\right),\; i \in \mathrm{idOf}[\{\, x \in \mathrm{instruments} \mid \mathrm{claim}\mathopen{}\left(x\right) \,\}]</code></pre></details>
 </div>
 <p class="thm-remark">── WHICH ones, not how many — a count identifies nothing ──────────────────────────────────────────────── The next theorem was `= [1, 2, 3]` and the kernel refused it the moment row 8 was claimed. That refusal is the enumeration doing its job: a claimed set written as a literal cannot widen silently. The first repair was to rename it and change the literal to [1, 2, 3, 8], and that was WRONG in a way the ledger caught: this theorem's name is sealed, its receipt is in the append-only chain, and the statement under a sealed name may not be swapped for a different one. Worse, the swap would have been recorded as "carried" — the ledger's word for a statement still proved at another key — when the old statement is not proved anywhere: nothing says the claimed set is exactly those three, because it no longer is. What IS still true, and was true when the key was sealed, is that copyright, the moral rights and the database right are claimed. So the sealed name keeps that reading, stated as membership, and the EXACT set gets a name of its own. Nothing is rewritten and nothing is withdrawn: the record widens.</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-rights-the_claimed_set_is_exactly_those_three_and_the_unregistered_mark">
-<p class="thm-label"><strong>Theorem 1475</strong> (<code>the_claimed_set_is_exactly_those_three_and_the_unregistered_mark</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_the_claimed_set_is_exactly_those_three_and_the_unregistered_mark.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1468</strong> (<code>the_claimed_set_is_exactly_those_three_and_the_unregistered_mark</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_the_claimed_set_is_exactly_those_three_and_the_unregistered_mark.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>i</mi><mo>∈</mo><mrow><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>:</mo><mrow><mi>List</mi><mo>(</mo><mi>Nat</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>,</mo><mrow><mi>i</mi><mo>∈</mo><mrow><mi>idOf</mi><mo>[</mo><mrow><mo>{</mo><mi>x</mi><mo>∈</mo><mi>instruments</mi><mo>∣</mo><mi>claim</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo></mrow><mo>]</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>([1, 2, 3, 8] : List Nat).all (fun i =&gt; ((instruments.filter claim).map idOf).contains i)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall i \in \left([1,\,2,\,3,\,8] : \mathrm{List}\mathopen{}\left(\mathrm{Nat}\right)\right),\; i \in \mathrm{idOf}[\{\, x \in \mathrm{instruments} \mid \mathrm{claim}\mathopen{}\left(x\right) \,\}]</code></pre></details>
 </div>
 <p class="thm-remark">Sealed hours before row 9 was added, and stated as `= [1, 2, 3, 8]` — an equality that a ninth claimed right makes false, under a name that enumerates its members. The same trap as the theorem above, sprung twice in one day, which is what a literal set under a naming name costs. Membership keeps the name exactly as true as it was when sealed. EXACTNESS is not lost by this: it is carried by `claims_exactly_what_arises_without_formality`, which quantifies over the whole table and therefore never needs editing when the table grows — the statement to reach for when a set will keep changing.</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-rights-the_unclaimed_are_the_registry_the_excluded_and_the_unownable">
-<p class="thm-label"><strong>Theorem 1476</strong> (<code>the_unclaimed_are_the_registry_the_excluded_and_the_unownable</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_the_unclaimed_are_the_registry_the_excluded_and_the_unownable.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1469</strong> (<code>the_unclaimed_are_the_registry_the_excluded_and_the_unownable</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_the_unclaimed_are_the_registry_the_excluded_and_the_unownable.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>idOf</mi><mo>[</mo><mrow><mo>{</mo><mi>r</mi><mo>∈</mo><mi>instruments</mi><mo>∣</mo><mrow><mo>¬</mo><mrow><mi>claim</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow></mrow><mo>}</mo></mrow><mo>]</mo></mrow><mo>=</mo><mrow><mo>[</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>]</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(instruments.filter (fun r =&gt; ¬ claim r)).map idOf = [4, 5, 6, 7]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{idOf}[\{\, r \in \mathrm{instruments} \mid \lnot \mathrm{claim}\mathopen{}\left(r\right) \,\}] = [4,\,5,\,6,\,7]</code></pre></details>
 </div>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-rights-no_right_that_needs_a_registry_act_is_claimed">
-<p class="thm-label"><strong>Theorem 1477</strong> (<code>no_right_that_needs_a_registry_act_is_claimed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_no_right_that_needs_a_registry_act_is_claimed.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1470</strong> (<code>no_right_that_needs_a_registry_act_is_claimed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_no_right_that_needs_a_registry_act_is_claimed.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>r</mi><mo>∈</mo><mrow><mo>{</mo><mi>r</mi><mo>∈</mo><mi>instruments</mi><mo>∣</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mi>claim</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(instruments.filter (fun r =&gt; kindOf r == 1)).all (fun r =&gt; claim r == false)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall r \in \{\, r \in \mathrm{instruments} \mid \mathrm{kindOf}\mathopen{}\left(r\right) = 1 \,\},\; \mathrm{claim}\mathopen{}\left(r\right) = \mathrm{false}</code></pre></details>
@@ -110,7 +110,7 @@ settledHere := 8</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-rights-no_excluded_subject_matter_is_claimed">
-<p class="thm-label"><strong>Theorem 1478</strong> (<code>no_excluded_subject_matter_is_claimed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_no_excluded_subject_matter_is_claimed.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1471</strong> (<code>no_excluded_subject_matter_is_claimed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_no_excluded_subject_matter_is_claimed.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>r</mi><mo>∈</mo><mrow><mo>{</mo><mi>r</mi><mo>∈</mo><mi>instruments</mi><mo>∣</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mi>claim</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(instruments.filter (fun r =&gt; kindOf r == 2)).all (fun r =&gt; claim r == false)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall r \in \{\, r \in \mathrm{instruments} \mid \mathrm{kindOf}\mathopen{}\left(r\right) = 2 \,\},\; \mathrm{claim}\mathopen{}\left(r\right) = \mathrm{false}</code></pre></details>
@@ -118,7 +118,7 @@ settledHere := 8</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-rights-nothing_incapable_of_ownership_is_claimed">
-<p class="thm-label"><strong>Theorem 1479</strong> (<code>nothing_incapable_of_ownership_is_claimed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_nothing_incapable_of_ownership_is_claimed.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1472</strong> (<code>nothing_incapable_of_ownership_is_claimed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_nothing_incapable_of_ownership_is_claimed.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>r</mi><mo>∈</mo><mrow><mo>{</mo><mi>r</mi><mo>∈</mo><mi>instruments</mi><mo>∣</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mi>claim</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(instruments.filter (fun r =&gt; kindOf r == 3)).all (fun r =&gt; claim r == false)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall r \in \{\, r \in \mathrm{instruments} \mid \mathrm{kindOf}\mathopen{}\left(r\right) = 3 \,\},\; \mathrm{claim}\mathopen{}\left(r\right) = \mathrm{false}</code></pre></details>
@@ -126,12 +126,12 @@ settledHere := 8</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-rights-the_enumeration_is_complete_and_unduplicated">
-<p class="thm-label"><strong>Theorem 1480</strong> (<code>the_enumeration_is_complete_and_unduplicated</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_the_enumeration_is_complete_and_unduplicated.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1473</strong> (<code>the_enumeration_is_complete_and_unduplicated</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_rights_the_enumeration_is_complete_and_unduplicated.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>idOf</mi><mo>[</mo><mi>instruments</mi><mo>]</mo></mrow><mo>=</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>]</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>instruments.map idOf = [1, 2, 3, 4, 5, 6, 7, 8, 9]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{idOf}[\mathrm{instruments}] = [1,\,2,\,3,\,4,\,5,\,6,\,7,\,8,\,9]</code></pre></details>
 </div>
 <p class="thm-remark">── the enumeration is closed: nine instruments, each judged once, none duplicated and none omitted ───── This literal DOES move when a row is added, and unlike the two above that is not a trap: the name says "complete", which is a property of the table rather than a list of members, so it stays exactly as true after the widening as before. A name that enumerates cannot survive growth; a name that quantifies can.</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 9 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 </div>

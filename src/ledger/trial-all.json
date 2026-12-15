@@ -172654,5 +172654,161 @@
     "verdict": "UNVERIFIED",
     "ground": "no candidate in the current space — nothing to recompute",
     "receipt": "0994f26f-c188-8c1d-9359-6b6497e901a4"
+  },
+  {
+    "key": "lean_qcstatus_all_closed_iff_software_and_world_closed",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "f07ed9d9-b0c3-8417-9dd5-61089554b0b9"
+  },
+  {
+    "key": "lean_qcstatus_open_world_gap_keeps_all_closed_false",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "886d3f98-b14a-8cff-9295-328424c083eb"
+  },
+  {
+    "key": "lean_qcstatus_open_software_gap_keeps_all_closed_false",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "3f3fcec5-3c1c-81be-a808-fcae635b1df9"
+  },
+  {
+    "key": "lean_qcstatus_complete_iff_not_disproven_and_done",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "f3bbca87-559e-8f44-a128-4f7be783f61d"
+  },
+  {
+    "key": "lean_qcstatus_toBool_true_iff_complete",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "63152032-e9e4-8fc6-b298-9ff4b5398b2e"
+  },
+  {
+    "key": "lean_windows_riemann_gap_involution_admits_off_center_symmetric_pair",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "cf672b1d-ec47-8ad3-9792-a249274383c2"
+  },
+  {
+    "key": "lean_windows_p_vs_np_gap_one_step_check_does_not_force_one_step_search",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "a1de990c-8fa4-83f5-88cc-7e2289b964b2"
+  },
+  {
+    "key": "lean_windows_navier_stokes_gap_bounded_mod_nine_projection_lifts_to_unbounded_growth",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "c6660956-3628-81c6-909b-a9b5ccf6542b"
+  },
+  {
+    "key": "lean_windows_yang_mills_gap_cyclic_period_six_does_not_exclude_vanishing_reciprocal_steps",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "4d1a8ae8-4535-8e1f-827d-c2fdc19a4873"
+  },
+  {
+    "key": "lean_windows_hodge_gap_doubling_span_misses_units_already_at_mod_fifteen",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "5f5ae924-6d15-8253-83f3-415e9976586a"
+  },
+  {
+    "key": "lean_windows_bsd_gap_zero_sum_mod_nine_admits_distinct_multiplicities",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "9dfc72bc-f891-8614-a722-a92cb1cf30e5"
+  },
+  {
+    "key": "lean_windows_poincare_gap_six_cycle_has_zero_euler_characteristic_not_sphere_two",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "e08bf018-2ee3-8c7c-baa7-9069cdd0937b"
+  },
+  {
+    "key": "lean_windows_all_seven_clay_gaps_are_witnessed_separations",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "d9ec56f3-a186-8046-82cc-a9616bce11b8"
+  },
+  {
+    "key": "lean_asymmetric_ml_kem_ciphertext_and_key_sizes_exceed_one_uuid",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "48b4e356-4a94-8f98-98f1-d8878791bece"
+  },
+  {
+    "key": "lean_asymmetric_ml_dsa_signature_and_key_sizes_grow_strictly_across_categories",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "38feb0aa-02e5-8e85-b53c-51e7ef194fd1"
+  },
+  {
+    "key": "lean_asymmetric_slh_dsa_stateless_hash_signatures_trade_tiny_keys_for_large_signatures",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "27f6e97d-6bd8-878a-a6ed-aa8817378d28"
+  },
+  {
+    "key": "lean_asymmetric_symmetric_and_hash_grover_floors_clear_one_hundred_twenty_eight_bits",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "626c932e-21db-8fef-b497-b43cac53a335"
+  },
+  {
+    "key": "lean_asymmetric_hybrid_ed25519_plus_ml_dsa_65_escort_container_count",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "b76fbcf1-1fd0-8d0b-b413-22200c5cbe3b"
+  },
+  {
+    "key": "lean_asymmetric_ml_kem_shared_secret_halved_by_grover_meets_the_iso_floor",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "286641f9-e597-88cb-a5dd-956c8041a2b7"
+  },
+  {
+    "key": "lean_asymmetric_classical_ed25519_alone_fails_post_quantum_and_hybrid_preserves_both",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "7b8d85a2-6a28-8100-bb25-b646cf41ae9c"
+  },
+  {
+    "key": "lean_asymmetric_all_three_nist_pqc_standards_exceed_classical_uuid_and_clear_floor",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "dfccb41a-e27b-8ba3-bbe8-ab3fcf1f3dcb"
+  },
+  {
+    "key": "lean_hexbit_route_rfc9562_free_payload_partition_is_one_hundred_twenty_two",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "39d3dcc1-9557-86b6-85e8-00f8d59c72c8"
+  },
+  {
+    "key": "lean_hexbit_route_program_free_slots_are_ten_distinct_nibbles",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "6cee71fa-324b-8e99-9026-83e531f1a6be"
+  },
+  {
+    "key": "lean_hexbit_route_cuboctahedron_six_square_rotations_invert_over_every_slot",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "44c5cba0-c01e-83a5-a7b8-61b4e4677474"
+  },
+  {
+    "key": "lean_hexbit_route_cuboctahedron_eight_triangle_nibble_reflections_are_involutions",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "2e815681-70c0-8158-9143-f5e8eae96a6b"
+  },
+  {
+    "key": "lean_hexbit_route_cuboctahedron_has_fourteen_invertible_address_faces",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "fb7ace5e-71b0-873b-a45b-85f1c32b3e09"
   }
 ]

@@ -7,7 +7,7 @@
 // in full. `gap` names what stays OPEN between that fact and the Clay conjecture: not a disclaimer of what
 // "is not claimed" but the open lead itself, the distance a reader can see and nobody here has closed. The
 // gap is open mathematics — these ARE the Millennium Problems — so naming it is the honest act; closing it is
-// the problem. `bound` carries both in one sentence, for the surfaces that render a single line. provenHere = 0.
+// the problem. `bound` carries both in one sentence, for the surfaces that render a single line.
 // ── THE KEYS ARE THE THEOREMS' NAMES, AND THE THEOREMS NO LONGER BORROW THE PROBLEMS' ────────────────────
 // Each of these seven theorems used to be named for the Clay problem it sits beside — `riemann_…`,
 // `hodge_…`, `poincare_…` — while deciding ℤ/9 arithmetic that settles nothing about any of them. The name
@@ -17,13 +17,20 @@
 //
 // WHAT THIS TABLE IS NOW: a correspondence the author draws between a problem and a fact about this ring.
 // It is his pairing, not a property of the theorem, and no theorem here claims the problem it sits beside.
-export const MILLENNIUM: Record<string, { problem: string; name: string; claim: string; gap: string; bound: string; outlet: string; outletName: string; outlet2?: string; outlet2Name?: string }> = {
+export const MILLENNIUM: Record<string, {
+  problem: string; name: string; claim: string; gap: string; bound: string
+  gapTheorem: string; gapKind: 'open gap' | 'formalization gap'; companionSlug: string
+  outlet: string; outletName: string; outlet2?: string; outlet2Name?: string
+}> = {
   the_tens_complement_is_an_involution_with_one_fixed_point: {
     problem: 'Riemann Hypothesis',
     name: "Riemann — the reflection's symmetry and its one computed heart",
     claim: 'the functional-equation symmetry axis and its ½-analogue centre — the heart, computed as the reflection’s unique fixed point',
     gap: 'where the ζ-zeros actually lie, which this ℤ/9 reflection does not reach — the Riemann Hypothesis itself',
     bound: 'the functional-equation symmetry axis and its ½-analogue centre — the heart, computed as the reflection’s unique fixed point; the open gap: where the ζ-zeros actually lie, which this ℤ/9 reflection does not reach',
+    gapTheorem: 'riemann_gap_involution_admits_off_center_symmetric_pair',
+    gapKind: 'open gap',
+    companionSlug: 'riemann',
     outlet: 'https://www.claymath.org/millennium/riemann-hypothesis/',
     outletName: 'Clay Mathematics Institute — Riemann Hypothesis' },
   each_unit_has_exactly_one_inverse_and_each_non_unit_none: {
@@ -32,14 +39,20 @@ export const MILLENNIUM: Record<string, { problem: string; name: string; claim: 
     claim: 'each unit has exactly one inverse (verify in one multiply), non-units none — a cheap-verification fact',
     gap: 'the separation of the complexity classes P and NP',
     bound: 'each unit has exactly one inverse (verify in one multiply), non-units none — a cheap-verification fact; the open gap: the separation of the complexity classes P and NP',
+    gapTheorem: 'p_vs_np_gap_one_step_check_does_not_force_one_step_search',
+    gapKind: 'open gap',
+    companionSlug: 'p-vs-np',
     outlet: 'https://www.claymath.org/millennium/p-vs-np/',
     outletName: 'Clay Mathematics Institute — P vs NP' },
   the_doubling_orbit_stays_in_the_ring_for_forty_eight_steps: {
     problem: 'Navier–Stokes Existence & Smoothness',
-    name: 'Navier–Stokes — the doubling flow is bounded for all time',
-    claim: 'every iterate stays inside a bounded 6-cycle forever — bounded evolution, no blowup',
+    name: 'Navier–Stokes — the doubling flow stays bounded across 48 steps (and ∀ k in flow.lean)',
+    claim: 'every iterate in List.range 48 stays inside the bounded 6-cycle (while flow.lean proves boundedness for every natural number k) — bounded evolution, no blowup',
     gap: 'global existence & smoothness for the Navier–Stokes PDE',
-    bound: 'every iterate stays inside a bounded 6-cycle forever (no blowup) — bounded evolution; the open gap: global existence & smoothness for the Navier–Stokes PDE',
+    bound: 'every iterate in List.range 48 stays inside the bounded 6-cycle (and ∀ k in flow.lean) — bounded evolution; the open gap: global existence & smoothness for the Navier–Stokes PDE',
+    gapTheorem: 'navier_stokes_gap_bounded_mod_nine_projection_lifts_to_unbounded_growth',
+    gapKind: 'open gap',
+    companionSlug: 'navier-stokes',
     outlet: 'https://www.claymath.org/millennium/navier-stokes-equation/',
     outletName: 'Clay Mathematics Institute — Navier–Stokes Equation' },
   the_doubling_orbit_first_returns_to_one_at_six: {
@@ -48,6 +61,9 @@ export const MILLENNIUM: Record<string, { problem: string; name: string; claim: 
     claim: 'the doubling has order exactly 6 — a discrete gap in the cyclic spectrum',
     gap: 'the Yang–Mills mass gap',
     bound: 'the doubling has order exactly 6 — a discrete gap in the cyclic spectrum; the open gap: the Yang–Mills mass gap',
+    gapTheorem: 'yang_mills_gap_cyclic_period_six_does_not_exclude_vanishing_reciprocal_steps',
+    gapKind: 'open gap',
+    companionSlug: 'yang-mills',
     outlet: 'https://www.claymath.org/millennium/yang-mills-the-maths-gap/',
     outletName: 'Clay Mathematics Institute — Yang–Mills & the Mass Gap' },
   the_span_is_exactly_the_units_of_the_ring: {
@@ -56,6 +72,9 @@ export const MILLENNIUM: Record<string, { problem: string; name: string; claim: 
     claim: 'the doubling span (algebraic generation from 2) is exactly the units, non-units outside — generation/containment',
     gap: 'rational (p,p) classes ⇒ algebraic cycles, the Hodge Conjecture',
     bound: 'the doubling span (algebraic generation from 2) is exactly the units, non-units outside — generation/containment; the open gap: rational (p,p) classes ⇒ algebraic cycles',
+    gapTheorem: 'hodge_gap_doubling_span_misses_units_already_at_mod_fifteen',
+    gapKind: 'open gap',
+    companionSlug: 'hodge',
     outlet: 'https://www.claymath.org/millennium/hodge-conjecture/',
     outletName: 'Clay Mathematics Institute — Hodge Conjecture' },
   the_span_and_the_units_both_sum_to_zero_mod_nine: {
@@ -64,6 +83,9 @@ export const MILLENNIUM: Record<string, { problem: string; name: string; claim: 
     claim: 'the orbit and the units both sum to 0 mod 9 (27 ≡ 0) — a digit-sum vanishing',
     gap: 'the rank ↔ order-of-vanishing-of-L correspondence',
     bound: 'the orbit and the units both sum to 0 mod 9 (27 ≡ 0) — a digit-sum vanishing; the open gap: the rank ↔ order-of-vanishing-of-L correspondence',
+    gapTheorem: 'bsd_gap_zero_sum_mod_nine_admits_distinct_multiplicities',
+    gapKind: 'open gap',
+    companionSlug: 'bsd',
     outlet: 'https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/',
     outletName: 'Clay Mathematics Institute — Birch and Swinnerton-Dyer Conjecture' },
   the_orbit_is_one_closed_loop_of_six_distinct_points: {
@@ -71,7 +93,10 @@ export const MILLENNIUM: Record<string, { problem: string; name: string; claim: 
     name: 'Poincaré — one closed loop, no holes',
     claim: 'the sequence closes into a single simple loop of six distinct steps',
     gap: "the 3-sphere characterization — Perelman's theorem (2003), proved externally, not here",
-    bound: "the sequence closes into a single simple loop of six distinct steps; the open gap: the 3-sphere characterization, which is Perelman's theorem (2003), proved externally and not here",
+    bound: "the sequence closes into a single simple loop of six distinct steps; formalization gap (proved externally by Perelman 2003 — not an open conjecture)",
+    gapTheorem: 'poincare_gap_six_cycle_has_zero_euler_characteristic_not_sphere_two',
+    gapKind: 'formalization gap',
+    companionSlug: 'poincare',
     outlet: 'https://www.claymath.org/millennium/poincare-conjecture/',
     outletName: 'Clay Mathematics Institute — Poincaré Conjecture',
     outlet2: 'https://arxiv.org/abs/math/0211159',
@@ -108,6 +133,7 @@ export const AUTHOR_CLAIM = {
 // statement, the receipts from the ledger, the dates from src/ledger/provenance.json.
 import { readFileSync, existsSync } from 'node:fs'
 import { leanTheorems, ledger, domainOf } from '../api/index.ts'
+import { escapeHtml } from '../html/index.ts'
 
 const claimMd = (): string => `**${AUTHOR_CLAIM.who} ${AUTHOR_CLAIM.text}** — deposited as `
   + AUTHOR_CLAIM.deposits.map((d) => `[${d.label}](${d.href})`).join(' and\n') + `. ${AUTHOR_CLAIM.note}\n\n`
@@ -146,15 +172,18 @@ export const clayClaimsHtml = (base: string): string => {
   const entry = (name: string) => live.find((e) => e.key.endsWith('_' + name))
   const has = (name: string) => thms.some((t) => t.file === 'index.lean' && t.name === name)
   const url = base.replace(/\/+$/, '')
-  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  const esc = escapeHtml
   const items: string[] = []
   for (const [name, m] of Object.entries(MILLENNIUM)) {
     const e = entry(name)
     if (!has(name) || !e) continue
+    const ge = entry(m.gapTheorem)
+    const gapProof = ge ? ` Gap separation proved in <a href="${url}/theorem/${ge.key}">${esc(ge.key)}</a> (receipt ${esc(ge.receipt.slice(0, 13))}…).` : ''
     items.push(
       `<li><strong>${esc(m.problem.replace(/\s*\(.*\)$/, ''))}</strong> — claim: ${esc(m.claim)}; `
-      + `open gap: ${esc(m.gap)}. Sealed as <a href="${url}/theorem/${e.key}">${esc(e.key)}</a> `
-      + `(receipt ${esc(e.receipt.slice(0, 13))}…). <a href="${esc(m.outlet)}">${esc(m.outletName)}</a>.</li>`)
+      + `${esc(m.gapKind)}: ${esc(m.gap)}. Sealed as <a href="${url}/theorem/${e.key}">${esc(e.key)}</a> `
+      + `(receipt ${esc(e.receipt.slice(0, 13))}…).${gapProof} <a href="${esc(m.outlet)}">${esc(m.outletName)}</a> · `
+      + `<a href="https://ceccec.psg.bg/${esc(m.companionSlug)}">Double Torus monograph</a>.</li>`)
   }
   if (!items.length) return ''
   return `<p><strong>The seven Clay Millennium problems — the author's pairing, each with the ℤ/9 fact its `
@@ -182,14 +211,16 @@ export const claySection = (o: { roll?: boolean } = {}): string => {
     + `the **claim** it establishes and the **open gap** that remains to the conjecture — named, not dropped — and the ledger key `
     + `its receipt is sealed under. Every line below is read out of the tree on each build.\n\n`
   for (const [name, m] of Object.entries(MILLENNIUM)) {
-    const t = thm(name), e = entry(name)
+    const t = thm(name), e = entry(name), ge = entry(m.gapTheorem)
     if (!t || !e) continue
     md += `### ${m.problem} — ${m.name}\n\n`
     md += `- **theorem** \`${name}\`, decided \`${t.tactic}\` over **${domainOf(t.statement).toLocaleString('en-US')}** cases:\n\n`
     md += '  ```lean\n' + t.statement.split('\n').map((l) => '  ' + l).join('\n') + '\n  ```\n\n'
     md += `- **claim** — ${m.claim}\n`
-    md += `- **open gap** — ${m.gap}\n`
+    md += `- **${m.gapKind}** — ${m.gap}\n`
+    if (ge) md += `- **gap proved in Lean** — [\`${ge.key}\`](/theorem/${ge.key}) · receipt \`${ge.receipt.slice(0, 13)}…\`\n`
     md += `- **ledger** — [\`${e.key}\`](/theorem/${e.key}) · receipt \`${e.receipt.slice(0, 13)}…\`\n`
+    md += `- **companion monograph** — [ceccec.psg.bg/${m.companionSlug}](https://ceccec.psg.bg/${m.companionSlug})\n`
     md += `- **the problem** — [${m.outletName}](${m.outlet})` + (m.outlet2 ? ` · [${m.outlet2Name}](${m.outlet2})` : '') + '\n\n'
   }
   const one = thm('the_seven_rest_on_one_finite_structure'), oneE = entry('the_seven_rest_on_one_finite_structure')
@@ -235,7 +266,7 @@ const THOUSAND_BIT: Record<string, string> = {
   the_thousand_bit_integer_has_a_thousand_bits_and_exactly_four_threes:
     '2^999 + 1 has a thousand bits and exactly four factors of three (lifting-the-exponent), split by a³ + 1 = (a + 1)(a² − a + 1) down to 2^37 + 1 = 3 · 1777 · 25781083 — a factorisation of this one integer, by exhaustion',
   this_deposits_factor_route_returns_a_partial_answer_that_multiplies_back:
-    'the factor route returns PARTIAL on 2^999 + 1 — fourteen factors and a 244-digit cofactor Pollard rho did not split; the kernel adds only that the account is an identity and that 2 is a Fermat witness against the cofactor. It does not factor the integer and does not say it does',
+    'the built-in JS factor() route returns PARTIAL on 2^999 + 1 — fourteen factors and a 244-digit cofactor Pollard rho did not split (separate from the external ECPP factorisation in scripts/factor-999.ts); the kernel adds only that the account is an identity and that 2 is a Fermat witness against the cofactor. It does not factor the integer inside factor() and does not say it does',
 }
 /** The thousand-bit crypto surface as markdown — read from qpu_crypto.lean and the ledger on every build. */
 export const thousandBitSection = (): string => {
@@ -250,7 +281,7 @@ export const thousandBitSection = (): string => {
     + `what it does not — and its receipt.\n\n`
   md += `*The author frames these as uuid quantum programs running in infinite trinities of qubits, always enough for `
     + `the next task. That is his vision of the capacity, recorded in his name. What the kernel decides below is finite, `
-    + `and for the thousand-bit integer it is PARTIAL — stated beside his framing and never folded into it.*\n\n`
+    + `and on the built-in JS factor() route for 2^999 + 1 it is PARTIAL — stated beside his framing and never folded into it.*\n\n`
   for (const [name, bound] of Object.entries(THOUSAND_BIT)) {
     const t = thm(name), e = entry(name)
     if (!t || !e) continue

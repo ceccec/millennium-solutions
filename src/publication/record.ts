@@ -46,7 +46,7 @@ const formulaOf = (key: string) => {
       novelty: creditedIn(t.file).get(t.name)
         ? `Prior art: NAMED AND CREDITED for this declaration specifically.`
         : (NOVELTY[kinds().get(t.file) ?? '1'] ?? NOVELTY['1']),
-      files: ['src/proof/' + t.file, ...closureOf(t.file).map((f) => 'src/proof/' + f)],
+      files: [leanPathOf(t.file), ...closureOf(t.file).map(leanPathOf)],
       key,
     })),
     publication: publicationHtml(t, {
@@ -55,7 +55,7 @@ const formulaOf = (key: string) => {
           + `The file it sits in is otherwise this deposit's own construction; this record claims no priority `
           + `over the earlier work it names.`
         : (NOVELTY[kinds().get(t.file) ?? '1'] ?? NOVELTY['1']),
-      files: ['src/proof/' + t.file, ...closureOf(t.file).map((f) => 'src/proof/' + f)],
+      files: [leanPathOf(t.file), ...closureOf(t.file).map(leanPathOf)],
       key,
     }),
   }
@@ -66,7 +66,7 @@ const formulaOf = (key: string) => {
   const shared = THMS.filter((x) => x.name === bare)
   return {
     statement: '', tactic: '', leanFile: '', cases: 0, mathml: '', latex: '', publication: '', treeNodes: '[]', jsonld: '',
-    ambiguous: shared.length > 1 ? shared.map((x) => `lean_${x.namespace.toLowerCase()}_${x.name} (src/proof/${x.file})`).join(' · ') : '',
+    ambiguous: shared.length > 1 ? shared.map((x) => `lean_${x.namespace.toLowerCase()}_${x.name} (${leanPathOf(x.file)})`).join(' · ') : '',
   }
 }
 

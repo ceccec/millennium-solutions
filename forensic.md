@@ -5,16 +5,16 @@ title: Every state change, dated
 # Provenance of this deposit's ledger
 
 **Recomputed on every build** from git history and the append-only ledger. Regenerate with
-`npm run forensic`. Content-address `f0ccc34a-12d8-82d6-8a8c-290dbd39dc3a`.
+`npm run forensic`. Content-address `912e1742-cc53-8251-a49d-7f6b2e6f3c7b`.
 
 ## What this record establishes
 
 | | |
 |---|---:|
-| ledger entries | **28,776** |
-| standing — proved and sealed | 26,357 |
+| ledger entries | **28,802** |
+| standing — proved and sealed | 26,350 |
 | carried — withdrawn, proved by a live theorem | 826 |
-| withdrawn — nothing currently proves them | 1,593 |
+| withdrawn — nothing currently proves them | 1,626 |
 | receipt chain, recomputed | **0 breaks — intact** |
 | commits that changed ledger state | 1 |
 
@@ -26,13 +26,13 @@ Verbatim, as written when the entry was revoked. Not inferred afterwards.
 |---:|---|
 | 1,011 | dirty: not backed by a Lean proof. Its evidence is a TypeScript test, which reports that a compu |
 | 443 | revoked in place: its test asserted a lexical drain (computes(boast).binary === 0). The word-lis |
-| 108 | orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or rena |
+| 141 | orphaned: the theorem this key was sealed from is no longer in src/proof. It was deleted or rena |
 | 12 | revoked in place: circular by construction AND dependent on the removed lexical gate. |
 | 10 | revoked in place: circular by construction — the test defines the answer it checks, proving a de |
 | 7 | renamed to what it decides (2026-09-18, by the author's order). The theorem carried a Clay probl |
 
 **1,011** of
-**1,593** withdrawn entries — 63.5% —
+**1,626** withdrawn entries — 62.2% —
 were withdrawn for want of a Lean proof while their evidence was a TypeScript test that **computed**.
 Withdrawal costs one line of record; proving costs real work, and a green gate rewards both identically.
 

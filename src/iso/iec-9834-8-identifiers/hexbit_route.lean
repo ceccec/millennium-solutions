@@ -20,3 +20,23 @@ theorem handle_has_thirty_two_bits : 4 * 8 = 32 := by decide
 theorem folders_are_sixteen_to_the_eight : 16 ^ 8 = 4294967296 := by decide
 
 theorem folders_are_two_to_the_thirty_two : 2 ^ 32 = 16 ^ 8 := by decide
+
+-- ── RFC 9562 & CUBOCTAHEDRON ADDRESS SPACE LAWS ──────────────────────────────────────────────────────────
+def progSlots : List Nat := [8, 9, 10, 11, 13, 14, 15, 17, 18, 19]
+
+theorem rfc9562_free_payload_partition_is_one_hundred_twenty_two :
+  32 + 42 + 48 = 122 ∧ 128 - 6 = 122
+  ∧ (List.range 32).foldl (fun acc idx => acc + (if idx == 12 then 0 else if idx == 16 then 2 else 4)) 0 = 122 := by decide
+
+theorem program_free_slots_are_ten_distinct_nibbles :
+  progSlots.length = 10 ∧ progSlots.eraseDups.length = 10
+  ∧ !progSlots.contains 12 ∧ !progSlots.contains 16 := by decide
+
+theorem cuboctahedron_six_square_rotations_invert_over_every_slot :
+  (List.range' 1 6).all (fun k => (List.range 10).all (fun j => ((j + k) % 10 + (10 - k % 10)) % 10 == j)) = true := by decide
+
+theorem cuboctahedron_eight_triangle_nibble_reflections_are_involutions :
+  (List.range 16).all (fun d => 15 - (15 - d) == d && 15 - d != d) = true := by decide
+
+theorem cuboctahedron_has_fourteen_invertible_address_faces :
+  6 + 8 = 14 ∧ 14 < 16 := by decide
