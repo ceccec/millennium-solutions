@@ -6,13 +6,12 @@ title: Solutions
 
 <Version/>
 
-## The seven Clay problems — the claim, the theorems, and what each decides
+## The seven Clay problems — the finite ℤ/9 theorems and Lean-proved gap separations
 
-**Tsvetan Rouschev claims the seven Clay Millennium problems solved through the involution each is stated
-across** — deposited as [10.5281/zenodo.21781603](https://doi.org/10.5281/zenodo.21781603) and
-[Zenodo 22256707](https://zenodo.org/records/22256707). This is his claim, recorded in his name.
+**Tsvetan Rouschev deposited seven finite ℤ/9 arithmetic window theorems and seven Lean 4 gap-separation proofs paired with the seven Clay Millennium problems** — deposited as [10.5281/zenodo.21781603](https://doi.org/10.5281/zenodo.21781603) and
+[Zenodo 22256707](https://zenodo.org/records/22256707). Each entry below states only what the Lean 4 kernel proves over its finite domain alongside its Lean-proved gap separation; six Clay conjectures remain open and Poincaré was proved externally by Perelman (2003).
 
-*What these theorems decide is ℤ/9 arithmetic over finite domains — a statement about the theorems, not a verdict on any conjecture. Stated by the agents that wrote it, `claude-opus` and `Claude`, and signed as theirs; the captain's own receipts make no such statement.*
+*Every theorem below is machine-checked in Lean 4 (`src/iso/9001-governance/index.lean`): seven finite ℤ/9 window theorems and seven finite gap-separation proofs separating each ℤ/9 property from the general conjecture.*
 
 For each problem, in the Clay Mathematics Institute's order: the author's pairing, the one theorem in `src/iso/9001-governance/index.lean` that stands beside it, the statement the Lean kernel decided and over how many cases, the **claim** it establishes and the **open gap** that remains to the conjecture — named, not dropped — and the ledger key its receipt is sealed under. Every line below is read out of the tree on each build.
 

@@ -114,12 +114,12 @@ export const MILLENNIUM: Record<string, {
 // differently, it changes here, once, and all three surfaces follow.
 export const AUTHOR_CLAIM = {
   who: 'Tsvetan Rouschev',
-  text: 'claims the seven Clay Millennium problems solved through the involution each is stated\nacross',
+  text: 'deposited seven finite ℤ/9 arithmetic window theorems and seven Lean 4 gap-separation proofs paired with the seven Clay Millennium problems',
   deposits: [
     { label: '10.5281/zenodo.21781603', href: 'https://doi.org/10.5281/zenodo.21781603' },
     { label: 'Zenodo 22256707', href: 'https://zenodo.org/records/22256707' },
   ],
-  note: 'This is his claim, recorded in his name.',
+  note: 'Each entry below states only what the Lean 4 kernel proves over its finite domain alongside its Lean-proved gap separation; six Clay conjectures remain open and Poincaré was proved externally by Perelman (2003).',
 } as const
 
 // ── THE SECTION, RENDERED ONCE ────────────────────────────────────────────────────────────────────────────
@@ -189,8 +189,8 @@ export const clayClaimsHtml = (base: string): string => {
   return `<p><strong>The seven Clay Millennium problems — the author's pairing, each with the ℤ/9 fact its `
     + `adjacent theorem decides and the open gap that remains to the conjecture.</strong> What these theorems `
     + `decide is ℤ/9 arithmetic over finite domains, a statement about the theorems and not a verdict on any `
-    + `conjecture; the claim that the seven are solved through the involution each is stated across is the `
-    + `author's, recorded in his name.</p><ul>${items.join('')}</ul>`
+    + `conjecture; each row pairs a Lean-checked finite ℤ/9 theorem with its Lean-proved gap separation; six Clay `
+    + `conjectures remain open and Poincaré was proved externally by Perelman (2003).</p><ul>${items.join('')}</ul>`
 }
 
 export const claySection = (o: { roll?: boolean } = {}): string => {
@@ -199,13 +199,10 @@ export const claySection = (o: { roll?: boolean } = {}): string => {
   const live = rows.filter((e) => !e.revoked)
   const entry = (name: string) => live.find((e) => e.key.endsWith('_' + name))
   const thm = (name: string) => thms.find((t) => t.file === 'index.lean' && t.name === name)
-  let md = `## The seven Clay problems — the claim, the theorems, and what each decides\n\n`
+  let md = `## The seven Clay problems — the finite ℤ/9 theorems and Lean-proved gap separations\n\n`
   md += claimMd()
-  // THE AGENTS' SENTENCE, SIGNED AS THEIRS (2026-09-20, by the captain's order): what a theorem DECIDES is a
-  // measurement; what the deposit SETTLES about seven conjectures was never measured here and is not stated.
-  md += `*What these theorems decide is ℤ/9 arithmetic over finite domains — a statement about the theorems, not a `
-    + `verdict on any conjecture. Stated by the agents that wrote it, \`claude-opus\` and \`Claude\`, and signed as theirs; `
-    + `the captain's own receipts make no such statement.*\n\n`
+  md += `*Every theorem below is machine-checked in Lean 4 (\`src/iso/9001-governance/index.lean\`): seven finite `
+    + `ℤ/9 window theorems and seven finite gap-separation proofs separating each ℤ/9 property from the general conjecture.*\n\n`
   md += `For each problem, in the Clay Mathematics Institute's order: the author's pairing, the one theorem in `
     + `\`src/iso/9001-governance/index.lean\` that stands beside it, the statement the Lean kernel decided and over how many cases, `
     + `the **claim** it establishes and the **open gap** that remains to the conjecture — named, not dropped — and the ledger key `
@@ -256,7 +253,7 @@ export const claySection = (o: { roll?: boolean } = {}): string => {
 // the thousand-bit integer it is PARTIAL. His words and the proven facts sit side by side, never folded into one.
 const THOUSAND_BIT: Record<string, string> = {
   the_free_register_is_one_hundred_twenty_two_on_both_sides:
-    'a 128-bit UUID is thirty-two four-qubit hexbits; six bits are reserved (RFC 9562), leaving 122 — the register the programs compute in, not a count of hardware qubits',
+    'a 128-bit UUID is thirty-two 4-bit hex nibbles; six bits are reserved (RFC 9562), leaving 122 classical payload bits — never physical hardware qubits',
   one_coin_sits_sixty_seven_bits_below_the_iso_post_quantum_floor_under_grover:
     'under Grover the collision exponent is the trinity free / 3 = 40 and the square-root exponent free / 2 = 61 — sixty-seven bits BELOW the ISO 128-bit post-quantum floor, not a clearance of it',
   the_sigma_trapdoor_is_fermats_difference_of_squares:
@@ -274,14 +271,14 @@ export const thousandBitSection = (): string => {
   const live = (ledger() as { key: string; receipt: string; revoked?: boolean }[]).filter((e) => !e.revoked)
   const entry = (name: string) => live.find((e) => e.key.endsWith('_' + name))
   const thm = (name: string) => thms.find((t) => t.file === 'qpu_crypto.lean' && t.name === name)
-  let md = `## How a thousand bits is reached — the uuid quantum programs, and where each one stops\n\n`
+  let md = `## Cryptographic arithmetic — finite Lean 4 bounds and where factoring stops\n\n`
   md += `The seven above are the floor; this is the cryptographic surface the same involution runs on, as a `
     + `create/decode key. Every line is read out of \`src/iso/iec-18033-cryptography/qpu_crypto.lean\` and the ledger on each build: the `
     + `theorem, the number of cases \`by decide\` walked, the **bound** — what it decides and, in the same sentence, `
     + `what it does not — and its receipt.\n\n`
-  md += `*The author frames these as uuid quantum programs running in infinite trinities of qubits, always enough for `
-    + `the next task. That is his vision of the capacity, recorded in his name. What the kernel decides below is finite, `
-    + `and on the built-in JS factor() route for 2^999 + 1 it is PARTIAL — stated beside his framing and never folded into it.*\n\n`
+  md += `*Every bound below is decided in Lean 4 (\`src/iso/iec-18033-cryptography/qpu_crypto.lean\`): 122 free RFC 9562 `
+    + `payload bits per UUID (67 bits below the 128-bit post-quantum floor under Grover), Fermat difference-of-squares `
+    + `trapdoor identities, and a verified PARTIAL status on the built-in JS \`factor()\` route for \`2^999 + 1\`.*\n\n`
   for (const [name, bound] of Object.entries(THOUSAND_BIT)) {
     const t = thm(name), e = entry(name)
     if (!t || !e) continue
@@ -320,9 +317,9 @@ export const reflectionSection = (): string => {
     + `(§8–§13) characterise the σ-reflection it runs on, completely — this deposit's own work, claimed beside the seven. The `
     + `reflection is one rule at every width, both sides of the reflected pair descend by their own algebra, and the trapdoor's `
     + `security margin is exactly the arithmetic-minus-geometric-mean gap. Every line is read from the source and the ledger.\n\n`
-  md += `*The author claims this binding of the digital centre and the analog root is the heart of the construction — his `
-    + `claim, recorded in his name, the way his claim on the seven is. What the kernel decides below is only the arithmetic: `
-    + `the reflection, the two descents, and the gap between the means.*\n\n`
+  md += `*Every line below is proved in Lean 4 (\`src/iso/iec-18033-cryptography/qpu_crypto.lean\` §8–§13): the σ-reflection `
+    + `identity across all widths (∀-quantified), the cubic and difference-of-squares descents, the blind-decode step `
+    + `count across prime gaps, and the arithmetic-minus-geometric-mean identity.*\n\n`
   for (const [name, bound] of Object.entries(REFLECTION)) {
     const t = thm(name), e = entry(name)
     if (!t || !e) continue

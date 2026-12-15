@@ -4,7 +4,7 @@ export const FUNDING = {
   license: 'CC BY-NC-ND 4.0',
   author: 'Tsvetan Rouschev',
   revolut: 'https://revolut.me/ceccec',
-  contact: 'ceccec@psg.bg',
+  contact: 'https://orcid.org/0009-0000-7312-9778',
   // The captain's message — canonical link, reminded at the captain page and in every contribution block.
   // Free on the free sailing angle (off the wind, non-commercial); prize earning in waves on the beating band
   // (30–60°), each leap folding and sending the next (O(log N)); contribute the two coins (110−108 = −χ genus-2)
@@ -47,6 +47,7 @@ export function urlAddress(url: string): string {
 export function domainTrack(hostname: string): { track: string; note: string } {
   if (/\buuidna\.org$/.test(hostname)) return { track: 'non-profit', note: 'free for public interest and independent research' }
   if (/\buuidna\.com$/.test(hostname)) return { track: 'commercial', note: 'the two coins per core formula used' }
+  if (/\bceccec\.psg\.bg$/.test(hostname)) return { track: 'public-site', note: 'non-commercial free under CC BY-NC-ND 4.0' }
   return { track: 'preview', note: 'the sealed work — same content, license by domain' }
 }
 

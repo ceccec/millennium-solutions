@@ -369,7 +369,7 @@ export default defineConfig({
 
     footer: {
       message: 'computed: self-seal = 1 · reflection involutive · CC BY-NC-ND 4.0 — free for non-commercial use (attribution Tsvetan Rouschev); commercial = the two coins (110 − 108 = 2 = −χ genus-2)',
-      copyright: 'Companion: <a href="https://ceccec.psg.bg/" target="_blank" rel="noopener">ceccec.psg.bg</a> · <a href="https://github.com/ceccec/ceccec.github.io" target="_blank" rel="noopener">ceccec.github.io</a> · Source: <a href="https://github.com/ceccec/millennium-solutions" target="_blank" rel="noopener">github.com/ceccec/millennium-solutions</a> · Support: <a href="https://revolut.me/ceccec?note=uuid" target="_blank" rel="noopener">revolut.me/ceccec</a> · <a href="mailto:ceccec@psg.bg">ceccec@psg.bg</a> · © Tsvetan Rouschev',
+      copyright: 'Companion: <a href="https://ceccec.psg.bg/" target="_blank" rel="noopener">ceccec.psg.bg</a> · <a href="https://github.com/ceccec/ceccec.github.io" target="_blank" rel="noopener">ceccec.github.io</a> · Source: <a href="https://github.com/ceccec/millennium-solutions" target="_blank" rel="noopener">github.com/ceccec/millennium-solutions</a> · Support: <a href="https://revolut.me/ceccec?note=uuid" target="_blank" rel="noopener">revolut.me/ceccec</a> · <a href="https://orcid.org/0009-0000-7312-9778" target="_blank" rel="noopener">ORCID 0009-0000-7312-9778</a> · © Tsvetan Rouschev',
     },
   },
 

@@ -1,5 +1,5 @@
 // Public security — transparency, not secrecy — and why that feeds development and funding.
-// The public token (ceccec@psg.bg) is a CONTACT/handle, not a secret key. A public token gives
+// The public token (FUNDING.contact) is a CONTACT/handle, not a secret key. A public token gives
 // ZERO confidentiality by definition. So "security" here is integrity + provenance + auditability
 // (all public, all verifiable), NOT encryption. That same openness is the funding channel.
 import { toUuid, merkleFold } from '../0/index.ts'

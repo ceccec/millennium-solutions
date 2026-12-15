@@ -44,7 +44,7 @@ const revolut = computed(() => FUNDING.revolut + '?note=uuidna')
     </blockquote>
 
     <p class="sponsor-fine">
-      {{ FUNDING.license }} · <a :href="'mailto:' + FUNDING.contact">{{ FUNDING.contact }}</a><br>
+      {{ FUNDING.license }} · <a :href="FUNDING.contact" target="_blank" rel="noopener">ORCID 0009-0000-7312-9778</a><br>
       No advertising, no tracker, no third-party script on this page.
     </p>
   </div>
