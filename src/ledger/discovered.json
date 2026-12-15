@@ -151160,5 +151160,35 @@
     "key": "lean_hexbit_route_cuboctahedron_has_fourteen_invertible_address_faces",
     "name": "lean hexbit_route.lean: cuboctahedron_has_fourteen_invertible_address_faces — 6 + 8 = 14 ∧ 14 < 16 — decided by the Lean kernel over its whole finite domain, axiom-free",
     "receipt": "fb7ace5e-71b0-873b-a45b-85f1c32b3e09"
+  },
+  {
+    "key": "lean_leads_push_gate_allows_iff_closable_is_zero_independent_of_depositor",
+    "name": "lean leads.lean: push_gate_allows_iff_closable_is_zero_independent_of_depositor — (List.range 16).all (fun c => (List.range 16).all (fun d => pushAllowed c d == (c == 0))) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "0829af18-d9d7-85a1-90fa-680e2a5cdee4"
+  },
+  {
+    "key": "lean_leads_push_gate_refuses_every_positive_closable_count",
+    "name": "lean leads.lean: push_gate_refuses_every_positive_closable_count — (List.range' 1 32).all (fun c => (List.range 16).all (fun d => pushAllowed c d == false)) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "110aad0f-396e-8ecd-b3b9-cb4aff87debf"
+  },
+  {
+    "key": "lean_leads_adding_octave_gap_lands_on_an_exact_multiple_of_eight",
+    "name": "lean leads.lean: adding_octave_gap_lands_on_an_exact_multiple_of_eight — (List.range 64).all (fun n => (n + octaveGap n) % 8 == 0 && octaveGap n < 8) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "6cb19aeb-ce01-8c16-8c10-e3a25c0e57e6"
+  },
+  {
+    "key": "lean_leads_octave_gap_is_zero_iff_already_an_exact_octave",
+    "name": "lean leads.lean: octave_gap_is_zero_iff_already_an_exact_octave — (List.range 64).all (fun n => (octaveGap n == 0) == (n % 8 == 0)) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "94ac79fe-00e3-850a-ad52-10fbac82ad6d"
+  },
+  {
+    "key": "lean_leads_lead_partition_conserves_total_and_bounds_each_part",
+    "name": "lean leads.lean: lead_partition_conserves_total_and_bounds_each_part — (List.range 8).all (fun c => (List.range 8).all (fun d => (List.range 8).all (fun u => let t := totalLeads c d u c ≤ t && d ≤ t && u ≤ t && t - c - d == u))) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "c1eec248-d76b-8813-80d7-651d47ac21f5"
+  },
+  {
+    "key": "lean_leads_mod_fifteen_bridges_two_times_seven_and_eight_times_two_across_its_units",
+    "name": "lean leads.lean: mod_fifteen_bridges_two_times_seven_and_eight_times_two_across_its_units — 2 * 7 = 14 ∧ 15 = 2 * 7 + 1 ∧ 8 * 2 = 16 ∧ 15 + 1 = 8 * 2 ∧ 2 * 7 + 8 * 2 = 2 * 15 ∧ ((List.range 15).filter isUnit15).length = 8 ∧ ((List.range 15).filter (fun d => !isUnit15 d)).length = 7 ∧ (List.range 15).all (fun d => refl15 (refl15 d)… — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "9d52a54e-13d1-8b53-adb3-a51c3cd3ae17"
   }
 ]

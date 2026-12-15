@@ -313,12 +313,12 @@ The **124-qubit cluster state** — the UUID minus its version hex digit — has
 
 - The seven windows are decided, not judged: 7 of 7 are decided by the Lean kernel over their finite windows, axiom-free, and sealed in the append-only ledger. The author's own formulation, deposited at [10.5281/zenodo.21781602](https://doi.org/10.5281/zenodo.21781602), is that a by-decide proof settles the statement it states and that a window is not the general conjecture — "a different statement, and the difference is which proposition is proven, never how strongly".
   <sub>SEALED · `51b90130-84e2-8cc3-873c-473a6c08e8f1`</sub>
-- The formal layer holds 26350 kernel-accepted declarations across 128 files, and no file uses sorry or native_decide outside a comment.
-  <sub>SEALED · `e8fab17a-27f6-8969-a212-a2a54f200915`</sub>
-- 26121 of those 26350 are THEOREMS by this deposit's own rule — they close by decide, which is to say the kernel evaluates the proposition over its whole finite domain rather than accepting a declaration; 229 more are proved for every value by a tactic block over a quantifier, which are theorems and not declarations; and 0 close by rfl.
-  <sub>SEALED · `5f340ef4-998e-8592-bb95-97b111ca628f`</sub>
-- 26350 of those 26350 live declarations are sealed in the ledger (26938 total append-only lean_* ledger entries including retired history), each carrying a receipt derived from the one before it.
-  <sub>SEALED · `d7a34aa7-f4d5-8189-8b49-6b06c247bdaf`</sub>
+- The formal layer holds 26356 kernel-accepted declarations across 128 files, and no file uses sorry or native_decide outside a comment.
+  <sub>SEALED · `b4a52a1c-3b03-8fb3-919d-ce4166858bee`</sub>
+- 26127 of those 26356 are THEOREMS by this deposit's own rule — they close by decide, which is to say the kernel evaluates the proposition over its whole finite domain rather than accepting a declaration; 229 more are proved for every value by a tactic block over a quantifier, which are theorems and not declarations; and 0 close by rfl.
+  <sub>SEALED · `ec8b5782-1b08-8e3e-9481-157f4d55af5f`</sub>
+- 26356 of those 26356 live declarations are sealed in the ledger (26944 total append-only lean_* ledger entries including retired history), each carrying a receipt derived from the one before it.
+  <sub>SEALED · `c38282af-ff57-8693-9d94-c6d9a3b1a4d9`</sub>
 
 ## 2 · The ring
 
@@ -341,10 +341,10 @@ The **124-qubit cluster state** — the UUID minus its version hex digit — has
 
 ## 7 · The ledger
 
-- The ledger records 28802 entries with 0 chain breaks, 0 duplicate keys and 0 duplicate receipts.
-  <sub>SEALED · `869f7d5b-3753-8a96-a424-f35980fa7f20`</sub>
-- The count is 28802, which is 3600 octaves and 2 over — the octave is a target the theorems earn, never a quota they are invented to fill.
-  <sub>SEALED · `a03ca9a3-b547-83fb-a42c-bf79b2cda84e`</sub>
+- The ledger records 28808 entries with 0 chain breaks, 0 duplicate keys and 0 duplicate receipts.
+  <sub>SEALED · `89478590-357b-8cf9-b170-277b46e6b04f`</sub>
+- The count is an exact multiple of eight — 28808 is 3601 octaves with no remainder.
+  <sub>SEALED · `17e767cd-1f18-8d20-b57d-7eb60dcc70fa`</sub>
 
 ## 5 · What the gate does and does not do
 
@@ -388,11 +388,11 @@ walked, computed from the statements themselves. Nothing is chosen for this tabl
 | 65,536 | `only_the_low_digit_of_the_cross_term_survives_the_shift` | `speed.lean` |
 | 65,536 | `the_cross_term_fits_before_its_own_wrap` | `speed.lean` |
 
-The largest finite exhaustion settled `by decide` here is **1,041,302 cases** (this table ranks the 26121 finite `by decide` exhaustions only; 229 further theorems in the tree are universally quantified `∀` proofs closed by tactics over infinite domains on `propext` and `Quot.sound`). None of those theorems proves any of the seven Clay conjectures.
+The largest finite exhaustion settled `by decide` here is **1,041,302 cases** (this table ranks the 26127 finite `by decide` exhaustions only; 229 further theorems in the tree are universally quantified `∀` proofs closed by tactics over infinite domains on `propext` and `Quot.sound`). None of those theorems proves any of the seven Clay conjectures.
 
 ## 7 · The proofs, as they document themselves
 
-128 Lean files in 9 wings, 26350 declarations, of which 26350 are sealed (a live ledger key each) and 0 are not yet sealed. The prose in this section is read out of the
+128 Lean files in 9 wings, 26356 declarations, of which 26356 are sealed (a live ledger key each) and 0 are not yet sealed. The prose in this section is read out of the
 sources — their frontmatter, their header comments and the comment above each theorem. Editing a proof edits
 this page; there is nowhere else to keep the description in step.
 
@@ -466,7 +466,7 @@ this page; there is nowhere else to keep the description in step.
 
 **How many checkers may run at once, decided** — `lanes.lean`, 8 theorem(s). WHY THIS FILE EXISTS.
 
-**The open leads, named** — `leads.lean`, 0 theorem(s). Each open lead is named here as the `leads` MCP tool reports it on the date below. Nothing in this file removes, purges, or replaces an item: it only names them. An item is closed by the work its lead asks for, and this file is then updated to say so. The report truncates some lists; the names below are the ones it prints in full.
+**The open leads, named** — `leads.lean`, 6 theorem(s). Each open lead is named here as the `leads` MCP tool reports it on the date below. Nothing in this file removes, purges, or replaces an item: it only names them. An item is closed by the work its lead asks for, and this file is then updated to say so. The report truncates some lists; the names below are the ones it prints in full.
 
 **Light, space and time — arithmetic on numbers a standards body fixed** — `light.lean`, 17 theorem(s). WHY A FILE ABOUT LIGHT SPEED CAN EXIST IN A DEPOSIT THAT CLAIMS NO PHYSICS.
 
@@ -622,7 +622,7 @@ this page; there is nowhere else to keep the description in step.
 
 **The trinity and its observer** — `trinity.lean`, 24 theorem(s). The trinity turns: feeling feeds thought, thought shapes emotion, emotion changes the body, which is new feeling. Three turns return to the start — ρ³ = id — a DIFFERENT symmetry from the Clay maps, which are involutions (σ² = id). An involution flips and returns in two steps; the trinity rotates and returns in three, and a rotation has no fixed corner. The valence flip (pleasant ↔ unpleasant) acts on every corner at once and commutes with the turn, so the two symmetries combine into one six-element group, C₃ × C₂ ≅ C₆: three turns and three flipped turns, with exactly ONE involution — not the dihedral S₃, where three reflections would each be their own inverse.
 
-147 of 26350 declarations carry no comment of their own and are shown here as the gap they are, not
+153 of 26356 declarations carry no comment of their own and are shown here as the gap they are, not
 filled with a template.
 
 ## 8 · What this build measured about itself
@@ -631,14 +631,14 @@ Read from the artefacts at build time, never carried between runs.
 
 | measure | value |
 |---|---|
-| ledger entries | 28,802 — 3600 octaves and 2 over |
-| standing — carries its own proof | **26350** |
+| ledger entries | 28,808 — 3601 octaves exactly |
+| standing — carries its own proof | **26356** |
 | carried — withdrawn on its own evidence, proved by a live theorem | **826** |
 | withdrawn — nothing proves it | 1,626 |
-| proved in total | **27176** of 28,802 |
-| standing keys → distinct theorems | 26350 sealed, 0 of them keyed twice, 0 unresolvable |
-| Lean files · theorems | 128 · 26350 sealed theorems (26121 closed by exhaustion, axiom-free · 229 proved for every value on propext and Quot.sound) + 0 rfl declarations |
-| proved `by decide` | 26121 of 26350 |
+| proved in total | **27182** of 28,808 |
+| standing keys → distinct theorems | 26356 sealed, 0 of them keyed twice, 0 unresolvable |
+| Lean files · theorems | 128 · 26356 sealed theorems (26127 closed by exhaustion, axiom-free · 229 proved for every value on propext and Quot.sound) + 0 rfl declarations |
+| proved `by decide` | 26127 of 26356 |
 | claims a machine can render | 103 of 1,555 |
 | claims needing an author | 1,452 — reported, never faked |
 
@@ -698,4 +698,4 @@ The standards these proofs formalise and the prior art this deposit descends fro
 
 ---
 
-*20 claims, all verified · 26350 sealed theorems · 28802 ledger entries · trial root `844d1e9a-83f3-86a9-81aa-de24e2fb16b1` · integrity, not truth*
+*20 claims, all verified · 26356 sealed theorems · 28808 ledger entries · trial root `69946d0f-5440-849a-8f26-15a514e2e600` · integrity, not truth*

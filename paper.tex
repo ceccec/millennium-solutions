@@ -62,8 +62,8 @@ TypeScript modules recompute every result; Lean~4 theorems (\texttt{decide},
 Every statement below is a declaration the Lean~4 kernel accepts, sorry-free; the exhaustions are axiom-free and the
 proofs carry only the standard axioms \texttt{propext} and \texttt{Quot.sound}, and the
 \LaTeX{} is generated from the Lean source and checked to read back symbol for symbol against it
-(\texttt{npm run latex-gate}). There are 26,350 of them across 128 files and
-9 wings; 26,121 close by exhaustion over a stated finite domain, 229 are proved
+(\texttt{npm run latex-gate}). There are 26,356 of them across 128 files and
+9 wings; 26,127 close by exhaustion over a stated finite domain, 229 are proved
 for every value, and the remaining 0 close by \texttt{rfl} and are counted separately, never as theorems.
 
 \subsection{the address}
@@ -2203,6 +2203,38 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 
 \begin{theorem}[\texttt{an\_unmeasurable\_host\_still\_builds\_and\_still\_fits}]
 \[ \forall c \in \{0,\dots,8\},\; \forall m \in \{0,\dots,8\},\; \mathrm{lanesUnknown}\mathopen{}\left(c,\,m\right) \ge 1 \land \mathrm{lanesUnknown}\mathopen{}\left(c,\,m\right) \le \mathrm{max}\mathopen{}\left(1,\,m\right) \land \mathrm{lanesUnknown}\mathopen{}\left(c,\,m\right) \le \mathrm{max}\mathopen{}\left(1,\,c\right) \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 81 cases. \hfill$\square$
+
+\paragraph{\texttt{leads.lean}}
+
+\begin{theorem}[\texttt{push\_gate\_allows\_iff\_closable\_is\_zero\_independent\_of\_depositor}]
+\[ \forall c \in \{0,\dots,15\},\; \forall d \in \{0,\dots,15\},\; \mathrm{pushAllowed}\mathopen{}\left(c,\,d\right) = c = 0 \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 256 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{push\_gate\_refuses\_every\_positive\_closable\_count}]
+\[ \forall c \in \{1,\dots,32\},\; \forall d \in \{0,\dots,15\},\; \mathrm{pushAllowed}\mathopen{}\left(c,\,d\right) = \mathrm{false} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 512 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{adding\_octave\_gap\_lands\_on\_an\_exact\_multiple\_of\_eight}]
+\[ \forall n \in \{0,\dots,63\},\; n + \mathrm{octaveGap}\mathopen{}\left(n\right) \bmod 8 = 0 \land \mathrm{octaveGap}\mathopen{}\left(n\right) < 8 \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 64 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{octave\_gap\_is\_zero\_iff\_already\_an\_exact\_octave}]
+\[ \forall n \in \{0,\dots,63\},\; \mathrm{octaveGap}\mathopen{}\left(n\right) = 0 = n \bmod 8 = 0 \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 64 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{lead\_partition\_conserves\_total\_and\_bounds\_each\_part}]
+\texttt{(List.range 8).all (fun c => (List.range 8).all (fun d => (List.range 8).all (fun u => let t := totalLeads c d u c ≤ t \&\& d ≤ t \&\& u ≤ t \&\& t - c - d == u)))}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 512 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{mod\_fifteen\_bridges\_two\_times\_seven\_and\_eight\_times\_two\_across\_its\_units}]
+\[ 2 \cdot 7 = 14 \land 15 = 2 \cdot 7 + 1 \land 8 \cdot 2 = 16 \land 15 + 1 = 8 \cdot 2 \land 2 \cdot 7 + 8 \cdot 2 = 2 \cdot 15 \land \left|\{\, x \in \{0,\dots,14\} \mid \mathrm{isUnit15}\mathopen{}\left(x\right) \,\}\right| = 8 \land \left|\{\, d \in \{0,\dots,14\} \mid \lnot \mathrm{isUnit15}\mathopen{}\left(d\right) \,\}\right| = 7 \land \forall d \in \{0,\dots,14\},\; \mathrm{refl15}\mathopen{}\left(\mathrm{refl15}\mathopen{}\left(d\right)\right) = d \land \forall d \in \{0,\dots,14\},\; d \in \mathrm{span15} \lor d \in \mathrm{refl15}[\mathrm{span15}] = \mathrm{isUnit15}\mathopen{}\left(d\right) \land \forall d \in \{0,\dots,14\},\; \lnot d \in \mathrm{span15} \land d \in \mathrm{refl15}[\mathrm{span15}] \land \forall y \in \{\, 7 \cdot x \bmod 15 \mid x \in \mathrm{span15} \,\},\; y \in \mathrm{refl15}[\mathrm{span15}] \]
 \end{theorem}
 \noindent\emph{Proof.} \texttt{by decide} --- exhausting 81 cases. \hfill$\square$
 

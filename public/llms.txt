@@ -5,10 +5,10 @@
 
 ## What this is
 
-A machine-checked mathematical deposit: 26350 theorems across 128 Lean 4 source
-files (26121 closed by exhaustion over stated finite domains and axiom-free; 229 proved for
+A machine-checked mathematical deposit: 26356 theorems across 128 Lean 4 source
+files (26127 closed by exhaustion over stated finite domains and axiom-free; 229 proved for
 every value by tactic blocks over quantifiers; zero sorry, zero native_decide, zero Classical.choice, zero
-custom axioms), with a 28802-entry append-only ledger whose receipt chain is recomputed on every build.
+custom axioms), with a 28808-entry append-only ledger whose receipt chain is recomputed on every build.
 
 Author: Tsvetan Rouschev (ORCID https://orcid.org/0009-0000-7312-9778). Licence: **CC BY-NC-ND 4.0**. Concept DOI: 10.5281/zenodo.21819217.
 
@@ -106,5 +106,5 @@ Machine-readable provenance for every claim is at `/forensic`, and per-theorem r
 statement and LaTeX are under `.zenodo/theorems/`.
 
 ---
-Ledger 28802 entries · 26350 standing · chain recomputed on every build.
-Notice content-address `fc2f709f-d6f2-85ca-8509-a9d546223176`.
+Ledger 28808 entries · 26356 standing · chain recomputed on every build.
+Notice content-address `8b90f2ad-6c36-82d9-817a-da6b64782456`.

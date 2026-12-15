@@ -31,7 +31,7 @@ settledHere := 11
 ghzXSupport := [0, 3, 5, 6]</code></pre>
 
 <div class="thm" id="thm-quantum-perms_of_four_is_factorial">
-<p class="thm-label"><strong>Theorem 483</strong> (<code>perms_of_four_is_factorial</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_perms_of_four_is_factorial.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 489</strong> (<code>perms_of_four_is_factorial</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_perms_of_four_is_factorial.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mi>perms</mi><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>24</mn></mrow></math></div>
 <pre class="thm-statement"><code>(perms [1, 2, 4, 8]).length = 24</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\mathrm{perms}\mathopen{}\left([1,\,2,\,4,\,8]\right)\right| = 24</code></pre></details>
@@ -40,7 +40,7 @@ ghzXSupport := [0, 3, 5, 6]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum-receipt_is_order_invariant">
-<p class="thm-label"><strong>Theorem 484</strong> (<code>receipt_is_order_invariant</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_receipt_is_order_invariant.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 490</strong> (<code>receipt_is_order_invariant</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_receipt_is_order_invariant.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>p</mi><mo>∈</mo><mrow><mi>perms</mi><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>,</mo><mrow><mrow><mi>receipt</mi><mo>(</mo><mi>p</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi>receipt</mi><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(perms [1, 2, 4, 8]).all (fun p =&gt; receipt p == receipt [1, 2, 4, 8])</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall p \in \mathrm{perms}\mathopen{}\left([1,\,2,\,4,\,8]\right),\; \mathrm{receipt}\mathopen{}\left(p\right) = \mathrm{receipt}\mathopen{}\left([1,\,2,\,4,\,8]\right)</code></pre></details>
@@ -49,7 +49,7 @@ ghzXSupport := [0, 3, 5, 6]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum-receipt_order_invariant_on_the_orbit">
-<p class="thm-label"><strong>Theorem 485</strong> (<code>receipt_order_invariant_on_the_orbit</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_receipt_order_invariant_on_the_orbit.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 491</strong> (<code>receipt_order_invariant_on_the_orbit</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_receipt_order_invariant_on_the_orbit.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>p</mi><mo>∈</mo><mrow><mi>perms</mi><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>5</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>,</mo><mrow><mrow><mi>receipt</mi><mo>(</mo><mi>p</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi>receipt</mi><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>5</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(perms [1, 2, 4, 8, 7, 5]).all (fun p =&gt; receipt p == receipt [1, 2, 4, 8, 7, 5])</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall p \in \mathrm{perms}\mathopen{}\left([1,\,2,\,4,\,8,\,7,\,5]\right),\; \mathrm{receipt}\mathopen{}\left(p\right) = \mathrm{receipt}\mathopen{}\left([1,\,2,\,4,\,8,\,7,\,5]\right)</code></pre></details>
@@ -57,7 +57,7 @@ ghzXSupport := [0, 3, 5, 6]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 6 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum-naive_fold_is_not_order_invariant">
-<p class="thm-label"><strong>Theorem 486</strong> (<code>naive_fold_is_not_order_invariant</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_naive_fold_is_not_order_invariant.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 492</strong> (<code>naive_fold_is_not_order_invariant</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_naive_fold_is_not_order_invariant.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>¬</mo><mrow><mo>∀</mo><mi>p</mi><mo>∈</mo><mrow><mi>perms</mi><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>,</mo><mrow><mrow><mi>naive</mi><mo>(</mo><mi>p</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi>naive</mi><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>¬ ((perms [1, 2, 4, 8]).all (fun p =&gt; naive p == naive [1, 2, 4, 8]))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\lnot \forall p \in \mathrm{perms}\mathopen{}\left([1,\,2,\,4,\,8]\right),\; \mathrm{naive}\mathopen{}\left(p\right) = \mathrm{naive}\mathopen{}\left([1,\,2,\,4,\,8]\right)</code></pre></details>
@@ -66,7 +66,7 @@ ghzXSupport := [0, 3, 5, 6]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum-superposition_collapses_to_one">
-<p class="thm-label"><strong>Theorem 487</strong> (<code>superposition_collapses_to_one</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_superposition_collapses_to_one.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 493</strong> (<code>superposition_collapses_to_one</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_superposition_collapses_to_one.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mrow><mi>receipt</mi><mo>[</mo><mrow><mi>perms</mi><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>]</mo></mrow><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>1</mn></mrow></math></div>
 <pre class="thm-statement"><code>((perms [1, 2, 4, 8]).map receipt).eraseDups.length = 1</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\operatorname{dedup}\left(\mathrm{receipt}[\mathrm{perms}\mathopen{}\left([1,\,2,\,4,\,8]\right)]\right)\right| = 1</code></pre></details>
@@ -75,7 +75,7 @@ ghzXSupport := [0, 3, 5, 6]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum-the_invariance_is_canonicalisation_not_physics">
-<p class="thm-label"><strong>Theorem 488</strong> (<code>the_invariance_is_canonicalisation_not_physics</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_the_invariance_is_canonicalisation_not_physics.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 494</strong> (<code>the_invariance_is_canonicalisation_not_physics</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_the_invariance_is_canonicalisation_not_physics.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>p</mi><mo>∈</mo><mrow><mi>perms</mi><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>,</mo><mrow><mrow><mi>sort</mi><mo>(</mo><mi>p</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi>sort</mi><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(perms [1, 2, 4, 8]).all (fun p =&gt; sort p == sort [1, 2, 4, 8])</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall p \in \mathrm{perms}\mathopen{}\left([1,\,2,\,4,\,8]\right),\; \mathrm{sort}\mathopen{}\left(p\right) = \mathrm{sort}\mathopen{}\left([1,\,2,\,4,\,8]\right)</code></pre></details>
@@ -84,7 +84,7 @@ ghzXSupport := [0, 3, 5, 6]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum-the_receipt_is_not_injective">
-<p class="thm-label"><strong>Theorem 489</strong> (<code>the_receipt_is_not_injective</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_the_receipt_is_not_injective.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 495</strong> (<code>the_receipt_is_not_injective</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_the_receipt_is_not_injective.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>|</mo><mi>pairsOverNine</mi><mo>|</mo></mrow><mo>=</mo><mn>45</mn></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mrow><mi>receipt</mi><mo>[</mo><mi>pairsOverNine</mi><mo>]</mo></mrow><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>9</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>pairsOverNine.length = 45 ∧ (pairsOverNine.map receipt).eraseDups.length = 9</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\mathrm{pairsOverNine}\right| = 45 \land \left|\operatorname{dedup}\left(\mathrm{receipt}[\mathrm{pairsOverNine}]\right)\right| = 9</code></pre></details>
@@ -92,7 +92,7 @@ ghzXSupport := [0, 3, 5, 6]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum-the_uncanonicalised_fold_gives_many_answers">
-<p class="thm-label"><strong>Theorem 490</strong> (<code>the_uncanonicalised_fold_gives_many_answers</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_the_uncanonicalised_fold_gives_many_answers.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 496</strong> (<code>the_uncanonicalised_fold_gives_many_answers</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_the_uncanonicalised_fold_gives_many_answers.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mrow><mi>naive</mi><mo>[</mo><mrow><mi>perms</mi><mo>(</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>]</mo></mrow><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>5</mn></mrow></math></div>
 <pre class="thm-statement"><code>((perms [1, 2, 4, 8]).map naive).eraseDups.length = 5</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\operatorname{dedup}\left(\mathrm{naive}[\mathrm{perms}\mathopen{}\left([1,\,2,\,4,\,8]\right)]\right)\right| = 5</code></pre></details>
@@ -101,7 +101,7 @@ ghzXSupport := [0, 3, 5, 6]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum-the_ghz_x_support_is_exactly_the_even_parity_strings">
-<p class="thm-label"><strong>Theorem 491</strong> (<code>the_ghz_x_support_is_exactly_the_even_parity_strings</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_the_ghz_x_support_is_exactly_the_even_parity_strings.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 497</strong> (<code>the_ghz_x_support_is_exactly_the_even_parity_strings</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_the_ghz_x_support_is_exactly_the_even_parity_strings.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>{</mo><mi>n</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>7</mn><mo>}</mo></mrow><mo>∣</mo><mrow><mrow><mi>par3</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow><mo>}</mo></mrow><mo>=</mo><mi>ghzXSupport</mi></mrow></math></div>
 <pre class="thm-statement"><code>(List.range 8).filter (fun n =&gt; par3 n == 0) = ghzXSupport</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\{\, n \in \{0,\dots,7\} \mid \mathrm{par3}\mathopen{}\left(n\right) = 0 \,\} = \mathrm{ghzXSupport}</code></pre></details>
@@ -109,7 +109,7 @@ ghzXSupport := [0, 3, 5, 6]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 8 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum-it_is_half_of_the_eight">
-<p class="thm-label"><strong>Theorem 492</strong> (<code>it_is_half_of_the_eight</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_it_is_half_of_the_eight.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 498</strong> (<code>it_is_half_of_the_eight</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_it_is_half_of_the_eight.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>|</mo><mi>ghzXSupport</mi><mo>|</mo></mrow><mo>=</mo><mn>4</mn></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>7</mn><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>8</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>ghzXSupport.length = 4 ∧ (List.range 8).length = 8</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\mathrm{ghzXSupport}\right| = 4 \land \left|\{0,\dots,7\}\right| = 8</code></pre></details>
@@ -118,7 +118,7 @@ ghzXSupport := [0, 3, 5, 6]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 9 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum-a_classical_mixture_reaches_the_parity_ghz_never_does">
-<p class="thm-label"><strong>Theorem 493</strong> (<code>a_classical_mixture_reaches_the_parity_ghz_never_does</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_a_classical_mixture_reaches_the_parity_ghz_never_does.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 499</strong> (<code>a_classical_mixture_reaches_the_parity_ghz_never_does</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantum_a_classical_mixture_reaches_the_parity_ghz_never_does.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>n</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>7</mn><mo>}</mo></mrow><mo>∣</mo><mrow><mrow><mi>par3</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>4</mn></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mrow><mo>{</mo><mi>n</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>7</mn><mo>}</mo></mrow><mo>∣</mo><mrow><mrow><mi>par3</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow><mo>}</mo></mrow><mo>,</mo><mrow><mo>¬</mo><mrow><mi>n</mi><mo>∈</mo><mi>ghzXSupport</mi></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>((List.range 8).filter (fun n =&gt; par3 n == 1)).length = 4 ∧ ((List.range 8).filter (fun n =&gt; par3 n == 1)).all (fun n =&gt; ¬ ghzXSupport.contains n)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, n \in \{0,\dots,7\} \mid \mathrm{par3}\mathopen{}\left(n\right) = 1 \,\}\right| = 4 \land \forall n \in \{\, n \in \{0,\dots,7\} \mid \mathrm{par3}\mathopen{}\left(n\right) = 1 \,\},\; \lnot n \in \mathrm{ghzXSupport}</code></pre></details>

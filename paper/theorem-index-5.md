@@ -8,6 +8,7 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/imagined_10#thm-imagined_10-aff_4_5_and_aff_7_7_commute_on_units"><code>aff_4_5_and_aff_7_7_commute_on_units</code> <span>imagined_10.lean</span></a>
 <a href="/paper/imagined_10#thm-imagined_10-aff_4_5_and_pow_2_commute_on_aff_0_1_image"><code>aff_4_5_and_pow_2_commute_on_aff_0_1_image</code> <span>imagined_10.lean</span></a>
 <a href="/paper/imagined_10#thm-imagined_10-aff_4_5_and_pow_3_commute_on_aff_0_1_image"><code>aff_4_5_and_pow_3_commute_on_aff_0_1_image</code> <span>imagined_10.lean</span></a>
 <a href="/paper/imagined_10#thm-imagined_10-aff_4_5_and_pow_3_commute_on_aff_0_2_image"><code>aff_4_5_and_pow_3_commute_on_aff_0_2_image</code> <span>imagined_10.lean</span></a>
@@ -2507,7 +2508,6 @@ aside: false
 <a href="/paper/imagined_13#thm-imagined_13-aff_5_7_and_aff_4_3_commute_on_aff_0_6_image"><code>aff_5_7_and_aff_4_3_commute_on_aff_0_6_image</code> <span>imagined_13.lean</span></a>
 <a href="/paper/imagined_13#thm-imagined_13-aff_5_7_and_aff_4_3_commute_on_aff_0_7_image"><code>aff_5_7_and_aff_4_3_commute_on_aff_0_7_image</code> <span>imagined_13.lean</span></a>
 <a href="/paper/imagined_13#thm-imagined_13-aff_5_7_and_aff_4_3_commute_on_aff_0_8_image"><code>aff_5_7_and_aff_4_3_commute_on_aff_0_8_image</code> <span>imagined_13.lean</span></a>
-<a href="/paper/imagined_13#thm-imagined_13-aff_5_7_and_aff_4_3_commute_on_all"><code>aff_5_7_and_aff_4_3_commute_on_all</code> <span>imagined_13.lean</span></a>
 </div>
 
 </div>

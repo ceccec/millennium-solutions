@@ -44,7 +44,7 @@ molarGas := kDigits * naDigits        -- 10⁻²⁹ · 10¹⁵ = 10⁻¹⁴ · R
 faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F = 96485.33212331… C mol⁻¹</code></pre>
 
 <div class="thm" id="thm-light-the_si_fixes_seven_distinct_nonzero_constants">
-<p class="thm-label"><strong>Theorem 403</strong> (<code>the_si_fixes_seven_distinct_nonzero_constants</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_si_fixes_seven_distinct_nonzero_constants.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 409</strong> (<code>the_si_fixes_seven_distinct_nonzero_constants</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_si_fixes_seven_distinct_nonzero_constants.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mo>|</mo><mi>defining</mi><mo>|</mo></mrow><mo>=</mo><mn>7</mn></mrow><mo>∧</mo><mrow><mrow><mi>dedup</mi><mo>(</mo><mi>defining</mi><mo>)</mo></mrow><mo>=</mo><mi>defining</mi></mrow></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>defining</mi><mo>,</mo><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>defining.length = 7 ∧ defining.eraseDups = defining ∧ defining.all (fun x =&gt; x &gt; 0)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\mathrm{defining}\right| = 7 \land \operatorname{dedup}\left(\mathrm{defining}\right) = \mathrm{defining} \land \forall x \in \mathrm{defining},\; x &gt; 0</code></pre></details>
@@ -53,7 +53,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-travel_at_one_returns_the_defined_constant">
-<p class="thm-label"><strong>Theorem 404</strong> (<code>travel_at_one_returns_the_defined_constant</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_travel_at_one_returns_the_defined_constant.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 410</strong> (<code>travel_at_one_returns_the_defined_constant</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_travel_at_one_returns_the_defined_constant.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>travel</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mi>c</mi></mrow></math></div>
 <pre class="thm-statement"><code>travel 1 = c</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{travel}\mathopen{}\left(1\right) = c</code></pre></details>
@@ -61,7 +61,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_second_returns_from_the_metre_and_the_period">
-<p class="thm-label"><strong>Theorem 405</strong> (<code>the_second_returns_from_the_metre_and_the_period</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_second_returns_from_the_metre_and_the_period.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 411</strong> (<code>the_second_returns_from_the_metre_and_the_period</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_second_returns_from_the_metre_and_the_period.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>s</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>99</mn><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mfrac><mrow><mi>travel</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mi>c</mi></mfrac><mo>=</mo><mi>s</mi></mrow><mo>∧</mo><mrow><mfrac><mrow><mi>periods</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mi>dNuCs</mi></mfrac><mo>=</mo><mi>s</mi></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range 100).all (fun s =&gt; travel s / c == s &amp;&amp; periods s / dNuCs == s)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall s \in \{0,\dots,99\},\; \frac{\mathrm{travel}\mathopen{}\left(s\right)}{c} = s \land \frac{\mathrm{periods}\mathopen{}\left(s\right)}{\mathrm{dNuCs}} = s</code></pre></details>
@@ -70,7 +70,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 100 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_second_returns_from_the_metre_and_the_period_at_every_duration">
-<p class="thm-label"><strong>Theorem 406</strong> (<code>the_second_returns_from_the_metre_and_the_period_at_every_duration</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_second_returns_from_the_metre_and_the_period_at_every_duration.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 412</strong> (<code>the_second_returns_from_the_metre_and_the_period_at_every_duration</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_second_returns_from_the_metre_and_the_period_at_every_duration.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ s : Nat, travel s / c = s ∧ periods s / dNuCs = s</code></pre>
 </div>
 <p class="thm-remark">And at EVERY duration, proved rather than decided: dividing by the constant that defines the map cancels it, whatever the number of seconds. The standard axiom propext is carried and printed by lean.ts.</p>
@@ -78,7 +78,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
   intro</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-travel_and_periods_at_one_return_their_constants">
-<p class="thm-label"><strong>Theorem 407</strong> (<code>travel_and_periods_at_one_return_their_constants</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_travel_and_periods_at_one_return_their_constants.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 413</strong> (<code>travel_and_periods_at_one_return_their_constants</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_travel_and_periods_at_one_return_their_constants.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>travel</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>299792458</mn></mrow><mo>∧</mo><mrow><mrow><mi>periods</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>9192631770</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>travel 1 = 299792458 ∧ periods 1 = 9192631770</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{travel}\mathopen{}\left(1\right) = 299792458 \land \mathrm{periods}\mathopen{}\left(1\right) = 9192631770</code></pre></details>
@@ -87,7 +87,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_chain_scales">
-<p class="thm-label"><strong>Theorem 408</strong> (<code>the_chain_scales</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_chain_scales.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 414</strong> (<code>the_chain_scales</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_chain_scales.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>∀</mo><mi>s</mi><mo>∈</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo>]</mo></mrow><mo>,</mo><mrow><mrow><mi>travel</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi>c</mi><mo>⋅</mo><mi>s</mi></mrow></mrow></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>s</mi><mo>∈</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo>]</mo></mrow><mo>,</mo><mrow><mrow><mi>periods</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi>dNuCs</mi><mo>⋅</mo><mi>s</mi></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].all (fun s =&gt; travel s == c * s)) ∧ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].all (fun s =&gt; periods s == dNuCs * s))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall s \in [0,\,1,\,2,\,3,\,4,\,5,\,6,\,7,\,8,\,9,\,10],\; \mathrm{travel}\mathopen{}\left(s\right) = c \cdot s \land \forall s \in [0,\,1,\,2,\,3,\,4,\,5,\,6,\,7,\,8,\,9,\,10],\; \mathrm{periods}\mathopen{}\left(s\right) = \mathrm{dNuCs} \cdot s</code></pre></details>
@@ -96,7 +96,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 22 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_roots_of_the_seven">
-<p class="thm-label"><strong>Theorem 409</strong> (<code>the_roots_of_the_seven</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_roots_of_the_seven.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 415</strong> (<code>the_roots_of_the_seven</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_roots_of_the_seven.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>root</mi><mo>[</mo><mi>defining</mi><mo>]</mo></mrow><mo>=</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>defining.map root = [1, 9, 6, 9, 4, 1, 8]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{root}[\mathrm{defining}] = [1,\,9,\,6,\,9,\,4,\,1,\,8]</code></pre></details>
@@ -104,7 +104,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-three_on_the_triad_and_four_on_the_units">
-<p class="thm-label"><strong>Theorem 410</strong> (<code>three_on_the_triad_and_four_on_the_units</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_three_on_the_triad_and_four_on_the_units.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 416</strong> (<code>three_on_the_triad_and_four_on_the_units</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_three_on_the_triad_and_four_on_the_units.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>n</mi><mo>∈</mo><mi>defining</mi><mo>∣</mo><mrow><mrow><mi>root</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>∈</mo><mrow><mo>[</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>9</mn><mo>]</mo></mrow></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>3</mn></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>n</mi><mo>∈</mo><mi>defining</mi><mo>∣</mo><mrow><mrow><mi>root</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>∈</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>4</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(defining.filter (fun n =&gt; [3, 6, 9].contains (root n))).length = 3 ∧ (defining.filter (fun n =&gt; [1, 2, 4, 5, 7, 8].contains (root n))).length = 4</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, n \in \mathrm{defining} \mid \mathrm{root}\mathopen{}\left(n\right) \in [3,\,6,\,9] \,\}\right| = 3 \land \left|\{\, n \in \mathrm{defining} \mid \mathrm{root}\mathopen{}\left(n\right) \in [1,\,2,\,4,\,5,\,7,\,8] \,\}\right| = 4</code></pre></details>
@@ -113,7 +113,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_seven_roots_miss_four_residues">
-<p class="thm-label"><strong>Theorem 411</strong> (<code>the_seven_roots_miss_four_residues</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_seven_roots_miss_four_residues.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 417</strong> (<code>the_seven_roots_miss_four_residues</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_seven_roots_miss_four_residues.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mrow><mi>root</mi><mo>[</mo><mi>defining</mi><mo>]</mo></mrow><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>5</mn></mrow><mo>∧</mo><mrow><mrow><mo>{</mo><mi>d</mi><mo>∈</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>]</mo></mrow><mo>∣</mo><mrow><mo>¬</mo><mrow><mi>d</mi><mo>∈</mo><mrow><mi>root</mi><mo>[</mo><mi>defining</mi><mo>]</mo></mrow></mrow></mrow><mo>}</mo></mrow><mo>=</mo><mrow><mo>[</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>]</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(defining.map root).eraseDups.length = 5 ∧ ([1, 2, 3, 4, 5, 6, 7, 8, 9].filter (fun d =&gt; ¬ (defining.map root).contains d)) = [2, 3, 5, 7]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\operatorname{dedup}\left(\mathrm{root}[\mathrm{defining}]\right)\right| = 5 \land \{\, d \in [1,\,2,\,3,\,4,\,5,\,6,\,7,\,8,\,9] \mid \lnot d \in \mathrm{root}[\mathrm{defining}] \,\} = [2,\,3,\,5,\,7]</code></pre></details>
@@ -122,7 +122,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 10 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_absent_residues_are_the_primes_below_nine">
-<p class="thm-label"><strong>Theorem 412</strong> (<code>the_absent_residues_are_the_primes_below_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_absent_residues_are_the_primes_below_nine.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 418</strong> (<code>the_absent_residues_are_the_primes_below_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_absent_residues_are_the_primes_below_nine.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>{</mo><mi>d</mi><mo>∈</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>]</mo></mrow><mo>∣</mo><mrow><mo>¬</mo><mrow><mi>d</mi><mo>∈</mo><mrow><mi>root</mi><mo>[</mo><mi>defining</mi><mo>]</mo></mrow></mrow></mrow><mo>}</mo></mrow><mo>=</mo><mrow><mo>[</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>]</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>([1, 2, 3, 4, 5, 6, 7, 8, 9].filter (fun d =&gt; ¬ (defining.map root).contains d)) = [2, 3, 5, 7]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\{\, d \in [1,\,2,\,3,\,4,\,5,\,6,\,7,\,8,\,9] \mid \lnot d \in \mathrm{root}[\mathrm{defining}] \,\} = [2,\,3,\,5,\,7]</code></pre></details>
@@ -130,7 +130,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 9 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-and_a_change_of_unit_destroys_it">
-<p class="thm-label"><strong>Theorem 413</strong> (<code>and_a_change_of_unit_destroys_it</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_and_a_change_of_unit_destroys_it.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 419</strong> (<code>and_a_change_of_unit_destroys_it</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_and_a_change_of_unit_destroys_it.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>{</mo><mi>d</mi><mo>∈</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>]</mo></mrow><mo>∣</mo><mrow><mo>¬</mo><mrow><mi>d</mi><mo>∈</mo><mrow><mi>root</mi><mo>[</mo><mi>alternative</mi><mo>]</mo></mrow></mrow></mrow><mo>}</mo></mrow><mo>=</mo><mrow><mo>[</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mi>alternative</mi><mo>|</mo></mrow><mo>=</mo><mrow><mo>|</mo><mi>defining</mi><mo>|</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>([1, 2, 3, 4, 5, 6, 7, 8, 9].filter (fun d =&gt; ¬ (alternative.map root).contains d)) = [2, 3, 5, 8] ∧ alternative.length = defining.length</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\{\, d \in [1,\,2,\,3,\,4,\,5,\,6,\,7,\,8,\,9] \mid \lnot d \in \mathrm{root}[\mathrm{alternative}] \,\} = [2,\,3,\,5,\,8] \land \left|\mathrm{alternative}\right| = \left|\mathrm{defining}\right|</code></pre></details>
@@ -138,7 +138,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 10 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_root_moves_with_the_unit_so_it_is_not_about_light">
-<p class="thm-label"><strong>Theorem 414</strong> (<code>the_root_moves_with_the_unit_so_it_is_not_about_light</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_root_moves_with_the_unit_so_it_is_not_about_light.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 420</strong> (<code>the_root_moves_with_the_unit_so_it_is_not_about_light</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_root_moves_with_the_unit_so_it_is_not_about_light.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mi>root</mi><mo>(</mo><mi>c</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow><mo>∧</mo><mrow><mrow><mi>root</mi><mo>(</mo><mrow><mn>2</mn><mo>⋅</mo><mi>c</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mi>root</mi><mo>(</mo><mrow><mn>100</mn><mo>⋅</mo><mi>c</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>root c = 1 ∧ root (2 * c) = 2 ∧ root (100 * c) = 1</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{root}\mathopen{}\left(c\right) = 1 \land \mathrm{root}\mathopen{}\left(2 \cdot c\right) = 2 \land \mathrm{root}\mathopen{}\left(100 \cdot c\right) = 1</code></pre></details>
@@ -147,7 +147,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_definitions_are_seven_and_travel_fixes_zero">
-<p class="thm-label"><strong>Theorem 415</strong> (<code>the_definitions_are_seven_and_travel_fixes_zero</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_definitions_are_seven_and_travel_fixes_zero.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 421</strong> (<code>the_definitions_are_seven_and_travel_fixes_zero</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_definitions_are_seven_and_travel_fixes_zero.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>|</mo><mi>defining</mi><mo>|</mo></mrow><mo>=</mo><mn>7</mn></mrow><mo>∧</mo><mrow><mrow><mi>travel</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>defining.length = 7 ∧ travel 0 = 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\mathrm{defining}\right| = 7 \land \mathrm{travel}\mathopen{}\left(0\right) = 0</code></pre></details>
@@ -156,7 +156,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_metre_returns_from_the_second_for_every_whole_length">
-<p class="thm-label"><strong>Theorem 416</strong> (<code>the_metre_returns_from_the_second_for_every_whole_length</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_metre_returns_from_the_second_for_every_whole_length.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 422</strong> (<code>the_metre_returns_from_the_second_for_every_whole_length</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_metre_returns_from_the_second_for_every_whole_length.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ m : Nat, m % c = 0 → travel (m / c) = m</code></pre>
 </div>
 <p class="thm-remark">── reflections, from the easy batch: each law beside its inverse (the 2×7 ↔ 1+6 wave) ──</p>
@@ -164,14 +164,14 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_period_count_returns_from_the_second_for_every_whole_count">
-<p class="thm-label"><strong>Theorem 417</strong> (<code>the_period_count_returns_from_the_second_for_every_whole_count</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_period_count_returns_from_the_second_for_every_whole_count.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 423</strong> (<code>the_period_count_returns_from_the_second_for_every_whole_count</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_period_count_returns_from_the_second_for_every_whole_count.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ p : Nat, p % dNuCs = 0 → periods (p / dNuCs) = p</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_molar_gas_constant_is_an_exact_product_of_two_defined_constants">
-<p class="thm-label"><strong>Theorem 418</strong> (<code>the_molar_gas_constant_is_an_exact_product_of_two_defined_constants</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_molar_gas_constant_is_an_exact_product_of_two_defined_constants.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 424</strong> (<code>the_molar_gas_constant_is_an_exact_product_of_two_defined_constants</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_molar_gas_constant_is_an_exact_product_of_two_defined_constants.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mrow><mo>∀</mo><mi>a</mi><mo>∈</mo><mi>defining</mi><mo>,</mo><mrow><mo>∀</mo><mi>b</mi><mo>∈</mo><mi>defining</mi><mo>,</mo><mrow><mrow><mrow><mrow><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow><mo>mod</mo><mi>b</mi></mrow><mo>=</mo><mn>0</mn></mrow><mo>∧</mo><mrow><mfrac><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow><mi>b</mi></mfrac><mo>=</mo><mi>a</mi></mrow></mrow><mo>∧</mo><mrow><mfrac><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow><mi>a</mi></mfrac><mo>=</mo><mi>b</mi></mrow></mrow></mrow></mrow><mo>∧</mo><mrow><mi>molarGas</mi><mo>=</mo><mrow><mi>kDigits</mi><mo>⋅</mo><mi>naDigits</mi></mrow></mrow></mrow><mo>∧</mo><mrow><mfrac><mi>molarGas</mi><mi>naDigits</mi></mfrac><mo>=</mo><mi>kDigits</mi></mrow></mrow><mo>∧</mo><mrow><mfrac><mi>molarGas</mi><mi>kDigits</mi></mfrac><mo>=</mo><mi>naDigits</mi></mrow></mrow><mo>∧</mo><mrow><mi>molarGas</mi><mo>=</mo><mn>831446261815324</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>defining.all (fun a =&gt; defining.all (fun b =&gt; (a * b % b == 0) &amp;&amp; (a * b / b == a) &amp;&amp; (a * b / a == b))) ∧ molarGas = kDigits * naDigits ∧ molarGas / naDigits = kDigits ∧ molarGas / kDigits = naDigits ∧ molarGas = 831446261815324</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall a \in \mathrm{defining},\; \forall b \in \mathrm{defining},\; a \cdot b \bmod b = 0 \land \frac{a \cdot b}{b} = a \land \frac{a \cdot b}{a} = b \land \mathrm{molarGas} = \mathrm{kDigits} \cdot \mathrm{naDigits} \land \frac{\mathrm{molarGas}}{\mathrm{naDigits}} = \mathrm{kDigits} \land \frac{\mathrm{molarGas}}{\mathrm{kDigits}} = \mathrm{naDigits} \land \mathrm{molarGas} = 831446261815324</code></pre></details>
@@ -180,7 +180,7 @@ faraday := eDigits * naDigits        -- 10⁻²⁸ · 10¹⁵ = 10⁻¹³ · F =
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 5 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-light-the_faraday_constant_is_an_exact_product_of_two_defined_constants">
-<p class="thm-label"><strong>Theorem 419</strong> (<code>the_faraday_constant_is_an_exact_product_of_two_defined_constants</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_faraday_constant_is_an_exact_product_of_two_defined_constants.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 425</strong> (<code>the_faraday_constant_is_an_exact_product_of_two_defined_constants</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_light_the_faraday_constant_is_an_exact_product_of_two_defined_constants.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mrow><mo>∀</mo><mi>a</mi><mo>∈</mo><mi>defining</mi><mo>,</mo><mrow><mo>∀</mo><mi>b</mi><mo>∈</mo><mi>defining</mi><mo>,</mo><mrow><mrow><mrow><mi>a</mi><mo>⋅</mo><mi>naDigits</mi></mrow><mo>=</mo><mrow><mi>b</mi><mo>⋅</mo><mi>naDigits</mi></mrow></mrow><mo>=</mo><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow></mrow></mrow></mrow><mo>∧</mo><mrow><mi>faraday</mi><mo>=</mo><mrow><mi>eDigits</mi><mo>⋅</mo><mi>naDigits</mi></mrow></mrow></mrow><mo>∧</mo><mrow><mfrac><mi>faraday</mi><mi>naDigits</mi></mfrac><mo>=</mo><mi>eDigits</mi></mrow></mrow><mo>∧</mo><mrow><mi>molarGas</mi><mo>≠</mo><mi>faraday</mi></mrow></mrow><mo>∧</mo><mrow><mi>faraday</mi><mo>=</mo><mn>964853321233100184</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>defining.all (fun a =&gt; defining.all (fun b =&gt; (a * naDigits == b * naDigits) == (a == b))) ∧ faraday = eDigits * naDigits ∧ faraday / naDigits = eDigits ∧ molarGas ≠ faraday ∧ faraday = 964853321233100184</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall a \in \mathrm{defining},\; \forall b \in \mathrm{defining},\; a \cdot \mathrm{naDigits} = b \cdot \mathrm{naDigits} = a = b \land \mathrm{faraday} = \mathrm{eDigits} \cdot \mathrm{naDigits} \land \frac{\mathrm{faraday}}{\mathrm{naDigits}} = \mathrm{eDigits} \land \mathrm{molarGas} \neq \mathrm{faraday} \land \mathrm{faraday} = 964853321233100184</code></pre></details>

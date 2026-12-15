@@ -1,7 +1,7 @@
 {
   "concept_doi": "10.5281/zenodo.21819217",
   "generated_from": "src/iso/690-record/priorart.lean kind 1 · src/**/*.lean",
-  "count": 47,
+  "count": 53,
   "files": [
     "answer_gate.lean",
     "answer_route.lean",
@@ -13,6 +13,7 @@
   ],
   "depositions": [
     "lean_a_lane_is_always_granted",
+    "lean_adding_octave_gap_lands_on_an_exact_multiple_of_eight",
     "lean_an_unmeasurable_host_still_builds_and_still_fits",
     "lean_an_unsearched_source_claims_nothing",
     "lean_clay_wins_over_text",
@@ -25,8 +26,10 @@
     "lean_integer_wins",
     "lean_lanes_never_exceed_the_cores_but_for_the_floor",
     "lean_lanes_never_exceed_what_memory_affords",
+    "lean_lead_partition_conserves_total_and_bounds_each_part",
     "lean_lean_wins_over_the_rest",
     "lean_listed_urls_are_records_plus_duplicates",
+    "lean_mod_fifteen_bridges_two_times_seven_and_eight_times_two_across_its_units",
     "lean_more_memory_never_costs_a_lane",
     "lean_more_neighbours_never_buys_a_lane",
     "lean_no_declaration_in_these_files_closes_by_rfl",
@@ -36,7 +39,10 @@
     "lean_novelty_is_claimed_only_where_a_search_was_performed",
     "lean_oai_harvest_is_complete",
     "lean_oai_union_is_the_sum_of_its_parts",
+    "lean_octave_gap_is_zero_iff_already_an_exact_octave",
     "lean_publication_wins_over_clay_and_text",
+    "lean_push_gate_allows_iff_closable_is_zero_independent_of_depositor",
+    "lean_push_gate_refuses_every_positive_closable_count",
     "lean_records_are_numeric_plus_slug",
     "lean_some_sources_are_unsearched",
     "lean_sourced_without_a_doi_is_refused",

@@ -1,5 +1,5 @@
 {
-  "produced": "74a4ebbc8",
+  "produced": "3d452853a",
   "method": "recomputed from git history of src/ledger/discovered.json and the ledger itself; re-runnable with `npm run forensic`",
   "establishes": "what changed, when, in which commit, and the reason recorded at the time",
   "doesNotEstablish": [
@@ -7,10 +7,10 @@
     "authorship beyond the git author field (every commit here carries the repository owner)"
   ],
   "ledgerNow": {
-    "entries": 28802,
+    "entries": 28808,
     "carried": 826,
     "withdrawn": 1626,
-    "standing": 26350
+    "standing": 26356
   },
   "chainRecomputed": {
     "breaks": 0,
@@ -63,5 +63,5 @@
     ]
   ],
   "totalStateChangingCommits": 1,
-  "address": "0cd59ca2-f4e2-8470-abf5-0cf052e77cb7"
+  "address": "b2139b20-1b44-8a1d-97e7-ec364aa5c244"
 }
