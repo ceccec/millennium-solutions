@@ -135,6 +135,23 @@ jobs:
       - name: gates (every refusing check a local commit passes)
         run: npm run gates
 
+      - name: disclosure (prior-art, attribution, Zenodo & 128-module ISO catalog)
+        run: |
+          set -euo pipefail
+          {
+            echo '## ISO & Author Novelty Disclosure (First-Party Automated CI)'
+            echo ''
+            echo 'First-party automated verification only (ISO/IEC 17000); not third-party certification. Open Clay conjectures remain unproved. Any code, prose, or ISO-clause violation fails fast.'
+            echo ''
+            echo '```text'
+            node scripts/priorart-gen.ts --check
+            node scripts/attribution-gate.ts
+            node scripts/zenodo-gate.ts
+            npm run catalog:check
+            node scripts/iso-audit.ts
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
       # An ANNOTATED tag carries an author, so the runner needs an identity or `git tag -a` fails.
       - name: identity for the annotated tag
         run: |
