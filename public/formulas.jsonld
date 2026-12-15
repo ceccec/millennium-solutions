@@ -1533,7 +1533,7 @@
    "item": {
     "@type": "ScholarlyArticle",
     "name": "symmetric_and_hash_grover_floors_clear_one_hundred_twenty_eight_bits",
-    "description": "256 / 2 = isoFloor ∧ 256 / 3 < isoFloor ∧ 512 / 2 ≥ isoFloor ∧ 512 / 3 ≥ isoFloor",
+    "description": "(List.range 65).all (fun k => (bitsOf k / 2 ≥ isoFloor) == (k ≥ 32)) ∧ (List.range 65).all (fun k => (bitsOf k / 3 ≥ isoFloor) == (k ≥ 48)) ∧ 256 / 2 = isoFloor ∧ 256 / 3 < isoFloor ∧ 512 / 2 ≥ isoFloor ∧ 512 / 3 ≥ isoFloor",
     "identifier": "lean_asymmetric_symmetric_and_hash_grover_floors_clear_one_hundred_twenty_eight_bits",
     "receipt": "626c932e-21db-8fef-b497-b43cac53a335",
     "url": "https://ceccec.psg.bg/millennium-solutions/theorem/lean_asymmetric_symmetric_and_hash_grover_floors_clear_one_hundred_twenty_eight_bits",
@@ -1609,7 +1609,7 @@
    "item": {
     "@type": "ScholarlyArticle",
     "name": "all_three_nist_pqc_standards_exceed_classical_uuid_and_clear_floor",
-    "description": "mlKemSizes.length = 3 ∧ mlDsaSizes.length = 3 ∧ slhDsaSizes.length = 3 ∧ 512 / 2 = 256 ∧ isoFloor ≤ 256 / 2 ∧ isoFloor ≤ 512 / 3",
+    "description": "mlKemSizes.length = 3 ∧ mlDsaSizes.length = 3 ∧ slhDsaSizes.length = 3 ∧ mlKemSizes.all (fun (_, _, pk, ct, ss) => containersOf pk > 1 && containersOf ct > 1 && bitsOf ss / 2 ≥ isoFloor) ∧ mlDsaSizes.all (fun (_, _, pk, sig) => containersOf pk > 1 && containersOf sig > 1) ∧ slhDsaSizes.all (fun (_, _, pk, sig) => containersOf pk > 1 && containersOf sig > 1) ∧ 512 / 2 = 256 ∧ isoFloor ≤ 256 / 2 ∧ isoFloor ≤ 512 / 3",
     "identifier": "lean_asymmetric_all_three_nist_pqc_standards_exceed_classical_uuid_and_clear_floor",
     "receipt": "dfccb41a-e27b-8ba3-bbe8-ab3fcf1f3dcb",
     "url": "https://ceccec.psg.bg/millennium-solutions/theorem/lean_asymmetric_all_three_nist_pqc_standards_exceed_classical_uuid_and_clear_floor",

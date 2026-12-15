@@ -871,6 +871,10 @@ const CONTROLS: Control[] = [
     what: 'a curve whose published test vectors no longer reproduce — self-consistent and not Ed25519',
     mutate: (s) => s.replace('const D = -121665n * inv(121666n) % P', 'const D = -121664n * inv(121666n) % P') },
 
+  { gate: 'catalog', cmd: 'node scripts/catalog.ts --check', file: 'src/catalog/index.ts',
+    what: 'a catalog pin corrupted so it no longer matches the SHA-256 digest of its Lean-backed products',
+    mutate: (s) => s.replace('pin: catalogDigest(products),', "pin: '0'.repeat(64),") },
+
   { gate: 'gaps', cmd: 'node scripts/gaps.ts', file: '.vitepress/config.ts',
     what: 'a published page dropped from the sidebar',
     mutate: (s) => s.replace(/\{ text: 'Verify \(live app\)', link: '\/verify' \},/, '') },

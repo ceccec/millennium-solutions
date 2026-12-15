@@ -8,14 +8,14 @@ aside: false
 <div class="paper-masthead">
 <h1 class="paper-title">The collected theorems of the ℤ/9 vortex framework</h1>
 <div class="paper-byline">Rouschev, T. · <em>Millennium Solutions</em> · DOI <a href="https://doi.org/10.5281/zenodo.21819217">10.5281/zenodo.21819217</a> · CC BY-NC-ND 4.0</div>
-<div class="paper-addr">26,121 theorems by exhaustion + 229 proved for every value + 0 rfl declarations · 128 sources · content-address <code>661f2a6b-dfc8-8600-b29e-60770f9d2641</code></div>
+<div class="paper-addr">26,121 theorems by exhaustion + 229 proved for every value + 0 rfl declarations · 128 sources · content-address <code>a460b887-0266-8121-a2b8-008161a8f0bc</code></div>
 </div>
 
 <h2 class="paper-h">Abstract</h2>
 
 This document collects the 26,350 declarations of the ℤ/9 vortex framework that the Lean 4 kernel accepts — 26,121 of them THEOREMS closing by exhaustion, 229 PROVED for every value, and 0 rfl declarations shown and marked as such, across 128 source files. Each is stated exactly as the kernel received it, followed by the tactic that discharged it and, for an exhaustion, the size of the finite domain it walked. Every exhaustion is decidable and was checked sorry-free and axiom-free; every proof carries only the standard axioms propext and Quot.sound, printed per file. A content-address proves integrity, not truth: it fixes which statement was checked, not that the statement is significant. <h2 class="paper-h">The size of what was checked</h2>
 
-The domains sum to 2,309,311 cases, and that total should not be read as the weight of this work: **one theorem carries 45.091% of it**. The median theorem walks **2** cases, and **11,955** of 26,350 walk a single point — a check by evaluation, not by exhaustion. The honest summary is a distribution, not a sum, so it is drawn below rather than reported as one number.
+The domains sum to 2,309,444 cases, and that total should not be read as the weight of this work: **one theorem carries 45.089% of it**. The median theorem walks **2** cases, and **11,955** of 26,350 walk a single point — a check by evaluation, not by exhaustion. The honest summary is a distribution, not a sum, so it is drawn below rather than reported as one number.
 
 The distribution figures (every theorem as one mark, and theorems per wing) live on their own page so this index stays under a megabyte: [Figure 1 & 2 — domain sizes](/paper/distribution).
 

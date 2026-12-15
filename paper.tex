@@ -313,9 +313,9 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 \noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
 
 \begin{theorem}[\texttt{symmetric\_and\_hash\_grover\_floors\_clear\_one\_hundred\_twenty\_eight\_bits}]
-\[ \frac{256}{2} = \mathrm{isoFloor} \land \frac{256}{3} < \mathrm{isoFloor} \land \frac{512}{2} \ge \mathrm{isoFloor} \land \frac{512}{3} \ge \mathrm{isoFloor} \]
+\[ \forall k \in \{0,\dots,64\},\; \frac{\mathrm{bitsOf}\mathopen{}\left(k\right)}{2} \ge \mathrm{isoFloor} = k \ge 32 \land \forall k \in \{0,\dots,64\},\; \frac{\mathrm{bitsOf}\mathopen{}\left(k\right)}{3} \ge \mathrm{isoFloor} = k \ge 48 \land \frac{256}{2} = \mathrm{isoFloor} \land \frac{256}{3} < \mathrm{isoFloor} \land \frac{512}{2} \ge \mathrm{isoFloor} \land \frac{512}{3} \ge \mathrm{isoFloor} \]
 \end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 4 cases. \hfill$\square$
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 134 cases. \hfill$\square$
 
 \begin{theorem}[\texttt{hybrid\_ed25519\_plus\_ml\_dsa\_65\_escort\_container\_count}]
 \[ \mathrm{containersOf}\mathopen{}\left(\mathrm{publicKeyBytes} + \mathrm{signatureBytes} + 1952 + 3309\right) = 335 \land \mathrm{publicKeyBytes} + \mathrm{signatureBytes} + 1952 + 3309 = 5357 \]
@@ -333,9 +333,9 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 \noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
 
 \begin{theorem}[\texttt{all\_three\_nist\_pqc\_standards\_exceed\_classical\_uuid\_and\_clear\_floor}]
-\[ \left|\mathrm{mlKemSizes}\right| = 3 \land \left|\mathrm{mlDsaSizes}\right| = 3 \land \left|\mathrm{slhDsaSizes}\right| = 3 \land \frac{512}{2} = 256 \land \mathrm{isoFloor} \le \frac{256}{2} \land \mathrm{isoFloor} \le \frac{512}{3} \]
+\texttt{mlKemSizes.length = 3 ∧ mlDsaSizes.length = 3 ∧ slhDsaSizes.length = 3 ∧ mlKemSizes.all (fun (\_, \_, pk, ct, ss) => containersOf pk > 1 \&\& containersOf ct > 1 \&\& bitsOf ss / 2 ≥ isoFloor) ∧ mlDsaSizes.all (fun (\_, \_, pk, sig) => containersOf pk > 1 \&\& containersOf sig > 1) ∧ slhDsaSizes.all (fun (\_, \_, pk, sig) => containersOf pk > 1 \&\& containersOf sig > 1) ∧ 512 / 2 = 256 ∧ isoFloor ≤ 256 / 2 ∧ isoFloor ≤ 512 / 3}
 \end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 6 cases. \hfill$\square$
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 9 cases. \hfill$\square$
 
 \paragraph{\texttt{capacity.lean}}
 

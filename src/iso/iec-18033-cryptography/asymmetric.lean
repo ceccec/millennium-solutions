@@ -183,7 +183,9 @@ theorem slh_dsa_stateless_hash_signatures_trade_tiny_keys_for_large_signatures :
   slhDsaSizes.all (fun (_, _, pk, sig) => 32 ≤ pk && pk ≤ 64 && pk < sig && 7856 ≤ sig) = true := by decide
 
 theorem symmetric_and_hash_grover_floors_clear_one_hundred_twenty_eight_bits :
-  256 / 2 = isoFloor ∧ 256 / 3 < isoFloor ∧ 512 / 2 ≥ isoFloor ∧ 512 / 3 ≥ isoFloor := by decide
+  (List.range 65).all (fun k => (bitsOf k / 2 ≥ isoFloor) == (k ≥ 32))
+  ∧ (List.range 65).all (fun k => (bitsOf k / 3 ≥ isoFloor) == (k ≥ 48))
+  ∧ 256 / 2 = isoFloor ∧ 256 / 3 < isoFloor ∧ 512 / 2 ≥ isoFloor ∧ 512 / 3 ≥ isoFloor := by decide
 
 theorem hybrid_ed25519_plus_ml_dsa_65_escort_container_count :
   containersOf (publicKeyBytes + signatureBytes + 1952 + 3309) = 335
@@ -198,6 +200,9 @@ theorem classical_ed25519_alone_fails_post_quantum_and_hybrid_preserves_both :
 
 theorem all_three_nist_pqc_standards_exceed_classical_uuid_and_clear_floor :
   mlKemSizes.length = 3 ∧ mlDsaSizes.length = 3 ∧ slhDsaSizes.length = 3
+  ∧ mlKemSizes.all (fun (_, _, pk, ct, ss) => containersOf pk > 1 && containersOf ct > 1 && bitsOf ss / 2 ≥ isoFloor)
+  ∧ mlDsaSizes.all (fun (_, _, pk, sig) => containersOf pk > 1 && containersOf sig > 1)
+  ∧ slhDsaSizes.all (fun (_, _, pk, sig) => containersOf pk > 1 && containersOf sig > 1)
   ∧ 512 / 2 = 256 ∧ isoFloor ≤ 256 / 2 ∧ isoFloor ≤ 512 / 3 := by decide
 
 def settledHere : Nat := 19

@@ -27,7 +27,7 @@ if (process.argv.includes('--json')) {
 }
 
 if (findings.length > 0 || unverified.length > 0) {
-  for (const f of findings) console.error(`  ✗ finding: ${f}`)
-  for (const u of unverified) console.error(`  ✗ unverified variant: ${u}`)
+  for (const f of findings) console.error(`  ✗ finding (src/catalog/index.ts): ${f}`)
+  for (const u of unverified) console.error(`  ✗ unverified variant (src/catalog/index.ts): ${u}`)
   process.exit(1)
 }
