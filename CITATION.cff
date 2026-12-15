@@ -16,6 +16,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.21819217"
     description: "Zenodo record (this version)"
+  - type: doi
+    value: "10.5281/zenodo.21781603"
+    description: "Earlier Zenodo archival deposit (2026-08-04; concept DOI 10.5281/zenodo.21781602) recording the author's claim in his name; separate from this deposit's finite Lean 4 kernel theorems"
 keywords:
   - modular arithmetic
   - group theory
