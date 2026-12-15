@@ -1,11 +1,12 @@
 // PQC — NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), hybrid ML-KEM+HKDF-SHA512+AES-256-GCM AEAD,
-// hybrid Ed25519+ML-DSA-65 container signing, and 512-bit post-quantum addressing.
+// hybrid Ed25519+ML-DSA-65/87 container signing (default ML-DSA-87 per CNSA 2.0), FIPS 180-4 SHA-384/SHA-512, and 512-bit post-quantum addressing.
 //
 // HONEST SCOPE. Backed by Node.js / OpenSSL 3.5+ native FIPS 203/204/205 implementations — never hand-rolled lattice
 // arithmetic, never claiming FIPS 140-3 accredited lab certification. Verified on every run by scripts/crypto-kat.ts.
 import {
   createCipheriv,
   createDecipheriv,
+  createHash,
   decapsulate,
   encapsulate,
   generateKeyPairSync,
@@ -42,6 +43,24 @@ export type MlKemVariant = keyof typeof PQC_SPEC.kem
 export type MlDsaVariant = keyof typeof PQC_SPEC.dsa
 export type SlhDsaVariant = keyof typeof PQC_SPEC.slhDsa
 
+export const CNSA2_PROFILE = {
+  kem: 'ml-kem-1024',
+  dsa: 'ml-dsa-87',
+  slhDsa: 'slh-dsa-sha2-256s',
+  hashes: ['sha-384', 'sha-512'],
+  symmetric: 'aes-256-gcm',
+  tlsMinVersion: 'TLSv1.3',
+} as const
+
+/** FIPS 180-4 SHA-384 (48 bytes / 384 bits — 192-bit Grover preimage, 128-bit BHT collision floor). */
+export function sha384(input: string | Uint8Array): Buffer {
+  return createHash('sha384').update(input).digest()
+}
+
+export function sha384Hex(input: string | Uint8Array): string {
+  return sha384(input).toString('hex')
+}
+
 export type MlKemEnvelope = {
   kemCiphertext: Buffer
   iv: Buffer
@@ -62,7 +81,7 @@ export type HybridSignedContainer = {
 
 const AEAD_INFO = Buffer.from('millennium:pqc-aead:v1')
 
-export function generateMlKemKeyPair(variant: MlKemVariant = 'ml-kem-768'): { variant: MlKemVariant; publicKey: KeyObject; privateKey: KeyObject } {
+export function generateMlKemKeyPair(variant: MlKemVariant = 'ml-kem-1024'): { variant: MlKemVariant; publicKey: KeyObject; privateKey: KeyObject } {
   const kp = generateKeyPairSync(variant)
   return { variant, publicKey: kp.publicKey, privateKey: kp.privateKey }
 }
@@ -97,7 +116,7 @@ export function mlKemOpen(privateKey: KeyObject, envelope: MlKemEnvelope, aad: U
   return Buffer.concat([decipher.update(envelope.ciphertext), decipher.final()])
 }
 
-export function generateMlDsaKeyPair(variant: MlDsaVariant = 'ml-dsa-65'): { variant: MlDsaVariant; publicKey: KeyObject; privateKey: KeyObject } {
+export function generateMlDsaKeyPair(variant: MlDsaVariant = 'ml-dsa-87'): { variant: MlDsaVariant; publicKey: KeyObject; privateKey: KeyObject } {
   const kp = generateKeyPairSync(variant)
   return { variant, publicKey: kp.publicKey, privateKey: kp.privateKey }
 }
@@ -114,7 +133,7 @@ export function mlDsaVerify(publicKey: KeyObject, message: Uint8Array, signature
   }
 }
 
-export function generateSlhDsaKeyPair(variant: SlhDsaVariant = 'slh-dsa-sha2-128s'): { variant: SlhDsaVariant; publicKey: KeyObject; privateKey: KeyObject } {
+export function generateSlhDsaKeyPair(variant: SlhDsaVariant = 'slh-dsa-sha2-256s'): { variant: SlhDsaVariant; publicKey: KeyObject; privateKey: KeyObject } {
   const kp = generateKeyPairSync(variant)
   return { variant, publicKey: kp.publicKey, privateKey: kp.privateKey }
 }
@@ -153,7 +172,7 @@ export function pqcAddress(input: string | Uint8Array): {
   }
 }
 
-/** Hybrid container signature: binds classical Ed25519 (RFC 8032) AND post-quantum ML-DSA-65 (FIPS 204). */
+/** Hybrid container signature: binds classical Ed25519 (RFC 8032) AND post-quantum ML-DSA-65/87 (FIPS 204; default ML-DSA-87 per CNSA 2.0). */
 export function signContainerHybrid(
   edSeed: readonly number[],
   mlDsaPrivateKey: KeyObject,
@@ -175,7 +194,7 @@ export function signContainerHybrid(
   }
 }
 
-/** Independent verification of container checksum, SHA-512 digest, Ed25519 signature, and ML-DSA-65 signature. */
+/** Independent verification of container checksum, SHA-512 digest, Ed25519 signature, and ML-DSA-65/87 signature. */
 export function verifyContainerHybrid(s: HybridSignedContainer): {
   intact: boolean
   digestMatches: boolean

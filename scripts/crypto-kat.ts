@@ -20,6 +20,7 @@ import { encode, decode, signContainer, verifyContainer, PROGRAM_BITS, MESSAGE_B
 import { factor, millerRabin } from '../src/iso/iec-18033-cryptography/factor/index.ts'
 import { verifyFactors } from '../src/iso/iec-18033-cryptography/factor/verify.ts'
 import {
+  CNSA2_PROFILE,
   PQC_SPEC,
   generateMlKemKeyPair,
   mlKemEncapsulate,
@@ -33,6 +34,8 @@ import {
   slhDsaSign,
   slhDsaVerify,
   pqcAddress,
+  sha384,
+  sha384Hex,
   signContainerHybrid,
   verifyContainerHybrid,
   type MlKemVariant,
@@ -56,6 +59,18 @@ const SHA: [string, string][] = [
 console.log('SHA-512 — FIPS 180-4:')
 for (const [msg, want] of SHA)
   check(hex(sha512([...msg].map((c) => c.charCodeAt(0)))) === want, `"${msg.slice(0, 12)}${msg.length > 12 ? '…' : ''}" (${msg.length} bytes)`)
+
+// ── SHA-384, FIPS 180-4 (CNSA 2.0 minimum hash) ──────────────────────────────────────────────────────────
+const SHA384: [string, string][] = [
+  ['', '38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b'],
+  ['abc', 'cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7'],
+  ['abcdefghbcdefghicdefghijdefghijkefghijklfghijklmghijklmnhijklmnoijklmnopjklmnopqklmnopqrlmnopqrsmnopqrstnopqrstu',
+   '09330c33f71147e83d192fc782cd1b4753111b173b3b05d22fa08086e3b0f712fcc7c71a557e2db966c3e9fa91746039'],
+]
+console.log('\nSHA-384 — FIPS 180-4 (CNSA 2.0 minimum hash):')
+for (const [msg, want] of SHA384)
+  check(sha384Hex(msg) === want, `"${msg.slice(0, 12)}${msg.length > 12 ? '…' : ''}" (${msg.length} bytes)`)
+check(sha384('abc').length === 48, 'SHA-384 digest length is 48 bytes (384 bits)')
 
 // ── Ed25519, RFC 8032 §7.1 ───────────────────────────────────────────────────────────────────────────────
 const ED: [string, string, string, string][] = [
@@ -248,7 +263,7 @@ console.log('\npost-quantum — FIPS 204 ML-DSA & FIPS 205 SLH-DSA signatures:')
   }
 }
 
-console.log('\npost-quantum — SHA-512 content address & Hybrid Ed25519 + ML-DSA-65 container:')
+console.log('\npost-quantum — SHA-512 content address & Hybrid Ed25519 + ML-DSA-65/87 containers:')
 {
   const addr = pqcAddress('millennium:pqc-container')
   check(addr.bits === 512 && addr.sha512.length === 128 && addr.preimageGroverBits === 256 && addr.collisionBhtBits === 170 && addr.clearsIso128Floor,
@@ -265,10 +280,56 @@ console.log('\npost-quantum — SHA-512 content address & Hybrid Ed25519 + ML-DS
   const forgedDigest = { ...hybrid, sha512Digest: Uint8Array.from(hybrid.sha512Digest) }; forgedDigest.sha512Digest[0] ^= 1
   check(!verifyContainerHybrid(forgedEd).hybridValid && !verifyContainerHybrid(forgedPqc).hybridValid && !verifyContainerHybrid(forgedDigest).hybridValid,
     'hybrid container refuses classical Ed25519 forgery, PQC ML-DSA forgery, and SHA-512 digest mismatch')
+
+  check(
+    generateMlKemKeyPair().variant === CNSA2_PROFILE.kem
+      && generateMlDsaKeyPair().variant === CNSA2_PROFILE.dsa
+      && generateSlhDsaKeyPair().variant === CNSA2_PROFILE.slhDsa,
+    `CNSA 2.0 Category-5 defaults (${CNSA2_PROFILE.kem}, ${CNSA2_PROFILE.dsa}, ${CNSA2_PROFILE.slhDsa})`,
+  )
+
+  const mlDsa87 = generateMlDsaKeyPair()
+  const hybrid87 = signContainerHybrid(unhex(ED[0][0]), mlDsa87.privateKey, mlDsa87.publicKey, uuid)
+  const hv87 = verifyContainerHybrid(hybrid87)
+  const forgedEd87 = { ...hybrid87, edSignature: [...hybrid87.edSignature.slice(0, -1), hybrid87.edSignature[hybrid87.edSignature.length - 1]! ^ 1] }
+  const forgedPqc87 = { ...hybrid87, mlDsaSignature: Buffer.from(hybrid87.mlDsaSignature) }; forgedPqc87.mlDsaSignature[0] ^= 1
+  const forgedDigest87 = { ...hybrid87, sha512Digest: Uint8Array.from(hybrid87.sha512Digest) }; forgedDigest87.sha512Digest[0] ^= 1
+  check(
+    hybrid87.mlDsaSignature.length === PQC_SPEC.dsa['ml-dsa-87'].signatureBytes
+      && hv87.intact && hv87.digestMatches && hv87.classicalSigned && hv87.pqcSigned && hv87.hybridValid,
+    `Hybrid Ed25519 + ML-DSA-87 (CNSA 2.0 Category 5, ${PQC_SPEC.dsa['ml-dsa-87'].signatureBytes}B signature) verifies`,
+  )
+  check(
+    !verifyContainerHybrid(forgedEd87).hybridValid
+      && !verifyContainerHybrid(forgedPqc87).hybridValid
+      && !verifyContainerHybrid(forgedDigest87).hybridValid,
+    'Hybrid Ed25519 + ML-DSA-87 refuses classical forgery, PQC forgery, and SHA-512 digest mismatch',
+  )
+}
+
+console.log('\nCloudflare Workers CNSA 2.0 runtime config (wrangler.jsonc):')
+{
+  const rawWrangler = readFileSync('wrangler.jsonc', 'utf8')
+  const cleanJsonc = rawWrangler
+    .split('\n')
+    .filter((line) => !/^\s*\/\//.test(line))
+    .join('\n')
+    .replace(/,\s*([}\]])/g, '$1')
+  const cfg = JSON.parse(cleanJsonc) as { compatibility_date?: unknown; compatibility_flags?: unknown }
+  check(
+    typeof cfg.compatibility_date === 'string' && cfg.compatibility_date >= '2026-12-01',
+    `wrangler.jsonc compatibility_date >= 2026-12-01 (${String(cfg.compatibility_date)})`,
+  )
+  check(
+    Array.isArray(cfg.compatibility_flags)
+      && cfg.compatibility_flags.includes('nodejs_compat')
+      && cfg.compatibility_flags.includes('webcrypto_modern_algorithms'),
+    'wrangler.jsonc enables nodejs_compat and webcrypto_modern_algorithms',
+  )
 }
 
 console.log(bad
   ? `\n✗ crypto-kat: ${bad} check(s) failed — a primitive here does not do what its name says`
-  : '\n✓ crypto-kat: SHA-512, Ed25519, FIPS 203 ML-KEM (512/768/1024 + AES-256-GCM AEAD), FIPS 204 ML-DSA (44/65/87), FIPS 205 SLH-DSA (128s/192s/256s), and hybrid containers agree with standards & refuse every forgery.'
+  : '\n✓ crypto-kat: SHA-384/SHA-512, Ed25519, FIPS 203 ML-KEM (512/768/1024 + AES-256-GCM AEAD), FIPS 204 ML-DSA (44/65/87), FIPS 205 SLH-DSA (128s/192s/256s), hybrid Ed25519+ML-DSA-65/87 containers, and wrangler.jsonc webcrypto_modern_algorithms agree with standards & refuse every forgery.'
     + '\n  Honest: backed by Node/OpenSSL native primitives and published standards (not FIPS 140-3 accredited lab certification), plus a partial integer factoriser on 2^999 + 1.')
 process.exit(bad ? 1 : 0)

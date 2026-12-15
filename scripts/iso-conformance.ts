@@ -46,7 +46,7 @@ type Req = {
 
 const reqs: Req[] = [
   { clause: '18033-2 Amd 2 / FIPS 203·204·205', what: 'post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA, hybrid AEAD + signatures)', kind: 'computed', state: 'complete',
-    evidence: `Node/OpenSSL native FIPS 203 (ML-KEM-512/768/1024 + HKDF-SHA512 + AES-256-GCM), FIPS 204 (ML-DSA-44/65/87), FIPS 205 (SLH-DSA-SHA2-128s/192s/256s), hybrid Ed25519+ML-DSA-65 container, and 512-bit SHA-512 address verified in scripts/crypto-kat.ts; ${pqc.count} asymmetric/PQC theorems (receipts ${pqc.receipts.join(', ')}…)`,
+    evidence: `Node/OpenSSL native FIPS 180-4 (SHA-384/SHA-512), FIPS 203 (ML-KEM-512/768/1024 + HKDF-SHA512 + AES-256-GCM; CNSA 2.0 default ML-KEM-1024), FIPS 204 (ML-DSA-44/65/87; default ML-DSA-87), FIPS 205 (SLH-DSA-SHA2-128s/192s/256s; default 256s), hybrid Ed25519+ML-DSA-65/87 containers, 512-bit SHA-512 address, and wrangler.jsonc webcrypto_modern_algorithms verified in scripts/crypto-kat.ts; ${pqc.count} asymmetric/PQC theorems (receipts ${pqc.receipts.join(', ')}…)`,
     path: 'software complete (not FIPS 140-3 accredited lab validation, which remains under 17025/17065)' },
   { clause: '4879 3.2–3.6', what: 'vocabulary (Hilbert space … communication)', kind: 'computed', state: 'complete',
     evidence: `kernel-proven design; the status model seals ${qcstatus.count} theorems (receipts ${qcstatus.receipts.join(', ')}…)`,
