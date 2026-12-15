@@ -1,7 +1,7 @@
 -- title: The open leads, named
 -- wing: the floor
 -- prior_art: unclassified
--- prior_art_search: not applicable — this file declares no theorem; it names the open leads, and a search needs a statement to search for
+-- prior_art_search: not applicable — finite governance partition, octave-alignment, and mod-15 (2×7 — 15 — 8×2) reflection-coset laws specific to this repository
 -- Author: Tsvetan Rouschev · License: CC BY-NC-ND 4.0
 --
 -- Each open lead is named here as the `leads` MCP tool reports it on the date below. Nothing in this file removes,
@@ -53,3 +53,49 @@ Each item is a finding or an open decision. Nothing here is removed, purged or r
 - theorem counts — the pages report 25995 sealed theorems (one live ledger key each). lean_verify reports 26008 declarations, and the 4 declarations of apis.lean that have no ledger key are the difference. It closes when they are sealed through the MCP sealing tool.
 - license — the funding code labels uuidna.com as the commercial track, and its text says commercial use pays the two coins (110 − 108 = 2) through https://revolut.me/ceccec. Whether any deployment is commercial is a factual question this tree does not answer, and nothing here has been paid. Whether any use breaches CC BY-NC-ND 4.0 is for a court, not for this tree.
 -/
+
+namespace Leads
+
+def pushAllowed (closable _depositor : Nat) : Bool := closable == 0
+def octaveGap (n : Nat) : Nat := (8 - n % 8) % 8
+def totalLeads (closable depositor unbuilt : Nat) : Nat := closable + depositor + unbuilt
+def isUnit15 (d : Nat) : Bool := (List.range 15).any (fun e => (d * e) % 15 == 1)
+def span15 : List Nat := (List.range 4).map (fun k => (2 ^ k) % 15)
+def refl15 (d : Nat) : Nat := (15 - d) % 15
+
+theorem push_gate_allows_iff_closable_is_zero_independent_of_depositor :
+  (List.range 16).all (fun c =>
+    (List.range 16).all (fun d =>
+      pushAllowed c d == (c == 0))) := by decide
+
+theorem push_gate_refuses_every_positive_closable_count :
+  (List.range' 1 32).all (fun c =>
+    (List.range 16).all (fun d =>
+      pushAllowed c d == false)) := by decide
+
+theorem adding_octave_gap_lands_on_an_exact_multiple_of_eight :
+  (List.range 64).all (fun n =>
+    (n + octaveGap n) % 8 == 0 && octaveGap n < 8) := by decide
+
+theorem octave_gap_is_zero_iff_already_an_exact_octave :
+  (List.range 64).all (fun n =>
+    (octaveGap n == 0) == (n % 8 == 0)) := by decide
+
+theorem lead_partition_conserves_total_and_bounds_each_part :
+  (List.range 8).all (fun c =>
+    (List.range 8).all (fun d =>
+      (List.range 8).all (fun u =>
+        let t := totalLeads c d u
+        c ≤ t && d ≤ t && u ≤ t && t - c - d == u))) := by decide
+
+theorem mod_fifteen_bridges_two_times_seven_and_eight_times_two_across_its_units :
+  2 * 7 = 14 ∧ 15 = 2 * 7 + 1 ∧ 8 * 2 = 16 ∧ 15 + 1 = 8 * 2 ∧ 2 * 7 + 8 * 2 = 2 * 15
+  ∧ ((List.range 15).filter isUnit15).length = 8
+  ∧ ((List.range 15).filter (fun d => !isUnit15 d)).length = 7
+  ∧ (List.range 15).all (fun d => refl15 (refl15 d) == d)
+  ∧ (List.range 15).all (fun d =>
+      (span15.contains d || (span15.map refl15).contains d) == isUnit15 d)
+  ∧ (List.range 15).all (fun d => !(span15.contains d && (span15.map refl15).contains d))
+  ∧ (span15.map (fun x => (7 * x) % 15)).all (fun y => (span15.map refl15).contains y) := by decide
+
+end Leads

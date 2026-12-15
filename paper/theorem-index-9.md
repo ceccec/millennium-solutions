@@ -8,6 +8,10 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/merkaba#thm-merkaba-one_tetrahedron_covers_half_the_units"><code>one_tetrahedron_covers_half_the_units</code> <span>merkaba.lean</span></a>
+<a href="/paper/quantum_models#thm-quantum_models-one_way_measurement_applies_h_rz_for_every_angle_and_both_outcomes"><code>one_way_measurement_applies_h_rz_for_every_angle_and_both_outcomes</code> <span>quantum_models.lean</span></a>
+<a href="/paper/quantum_models#thm-quantum_models-one_way_without_the_cluster_bond_does_not_apply_the_gate"><code>one_way_without_the_cluster_bond_does_not_apply_the_gate</code> <span>quantum_models.lean</span></a>
+<a href="/paper/qc_status#thm-qc_status-only_complete_reads_true"><code>only_complete_reads_true</code> <span>qc_status.lean</span></a>
 <a href="/paper/entangled#thm-entangled-only_five_rotation_orders_repeat_on_a_lattice"><code>only_five_rotation_orders_repeat_on_a_lattice</code> <span>entangled.lean</span></a>
 <a href="/paper/energy#thm-energy-only_oxy_hydrogen_burns_without_admitting_nitrogen"><code>only_oxy_hydrogen_burns_without_admitting_nitrogen</code> <span>energy.lean</span></a>
 <a href="/paper/trinity#thm-trinity-only_the_flip_changes_what_is_felt"><code>only_the_flip_changes_what_is_felt</code> <span>trinity.lean</span></a>
@@ -2236,6 +2240,8 @@ aside: false
 <a href="/paper/z9plus#thm-z9plus-product_of_the_units_is_minus_one"><code>product_of_the_units_is_minus_one</code> <span>z9plus.lean</span></a>
 <a href="/paper/hexbit_route#thm-hexbit_route-program_free_slots_are_ten_distinct_nibbles"><code>program_free_slots_are_ten_distinct_nibbles</code> <span>hexbit_route.lean</span></a>
 <a href="/paper/answer_route#thm-answer_route-publication_wins_over_clay_and_text"><code>publication_wins_over_clay_and_text</code> <span>answer_route.lean</span></a>
+<a href="/paper/leads#thm-leads-push_gate_allows_iff_closable_is_zero_independent_of_depositor"><code>push_gate_allows_iff_closable_is_zero_independent_of_depositor</code> <span>leads.lean</span></a>
+<a href="/paper/leads#thm-leads-push_gate_refuses_every_positive_closable_count"><code>push_gate_refuses_every_positive_closable_count</code> <span>leads.lean</span></a>
 <a href="/paper/synthesis#thm-synthesis-qaoa_resource_counts_over_the_layers"><code>qaoa_resource_counts_over_the_layers</code> <span>synthesis.lean</span></a>
 <a href="/paper/qpu_crypto#thm-qpu_crypto-qpus_gl2_is_the_general_linear_group_over_two_elements_not_over_a_field_of_two_to_the_n"><code>qpus_gl2_is_the_general_linear_group_over_two_elements_not_over_a_field_of_two_to_the_n</code> <span>qpu_crypto.lean</span></a>
 <a href="/paper/qpu_crypto#thm-qpu_crypto-qpus_grover_count_carries_pi_as_zu_chongzhis_three_hundred_fifty_five_over_one_hundred_thirteen"><code>qpus_grover_count_carries_pi_as_zu_chongzhis_three_hundred_fifty_five_over_one_hundred_thirteen</code> <span>qpu_crypto.lean</span></a>
@@ -2502,12 +2508,6 @@ aside: false
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_pow_5"><code>tetB_is_closed_under_pow_5</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_all"><code>tetB_lies_inside_all</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_orbit"><code>tetB_lies_inside_orbit</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_pow_5_image"><code>tetB_lies_inside_pow_5_image</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_units"><code>tetB_lies_inside_units</code> <span>imagined_22.lean</span></a>
-<a href="/paper/answer_route#thm-answer_route-text_only_when_nothing_else_holds"><code>text_only_when_nothing_else_holds</code> <span>answer_route.lean</span></a>
-<a href="/paper/instruments#thm-instruments-text_without_the_witness_is_untouched"><code>text_without_the_witness_is_untouched</code> <span>instruments.lean</span></a>
-<a href="/paper/quantum_uuid_cluster#thm-quantum_uuid_cluster-the_124_qubit_ghz_state_leads_every_classical_assignment_by_two_to_the_sixty_first"><code>the_124_qubit_ghz_state_leads_every_classical_assignment_by_two_to_the_sixty_first</code> <span>quantum_uuid_cluster.lean</span></a>
-<a href="/paper/bridge#thm-bridge-the_5_rules_are_5_different_maps"><code>the_5_rules_are_5_different_maps</code> <span>bridge.lean</span></a>
 </div>
 
 </div>

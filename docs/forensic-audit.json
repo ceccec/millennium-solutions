@@ -7,10 +7,10 @@
     "authorship beyond the git author field (every commit here carries the repository owner)"
   ],
   "ledgerNow": {
-    "entries": 28802,
+    "entries": 28808,
     "carried": 826,
     "withdrawn": 1626,
-    "standing": 26350
+    "standing": 26356
   },
   "chainRecomputed": {
     "breaks": 0,
@@ -63,5 +63,5 @@
     ]
   ],
   "totalStateChangingCommits": 1,
-  "address": "d71ab84b-1fa3-85da-ba14-a4f1a9db7abf"
+  "address": "b2139b20-1b44-8a1d-97e7-ec364aa5c244"
 }

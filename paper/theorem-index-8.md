@@ -8,6 +8,7 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/imagined_18#thm-imagined_18-aff_7_8_and_aff_1_6_commute_on_selfinv"><code>aff_7_8_and_aff_1_6_commute_on_selfinv</code> <span>imagined_18.lean</span></a>
 <a href="/paper/imagined_18#thm-imagined_18-aff_7_8_and_aff_1_6_commute_on_squares"><code>aff_7_8_and_aff_1_6_commute_on_squares</code> <span>imagined_18.lean</span></a>
 <a href="/paper/imagined_18#thm-imagined_18-aff_7_8_and_aff_1_6_commute_on_tetA"><code>aff_7_8_and_aff_1_6_commute_on_tetA</code> <span>imagined_18.lean</span></a>
 <a href="/paper/imagined_18#thm-imagined_18-aff_7_8_and_aff_1_6_commute_on_tetB"><code>aff_7_8_and_aff_1_6_commute_on_tetB</code> <span>imagined_18.lean</span></a>
@@ -2390,6 +2391,7 @@ aside: false
 <a href="/paper/mechanical#thm-mechanical-kaprekar_constants_digitroot_nine"><code>kaprekar_constants_digitroot_nine</code> <span>mechanical.lean</span></a>
 <a href="/paper/lanes#thm-lanes-lanes_never_exceed_the_cores_but_for_the_floor"><code>lanes_never_exceed_the_cores_but_for_the_floor</code> <span>lanes.lean</span></a>
 <a href="/paper/lanes#thm-lanes-lanes_never_exceed_what_memory_affords"><code>lanes_never_exceed_what_memory_affords</code> <span>lanes.lean</span></a>
+<a href="/paper/leads#thm-leads-lead_partition_conserves_total_and_bounds_each_part"><code>lead_partition_conserves_total_and_bounds_each_part</code> <span>leads.lean</span></a>
 <a href="/paper/answer_route#thm-answer_route-lean_wins_over_the_rest"><code>lean_wins_over_the_rest</code> <span>answer_route.lean</span></a>
 <a href="/paper/demand#thm-demand-legendres_three_square_theorem"><code>legendres_three_square_theorem</code> <span>demand.lean</span></a>
 <a href="/paper/planck#thm-planck-length_over_mass_cancels_the_quantum_and_leaves_gravity"><code>length_over_mass_cancels_the_quantum_and_leaves_gravity</code> <span>planck.lean</span></a>
@@ -2416,6 +2418,7 @@ aside: false
 <a href="/paper/asymmetric#thm-asymmetric-ml_dsa_signature_and_key_sizes_grow_strictly_across_categories"><code>ml_dsa_signature_and_key_sizes_grow_strictly_across_categories</code> <span>asymmetric.lean</span></a>
 <a href="/paper/asymmetric#thm-asymmetric-ml_kem_ciphertext_and_key_sizes_exceed_one_uuid"><code>ml_kem_ciphertext_and_key_sizes_exceed_one_uuid</code> <span>asymmetric.lean</span></a>
 <a href="/paper/asymmetric#thm-asymmetric-ml_kem_shared_secret_halved_by_grover_meets_the_iso_floor"><code>ml_kem_shared_secret_halved_by_grover_meets_the_iso_floor</code> <span>asymmetric.lean</span></a>
+<a href="/paper/leads#thm-leads-mod_fifteen_bridges_two_times_seven_and_eight_times_two_across_its_units"><code>mod_fifteen_bridges_two_times_seven_and_eight_times_two_across_its_units</code> <span>leads.lean</span></a>
 <a href="/paper/reversal#thm-reversal-more_fuel_changes_no_digit"><code>more_fuel_changes_no_digit</code> <span>reversal.lean</span></a>
 <a href="/paper/nim#thm-nim-more_fuel_changes_nothing_once_it_exceeds_an_argument"><code>more_fuel_changes_nothing_once_it_exceeds_an_argument</code> <span>nim.lean</span></a>
 <a href="/paper/lanes#thm-lanes-more_memory_never_costs_a_lane"><code>more_memory_never_costs_a_lane</code> <span>lanes.lean</span></a>
@@ -2483,6 +2486,7 @@ aside: false
 <a href="/paper/cern#thm-cern-oai_union_is_the_sum_of_its_parts"><code>oai_union_is_the_sum_of_its_parts</code> <span>cern.lean</span></a>
 <a href="/paper/quantum_octaves#thm-quantum_octaves-octave_eight_qubits_quantum_128_against_classical_16"><code>octave_eight_qubits_quantum_128_against_classical_16</code> <span>quantum_octaves.lean</span></a>
 <a href="/paper/quantum_octaves#thm-quantum_octaves-octave_four_qubits_quantum_eight_against_classical_four"><code>octave_four_qubits_quantum_eight_against_classical_four</code> <span>quantum_octaves.lean</span></a>
+<a href="/paper/leads#thm-leads-octave_gap_is_zero_iff_already_an_exact_octave"><code>octave_gap_is_zero_iff_already_an_exact_octave</code> <span>leads.lean</span></a>
 <a href="/paper/quantum_octave_128#thm-quantum_octave_128-octave_one_twenty_eight_qubits_the_uuid_width_leads_by_two_to_the_sixty_third"><code>octave_one_twenty_eight_qubits_the_uuid_width_leads_by_two_to_the_sixty_third</code> <span>quantum_octave_128.lean</span></a>
 <a href="/paper/quantum_octaves#thm-quantum_octaves-octave_sixteen_qubits_the_lead_is_two_to_the_seventh"><code>octave_sixteen_qubits_the_lead_is_two_to_the_seventh</code> <span>quantum_octaves.lean</span></a>
 <a href="/paper/quantum_octaves#thm-quantum_octaves-octave_sixty_four_qubits_the_lead_is_two_to_the_thirty_first"><code>octave_sixty_four_qubits_the_lead_is_two_to_the_thirty_first</code> <span>quantum_octaves.lean</span></a>
@@ -2504,10 +2508,6 @@ aside: false
 <a href="/paper/quantum_textbooks#thm-quantum_textbooks-one_query_recovers_every_three_bit_hidden_string"><code>one_query_recovers_every_three_bit_hidden_string</code> <span>quantum_textbooks.lean</span></a>
 <a href="/paper/quantum_textbooks#thm-quantum_textbooks-one_query_separates_every_balanced_from_every_constant_function"><code>one_query_separates_every_balanced_from_every_constant_function</code> <span>quantum_textbooks.lean</span></a>
 <a href="/paper/coin#thm-coin-one_side_is_reflected_onto_itself"><code>one_side_is_reflected_onto_itself</code> <span>coin.lean</span></a>
-<a href="/paper/merkaba#thm-merkaba-one_tetrahedron_covers_half_the_units"><code>one_tetrahedron_covers_half_the_units</code> <span>merkaba.lean</span></a>
-<a href="/paper/quantum_models#thm-quantum_models-one_way_measurement_applies_h_rz_for_every_angle_and_both_outcomes"><code>one_way_measurement_applies_h_rz_for_every_angle_and_both_outcomes</code> <span>quantum_models.lean</span></a>
-<a href="/paper/quantum_models#thm-quantum_models-one_way_without_the_cluster_bond_does_not_apply_the_gate"><code>one_way_without_the_cluster_bond_does_not_apply_the_gate</code> <span>quantum_models.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-only_complete_reads_true"><code>only_complete_reads_true</code> <span>qc_status.lean</span></a>
 </div>
 
 </div>

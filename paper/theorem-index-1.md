@@ -109,6 +109,7 @@ aside: false
 <a href="/paper/z9#thm-z9-add_group"><code>add_group</code> <span>z9.lean</span></a>
 <a href="/paper/z9#thm-z9-addgen_iff_coprime"><code>addgen_iff_coprime</code> <span>z9.lean</span></a>
 <a href="/paper/generated#thm-generated-addgen_iff_coprime_all"><code>addgen_iff_coprime_all</code> <span>generated.lean</span></a>
+<a href="/paper/leads#thm-leads-adding_octave_gap_lands_on_an_exact_multiple_of_eight"><code>adding_octave_gap_lands_on_an_exact_multiple_of_eight</code> <span>leads.lean</span></a>
 <a href="/paper/split#thm-split-addition_and_multiplication_stay_inside"><code>addition_and_multiplication_stay_inside</code> <span>split.lean</span></a>
 <a href="/paper/families#thm-families-addition_generates_z9_at_exactly_the_units"><code>addition_generates_z9_at_exactly_the_units</code> <span>families.lean</span></a>
 <a href="/paper/address#thm-address-address_bytes_are_bytes"><code>address_bytes_are_bytes</code> <span>address.lean</span></a>
@@ -2507,7 +2508,6 @@ aside: false
 <a href="/paper/imagined_3#thm-imagined_3-aff_1_3_and_aff_1_7_commute_on_aff_0_2_image"><code>aff_1_3_and_aff_1_7_commute_on_aff_0_2_image</code> <span>imagined_3.lean</span></a>
 <a href="/paper/imagined_3#thm-imagined_3-aff_1_3_and_aff_1_7_commute_on_aff_0_3_image"><code>aff_1_3_and_aff_1_7_commute_on_aff_0_3_image</code> <span>imagined_3.lean</span></a>
 <a href="/paper/imagined_3#thm-imagined_3-aff_1_3_and_aff_1_7_commute_on_aff_0_4_image"><code>aff_1_3_and_aff_1_7_commute_on_aff_0_4_image</code> <span>imagined_3.lean</span></a>
-<a href="/paper/imagined_3#thm-imagined_3-aff_1_3_and_aff_1_7_commute_on_aff_0_6_image"><code>aff_1_3_and_aff_1_7_commute_on_aff_0_6_image</code> <span>imagined_3.lean</span></a>
 </div>
 
 </div>

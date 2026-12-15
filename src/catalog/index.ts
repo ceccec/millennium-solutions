@@ -126,21 +126,20 @@ export function buildTheoremCatalog(): Catalog {
 
   const files = [...leanFiles()].sort()
   const products: CatalogProduct[] = files
-    .filter((file) => (byFile.get(file)?.length ?? 0) > 0)
     .map((file) => {
       const modulePath = leanPathOf(file)
       const moduleTheorems = byFile.get(file) ?? []
-      const lead = moduleTheorems[0]!
+      const lead = moduleTheorems[0]
       const slug = file.replace(/\.lean$/, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase()
       const standard = standardOf(modulePath)
       const variants = moduleTheorems.map((t) => variantFromTheorem(t, lookupEntry(byKey, t)))
       const sha256 = createHash('sha256').update(canonical(variants)).digest('hex')
       return {
-        title: titleOf(file, lead.namespace),
+        title: titleOf(file, lead?.namespace ?? slug),
         slug,
         standard,
-        tool: `lean:${lead.namespace.toLowerCase()}`,
-        lean: { module: modulePath, theorem: lead.name },
+        tool: `lean:${(lead?.namespace ?? slug).toLowerCase()}`,
+        lean: { module: modulePath, theorem: lead?.name ?? '' },
         variants,
         address: toUuid(`catalog-product:${slug}:${modulePath}:${sha256}`),
         sha256,
@@ -162,6 +161,10 @@ export function catalogFindings(catalog: Catalog): string[] {
   const findings: string[] = []
   if (!catalog || !Array.isArray(catalog.products)) return ['catalog: missing products array']
   if (catalog.products.length === 0) findings.push('catalog: zero products')
+  const expectedFiles = leanFiles().length
+  if (catalog.products.length !== expectedFiles) {
+    findings.push(`catalog: covers ${catalog.products.length} of ${expectedFiles} Lean files`)
+  }
   catalog.products.forEach((p, i) => {
     for (const k of REQUIRED_PRODUCT) {
       if (p[k] === undefined || p[k] === null || p[k] === '') findings.push(`product ${i} (${p.slug ?? '?'}): missing ${String(k)}`)

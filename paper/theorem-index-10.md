@@ -8,6 +8,12 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_pow_5_image"><code>tetB_lies_inside_pow_5_image</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_units"><code>tetB_lies_inside_units</code> <span>imagined_22.lean</span></a>
+<a href="/paper/answer_route#thm-answer_route-text_only_when_nothing_else_holds"><code>text_only_when_nothing_else_holds</code> <span>answer_route.lean</span></a>
+<a href="/paper/instruments#thm-instruments-text_without_the_witness_is_untouched"><code>text_without_the_witness_is_untouched</code> <span>instruments.lean</span></a>
+<a href="/paper/quantum_uuid_cluster#thm-quantum_uuid_cluster-the_124_qubit_ghz_state_leads_every_classical_assignment_by_two_to_the_sixty_first"><code>the_124_qubit_ghz_state_leads_every_classical_assignment_by_two_to_the_sixty_first</code> <span>quantum_uuid_cluster.lean</span></a>
+<a href="/paper/bridge#thm-bridge-the_5_rules_are_5_different_maps"><code>the_5_rules_are_5_different_maps</code> <span>bridge.lean</span></a>
 <a href="/paper/group#thm-group-the_9_collapsing_maps_are_exactly_those_outside_the_group_that_kill_the_ring"><code>the_9_collapsing_maps_are_exactly_those_outside_the_group_that_kill_the_ring</code> <span>group.lean</span></a>
 <a href="/paper/ledgerclaims#thm-ledgerclaims-the_967_receipt_case"><code>the_967_receipt_case</code> <span>ledgerclaims.lean</span></a>
 <a href="/paper/light#thm-light-the_absent_residues_are_the_primes_below_nine"><code>the_absent_residues_are_the_primes_below_nine</code> <span>light.lean</span></a>
@@ -2502,12 +2508,6 @@ aside: false
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_primitives_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_primitives_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_reflfixed_survives_reversal"><code>the_chain_of_aff_8_8_over_reflfixed_survives_reversal</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_selfinv_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_selfinv_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_squares_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_squares_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_tetA_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_tetA_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_tetA_survives_reversal"><code>the_chain_of_aff_8_8_over_tetA_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_tetB_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_tetB_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_tetB_survives_reversal"><code>the_chain_of_aff_8_8_over_tetB_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_triad_survives_reversal"><code>the_chain_of_aff_8_8_over_triad_survives_reversal</code> <span>imagined_25.lean</span></a>
 </div>
 
 </div>

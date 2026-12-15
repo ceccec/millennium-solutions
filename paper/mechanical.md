@@ -24,7 +24,7 @@ CLAIMS: physical
 <pre class="thm-statement paper-defs"><code>gRange := [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]</code></pre>
 
 <div class="thm" id="thm-mechanical-add_group">
-<p class="thm-label"><strong>Theorem 1177</strong> (<code>add_group</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_add_group.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1183</strong> (<code>add_group</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_add_group.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>∃</mo><mi>e</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>:</mo><mrow><mrow><mi>M9</mi><mo>(</mo><mrow><mi>d</mi><mo>+</mo><mi>e</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range' 1 9).all (fun d =&gt; (List.range' 1 9).any (fun e =&gt; M9 (d + e) == 0))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall d \in \{1,\dots,9\},\; \exists e \in \{1,\dots,9\} : \mathrm{M9}\mathopen{}\left(d + e\right) = 0</code></pre></details>
@@ -33,7 +33,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 81 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-bool_demorgan1">
-<p class="thm-label"><strong>Theorem 1178</strong> (<code>bool_demorgan1</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_bool_demorgan1.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1184</strong> (<code>bool_demorgan1</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_bool_demorgan1.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>a</mi><mo>∈</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow><mo>,</mo><mrow><mo>∀</mo><mi>b</mi><mo>∈</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow><mo>,</mo><mrow><mrow><mn>1</mn><mo>-</mo><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow></mrow><mo>=</mo><mrow><mrow><mrow><mn>1</mn><mo>-</mo><mi>a</mi></mrow><mo>+</mo><mrow><mn>1</mn><mo>-</mo><mi>b</mi></mrow></mrow><mo>-</mo><mrow><mrow><mn>1</mn><mo>-</mo><mi>a</mi></mrow><mo>⋅</mo><mrow><mn>1</mn><mo>-</mo><mi>b</mi></mrow></mrow></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>[0,1].all (fun a =&gt; [0,1].all (fun b =&gt; (1 - (a * b)) == ((1 - a) + (1 - b) - (1 - a) * (1 - b))))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall a \in [0,\,1],\; \forall b \in [0,\,1],\; 1 - a \cdot b = 1 - a + 1 - b - 1 - a \cdot 1 - b</code></pre></details>
@@ -42,7 +42,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-bool_demorgan2">
-<p class="thm-label"><strong>Theorem 1179</strong> (<code>bool_demorgan2</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_bool_demorgan2.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1185</strong> (<code>bool_demorgan2</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_bool_demorgan2.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>a</mi><mo>∈</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow><mo>,</mo><mrow><mo>∀</mo><mi>b</mi><mo>∈</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow><mo>,</mo><mrow><mrow><mn>1</mn><mo>-</mo><mrow><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mo>-</mo><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow></mrow></mrow><mo>=</mo><mrow><mrow><mn>1</mn><mo>-</mo><mi>a</mi></mrow><mo>⋅</mo><mrow><mn>1</mn><mo>-</mo><mi>b</mi></mrow></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>[0,1].all (fun a =&gt; [0,1].all (fun b =&gt; (1 - (a + b - a * b)) == ((1 - a) * (1 - b))))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall a \in [0,\,1],\; \forall b \in [0,\,1],\; 1 - a + b - a \cdot b = 1 - a \cdot 1 - b</code></pre></details>
@@ -51,7 +51,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-bool_distributivity">
-<p class="thm-label"><strong>Theorem 1180</strong> (<code>bool_distributivity</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_bool_distributivity.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1186</strong> (<code>bool_distributivity</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_bool_distributivity.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>a</mi><mo>∈</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow><mo>,</mo><mrow><mo>∀</mo><mi>b</mi><mo>∈</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow><mo>,</mo><mrow><mo>∀</mo><mi>c</mi><mo>∈</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow><mo>,</mo><mrow><mrow><mi>a</mi><mo>⋅</mo><mrow><mrow><mi>b</mi><mo>+</mo><mi>c</mi></mrow><mo>-</mo><mrow><mi>b</mi><mo>⋅</mo><mi>c</mi></mrow></mrow></mrow><mo>=</mo><mrow><mrow><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow><mo>+</mo><mrow><mi>a</mi><mo>⋅</mo><mi>c</mi></mrow></mrow><mo>-</mo><mrow><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow><mo>⋅</mo><mrow><mi>a</mi><mo>⋅</mo><mi>c</mi></mrow></mrow></mrow></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>[0,1].all (fun a =&gt; [0,1].all (fun b =&gt; [0,1].all (fun c =&gt; (a * (b + c - b * c)) == ((a * b) + (a * c) - (a * b) * (a * c)))))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall a \in [0,\,1],\; \forall b \in [0,\,1],\; \forall c \in [0,\,1],\; a \cdot b + c - b \cdot c = a \cdot b + a \cdot c - a \cdot b \cdot a \cdot c</code></pre></details>
@@ -60,7 +60,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 8 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-bool_absorption">
-<p class="thm-label"><strong>Theorem 1181</strong> (<code>bool_absorption</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_bool_absorption.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1187</strong> (<code>bool_absorption</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_bool_absorption.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>a</mi><mo>∈</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow><mo>,</mo><mrow><mo>∀</mo><mi>b</mi><mo>∈</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow><mo>,</mo><mrow><mrow><mrow><mi>a</mi><mo>+</mo><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow></mrow><mo>-</mo><mrow><mi>a</mi><mo>⋅</mo><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow></mrow></mrow><mo>=</mo><mi>a</mi></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>[0,1].all (fun a =&gt; [0,1].all (fun b =&gt; (a + (a * b) - a * (a * b)) == a))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall a \in [0,\,1],\; \forall b \in [0,\,1],\; a + a \cdot b - a \cdot a \cdot b = a</code></pre></details>
@@ -69,7 +69,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-merkaba_cube_q3">
-<p class="thm-label"><strong>Theorem 1182</strong> (<code>merkaba_cube_q3</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_merkaba_cube_q3.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1188</strong> (<code>merkaba_cube_q3</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_merkaba_cube_q3.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></mrow><mo>∧</mo><mrow><mrow><mn>3</mn><mo>⋅</mo><msup><mn>2</mn><mn>2</mn></msup></mrow><mo>=</mo><mn>12</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>2 ^ 3 == 8 &amp;&amp; 3 * 2 ^ 2 == 12</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2^{3} = 8 \land 3 \cdot 2^{2} = 12</code></pre></details>
@@ -78,7 +78,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-cover_rotation_full_circle">
-<p class="thm-label"><strong>Theorem 1183</strong> (<code>cover_rotation_full_circle</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_cover_rotation_full_circle.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1189</strong> (<code>cover_rotation_full_circle</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_cover_rotation_full_circle.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mrow><mo>{</mo><mrow><mrow><mi>d</mi><mo>⋅</mo><mn>40</mn></mrow><mo>mod</mo><mn>360</mn></mrow><mo>∣</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>}</mo></mrow><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>9</mn></mrow></math></div>
 <pre class="thm-statement"><code>((List.range' 1 9).map (fun d =&gt; (d * 40) % 360)).eraseDups.length == 9</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\operatorname{dedup}\left(\{\, d \cdot 40 \bmod 360 \mid d \in \{1,\dots,9\} \,\}\right)\right| = 9</code></pre></details>
@@ -87,7 +87,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 9 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-fib_trinity_horizon">
-<p class="thm-label"><strong>Theorem 1184</strong> (<code>fib_trinity_horizon</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_fib_trinity_horizon.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1190</strong> (<code>fib_trinity_horizon</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_fib_trinity_horizon.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>DR</mi><mo>(</mo><mrow><mrow><mn>3</mn><mo>+</mo><mn>5</mn></mrow><mo>+</mo><mn>8</mn></mrow><mo>)</mo></mrow><mo>=</mo><mn>7</mn></mrow></math></div>
 <pre class="thm-statement"><code>DR (3 + 5 + 8) == 7</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{DR}\mathopen{}\left(3 + 5 + 8\right) = 7</code></pre></details>
@@ -96,7 +96,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-arts_nine_hues_distinct">
-<p class="thm-label"><strong>Theorem 1185</strong> (<code>arts_nine_hues_distinct</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_arts_nine_hues_distinct.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1191</strong> (<code>arts_nine_hues_distinct</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_arts_nine_hues_distinct.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mrow><mo>{</mo><mrow><mrow><mi>d</mi><mo>⋅</mo><mn>40</mn></mrow><mo>mod</mo><mn>360</mn></mrow><mo>∣</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>}</mo></mrow><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>9</mn></mrow></math></div>
 <pre class="thm-statement"><code>((List.range' 1 9).map (fun d =&gt; (d * 40) % 360)).eraseDups.length == 9</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\operatorname{dedup}\left(\{\, d \cdot 40 \bmod 360 \mid d \in \{1,\dots,9\} \,\}\right)\right| = 9</code></pre></details>
@@ -105,7 +105,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 9 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-trial_units_group">
-<p class="thm-label"><strong>Theorem 1186</strong> (<code>trial_units_group</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_trial_units_group.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1192</strong> (<code>trial_units_group</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_trial_units_group.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mi>U9.all</mi><mo>(</mo><mrow><mi>u</mi><mo>↦</mo><mrow><mi>U9.all</mi><mo>(</mo><mrow><mi>v</mi><mo>↦</mo><mrow><mi>U9.contains</mi><mo>(</mo><mrow><mi>M9</mi><mo>(</mo><mrow><mi>u</mi><mo>⋅</mo><mi>v</mi></mrow><mo>)</mo></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow><mo>∧</mo><mrow><mi>U9.contains</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mi>U9.all</mi><mo>(</mo><mrow><mi>u</mi><mo>↦</mo><mrow><mi>U9.any</mi><mo>(</mo><mrow><mi>w</mi><mo>↦</mo><mrow><mrow><mi>M9</mi><mo>(</mo><mrow><mi>u</mi><mo>⋅</mo><mi>w</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow><mo>where</mo><mi>U9</mi><mo>=</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>let U9 := [1,2,4,5,7,8]; U9.all (fun u =&gt; U9.all (fun v =&gt; U9.contains (M9 (u * v)))) &amp;&amp; U9.contains (1) &amp;&amp; U9.all (fun u =&gt; U9.any (fun w =&gt; M9 (u * w) == 1))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{U9.all}\mathopen{}\left(u \mapsto \mathrm{U9.all}\mathopen{}\left(v \mapsto \mathrm{U9.contains}\mathopen{}\left(\mathrm{M9}\mathopen{}\left(u \cdot v\right)\right)\right)\right) \land \mathrm{U9.contains}\mathopen{}\left(1\right) \land \mathrm{U9.all}\mathopen{}\left(u \mapsto \mathrm{U9.any}\mathopen{}\left(w \mapsto \mathrm{M9}\mathopen{}\left(u \cdot w\right) = 1\right)\right) \quad \text{where } \mathrm{U9} = [1,\,2,\,4,\,5,\,7,\,8]</code></pre></details>
@@ -114,7 +114,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-trial_zero_divisors">
-<p class="thm-label"><strong>Theorem 1187</strong> (<code>trial_zero_divisors</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_trial_zero_divisors.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1193</strong> (<code>trial_zero_divisors</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_trial_zero_divisors.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>M9</mi><mo>(</mo><mrow><mn>3</mn><mo>⋅</mo><mn>3</mn></mrow><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow><mo>∧</mo><mrow><mrow><mi>M9</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>≠</mo><mn>0</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>M9 (3 * 3) == 0 &amp;&amp; M9 (3) != 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{M9}\mathopen{}\left(3 \cdot 3\right) = 0 \land \mathrm{M9}\mathopen{}\left(3\right) \neq 0</code></pre></details>
@@ -123,7 +123,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-trial_zero_no_inverse">
-<p class="thm-label"><strong>Theorem 1188</strong> (<code>trial_zero_no_inverse</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_trial_zero_no_inverse.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1194</strong> (<code>trial_zero_no_inverse</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_trial_zero_no_inverse.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>¬</mo><mrow><mo>∃</mo><mi>e</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>:</mo><mrow><mrow><mi>M9</mi><mo>(</mo><mrow><mn>0</mn><mo>⋅</mo><mi>e</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>!(List.range' 1 9).any (fun e =&gt; M9 (0 * e) == 1)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\lnot \exists e \in \{1,\dots,9\} : \mathrm{M9}\mathopen{}\left(0 \cdot e\right) = 1</code></pre></details>
@@ -132,7 +132,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 9 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-nopayload_avalanche">
-<p class="thm-label"><strong>Theorem 1189</strong> (<code>nopayload_avalanche</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_nopayload_avalanche.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1195</strong> (<code>nopayload_avalanche</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_nopayload_avalanche.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>109</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>103</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>48</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>109</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>103</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>49</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [109, 101, 115, 115, 97, 103, 101, 48] != Address.toUuidBytes [109, 101, 115, 115, 97, 103, 101, 49]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([109,\,101,\,115,\,115,\,97,\,103,\,101,\,48]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([109,\,101,\,115,\,115,\,97,\,103,\,101,\,49]\right)</code></pre></details>
@@ -141,7 +141,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-chess_board_64">
-<p class="thm-label"><strong>Theorem 1190</strong> (<code>chess_board_64</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_chess_board_64.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1196</strong> (<code>chess_board_64</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_chess_board_64.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mrow><mi>l</mi><mo>=</mo><mn>32</mn></mrow><mo>∧</mo><mrow><mi>d</mi><mo>=</mo><mn>32</mn></mrow></mrow><mo>where</mo><mi>d</mi><mo>=</mo><mrow><mrow><mo>|</mo><mi>__p</mi><mo>|</mo></mrow><mo>-</mo><mrow><mo>|</mo><mrow><mo>{</mo><mi>z</mi><mo>∈</mo><mi>__p</mi><mo>∣</mo><mi>z</mi><mo>}</mo></mrow><mo>|</mo></mrow></mrow></mrow><mo>where</mo><mi>l</mi><mo>=</mo><mrow><mo>|</mo><mrow><mo>{</mo><mi>z</mi><mo>∈</mo><mi>__p</mi><mo>∣</mo><mi>z</mi><mo>}</mo></mrow><mo>|</mo></mrow></mrow><mo>where</mo><mi>__p</mi><mo>=</mo><mrow><mo>⋃</mo><mi>r</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>7</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>{</mo><mrow><mrow><mrow><mi>r</mi><mo>+</mo><mi>c</mi></mrow><mo>mod</mo><mn>2</mn></mrow><mo>=</mo><mn>0</mn></mrow><mo>∣</mo><mi>c</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>7</mn><mo>}</mo></mrow><mo>}</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>let __p := ((List.range 8).flatMap (fun r =&gt; (List.range 8).map (fun c =&gt; (r + c) % 2 == 0))); let l := (__p.filter (fun z =&gt; z)).length; let d := __p.length - (__p.filter (fun z =&gt; z)).length; l == 32 &amp;&amp; d == 32</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>l = 32 \land d = 32 \quad \text{where } d = \left|\mathrm{\_\_p}\right| - \left|\{\, z \in \mathrm{\_\_p} \mid z \,\}\right| \quad \text{where } l = \left|\{\, z \in \mathrm{\_\_p} \mid z \,\}\right| \quad \text{where } \mathrm{\_\_p} = \bigcup_{r \in \{0,\dots,7\}} \{\, r + c \bmod 2 = 0 \mid c \in \{0,\dots,7\} \,\}</code></pre></details>
@@ -150,7 +150,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 65 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-chess_diagonals_15">
-<p class="thm-label"><strong>Theorem 1191</strong> (<code>chess_diagonals_15</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_chess_diagonals_15.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1197</strong> (<code>chess_diagonals_15</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_chess_diagonals_15.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>2</mn><mo>⋅</mo><mn>8</mn></mrow><mo>-</mo><mn>1</mn></mrow><mo>=</mo><mn>15</mn></mrow></math></div>
 <pre class="thm-statement"><code>2 * 8 - 1 == 15</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2 \cdot 8 - 1 = 15</code></pre></details>
@@ -159,7 +159,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-tarot_78_cards">
-<p class="thm-label"><strong>Theorem 1192</strong> (<code>tarot_78_cards</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_tarot_78_cards.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1198</strong> (<code>tarot_78_cards</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_tarot_78_cards.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>22</mn><mo>+</mo><mn>56</mn></mrow><mo>=</mo><mn>78</mn></mrow></math></div>
 <pre class="thm-statement"><code>22 + 56 == 78</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>22 + 56 = 78</code></pre></details>
@@ -168,7 +168,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-tarot_minor_4x14">
-<p class="thm-label"><strong>Theorem 1193</strong> (<code>tarot_minor_4x14</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_tarot_minor_4x14.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1199</strong> (<code>tarot_minor_4x14</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_tarot_minor_4x14.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>4</mn><mo>⋅</mo><mn>14</mn></mrow><mo>=</mo><mn>56</mn></mrow></math></div>
 <pre class="thm-statement"><code>4 * 14 == 56</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>4 \cdot 14 = 56</code></pre></details>
@@ -177,7 +177,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-tarot_major_0_21">
-<p class="thm-label"><strong>Theorem 1194</strong> (<code>tarot_major_0_21</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_tarot_major_0_21.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1200</strong> (<code>tarot_major_0_21</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_tarot_major_0_21.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>n</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>21</mn><mo>}</mo></mrow><mo>∣</mo><mrow><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><mo>∧</mo><mrow><mi>n</mi><mo>≤</mo><mn>21</mn></mrow></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>22</mn></mrow></math></div>
 <pre class="thm-statement"><code>((List.range 22).filter (fun n =&gt; n &gt;= 0 &amp;&amp; n &lt;= 21)).length == 22</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, n \in \{0,\dots,21\} \mid n \ge 0 \land n \le 21 \,\}\right| = 22</code></pre></details>
@@ -186,7 +186,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 22 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-tarot_digital_roots">
-<p class="thm-label"><strong>Theorem 1195</strong> (<code>tarot_digital_roots</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_tarot_digital_roots.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1201</strong> (<code>tarot_digital_roots</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_tarot_digital_roots.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mi>DR</mi><mo>(</mo><mn>78</mn><mo>)</mo></mrow><mo>=</mo><mn>6</mn></mrow><mo>∧</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mn>22</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mn>56</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>DR (78) == 6 &amp;&amp; DR (22) == 4 &amp;&amp; DR (56) == 2</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{DR}\mathopen{}\left(78\right) = 6 \land \mathrm{DR}\mathopen{}\left(22\right) = 4 \land \mathrm{DR}\mathopen{}\left(56\right) = 2</code></pre></details>
@@ -195,7 +195,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-gf4_size">
-<p class="thm-label"><strong>Theorem 1196</strong> (<code>gf4_size</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_gf4_size.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1202</strong> (<code>gf4_size</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_gf4_size.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>]</mo></mrow><mo>|</mo></mrow><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup></mrow></math></div>
 <pre class="thm-statement"><code>[0, 1, 2, 3].length == 2 ^ 2</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|[0,\,1,\,2,\,3]\right| = 2^{2}</code></pre></details>
@@ -204,7 +204,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_digital_root">
-<p class="thm-label"><strong>Theorem 1197</strong> (<code>relation_digital_root</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_digital_root.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1203</strong> (<code>relation_digital_root</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_digital_root.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mi>DR</mi><mo>(</mo><mn>78</mn><mo>)</mo></mrow><mo>=</mo><mn>6</mn></mrow><mo>∧</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mn>12</mn><mo>)</mo></mrow><mo>=</mo><mrow><mi>DR</mi><mo>(</mo><mn>21</mn><mo>)</mo></mrow></mrow></mrow><mo>∧</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mn>7</mn><mo>)</mo></mrow><mo>∈</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>DR (78) == 6 &amp;&amp; DR (12) == DR (21) &amp;&amp; [1,2,4,5,7,8].contains (DR (7))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{DR}\mathopen{}\left(78\right) = 6 \land \mathrm{DR}\mathopen{}\left(12\right) = \mathrm{DR}\mathopen{}\left(21\right) \land \mathrm{DR}\mathopen{}\left(7\right) \in [1,\,2,\,4,\,5,\,7,\,8]</code></pre></details>
@@ -213,7 +213,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-harmonic_octave_2_1">
-<p class="thm-label"><strong>Theorem 1198</strong> (<code>harmonic_octave_2_1</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_harmonic_octave_2_1.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1204</strong> (<code>harmonic_octave_2_1</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_harmonic_octave_2_1.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>2</mn><mn>1</mn></mfrac><mo>=</mo><mn>2</mn></mrow></math></div>
 <pre class="thm-statement"><code>2 / 1 == 2</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\frac{2}{1} = 2</code></pre></details>
@@ -222,7 +222,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-harmonic_pythagorean_comma">
-<p class="thm-label"><strong>Theorem 1199</strong> (<code>harmonic_pythagorean_comma</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_harmonic_pythagorean_comma.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1205</strong> (<code>harmonic_pythagorean_comma</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_harmonic_pythagorean_comma.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><msup><mn>3</mn><mn>12</mn></msup><mo>=</mo><mn>531441</mn></mrow><mo>∧</mo><mrow><msup><mn>2</mn><mn>19</mn></msup><mo>=</mo><mn>524288</mn></mrow></mrow><mo>∧</mo><mrow><msup><mn>3</mn><mn>12</mn></msup><mo>≠</mo><msup><mn>2</mn><mn>19</mn></msup></mrow></mrow></math></div>
 <pre class="thm-statement"><code>3 ^ 12 == 531441 &amp;&amp; 2 ^ 19 == 524288 &amp;&amp; 3 ^ 12 != 2 ^ 19</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>3^{12} = 531441 \land 2^{19} = 524288 \land 3^{12} \neq 2^{19}</code></pre></details>
@@ -231,7 +231,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_seven">
-<p class="thm-label"><strong>Theorem 1200</strong> (<code>relation_seven</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_seven.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1206</strong> (<code>relation_seven</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_seven.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>DR</mi><mo>(</mo><mrow><mrow><mn>3</mn><mo>+</mo><mn>5</mn></mrow><mo>+</mo><mn>8</mn></mrow><mo>)</mo></mrow><mo>=</mo><mn>7</mn></mrow></math></div>
 <pre class="thm-statement"><code>DR (3 + 5 + 8) == 7</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{DR}\mathopen{}\left(3 + 5 + 8\right) = 7</code></pre></details>
@@ -240,7 +240,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_eight">
-<p class="thm-label"><strong>Theorem 1201</strong> (<code>relation_eight</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_eight.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1207</strong> (<code>relation_eight</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_eight.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></mrow><mo>∧</mo><mrow><mrow><mn>8</mn><mo>⋅</mo><mn>8</mn></mrow><mo>=</mo><mn>64</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>2 ^ 3 == 8 &amp;&amp; 8 * 8 == 64</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2^{3} = 8 \land 8 \cdot 8 = 64</code></pre></details>
@@ -249,7 +249,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_creation_week">
-<p class="thm-label"><strong>Theorem 1202</strong> (<code>relation_creation_week</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_creation_week.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1208</strong> (<code>relation_creation_week</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_creation_week.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>6</mn><mo>+</mo><mn>1</mn></mrow><mo>=</mo><mn>7</mn></mrow><mo>∧</mo><mrow><mrow><mn>7</mn><mo>-</mo><mn>1</mn></mrow><mo>=</mo><mn>6</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>6 + 1 == 7 &amp;&amp; 7 - 1 == 6</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>6 + 1 = 7 \land 7 - 1 = 6</code></pre></details>
@@ -258,7 +258,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_superposition_collapse">
-<p class="thm-label"><strong>Theorem 1203</strong> (<code>relation_superposition_collapse</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_superposition_collapse.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1209</strong> (<code>relation_superposition_collapse</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_superposition_collapse.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>111</mn><mo>,</mo><mn>98</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>111</mn><mo>,</mo><mn>98</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>111</mn><mo>,</mo><mn>98</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>111</mn><mo>,</mo><mn>98</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>121</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [111, 98, 115, 101, 114, 118, 101, 114, 58, 120] == Address.toUuidBytes [111, 98, 115, 101, 114, 118, 101, 114, 58, 120] &amp;&amp; Address.toUuidBytes [111, 98, 115, 101, 114, 118, 101, 114, 58, 120] != Address.toUuidBytes [111, 98, 115, 101, 114, 118, 101, 114, 58, 121]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([111,\,98,\,115,\,101,\,114,\,118,\,101,\,114,\,58,\,120]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([111,\,98,\,115,\,101,\,114,\,118,\,101,\,114,\,58,\,120]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([111,\,98,\,115,\,101,\,114,\,118,\,101,\,114,\,58,\,120]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([111,\,98,\,115,\,101,\,114,\,118,\,101,\,114,\,58,\,121]\right)</code></pre></details>
@@ -267,7 +267,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_url_path">
-<p class="thm-label"><strong>Theorem 1204</strong> (<code>relation_url_path</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_url_path.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1210</strong> (<code>relation_url_path</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_url_path.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>116</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>121</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>108</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>99</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>121</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>116</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>121</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>108</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>116</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>121</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>108</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [116, 104, 101, 47, 99, 114, 121, 115, 116, 97, 108] != Address.toUuidBytes [99, 114, 121, 115, 116, 97, 108, 47, 116, 104, 101] &amp;&amp; Address.toUuidBytes [116, 104, 101, 47, 99, 114, 121, 115, 116, 97, 108] == Address.toUuidBytes [116, 104, 101, 47, 99, 114, 121, 115, 116, 97, 108]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([116,\,104,\,101,\,47,\,99,\,114,\,121,\,115,\,116,\,97,\,108]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([99,\,114,\,121,\,115,\,116,\,97,\,108,\,47,\,116,\,104,\,101]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([116,\,104,\,101,\,47,\,99,\,114,\,121,\,115,\,116,\,97,\,108]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([116,\,104,\,101,\,47,\,99,\,114,\,121,\,115,\,116,\,97,\,108]\right)</code></pre></details>
@@ -276,7 +276,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_moduli_dimensions_are_three_g_minus_three_and_six_g_minus_six">
-<p class="thm-label"><strong>Theorem 1205</strong> (<code>the_moduli_dimensions_are_three_g_minus_three_and_six_g_minus_six</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_moduli_dimensions_are_three_g_minus_three_and_six_g_minus_six.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1211</strong> (<code>the_moduli_dimensions_are_three_g_minus_three_and_six_g_minus_six</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_moduli_dimensions_are_three_g_minus_three_and_six_g_minus_six.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mo>∀</mo><mi>g</mi><mo>∈</mo><mi>gRange</mi><mo>,</mo><mrow><mrow><mrow><mn>3</mn><mo>⋅</mo><mi>g</mi></mrow><mo>-</mo><mn>3</mn></mrow><mo>=</mo><mfrac><mrow><mrow><mn>6</mn><mo>⋅</mo><mi>g</mi></mrow><mo>-</mo><mn>6</mn></mrow><mn>2</mn></mfrac></mrow></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>g</mi><mo>∈</mo><mi>gRange</mi><mo>,</mo><mrow><mrow><mrow><mn>6</mn><mo>⋅</mo><mi>g</mi></mrow><mo>-</mo><mn>6</mn></mrow><mo>=</mo><mrow><mn>2</mn><mo>⋅</mo><mrow><mrow><mn>3</mn><mo>⋅</mo><mi>g</mi></mrow><mo>-</mo><mn>3</mn></mrow></mrow></mrow></mrow></mrow><mo>∧</mo><mrow><mrow><mrow><mrow><mn>3</mn><mo>⋅</mo><mn>2</mn></mrow><mo>-</mo><mn>3</mn></mrow><mo>=</mo><mn>3</mn></mrow><mo>∧</mo><mrow><mrow><mrow><mn>6</mn><mo>⋅</mo><mn>2</mn></mrow><mo>-</mo><mn>6</mn></mrow><mo>=</mo><mn>6</mn></mrow></mrow></mrow><mo>∧</mo><mrow><mrow><mrow><mrow><mn>3</mn><mo>⋅</mo><mn>3</mn></mrow><mo>-</mo><mn>3</mn></mrow><mo>=</mo><mn>6</mn></mrow><mo>∧</mo><mrow><mrow><mrow><mn>6</mn><mo>⋅</mo><mn>3</mn></mrow><mo>-</mo><mn>6</mn></mrow><mo>=</mo><mn>12</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>gRange.all (fun g =&gt; 3 * g - 3 == (6 * g - 6) / 2) ∧ gRange.all (fun g =&gt; 6 * g - 6 == 2 * (3 * g - 3)) ∧ (3 * 2 - 3 == 3 ∧ 6 * 2 - 6 == 6) ∧ (3 * 3 - 3 == 6 ∧ 6 * 3 - 6 == 12)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall g \in \mathrm{gRange},\; 3 \cdot g - 3 = \frac{6 \cdot g - 6}{2} \land \forall g \in \mathrm{gRange},\; 6 \cdot g - 6 = 2 \cdot 3 \cdot g - 3 \land 3 \cdot 2 - 3 = 3 \land 6 \cdot 2 - 6 = 6 \land 3 \cdot 3 - 3 = 6 \land 6 \cdot 3 - 6 = 12</code></pre></details>
@@ -284,7 +284,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-repeated_doubling_is_the_power_of_two">
-<p class="thm-label"><strong>Theorem 1206</strong> (<code>repeated_doubling_is_the_power_of_two</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_repeated_doubling_is_the_power_of_two.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1212</strong> (<code>repeated_doubling_is_the_power_of_two</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_repeated_doubling_is_the_power_of_two.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>∀</mo><mi>k</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>20</mn><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mi>dbl</mi><mo>(</mo><mi>k</mi><mo>)</mo></mrow><mo>=</mo><msup><mn>2</mn><mi>k</mi></msup></mrow></mrow><mo>∧</mo><mrow><mrow><mi>dbl</mi><mo>(</mo><mn>10</mn><mo>)</mo></mrow><mo>=</mo><mn>1024</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mi>dbl</mi><mo>(</mo><mn>11</mn><mo>)</mo></mrow><mo>=</mo><mn>2048</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range 21).all (fun k =&gt; dbl k == 2 ^ k) ∧ dbl 10 == 1024 ∧ dbl 11 == 2048</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall k \in \{0,\dots,20\},\; \mathrm{dbl}\mathopen{}\left(k\right) = 2^{k} \land \mathrm{dbl}\mathopen{}\left(10\right) = 1024 \land \mathrm{dbl}\mathopen{}\left(11\right) = 2048</code></pre></details>
@@ -292,7 +292,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 23 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-genus2_moduli_dim">
-<p class="thm-label"><strong>Theorem 1207</strong> (<code>genus2_moduli_dim</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genus2_moduli_dim.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1213</strong> (<code>genus2_moduli_dim</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genus2_moduli_dim.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>6</mn><mo>⋅</mo><mn>2</mn></mrow><mo>-</mo><mn>6</mn></mrow><mo>=</mo><mn>6</mn></mrow></math></div>
 <pre class="thm-statement"><code>6 * 2 - 6 == 6</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>6 \cdot 2 - 6 = 6</code></pre></details>
@@ -300,7 +300,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-genus2_hyperelliptic">
-<p class="thm-label"><strong>Theorem 1208</strong> (<code>genus2_hyperelliptic</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genus2_hyperelliptic.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1214</strong> (<code>genus2_hyperelliptic</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genus2_hyperelliptic.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>2</mn><mo>⋅</mo><mn>2</mn></mrow><mo>+</mo><mn>2</mn></mrow><mo>=</mo><mn>6</mn></mrow></math></div>
 <pre class="thm-statement"><code>2 * 2 + 2 == 6</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2 \cdot 2 + 2 = 6</code></pre></details>
@@ -309,7 +309,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-genus2_h1_symplectic">
-<p class="thm-label"><strong>Theorem 1209</strong> (<code>genus2_h1_symplectic</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genus2_h1_symplectic.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1215</strong> (<code>genus2_h1_symplectic</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genus2_h1_symplectic.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>rank</mi><mo>=</mo><mn>4</mn></mrow><mo>∧</mo><mrow><mrow><mi>rank</mi><mo>mod</mo><mn>2</mn></mrow><mo>=</mo><mn>0</mn></mrow></mrow><mo>where</mo><mi>rank</mi><mo>=</mo><mrow><mn>2</mn><mo>⋅</mo><mn>2</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>let rank := 2 * 2; rank == 4 &amp;&amp; rank % 2 == 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{rank} = 4 \land \mathrm{rank} \bmod 2 = 0 \quad \text{where } \mathrm{rank} = 2 \cdot 2</code></pre></details>
@@ -318,7 +318,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_digitroot_is_residue_mod9">
-<p class="thm-label"><strong>Theorem 1210</strong> (<code>relation_digitroot_is_residue_mod9</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_digitroot_is_residue_mod9.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1216</strong> (<code>relation_digitroot_is_residue_mod9</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_digitroot_is_residue_mod9.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>200</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>¬</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>≠</mo><mrow><mrow><mrow><mi>n</mi><mo>-</mo><mn>1</mn></mrow><mo>mod</mo><mn>9</mn></mrow><mo>+</mo><mn>1</mn></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range' 1 200).all (fun n =&gt; ¬ (DR (n) != ((n - 1) % 9) + 1))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall n \in \{1,\dots,200\},\; \lnot \mathrm{DR}\mathopen{}\left(n\right) \neq n - 1 \bmod 9 + 1</code></pre></details>
@@ -327,7 +327,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 200 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_seven_is_six_plus_one">
-<p class="thm-label"><strong>Theorem 1211</strong> (<code>relation_seven_is_six_plus_one</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_seven_is_six_plus_one.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1217</strong> (<code>relation_seven_is_six_plus_one</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_seven_is_six_plus_one.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mo>|</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>6</mn></mrow><mo>∧</mo><mrow><mrow><mn>6</mn><mo>+</mo><mn>1</mn></mrow><mo>=</mo><mn>7</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mn>7</mn><mo>-</mo><mn>1</mn></mrow><mo>=</mo><mn>6</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>[1,2,4,5,7,8].length == 6 &amp;&amp; 6 + 1 == 7 &amp;&amp; 7 - 1 == 6</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|[1,\,2,\,4,\,5,\,7,\,8]\right| = 6 \land 6 + 1 = 7 \land 7 - 1 = 6</code></pre></details>
@@ -336,7 +336,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_units_sum_and_product">
-<p class="thm-label"><strong>Theorem 1212</strong> (<code>relation_units_sum_and_product</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_units_sum_and_product.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1218</strong> (<code>relation_units_sum_and_product</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_units_sum_and_product.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mrow><mi>M9</mi><mo>(</mo><mrow><mi>U.foldl</mi><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>↦</mo><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mrow><mo>,</mo><mn>0</mn><mo>)</mo></mrow><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow><mo>∧</mo><mrow><mrow><mi>M9</mi><mo>(</mo><mrow><mi>U.foldl</mi><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>↦</mo><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow></mrow><mo>,</mo><mn>1</mn><mo>)</mo></mrow><mo>)</mo></mrow><mo>=</mo><mn>8</mn></mrow></mrow><mo>where</mo><mi>U</mi><mo>=</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow></mrow><mo>where</mo><mi>m9</mi><mo>=</mo><mrow><mi>n</mi><mo>↦</mo><mrow><mrow><mrow><mi>n</mi><mo>mod</mo><mn>9</mn></mrow><mo>+</mo><mn>9</mn></mrow><mo>mod</mo><mn>9</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>let m9 := fun n =&gt; ((n % 9) + 9) % 9; let U := [1,2,4,5,7,8]; M9 (U.foldl (fun a b =&gt; a + b) 0) == 0 &amp;&amp; M9 (U.foldl (fun a b =&gt; a * b) 1) == 8</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{M9}\mathopen{}\left(\mathrm{U.foldl}\mathopen{}\left(a,\,b \mapsto a + b,\,0\right)\right) = 0 \land \mathrm{M9}\mathopen{}\left(\mathrm{U.foldl}\mathopen{}\left(a,\,b \mapsto a \cdot b,\,1\right)\right) = 8 \quad \text{where } U = [1,\,2,\,4,\,5,\,7,\,8] \quad \text{where } \mathrm{m9} = n \mapsto n \bmod 9 + 9 \bmod 9</code></pre></details>
@@ -345,7 +345,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_432_factors">
-<p class="thm-label"><strong>Theorem 1213</strong> (<code>relation_432_factors</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_432_factors.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1219</strong> (<code>relation_432_factors</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_432_factors.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>432</mn><mo>=</mo><mrow><mn>16</mn><mo>⋅</mo><mn>27</mn></mrow></mrow><mo>∧</mo><mrow><mn>432</mn><mo>=</mo><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>⋅</mo><msup><mn>3</mn><mn>3</mn></msup></mrow></mrow></mrow><mo>∧</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mn>432</mn><mo>)</mo></mrow><mo>=</mo><mn>9</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>432 == 16 * 27 &amp;&amp; 432 == 2 ^ 4 * 3 ^ 3 &amp;&amp; DR (432) == 9</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>432 = 16 \cdot 27 \land 432 = 2^{4} \cdot 3^{3} \land \mathrm{DR}\mathopen{}\left(432\right) = 9</code></pre></details>
@@ -354,7 +354,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_triangular_45_is_base">
-<p class="thm-label"><strong>Theorem 1214</strong> (<code>relation_triangular_45_is_base</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_triangular_45_is_base.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1220</strong> (<code>relation_triangular_45_is_base</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_triangular_45_is_base.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mi>s</mi><mo>=</mo><mn>45</mn></mrow><mo>∧</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mn>45</mn><mo>)</mo></mrow><mo>=</mo><mn>9</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>9</mn></mrow></mrow><mo>where</mo><mi>s</mi><mo>=</mo><mrow><mi>fold</mi><mo>(</mo><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>↦</mo><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow></mrow><mo>,</mo><mrow><mo>{</mo><mi>i</mi><mo>∣</mo><mi>i</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>}</mo></mrow><mo>,</mo><mn>0</mn><mo>)</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>let s := ((List.range' 1 9).map (fun i =&gt; i)).foldl (fun x y =&gt; x + y) 0; s == 45 &amp;&amp; DR (45) == 9 &amp;&amp; DR (s) == 9</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>s = 45 \land \mathrm{DR}\mathopen{}\left(45\right) = 9 \land \mathrm{DR}\mathopen{}\left(s\right) = 9 \quad \text{where } s = \operatorname{fold}_{x,\,y \mapsto x + y}\left(\{\, i \mid i \in \{1,\dots,9\} \,\},\, 0\right)</code></pre></details>
@@ -363,7 +363,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 11 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-kaprekar_constants_digitroot_nine">
-<p class="thm-label"><strong>Theorem 1215</strong> (<code>kaprekar_constants_digitroot_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_kaprekar_constants_digitroot_nine.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1221</strong> (<code>kaprekar_constants_digitroot_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_kaprekar_constants_digitroot_nine.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>DR</mi><mo>(</mo><mn>495</mn><mo>)</mo></mrow><mo>=</mo><mn>9</mn></mrow><mo>∧</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mn>6174</mn><mo>)</mo></mrow><mo>=</mo><mn>9</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>DR (495) == 9 &amp;&amp; DR (6174) == 9</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{DR}\mathopen{}\left(495\right) = 9 \land \mathrm{DR}\mathopen{}\left(6174\right) = 9</code></pre></details>
@@ -372,7 +372,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-content_address_is_keyless_integrity">
-<p class="thm-label"><strong>Theorem 1216</strong> (<code>content_address_is_keyless_integrity</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_content_address_is_keyless_integrity.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1222</strong> (<code>content_address_is_keyless_integrity</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_content_address_is_keyless_integrity.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>99</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>99</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>99</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>109</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>121</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [99, 101, 99, 99, 101, 99] == Address.toUuidBytes [99, 101, 99, 99, 101, 99] &amp;&amp; Address.toUuidBytes [99, 101, 99, 99, 101, 99] != Address.toUuidBytes [109, 97, 108, 108, 111, 114, 121]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([99,\,101,\,99,\,99,\,101,\,99]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([99,\,101,\,99,\,99,\,101,\,99]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([99,\,101,\,99,\,99,\,101,\,99]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([109,\,97,\,108,\,108,\,111,\,114,\,121]\right)</code></pre></details>
@@ -381,7 +381,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_three_four_five_right_triangle_is_the_first_pythagorean_triple">
-<p class="thm-label"><strong>Theorem 1217</strong> (<code>the_three_four_five_right_triangle_is_the_first_pythagorean_triple</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_three_four_five_right_triangle_is_the_first_pythagorean_triple.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1223</strong> (<code>the_three_four_five_right_triangle_is_the_first_pythagorean_triple</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_three_four_five_right_triangle_is_the_first_pythagorean_triple.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>3</mn><mo>⋅</mo><mn>3</mn></mrow><mo>+</mo><mrow><mn>4</mn><mo>⋅</mo><mn>4</mn></mrow></mrow><mo>=</mo><mrow><mn>5</mn><mo>⋅</mo><mn>5</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>3 * 3 + 4 * 4 == 5 * 5</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>3 \cdot 3 + 4 \cdot 4 = 5 \cdot 5</code></pre></details>
@@ -390,7 +390,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_regular_pentagon_angles_are_the_heart_seventy_two_and_hundred_eight">
-<p class="thm-label"><strong>Theorem 1218</strong> (<code>the_regular_pentagon_angles_are_the_heart_seventy_two_and_hundred_eight</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_regular_pentagon_angles_are_the_heart_seventy_two_and_hundred_eight.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1224</strong> (<code>the_regular_pentagon_angles_are_the_heart_seventy_two_and_hundred_eight</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_regular_pentagon_angles_are_the_heart_seventy_two_and_hundred_eight.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mfrac><mn>360</mn><mn>5</mn></mfrac><mo>=</mo><mn>72</mn></mrow><mo>∧</mo><mrow><mrow><mn>180</mn><mo>-</mo><mn>72</mn></mrow><mo>=</mo><mn>108</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>360 / 5 == 72 &amp;&amp; 180 - 72 == 108</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\frac{360}{5} = 72 \land 180 - 72 = 108</code></pre></details>
@@ -399,7 +399,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_cyclic_number_142857_is_the_repetend_of_one_seventh">
-<p class="thm-label"><strong>Theorem 1219</strong> (<code>the_cyclic_number_142857_is_the_repetend_of_one_seventh</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_cyclic_number_142857_is_the_repetend_of_one_seventh.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1225</strong> (<code>the_cyclic_number_142857_is_the_repetend_of_one_seventh</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_cyclic_number_142857_is_the_repetend_of_one_seventh.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>999999</mn><mo>mod</mo><mn>7</mn></mrow><mo>=</mo><mn>0</mn></mrow><mo>∧</mo><mrow><mfrac><mn>999999</mn><mn>7</mn></mfrac><mo>=</mo><mn>142857</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>999999 % 7 == 0 &amp;&amp; 999999 / 7 == 142857</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>999999 \bmod 7 = 0 \land \frac{999999}{7} = 142857</code></pre></details>
@@ -408,7 +408,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-_142857_times_seven_is_six_nines">
-<p class="thm-label"><strong>Theorem 1220</strong> (<code>_142857_times_seven_is_six_nines</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical__142857_times_seven_is_six_nines.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1226</strong> (<code>_142857_times_seven_is_six_nines</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical__142857_times_seven_is_six_nines.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>142857</mn><mo>⋅</mo><mn>7</mn></mrow><mo>=</mo><mn>999999</mn></mrow></math></div>
 <pre class="thm-statement"><code>142857 * 7 == 999999</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>142857 \cdot 7 = 999999</code></pre></details>
@@ -417,7 +417,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-midy_the_two_halves_of_142857_sum_to_nines">
-<p class="thm-label"><strong>Theorem 1221</strong> (<code>midy_the_two_halves_of_142857_sum_to_nines</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_midy_the_two_halves_of_142857_sum_to_nines.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1227</strong> (<code>midy_the_two_halves_of_142857_sum_to_nines</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_midy_the_two_halves_of_142857_sum_to_nines.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>142</mn><mo>+</mo><mn>857</mn></mrow><mo>=</mo><mn>999</mn></mrow></math></div>
 <pre class="thm-statement"><code>142 + 857 == 999</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>142 + 857 = 999</code></pre></details>
@@ -426,7 +426,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_digital_root_of_seven_to_the_k_has_period_three">
-<p class="thm-label"><strong>Theorem 1222</strong> (<code>the_digital_root_of_seven_to_the_k_has_period_three</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_digital_root_of_seven_to_the_k_has_period_three.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1228</strong> (<code>the_digital_root_of_seven_to_the_k_has_period_three</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_digital_root_of_seven_to_the_k_has_period_three.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mrow><msup><mn>7</mn><mn>1</mn></msup><mo>mod</mo><mn>9</mn></mrow><mo>=</mo><mn>7</mn></mrow><mo>∧</mo><mrow><mrow><msup><mn>7</mn><mn>2</mn></msup><mo>mod</mo><mn>9</mn></mrow><mo>=</mo><mn>4</mn></mrow></mrow><mo>∧</mo><mrow><mrow><msup><mn>7</mn><mn>3</mn></msup><mo>mod</mo><mn>9</mn></mrow><mo>=</mo><mn>1</mn></mrow></mrow><mo>∧</mo><mrow><mrow><msup><mn>7</mn><mn>4</mn></msup><mo>mod</mo><mn>9</mn></mrow><mo>=</mo><mn>7</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>7 ^ 1 % 9 == 7 &amp;&amp; 7 ^ 2 % 9 == 4 &amp;&amp; 7 ^ 3 % 9 == 1 &amp;&amp; 7 ^ 4 % 9 == 7</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>7^{1} \bmod 9 = 7 \land 7^{2} \bmod 9 = 4 \land 7^{3} \bmod 9 = 1 \land 7^{4} \bmod 9 = 7</code></pre></details>
@@ -435,7 +435,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-seven_divides_the_repunit_of_length_six">
-<p class="thm-label"><strong>Theorem 1223</strong> (<code>seven_divides_the_repunit_of_length_six</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_seven_divides_the_repunit_of_length_six.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1229</strong> (<code>seven_divides_the_repunit_of_length_six</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_seven_divides_the_repunit_of_length_six.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>111111</mn><mo>mod</mo><mn>7</mn></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
 <pre class="thm-statement"><code>111111 % 7 == 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>111111 \bmod 7 = 0</code></pre></details>
@@ -444,7 +444,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-two_to_the_eighth_is_two_hundred_fifty_six_a_byte">
-<p class="thm-label"><strong>Theorem 1224</strong> (<code>two_to_the_eighth_is_two_hundred_fifty_six_a_byte</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_two_to_the_eighth_is_two_hundred_fifty_six_a_byte.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1230</strong> (<code>two_to_the_eighth_is_two_hundred_fifty_six_a_byte</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_two_to_the_eighth_is_two_hundred_fifty_six_a_byte.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>8</mn></msup><mo>=</mo><mn>256</mn></mrow></math></div>
 <pre class="thm-statement"><code>2 ^ 8 == 256</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2^{8} = 256</code></pre></details>
@@ -453,7 +453,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-two_to_the_tenth_is_1024_the_harmonic_ledger">
-<p class="thm-label"><strong>Theorem 1225</strong> (<code>two_to_the_tenth_is_1024_the_harmonic_ledger</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_two_to_the_tenth_is_1024_the_harmonic_ledger.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1231</strong> (<code>two_to_the_tenth_is_1024_the_harmonic_ledger</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_two_to_the_tenth_is_1024_the_harmonic_ledger.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>10</mn></msup><mo>=</mo><mn>1024</mn></mrow></math></div>
 <pre class="thm-statement"><code>2 ^ 10 == 1024</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2^{10} = 1024</code></pre></details>
@@ -462,7 +462,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_nine_times_table_always_digital_roots_to_nine">
-<p class="thm-label"><strong>Theorem 1226</strong> (<code>the_nine_times_table_always_digital_roots_to_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_nine_times_table_always_digital_roots_to_nine.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1232</strong> (<code>the_nine_times_table_always_digital_roots_to_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_nine_times_table_always_digital_roots_to_nine.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>k</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>60</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>¬</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mrow><mn>9</mn><mo>⋅</mo><mi>k</mi></mrow><mo>)</mo></mrow><mo>≠</mo><mn>9</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range' 1 60).all (fun k =&gt; ¬ (DR (9 * k) != 9))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall k \in \{1,\dots,60\},\; \lnot \mathrm{DR}\mathopen{}\left(9 \cdot k\right) \neq 9</code></pre></details>
@@ -471,7 +471,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 60 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_regular_nonagon_exterior_angle_is_the_a432_step">
-<p class="thm-label"><strong>Theorem 1227</strong> (<code>the_regular_nonagon_exterior_angle_is_the_a432_step</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_regular_nonagon_exterior_angle_is_the_a432_step.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1233</strong> (<code>the_regular_nonagon_exterior_angle_is_the_a432_step</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_regular_nonagon_exterior_angle_is_the_a432_step.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mfrac><mn>360</mn><mn>9</mn></mfrac><mo>=</mo><mn>40</mn></mrow><mo>∧</mo><mrow><mn>40</mn><mo>=</mo><mn>40</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>360 / 9 == 40 &amp;&amp; 40 == 40</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\frac{360}{9} = 40 \land 40 = 40</code></pre></details>
@@ -480,7 +480,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-casting_out_nines_is_multiplicative">
-<p class="thm-label"><strong>Theorem 1228</strong> (<code>casting_out_nines_is_multiplicative</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_casting_out_nines_is_multiplicative.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1234</strong> (<code>casting_out_nines_is_multiplicative</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_casting_out_nines_is_multiplicative.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>a</mi><mo>∈</mo><mrow><mo>{</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>60</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>∀</mo><mi>b</mi><mo>∈</mo><mrow><mo>{</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>60</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>¬</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>DR</mi><mo>(</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>⋅</mo><mrow><mi>DR</mi><mo>(</mo><mi>b</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range' 2 59).all (fun a =&gt; (List.range' 2 59).all (fun b =&gt; ¬ (DR (a * b) != DR (DR (a) * DR (b)))))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall a \in \{2,\dots,60\},\; \forall b \in \{2,\dots,60\},\; \lnot \mathrm{DR}\mathopen{}\left(a \cdot b\right) \neq \mathrm{DR}\mathopen{}\left(\mathrm{DR}\mathopen{}\left(a\right) \cdot \mathrm{DR}\mathopen{}\left(b\right)\right)</code></pre></details>
@@ -489,7 +489,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3,481 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_digits_one_to_nine_sum_to_forty_five_rooting_to_nine">
-<p class="thm-label"><strong>Theorem 1229</strong> (<code>the_digits_one_to_nine_sum_to_forty_five_rooting_to_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_digits_one_to_nine_sum_to_forty_five_rooting_to_nine.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1235</strong> (<code>the_digits_one_to_nine_sum_to_forty_five_rooting_to_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_digits_one_to_nine_sum_to_forty_five_rooting_to_nine.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>s</mi><mo>=</mo><mn>45</mn></mrow><mo>∧</mo><mrow><mrow><mi>DR</mi><mo>(</mo><mn>45</mn><mo>)</mo></mrow><mo>=</mo><mn>9</mn></mrow></mrow><mo>where</mo><mi>s</mi><mo>=</mo><mrow><mi>fold</mi><mo>(</mo><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>↦</mo><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow></mrow><mo>,</mo><mrow><mo>{</mo><mi>d</mi><mo>∣</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>}</mo></mrow><mo>,</mo><mn>0</mn><mo>)</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>let s := ((List.range' 1 9).map (fun d =&gt; d)).foldl (fun x y =&gt; x + y) 0; s == 45 &amp;&amp; DR (45) == 9</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>s = 45 \land \mathrm{DR}\mathopen{}\left(45\right) = 9 \quad \text{where } s = \operatorname{fold}_{x,\,y \mapsto x + y}\left(\{\, d \mid d \in \{1,\dots,9\} \,\},\, 0\right)</code></pre></details>
@@ -498,7 +498,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 10 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-nine_is_the_base_and_the_trinity_squared">
-<p class="thm-label"><strong>Theorem 1230</strong> (<code>nine_is_the_base_and_the_trinity_squared</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_nine_is_the_base_and_the_trinity_squared.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1236</strong> (<code>nine_is_the_base_and_the_trinity_squared</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_nine_is_the_base_and_the_trinity_squared.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>9</mn><mo>=</mo><mn>9</mn></mrow><mo>∧</mo><mrow><mn>9</mn><mo>=</mo><msup><mn>3</mn><mn>2</mn></msup></mrow></mrow><mo>∧</mo><mrow><mn>3</mn><mo>=</mo><mn>3</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>9 == 9 &amp;&amp; 9 == 3 ^ 2 &amp;&amp; 3 == 3</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>9 = 9 \land 9 = 3^{2} \land 3 = 3</code></pre></details>
@@ -507,7 +507,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-six_is_the_third_triangular_number">
-<p class="thm-label"><strong>Theorem 1231</strong> (<code>six_is_the_third_triangular_number</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_six_is_the_third_triangular_number.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1237</strong> (<code>six_is_the_third_triangular_number</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_six_is_the_third_triangular_number.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>t</mi><mo>=</mo><mn>6</mn></mrow><mo>where</mo><mi>t</mi><mo>=</mo><mrow><mi>fold</mi><mo>(</mo><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>↦</mo><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow></mrow><mo>,</mo><mrow><mo>{</mo><mi>i</mi><mo>∣</mo><mi>i</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>3</mn><mo>}</mo></mrow><mo>}</mo></mrow><mo>,</mo><mn>0</mn><mo>)</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>let t := ((List.range' 1 3).map (fun i =&gt; i)).foldl (fun x y =&gt; x + y) 0; t == 6</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>t = 6 \quad \text{where } t = \operatorname{fold}_{x,\,y \mapsto x + y}\left(\{\, i \mid i \in \{1,\dots,3\} \,\},\, 0\right)</code></pre></details>
@@ -516,7 +516,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_regular_hexagon_exterior_angle_is_the_gold_string">
-<p class="thm-label"><strong>Theorem 1232</strong> (<code>the_regular_hexagon_exterior_angle_is_the_gold_string</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_regular_hexagon_exterior_angle_is_the_gold_string.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1238</strong> (<code>the_regular_hexagon_exterior_angle_is_the_gold_string</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_regular_hexagon_exterior_angle_is_the_gold_string.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mfrac><mn>360</mn><mn>6</mn></mfrac><mo>=</mo><mn>60</mn></mrow><mo>∧</mo><mrow><mrow><mn>180</mn><mo>-</mo><mn>60</mn></mrow><mo>=</mo><mn>120</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>360 / 6 == 60 &amp;&amp; 180 - 60 == 120</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\frac{360}{6} = 60 \land 180 - 60 = 120</code></pre></details>
@@ -525,7 +525,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_doubling_orbit_reflection_pairs_sum_to_nine">
-<p class="thm-label"><strong>Theorem 1233</strong> (<code>the_doubling_orbit_reflection_pairs_sum_to_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_doubling_orbit_reflection_pairs_sum_to_nine.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1239</strong> (<code>the_doubling_orbit_reflection_pairs_sum_to_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_doubling_orbit_reflection_pairs_sum_to_nine.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mn>1</mn><mo>+</mo><mn>8</mn></mrow><mo>=</mo><mn>9</mn></mrow><mo>∧</mo><mrow><mrow><mn>2</mn><mo>+</mo><mn>7</mn></mrow><mo>=</mo><mn>9</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mn>4</mn><mo>+</mo><mn>5</mn></mrow><mo>=</mo><mn>9</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>1 + 8 == 9 &amp;&amp; 2 + 7 == 9 &amp;&amp; 4 + 5 == 9</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>1 + 8 = 9 \land 2 + 7 = 9 \land 4 + 5 = 9</code></pre></details>
@@ -534,7 +534,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-five_is_the_inverse_of_two_so_halving_reverses_the_orbit">
-<p class="thm-label"><strong>Theorem 1234</strong> (<code>five_is_the_inverse_of_two_so_halving_reverses_the_orbit</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_five_is_the_inverse_of_two_so_halving_reverses_the_orbit.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1240</strong> (<code>five_is_the_inverse_of_two_so_halving_reverses_the_orbit</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_five_is_the_inverse_of_two_so_halving_reverses_the_orbit.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>2</mn><mo>⋅</mo><mn>5</mn></mrow><mo>mod</mo><mn>9</mn></mrow><mo>=</mo><mn>1</mn></mrow></math></div>
 <pre class="thm-statement"><code>(2 * 5) % 9 == 1</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2 \cdot 5 \bmod 9 = 1</code></pre></details>
@@ -543,7 +543,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-there_are_infinitely_many_pythagorean_triples">
-<p class="thm-label"><strong>Theorem 1235</strong> (<code>there_are_infinitely_many_pythagorean_triples</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_there_are_infinitely_many_pythagorean_triples.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1241</strong> (<code>there_are_infinitely_many_pythagorean_triples</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_there_are_infinitely_many_pythagorean_triples.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>k</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>100</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>¬</mo><mrow><mrow><msup><mrow><mn>3</mn><mo>⋅</mo><mi>k</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mn>4</mn><mo>⋅</mo><mi>k</mi></mrow><mn>2</mn></msup></mrow><mo>≠</mo><msup><mrow><mn>5</mn><mo>⋅</mo><mi>k</mi></mrow><mn>2</mn></msup></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range' 1 100).all (fun k =&gt; ¬ ((3 * k) ^ 2 + (4 * k) ^ 2 != (5 * k) ^ 2))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall k \in \{1,\dots,100\},\; \lnot 3 \cdot k^{2} + 4 \cdot k^{2} \neq 5 \cdot k^{2}</code></pre></details>
@@ -552,7 +552,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 100 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_difference_of_consecutive_squares_is_the_odd_numbers">
-<p class="thm-label"><strong>Theorem 1236</strong> (<code>the_difference_of_consecutive_squares_is_the_odd_numbers</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_difference_of_consecutive_squares_is_the_odd_numbers.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1242</strong> (<code>the_difference_of_consecutive_squares_is_the_odd_numbers</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_difference_of_consecutive_squares_is_the_odd_numbers.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>500</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>¬</mo><mrow><mrow><msup><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></msup><mo>-</mo><mrow><mi>n</mi><mo>⋅</mo><mi>n</mi></mrow></mrow><mo>≠</mo><mrow><mrow><mn>2</mn><mo>⋅</mo><mi>n</mi></mrow><mo>+</mo><mn>1</mn></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range' 0 501).all (fun n =&gt; ¬ ((n + 1) ^ 2 - n * n != 2 * n + 1))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall n \in \{0,\dots,500\},\; \lnot n + 1^{2} - n \cdot n \neq 2 \cdot n + 1</code></pre></details>
@@ -561,7 +561,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 501 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_product_of_any_three_consecutive_integers_is_divisible_by_six">
-<p class="thm-label"><strong>Theorem 1237</strong> (<code>the_product_of_any_three_consecutive_integers_is_divisible_by_six</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_product_of_any_three_consecutive_integers_is_divisible_by_six.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1243</strong> (<code>the_product_of_any_three_consecutive_integers_is_divisible_by_six</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_product_of_any_three_consecutive_integers_is_divisible_by_six.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>500</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>¬</mo><mrow><mrow><mrow><mrow><mi>n</mi><mo>⋅</mo><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mrow><mo>⋅</mo><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow></mrow><mo>mod</mo><mn>6</mn></mrow><mo>≠</mo><mn>0</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range' 1 500).all (fun n =&gt; ¬ ((n * (n + 1) * (n + 2)) % 6 != 0))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall n \in \{1,\dots,500\},\; \lnot n \cdot n + 1 \cdot n + 2 \bmod 6 \neq 0</code></pre></details>
@@ -570,7 +570,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 500 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-dna_is_the_version_itself">
-<p class="thm-label"><strong>Theorem 1238</strong> (<code>dna_is_the_version_itself</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_dna_is_the_version_itself.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1244</strong> (<code>dna_is_the_version_itself</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_dna_is_the_version_itself.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>4</mn><mn>3</mn></msup><mo>=</mo><mn>64</mn></mrow></math></div>
 <pre class="thm-statement"><code>4 ^ 3 == 64</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>4^{3} = 64</code></pre></details>
@@ -579,7 +579,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-contribute_two_to_save_sixty_four">
-<p class="thm-label"><strong>Theorem 1239</strong> (<code>contribute_two_to_save_sixty_four</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_contribute_two_to_save_sixty_four.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1245</strong> (<code>contribute_two_to_save_sixty_four</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_contribute_two_to_save_sixty_four.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>x</mi><mo>=</mo><mn>64</mn></mrow><mo>∧</mo><mrow><msup><mn>2</mn><mn>6</mn></msup><mo>=</mo><mn>64</mn></mrow></mrow><mo>where</mo><mi>x</mi><mo>=</mo><mrow><mi>fold</mi><mo>(</mo><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>↦</mo><mrow><mi>x</mi><mo>⋅</mo><mi>y</mi></mrow></mrow><mo>,</mo><mrow><mo>{</mo><mn>2</mn><mo>∣</mo><mi>i</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>5</mn><mo>}</mo></mrow><mo>}</mo></mrow><mo>,</mo><mn>1</mn><mo>)</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>let x := ((List.range 6).map (fun i =&gt; 2)).foldl (fun x y =&gt; x * y) 1; x == 64 &amp;&amp; 2 ^ 6 == 64</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>x = 64 \land 2^{6} = 64 \quad \text{where } x = \operatorname{fold}_{x,\,y \mapsto x \cdot y}\left(\{\, 2 \mid i \in \{0,\dots,5\} \,\},\, 1\right)</code></pre></details>
@@ -588,7 +588,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 7 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-genetic_code_is_the_octave_squared">
-<p class="thm-label"><strong>Theorem 1240</strong> (<code>genetic_code_is_the_octave_squared</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genetic_code_is_the_octave_squared.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1246</strong> (<code>genetic_code_is_the_octave_squared</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genetic_code_is_the_octave_squared.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><msup><mn>4</mn><mn>3</mn></msup><mo>=</mo><mn>64</mn></mrow><mo>∧</mo><mrow><mn>64</mn><mo>=</mo><mrow><mn>8</mn><mo>⋅</mo><mn>8</mn></mrow></mrow></mrow><mo>∧</mo><mrow><mrow><mn>64</mn><mo>mod</mo><mn>8</mn></mrow><mo>=</mo><mn>0</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>4 ^ 3 == 64 &amp;&amp; 64 == 8 * 8 &amp;&amp; 64 % 8 == 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>4^{3} = 64 \land 64 = 8 \cdot 8 \land 64 \bmod 8 = 0</code></pre></details>
@@ -597,7 +597,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-sixty_one_sense_three_stop_codons">
-<p class="thm-label"><strong>Theorem 1241</strong> (<code>sixty_one_sense_three_stop_codons</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_sixty_one_sense_three_stop_codons.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1247</strong> (<code>sixty_one_sense_three_stop_codons</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_sixty_one_sense_three_stop_codons.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>61</mn><mo>+</mo><mn>3</mn></mrow><mo>=</mo><mn>64</mn></mrow><mo>∧</mo><mrow><mn>20</mn><mo>&lt;</mo><mn>61</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>61 + 3 == 64 &amp;&amp; 20 &lt; 61</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>61 + 3 = 64 \land 20 &lt; 61</code></pre></details>
@@ -606,7 +606,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-six_reading_frames">
-<p class="thm-label"><strong>Theorem 1242</strong> (<code>six_reading_frames</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_six_reading_frames.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1248</strong> (<code>six_reading_frames</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_six_reading_frames.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>3</mn><mo>⋅</mo><mn>2</mn></mrow><mo>=</mo><mn>6</mn></mrow></math></div>
 <pre class="thm-statement"><code>3 * 2 == 6</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>3 \cdot 2 = 6</code></pre></details>
@@ -615,7 +615,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-each_wave_is_a_local_pure_derivation">
-<p class="thm-label"><strong>Theorem 1243</strong> (<code>each_wave_is_a_local_pure_derivation</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_each_wave_is_a_local_pure_derivation.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1249</strong> (<code>each_wave_is_a_local_pure_derivation</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_each_wave_is_a_local_pure_derivation.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>119</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>119</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>119</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>45</mn><mo>,</mo><mn>49</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>119</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>45</mn><mo>,</mo><mn>50</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [119, 97, 118, 101] == Address.toUuidBytes [119, 97, 118, 101] &amp;&amp; Address.toUuidBytes [119, 97, 118, 101, 45, 49] != Address.toUuidBytes [119, 97, 118, 101, 45, 50]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([119,\,97,\,118,\,101]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([119,\,97,\,118,\,101]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([119,\,97,\,118,\,101,\,45,\,49]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([119,\,97,\,118,\,101,\,45,\,50]\right)</code></pre></details>
@@ -624,7 +624,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-genesis_1_the_unit">
-<p class="thm-label"><strong>Theorem 1244</strong> (<code>genesis_1_the_unit</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genesis_1_the_unit.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1250</strong> (<code>genesis_1_the_unit</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genesis_1_the_unit.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>]</mo></mrow><mo>,</mo><mrow><mrow><mn>1</mn><mo>⋅</mo><mi>n</mi></mrow><mo>=</mo><mi>n</mi></mrow></mrow><mo>∧</mo><mrow><msup><mn>1</mn><mn>7</mn></msup><mo>=</mo><mn>1</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>[1, 2, 3, 4, 5, 6, 7, 8, 9].all (fun n =&gt; 1 * n == n) &amp;&amp; 1 ^ 7 == 1</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall n \in [1,\,2,\,3,\,4,\,5,\,6,\,7,\,8,\,9],\; 1 \cdot n = n \land 1^{7} = 1</code></pre></details>
@@ -633,7 +633,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 10 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-genesis_8_the_octave">
-<p class="thm-label"><strong>Theorem 1245</strong> (<code>genesis_8_the_octave</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genesis_8_the_octave.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1251</strong> (<code>genesis_8_the_octave</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genesis_8_the_octave.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></mrow><mo>∧</mo><mrow><mrow><mn>8</mn><mo>mod</mo><mn>8</mn></mrow><mo>=</mo><mn>0</mn></mrow></mrow><mo>∧</mo><mrow><mn>8</mn><mo>=</mo><mrow><mrow><mn>2</mn><mo>⋅</mo><mn>2</mn></mrow><mo>⋅</mo><mn>2</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>2 ^ 3 == 8 &amp;&amp; 8 % 8 == 0 &amp;&amp; 8 == 2 * 2 * 2</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2^{3} = 8 \land 8 \bmod 8 = 0 \land 8 = 2 \cdot 2 \cdot 2</code></pre></details>
@@ -642,7 +642,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-genesis_64_the_codon">
-<p class="thm-label"><strong>Theorem 1246</strong> (<code>genesis_64_the_codon</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genesis_64_the_codon.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1252</strong> (<code>genesis_64_the_codon</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_genesis_64_the_codon.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><msup><mn>4</mn><mn>3</mn></msup><mo>=</mo><mn>64</mn></mrow><mo>∧</mo><mrow><msup><mn>2</mn><mn>6</mn></msup><mo>=</mo><mn>64</mn></mrow></mrow><mo>∧</mo><mrow><msup><mn>8</mn><mn>2</mn></msup><mo>=</mo><mn>64</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>4 ^ 3 == 64 &amp;&amp; 2 ^ 6 == 64 &amp;&amp; 8 ^ 2 == 64</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>4^{3} = 64 \land 2^{6} = 64 \land 8^{2} = 64</code></pre></details>
@@ -651,7 +651,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-diamond_fixed_point_is_zero_entropy">
-<p class="thm-label"><strong>Theorem 1247</strong> (<code>diamond_fixed_point_is_zero_entropy</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_diamond_fixed_point_is_zero_entropy.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1253</strong> (<code>diamond_fixed_point_is_zero_entropy</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_diamond_fixed_point_is_zero_entropy.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>53</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>53</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>53</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>52</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [53] == Address.toUuidBytes [53] &amp;&amp; Address.toUuidBytes [53] != Address.toUuidBytes [52]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([53]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([53]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([53]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([52]\right)</code></pre></details>
@@ -660,7 +660,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_address_is_shipped_not_the_payload">
-<p class="thm-label"><strong>Theorem 1248</strong> (<code>the_address_is_shipped_not_the_payload</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_address_is_shipped_not_the_payload.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1254</strong> (<code>the_address_is_shipped_not_the_payload</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_address_is_shipped_not_the_payload.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>121</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [120] == Address.toUuidBytes [120] &amp;&amp; Address.toUuidBytes [120] != Address.toUuidBytes [121]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([120]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([120]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([120]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([121]\right)</code></pre></details>
@@ -669,7 +669,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-gravity_holds_prose_code_and_paths">
-<p class="thm-label"><strong>Theorem 1249</strong> (<code>gravity_holds_prose_code_and_paths</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_gravity_holds_prose_code_and_paths.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1255</strong> (<code>gravity_holds_prose_code_and_paths</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_gravity_holds_prose_code_and_paths.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>120</mn><mo>,</mo><mn>46</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>111</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>120</mn><mo>,</mo><mn>46</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>111</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>120</mn><mo>,</mo><mn>46</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>111</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>121</mn><mo>,</mo><mn>46</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>111</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>120</mn><mo>,</mo><mn>46</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>111</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>120</mn><mo>,</mo><mn>46</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>119</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>100</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [115, 114, 99, 47, 120, 46, 116, 115, 58, 104, 101, 108, 108, 111] == Address.toUuidBytes [115, 114, 99, 47, 120, 46, 116, 115, 58, 104, 101, 108, 108, 111] &amp;&amp; Address.toUuidBytes [115, 114, 99, 47, 120, 46, 116, 115, 58, 104, 101, 108, 108, 111] != Address.toUuidBytes [115, 114, 99, 47, 121, 46, 116, 115, 58, 104, 101, 108, 108, 111] &amp;&amp; Address.toUuidBytes [115, 114, 99, 47, 120, 46, 116, 115, 58, 104, 101, 108, 108, 111] != Address.toUuidBytes [115, 114, 99, 47, 120, 46, 116, 115, 58, 119, 111, 114, 108, 100]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,114,\,99,\,47,\,120,\,46,\,116,\,115,\,58,\,104,\,101,\,108,\,108,\,111]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,114,\,99,\,47,\,120,\,46,\,116,\,115,\,58,\,104,\,101,\,108,\,108,\,111]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,114,\,99,\,47,\,120,\,46,\,116,\,115,\,58,\,104,\,101,\,108,\,108,\,111]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,114,\,99,\,47,\,121,\,46,\,116,\,115,\,58,\,104,\,101,\,108,\,108,\,111]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,114,\,99,\,47,\,120,\,46,\,116,\,115,\,58,\,104,\,101,\,108,\,108,\,111]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,114,\,99,\,47,\,120,\,46,\,116,\,115,\,58,\,119,\,111,\,114,\,108,\,100]\right)</code></pre></details>
@@ -678,7 +678,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_harmonic_band_thirty_to_ninety">
-<p class="thm-label"><strong>Theorem 1250</strong> (<code>the_harmonic_band_thirty_to_ninety</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_harmonic_band_thirty_to_ninety.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1256</strong> (<code>the_harmonic_band_thirty_to_ninety</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_harmonic_band_thirty_to_ninety.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mrow><mn>30</mn><mo>+</mo><mn>60</mn></mrow><mo>=</mo><mn>90</mn></mrow><mo>∧</mo><mrow><mrow><mn>90</mn><mo>-</mo><mn>60</mn></mrow><mo>=</mo><mn>30</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mn>60</mn><mo>-</mo><mn>30</mn></mrow><mo>=</mo><mn>30</mn></mrow></mrow><mo>∧</mo><mrow><mfrac><mn>90</mn><mn>30</mn></mfrac><mo>=</mo><mn>3</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>30 + 60 == 90 &amp;&amp; 90 - 60 == 30 &amp;&amp; 60 - 30 == 30 &amp;&amp; 90 / 30 == 3</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>30 + 60 = 90 \land 90 - 60 = 30 \land 60 - 30 = 30 \land \frac{90}{30} = 3</code></pre></details>
@@ -687,7 +687,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-sixty_and_ninety_partition_the_quadrant">
-<p class="thm-label"><strong>Theorem 1251</strong> (<code>sixty_and_ninety_partition_the_quadrant</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_sixty_and_ninety_partition_the_quadrant.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1257</strong> (<code>sixty_and_ninety_partition_the_quadrant</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_sixty_and_ninety_partition_the_quadrant.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mn>4</mn><mo>⋅</mo><mn>90</mn></mrow><mo>=</mo><mn>360</mn></mrow><mo>∧</mo><mrow><mrow><mn>30</mn><mo>+</mo><mn>60</mn></mrow><mo>=</mo><mn>90</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mn>90</mn><mo>-</mo><mn>60</mn></mrow><mo>=</mo><mn>30</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>4 * 90 == 360 &amp;&amp; 30 + 60 == 90 &amp;&amp; 90 - 60 == 30</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>4 \cdot 90 = 360 \land 30 + 60 = 90 \land 90 - 60 = 30</code></pre></details>
@@ -696,7 +696,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_hexagon_and_the_square_metrics">
-<p class="thm-label"><strong>Theorem 1252</strong> (<code>the_hexagon_and_the_square_metrics</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_hexagon_and_the_square_metrics.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1258</strong> (<code>the_hexagon_and_the_square_metrics</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_hexagon_and_the_square_metrics.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mfrac><mn>360</mn><mn>6</mn></mfrac><mo>=</mo><mn>60</mn></mrow><mo>∧</mo><mrow><mfrac><mn>360</mn><mn>4</mn></mfrac><mo>=</mo><mn>90</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mn>6</mn><mo>+</mo><mn>1</mn></mrow><mo>=</mo><mn>7</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>360 / 6 == 60 &amp;&amp; 360 / 4 == 90 &amp;&amp; 6 + 1 == 7</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\frac{360}{6} = 60 \land \frac{360}{4} = 90 \land 6 + 1 = 7</code></pre></details>
@@ -705,7 +705,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-a_theorem_responds_in_a_receipt">
-<p class="thm-label"><strong>Theorem 1253</strong> (<code>a_theorem_responds_in_a_receipt</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_theorem_responds_in_a_receipt.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1259</strong> (<code>a_theorem_responds_in_a_receipt</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_theorem_responds_in_a_receipt.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>107</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>107</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>98</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [107] == Address.toUuidBytes [107] &amp;&amp; Address.toUuidBytes [97] != Address.toUuidBytes [98]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([107]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([107]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([97]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([98]\right)</code></pre></details>
@@ -714,7 +714,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-each_perspective_is_a_distinct_file">
-<p class="thm-label"><strong>Theorem 1254</strong> (<code>each_perspective_is_a_distinct_file</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_each_perspective_is_a_distinct_file.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1260</strong> (<code>each_perspective_is_a_distinct_file</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_each_perspective_is_a_distinct_file.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>112</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>112</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>112</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>112</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>98</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>112</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>112</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>112</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>112</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>118</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [112, 101, 114, 115, 112, 101, 99, 116, 105, 118, 101, 58, 97] != Address.toUuidBytes [112, 101, 114, 115, 112, 101, 99, 116, 105, 118, 101, 58, 98] &amp;&amp; Address.toUuidBytes [112, 101, 114, 115, 112, 101, 99, 116, 105, 118, 101, 58, 97] == Address.toUuidBytes [112, 101, 114, 115, 112, 101, 99, 116, 105, 118, 101, 58, 97]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([112,\,101,\,114,\,115,\,112,\,101,\,99,\,116,\,105,\,118,\,101,\,58,\,97]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([112,\,101,\,114,\,115,\,112,\,101,\,99,\,116,\,105,\,118,\,101,\,58,\,98]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([112,\,101,\,114,\,115,\,112,\,101,\,99,\,116,\,105,\,118,\,101,\,58,\,97]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([112,\,101,\,114,\,115,\,112,\,101,\,99,\,116,\,105,\,118,\,101,\,58,\,97]\right)</code></pre></details>
@@ -723,7 +723,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-involution_negation">
-<p class="thm-label"><strong>Theorem 1255</strong> (<code>involution_negation</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_involution_negation.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1261</strong> (<code>involution_negation</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_involution_negation.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mo>¬</mo><mrow><mo>¬</mo><mi>true</mi></mrow></mrow><mo>=</mo><mi>true</mi></mrow><mo>∧</mo><mrow><mrow><mo>¬</mo><mrow><mo>¬</mo><mi>false</mi></mrow></mrow><mo>=</mo><mi>false</mi></mrow></mrow><mo>∧</mo><mrow><mrow><mo>¬</mo><mrow><mo>¬</mo><mi>true</mi></mrow></mrow><mo>=</mo><mi>true</mi></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(!!true) == true &amp;&amp; (!!false) == false &amp;&amp; !(!true) == true</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\lnot \lnot \mathrm{true} = \mathrm{true} \land \lnot \lnot \mathrm{false} = \mathrm{false} \land \lnot \lnot \mathrm{true} = \mathrm{true}</code></pre></details>
@@ -732,7 +732,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-a432_factors_as_two_to_the_fourth_times_three_cubed">
-<p class="thm-label"><strong>Theorem 1256</strong> (<code>a432_factors_as_two_to_the_fourth_times_three_cubed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a432_factors_as_two_to_the_fourth_times_three_cubed.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1262</strong> (<code>a432_factors_as_two_to_the_fourth_times_three_cubed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a432_factors_as_two_to_the_fourth_times_three_cubed.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>⋅</mo><msup><mn>3</mn><mn>3</mn></msup></mrow><mo>=</mo><mn>432</mn></mrow><mo>∧</mo><mrow><mrow><mn>16</mn><mo>⋅</mo><mn>27</mn></mrow><mo>=</mo><mn>432</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>2 ^ 4 * 3 ^ 3 == 432 &amp;&amp; 16 * 27 == 432</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2^{4} \cdot 3^{3} = 432 \land 16 \cdot 27 = 432</code></pre></details>
@@ -741,7 +741,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-a432_octave_doubling">
-<p class="thm-label"><strong>Theorem 1257</strong> (<code>a432_octave_doubling</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a432_octave_doubling.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1263</strong> (<code>a432_octave_doubling</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a432_octave_doubling.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>432</mn><mo>⋅</mo><mn>2</mn></mrow><mo>=</mo><mn>864</mn></mrow><mo>∧</mo><mrow><mfrac><mn>864</mn><mn>2</mn></mfrac><mo>=</mo><mn>432</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>432 * 2 == 864 &amp;&amp; 864 / 2 == 432</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>432 \cdot 2 = 864 \land \frac{864}{2} = 432</code></pre></details>
@@ -750,7 +750,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-vitepress_hosts_the_content_address">
-<p class="thm-label"><strong>Theorem 1258</strong> (<code>vitepress_hosts_the_content_address</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_vitepress_hosts_the_content_address.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1264</strong> (<code>vitepress_hosts_the_content_address</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_vitepress_hosts_the_content_address.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>112</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>103</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>112</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>103</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>98</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [112, 97, 103, 101, 58, 99, 111, 110, 116, 101, 110, 116] == Address.toUuidBytes [112, 97, 103, 101, 58, 99, 111, 110, 116, 101, 110, 116] &amp;&amp; Address.toUuidBytes [97] != Address.toUuidBytes [98]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([112,\,97,\,103,\,101,\,58,\,99,\,111,\,110,\,116,\,101,\,110,\,116]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([112,\,97,\,103,\,101,\,58,\,99,\,111,\,110,\,116,\,101,\,110,\,116]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([97]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([98]\right)</code></pre></details>
@@ -759,7 +759,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-collapse_selects_one_state_deterministically">
-<p class="thm-label"><strong>Theorem 1259</strong> (<code>collapse_selects_one_state_deterministically</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_collapse_selects_one_state_deterministically.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1265</strong> (<code>collapse_selects_one_state_deterministically</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_collapse_selects_one_state_deterministically.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>49</mn><mo>,</mo><mn>48</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>49</mn><mo>,</mo><mn>48</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>49</mn><mo>,</mo><mn>48</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>48</mn><mo>,</mo><mn>49</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [49, 48] == Address.toUuidBytes [49, 48] &amp;&amp; Address.toUuidBytes [49, 48] != Address.toUuidBytes [48, 49]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([49,\,48]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([49,\,48]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([49,\,48]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([48,\,49]\right)</code></pre></details>
@@ -768,7 +768,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-two_bits_thrice_make_the_codon">
-<p class="thm-label"><strong>Theorem 1260</strong> (<code>two_bits_thrice_make_the_codon</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_two_bits_thrice_make_the_codon.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1266</strong> (<code>two_bits_thrice_make_the_codon</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_two_bits_thrice_make_the_codon.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><msup><mn>2</mn><mn>6</mn></msup><mo>=</mo><mn>64</mn></mrow><mo>∧</mo><mrow><msup><msup><mn>2</mn><mn>2</mn></msup><mn>3</mn></msup><mo>=</mo><mn>64</mn></mrow></mrow><mo>∧</mo><mrow><msup><mn>4</mn><mn>3</mn></msup><mo>=</mo><mn>64</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>2 ^ 6 == 64 &amp;&amp; (2 ^ 2) ^ 3 == 64 &amp;&amp; 4 ^ 3 == 64</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2^{6} = 64 \land 2^{2}^{3} = 64 \land 4^{3} = 64</code></pre></details>
@@ -777,7 +777,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_skipper_navigates_by_angle">
-<p class="thm-label"><strong>Theorem 1261</strong> (<code>the_skipper_navigates_by_angle</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_skipper_navigates_by_angle.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1267</strong> (<code>the_skipper_navigates_by_angle</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_skipper_navigates_by_angle.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mn>30</mn><mo>+</mo><mn>60</mn></mrow><mo>=</mo><mn>90</mn></mrow><mo>∧</mo><mrow><mfrac><mn>90</mn><mn>30</mn></mfrac><mo>=</mo><mn>3</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mn>90</mn><mo>-</mo><mn>60</mn></mrow><mo>=</mo><mn>30</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>30 + 60 == 90 &amp;&amp; 90 / 30 == 3 &amp;&amp; 90 - 60 == 30</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>30 + 60 = 90 \land \frac{90}{30} = 3 \land 90 - 60 = 30</code></pre></details>
@@ -786,7 +786,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-cheap_to_factor_easy_to_verify">
-<p class="thm-label"><strong>Theorem 1262</strong> (<code>cheap_to_factor_easy_to_verify</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_cheap_to_factor_easy_to_verify.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1268</strong> (<code>cheap_to_factor_easy_to_verify</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_cheap_to_factor_easy_to_verify.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mi>N</mi><mo>-</mo><mn>1</mn></mrow><mo>=</mo><mn>1023</mn></mrow><mo>∧</mo><mrow><mn>1</mn><mo>&lt;</mo><mi>N</mi></mrow></mrow><mo>where</mo><mi>N</mi><mo>=</mo><mn>1024</mn></mrow></math></div>
 <pre class="thm-statement"><code>let N := 1024; N - 1 == 1023 &amp;&amp; 1 &lt; N</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>N - 1 = 1023 \land 1 &lt; N \quad \text{where } N = 1024</code></pre></details>
@@ -795,7 +795,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_cell_is_determined_by_content">
-<p class="thm-label"><strong>Theorem 1263</strong> (<code>the_cell_is_determined_by_content</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_cell_is_determined_by_content.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1269</strong> (<code>the_cell_is_determined_by_content</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_cell_is_determined_by_content.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>99</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>99</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>99</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>100</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [99] == Address.toUuidBytes [99] &amp;&amp; Address.toUuidBytes [99] != Address.toUuidBytes [100]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([99]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([99]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([99]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([100]\right)</code></pre></details>
@@ -804,7 +804,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-intentions_are_shown_by_receipts_not_role">
-<p class="thm-label"><strong>Theorem 1264</strong> (<code>intentions_are_shown_by_receipts_not_role</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_intentions_are_shown_by_receipts_not_role.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1270</strong> (<code>intentions_are_shown_by_receipts_not_role</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_intentions_are_shown_by_receipts_not_role.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>100</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>98</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>45</mn><mo>,</mo><mn>50</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>100</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>98</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>45</mn><mo>,</mo><mn>50</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>100</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>100</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>98</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [100, 101, 101, 100, 58, 99, 111, 110, 116, 114, 105, 98, 117, 116, 101, 45, 50] == Address.toUuidBytes [100, 101, 101, 100, 58, 99, 111, 110, 116, 114, 105, 98, 117, 116, 101, 45, 50] &amp;&amp; Address.toUuidBytes [100, 101, 101, 100, 58, 97] != Address.toUuidBytes [100, 101, 101, 100, 58, 98]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([100,\,101,\,101,\,100,\,58,\,99,\,111,\,110,\,116,\,114,\,105,\,98,\,117,\,116,\,101,\,45,\,50]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([100,\,101,\,101,\,100,\,58,\,99,\,111,\,110,\,116,\,114,\,105,\,98,\,117,\,116,\,101,\,45,\,50]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([100,\,101,\,101,\,100,\,58,\,97]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([100,\,101,\,101,\,100,\,58,\,98]\right)</code></pre></details>
@@ -813,7 +813,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-each_theorem_is_a_superposition_of_readings">
-<p class="thm-label"><strong>Theorem 1265</strong> (<code>each_theorem_is_a_superposition_of_readings</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_each_theorem_is_a_superposition_of_readings.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1271</strong> (<code>each_theorem_is_a_superposition_of_readings</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_each_theorem_is_a_superposition_of_readings.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>116</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>102</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>116</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>102</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>111</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>103</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>97</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>102</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [116, 104, 101, 32, 115, 97, 109, 101, 32, 102, 97, 99, 116] == Address.toUuidBytes [116, 104, 101, 32, 115, 97, 109, 101, 32, 102, 97, 99, 116] &amp;&amp; Address.toUuidBytes [111, 110, 101, 32, 114, 101, 97, 100, 105, 110, 103] != Address.toUuidBytes [97, 110, 111, 116, 104, 101, 114, 32, 102, 97, 99, 116]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([116,\,104,\,101,\,32,\,115,\,97,\,109,\,101,\,32,\,102,\,97,\,99,\,116]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([116,\,104,\,101,\,32,\,115,\,97,\,109,\,101,\,32,\,102,\,97,\,99,\,116]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([111,\,110,\,101,\,32,\,114,\,101,\,97,\,100,\,105,\,110,\,103]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([97,\,110,\,111,\,116,\,104,\,101,\,114,\,32,\,102,\,97,\,99,\,116]\right)</code></pre></details>
@@ -822,7 +822,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-present_by_reference_fits_a_tiny_budget">
-<p class="thm-label"><strong>Theorem 1266</strong> (<code>present_by_reference_fits_a_tiny_budget</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_present_by_reference_fits_a_tiny_budget.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1272</strong> (<code>present_by_reference_fits_a_tiny_budget</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_present_by_reference_fits_a_tiny_budget.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>1600</mn><mo>⋅</mo><mn>36</mn></mrow><mo>=</mo><mn>57600</mn></mrow><mo>∧</mo><mrow><mn>57600</mn><mo>&lt;</mo><mn>100000</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>1600 * 36 == 57600 &amp;&amp; 57600 &lt; 100000</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>1600 \cdot 36 = 57600 \land 57600 &lt; 100000</code></pre></details>
@@ -831,7 +831,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-a_cached_address_is_never_recomputed">
-<p class="thm-label"><strong>Theorem 1267</strong> (<code>a_cached_address_is_never_recomputed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_cached_address_is_never_recomputed.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1273</strong> (<code>a_cached_address_is_never_recomputed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_cached_address_is_never_recomputed.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>121</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [120] == Address.toUuidBytes [120] &amp;&amp; Address.toUuidBytes [120] != Address.toUuidBytes [121]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([120]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([120]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([120]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([121]\right)</code></pre></details>
@@ -840,7 +840,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-a_decidable_domain_is_finite_and_coverable">
-<p class="thm-label"><strong>Theorem 1268</strong> (<code>a_decidable_domain_is_finite_and_coverable</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_decidable_domain_is_finite_and_coverable.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1274</strong> (<code>a_decidable_domain_is_finite_and_coverable</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_decidable_domain_is_finite_and_coverable.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mo>|</mo><mi>dom</mi><mo>|</mo></mrow><mo>=</mo><mn>9</mn></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>dom</mi><mo>,</mo><mrow><mi>x</mi><mo>∈</mo><mi>dom</mi></mrow></mrow></mrow><mo>where</mo><mi>dom</mi><mo>=</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>let dom := [0, 1, 2, 3, 4, 5, 6, 7, 8]; dom.length == 9 &amp;&amp; dom.all (fun x =&gt; dom.contains (x))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\mathrm{dom}\right| = 9 \land \forall x \in \mathrm{dom},\; x \in \mathrm{dom} \quad \text{where } \mathrm{dom} = [0,\,1,\,2,\,3,\,4,\,5,\,6,\,7,\,8]</code></pre></details>
@@ -849,7 +849,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_theorems_are_the_hull_and_hardware">
-<p class="thm-label"><strong>Theorem 1269</strong> (<code>the_theorems_are_the_hull_and_hardware</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_theorems_are_the_hull_and_hardware.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1275</strong> (<code>the_theorems_are_the_hull_and_hardware</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_theorems_are_the_hull_and_hardware.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>104</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>104</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>104</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>110</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [104, 117, 108, 108, 58, 115, 116, 114, 117, 99, 116, 117, 114, 101] == Address.toUuidBytes [104, 117, 108, 108, 58, 115, 116, 114, 117, 99, 116, 117, 114, 101] &amp;&amp; Address.toUuidBytes [104, 117, 108, 108, 58, 115, 116, 114, 117, 99, 116, 117, 114, 101] != Address.toUuidBytes [111, 114, 100, 101, 114, 58, 100, 105, 114, 101, 99, 116, 105, 111, 110]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([104,\,117,\,108,\,108,\,58,\,115,\,116,\,114,\,117,\,99,\,116,\,117,\,114,\,101]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([104,\,117,\,108,\,108,\,58,\,115,\,116,\,114,\,117,\,99,\,116,\,117,\,114,\,101]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([104,\,117,\,108,\,108,\,58,\,115,\,116,\,114,\,117,\,99,\,116,\,117,\,114,\,101]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([111,\,114,\,100,\,101,\,114,\,58,\,100,\,105,\,114,\,101,\,99,\,116,\,105,\,111,\,110]\right)</code></pre></details>
@@ -858,7 +858,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_more_developed_the_more_cross_domain_reach">
-<p class="thm-label"><strong>Theorem 1270</strong> (<code>the_more_developed_the_more_cross_domain_reach</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_more_developed_the_more_cross_domain_reach.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1276</strong> (<code>the_more_developed_the_more_cross_domain_reach</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_more_developed_the_more_cross_domain_reach.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mfrac><mrow><mn>8</mn><mo>⋅</mo><mn>7</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>28</mn></mrow><mo>∧</mo><mrow><mfrac><mrow><mn>16</mn><mo>⋅</mo><mn>15</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>120</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(8 * 7) / 2 == 28 &amp;&amp; (16 * 15) / 2 == 120</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\frac{8 \cdot 7}{2} = 28 \land \frac{16 \cdot 15}{2} = 120</code></pre></details>
@@ -867,7 +867,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_full_superposition_has_nine_states">
-<p class="thm-label"><strong>Theorem 1271</strong> (<code>the_full_superposition_has_nine_states</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_full_superposition_has_nine_states.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1277</strong> (<code>the_full_superposition_has_nine_states</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_full_superposition_has_nine_states.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>9</mn></mrow></math></div>
 <pre class="thm-statement"><code>(List.range' 1 9).length == 9</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{1,\dots,9\}\right| = 9</code></pre></details>
@@ -876,7 +876,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 9 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-generation_is_deterministic">
-<p class="thm-label"><strong>Theorem 1272</strong> (<code>generation_is_deterministic</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_generation_is_deterministic.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1278</strong> (<code>generation_is_deterministic</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_generation_is_deterministic.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>100</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>100</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>98</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [115, 101, 101, 100] == Address.toUuidBytes [115, 101, 101, 100] &amp;&amp; Address.toUuidBytes [97] != Address.toUuidBytes [98]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,101,\,101,\,100]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,101,\,101,\,100]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([97]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([98]\right)</code></pre></details>
@@ -885,7 +885,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_intention_is_a_computable_deed_receipt">
-<p class="thm-label"><strong>Theorem 1273</strong> (<code>the_intention_is_a_computable_deed_receipt</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_intention_is_a_computable_deed_receipt.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1279</strong> (<code>the_intention_is_a_computable_deed_receipt</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_intention_is_a_computable_deed_receipt.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>105</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>98</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>45</mn><mo>,</mo><mn>50</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>105</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>98</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>45</mn><mo>,</mo><mn>50</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>105</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>105</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>98</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [105, 110, 116, 101, 110, 116, 58, 99, 111, 110, 116, 114, 105, 98, 117, 116, 101, 45, 50] == Address.toUuidBytes [105, 110, 116, 101, 110, 116, 58, 99, 111, 110, 116, 114, 105, 98, 117, 116, 101, 45, 50] &amp;&amp; Address.toUuidBytes [105, 110, 116, 101, 110, 116, 58, 97] != Address.toUuidBytes [105, 110, 116, 101, 110, 116, 58, 98]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([105,\,110,\,116,\,101,\,110,\,116,\,58,\,99,\,111,\,110,\,116,\,114,\,105,\,98,\,117,\,116,\,101,\,45,\,50]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([105,\,110,\,116,\,101,\,110,\,116,\,58,\,99,\,111,\,110,\,116,\,114,\,105,\,98,\,117,\,116,\,101,\,45,\,50]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([105,\,110,\,116,\,101,\,110,\,116,\,58,\,97]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([105,\,110,\,116,\,101,\,110,\,116,\,58,\,98]\right)</code></pre></details>
@@ -894,7 +894,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-every_error_is_a_receipted_trial_event">
-<p class="thm-label"><strong>Theorem 1274</strong> (<code>every_error_is_a_receipted_trial_event</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_every_error_is_a_receipted_trial_event.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1280</strong> (<code>every_error_is_a_receipted_trial_event</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_every_error_is_a_receipted_trial_event.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>52</mn><mo>,</mo><mn>48</mn><mo>,</mo><mn>52</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>103</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>52</mn><mo>,</mo><mn>48</mn><mo>,</mo><mn>52</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>115</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>103</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>98</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [101, 114, 114, 111, 114, 58, 52, 48, 52, 58, 47, 109, 105, 115, 115, 105, 110, 103] == Address.toUuidBytes [101, 114, 114, 111, 114, 58, 52, 48, 52, 58, 47, 109, 105, 115, 115, 105, 110, 103] &amp;&amp; Address.toUuidBytes [101, 114, 114, 111, 114, 58, 97] != Address.toUuidBytes [101, 114, 114, 111, 114, 58, 98]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([101,\,114,\,114,\,111,\,114,\,58,\,52,\,48,\,52,\,58,\,47,\,109,\,105,\,115,\,115,\,105,\,110,\,103]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([101,\,114,\,114,\,111,\,114,\,58,\,52,\,48,\,52,\,58,\,47,\,109,\,105,\,115,\,115,\,105,\,110,\,103]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([101,\,114,\,114,\,111,\,114,\,58,\,97]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([101,\,114,\,114,\,111,\,114,\,58,\,98]\right)</code></pre></details>
@@ -903,7 +903,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-every_warning_is_a_receipted_trial_event">
-<p class="thm-label"><strong>Theorem 1275</strong> (<code>every_warning_is_a_receipted_trial_event</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_every_warning_is_a_receipted_trial_event.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1281</strong> (<code>every_warning_is_a_receipted_trial_event</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_every_warning_is_a_receipted_trial_event.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>119</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>120</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>119</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>108</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>120</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>119</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>101</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [119, 97, 114, 110, 58, 99, 108, 101, 97, 114, 116, 101, 120, 116, 58, 47, 120] == Address.toUuidBytes [119, 97, 114, 110, 58, 99, 108, 101, 97, 114, 116, 101, 120, 116, 58, 47, 120] &amp;&amp; Address.toUuidBytes [119, 97, 114, 110, 58, 120] != Address.toUuidBytes [101, 114, 114, 111, 114, 58, 120]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([119,\,97,\,114,\,110,\,58,\,99,\,108,\,101,\,97,\,114,\,116,\,101,\,120,\,116,\,58,\,47,\,120]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([119,\,97,\,114,\,110,\,58,\,99,\,108,\,101,\,97,\,114,\,116,\,101,\,120,\,116,\,58,\,47,\,120]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([119,\,97,\,114,\,110,\,58,\,120]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([101,\,114,\,114,\,111,\,114,\,58,\,120]\right)</code></pre></details>
@@ -912,7 +912,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-a_content_address_detects_any_change">
-<p class="thm-label"><strong>Theorem 1276</strong> (<code>a_content_address_detects_any_change</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_content_address_detects_any_change.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1282</strong> (<code>a_content_address_detects_any_change</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_content_address_detects_any_change.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>100</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>100</mn><mo>,</mo><mn>65</mn><mo>,</mo><mn>84</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>100</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>100</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [100, 97, 116, 97] != Address.toUuidBytes [100, 65, 84, 97] &amp;&amp; Address.toUuidBytes [100, 97, 116, 97] == Address.toUuidBytes [100, 97, 116, 97]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([100,\,97,\,116,\,97]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([100,\,65,\,84,\,97]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([100,\,97,\,116,\,97]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([100,\,97,\,116,\,97]\right)</code></pre></details>
@@ -921,7 +921,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-a_sensor_reading_addresses_to_a_uuid">
-<p class="thm-label"><strong>Theorem 1277</strong> (<code>a_sensor_reading_addresses_to_a_uuid</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_sensor_reading_addresses_to_a_uuid.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1283</strong> (<code>a_sensor_reading_addresses_to_a_uuid</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_sensor_reading_addresses_to_a_uuid.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>112</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>50</mn><mo>,</mo><mn>49</mn><mo>,</mo><mn>46</mn><mo>,</mo><mn>52</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>112</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>50</mn><mo>,</mo><mn>49</mn><mo>,</mo><mn>46</mn><mo>,</mo><mn>52</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>112</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>50</mn><mo>,</mo><mn>49</mn><mo>,</mo><mn>46</mn><mo>,</mo><mn>52</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>112</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>50</mn><mo>,</mo><mn>49</mn><mo>,</mo><mn>46</mn><mo>,</mo><mn>53</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [116, 101, 109, 112, 58, 50, 49, 46, 52] == Address.toUuidBytes [116, 101, 109, 112, 58, 50, 49, 46, 52] &amp;&amp; Address.toUuidBytes [116, 101, 109, 112, 58, 50, 49, 46, 52] != Address.toUuidBytes [116, 101, 109, 112, 58, 50, 49, 46, 53]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([116,\,101,\,109,\,112,\,58,\,50,\,49,\,46,\,52]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([116,\,101,\,109,\,112,\,58,\,50,\,49,\,46,\,52]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([116,\,101,\,109,\,112,\,58,\,50,\,49,\,46,\,52]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([116,\,101,\,109,\,112,\,58,\,50,\,49,\,46,\,53]\right)</code></pre></details>
@@ -930,7 +930,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-forward_is_the_deterministic_compute">
-<p class="thm-label"><strong>Theorem 1278</strong> (<code>forward_is_the_deterministic_compute</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_forward_is_the_deterministic_compute.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1284</strong> (<code>forward_is_the_deterministic_compute</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_forward_is_the_deterministic_compute.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>120</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>98</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [120] == Address.toUuidBytes [120] &amp;&amp; Address.toUuidBytes [97] != Address.toUuidBytes [98]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([120]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([120]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([97]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([98]\right)</code></pre></details>
@@ -939,7 +939,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_fusion_of_site_and_user_is_deterministic">
-<p class="thm-label"><strong>Theorem 1279</strong> (<code>the_fusion_of_site_and_user_is_deterministic</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_fusion_of_site_and_user_is_deterministic.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1285</strong> (<code>the_fusion_of_site_and_user_is_deterministic</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_fusion_of_site_and_user_is_deterministic.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>98</mn><mo>,</mo><mn>103</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>98</mn><mo>,</mo><mn>103</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>98</mn><mo>,</mo><mn>103</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>115</mn><mo>,</mo><mn>105</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>101</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [115, 105, 116, 101, 64, 98, 103] == Address.toUuidBytes [115, 105, 116, 101, 64, 98, 103] &amp;&amp; Address.toUuidBytes [115, 105, 116, 101, 64, 98, 103] != Address.toUuidBytes [115, 105, 116, 101, 64, 100, 101]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,105,\,116,\,101,\,64,\,98,\,103]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,105,\,116,\,101,\,64,\,98,\,103]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,105,\,116,\,101,\,64,\,98,\,103]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([115,\,105,\,116,\,101,\,64,\,100,\,101]\right)</code></pre></details>
@@ -948,7 +948,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-each_suggested_next_is_content_addressed">
-<p class="thm-label"><strong>Theorem 1280</strong> (<code>each_suggested_next_is_content_addressed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_each_suggested_next_is_content_addressed.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1286</strong> (<code>each_suggested_next_is_content_addressed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_each_suggested_next_is_content_addressed.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>47</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>47</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>47</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>47</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>47</mn><mo>,</mo><mn>99</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [47, 116, 104, 101, 111, 114, 101, 109, 47, 97] == Address.toUuidBytes [47, 116, 104, 101, 111, 114, 101, 109, 47, 97] &amp;&amp; Address.toUuidBytes [47, 116, 104, 101, 111, 114, 101, 109, 47, 97] != Address.toUuidBytes [47, 116, 104, 101, 111, 114, 101, 109, 47, 99]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([47,\,116,\,104,\,101,\,111,\,114,\,101,\,109,\,47,\,97]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([47,\,116,\,104,\,101,\,111,\,114,\,101,\,109,\,47,\,97]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([47,\,116,\,104,\,101,\,111,\,114,\,101,\,109,\,47,\,97]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([47,\,116,\,104,\,101,\,111,\,114,\,101,\,109,\,47,\,99]\right)</code></pre></details>
@@ -957,7 +957,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_rejected_command_gets_a_receipt">
-<p class="thm-label"><strong>Theorem 1281</strong> (<code>the_rejected_command_gets_a_receipt</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_rejected_command_gets_a_receipt.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1287</strong> (<code>the_rejected_command_gets_a_receipt</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_rejected_command_gets_a_receipt.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>106</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>112</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>103</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>45</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>100</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>=</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>106</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>112</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>103</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>45</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>111</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>109</mn><mo>,</mo><mn>97</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>100</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>106</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>97</mn><mo>]</mo></mrow><mo>)</mo></mrow><mo>≠</mo><mrow><mi>Address.toUuidBytes</mi><mo>(</mo><mrow><mo>[</mo><mn>114</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>106</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>99</mn><mo>,</mo><mn>116</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>58</mn><mo>,</mo><mn>98</mn><mo>]</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>Address.toUuidBytes [114, 101, 106, 101, 99, 116, 101, 100, 58, 112, 97, 103, 101, 45, 99, 111, 109, 109, 97, 110, 100] == Address.toUuidBytes [114, 101, 106, 101, 99, 116, 101, 100, 58, 112, 97, 103, 101, 45, 99, 111, 109, 109, 97, 110, 100] &amp;&amp; Address.toUuidBytes [114, 101, 106, 101, 99, 116, 101, 100, 58, 97] != Address.toUuidBytes [114, 101, 106, 101, 99, 116, 101, 100, 58, 98]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{Address.toUuidBytes}\mathopen{}\left([114,\,101,\,106,\,101,\,99,\,116,\,101,\,100,\,58,\,112,\,97,\,103,\,101,\,45,\,99,\,111,\,109,\,109,\,97,\,110,\,100]\right) = \mathrm{Address.toUuidBytes}\mathopen{}\left([114,\,101,\,106,\,101,\,99,\,116,\,101,\,100,\,58,\,112,\,97,\,103,\,101,\,45,\,99,\,111,\,109,\,109,\,97,\,110,\,100]\right) \land \mathrm{Address.toUuidBytes}\mathopen{}\left([114,\,101,\,106,\,101,\,99,\,116,\,101,\,100,\,58,\,97]\right) \neq \mathrm{Address.toUuidBytes}\mathopen{}\left([114,\,101,\,106,\,101,\,99,\,116,\,101,\,100,\,58,\,98]\right)</code></pre></details>
@@ -966,7 +966,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_cardinality_claims_hold_of_any_four_symbol_alphabet">
-<p class="thm-label"><strong>Theorem 1282</strong> (<code>the_cardinality_claims_hold_of_any_four_symbol_alphabet</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_cardinality_claims_hold_of_any_four_symbol_alphabet.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1288</strong> (<code>the_cardinality_claims_hold_of_any_four_symbol_alphabet</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_cardinality_claims_hold_of_any_four_symbol_alphabet.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><msup><mn>4</mn><mn>3</mn></msup><mo>=</mo><mn>64</mn></mrow><mo>∧</mo><mrow><msup><mn>2</mn><mn>6</mn></msup><mo>=</mo><mn>64</mn></mrow></mrow><mo>∧</mo><mrow><msup><mn>8</mn><mn>2</mn></msup><mo>=</mo><mn>64</mn></mrow></mrow><mo>∧</mo><mrow><msup><mn>4</mn><mn>3</mn></msup><mo>=</mo><msup><mn>2</mn><mn>6</mn></msup></mrow></mrow></math></div>
 <pre class="thm-statement"><code>4 ^ 3 = 64 ∧ 2 ^ 6 = 64 ∧ 8 ^ 2 = 64 ∧ 4 ^ 3 = 2 ^ 6</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>4^{3} = 64 \land 2^{6} = 64 \land 8^{2} = 64 \land 4^{3} = 2^{6}</code></pre></details>
@@ -975,7 +975,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-a_reflexive_address_claim_holds_for_a_constant_function">
-<p class="thm-label"><strong>Theorem 1283</strong> (<code>a_reflexive_address_claim_holds_for_a_constant_function</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_reflexive_address_claim_holds_for_a_constant_function.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1289</strong> (<code>a_reflexive_address_claim_holds_for_a_constant_function</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_reflexive_address_claim_holds_for_a_constant_function.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>forgetful</mi><mo>(</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mrow><mi>forgetful</mi><mo>(</mo><mn>5</mn><mo>)</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>forgetful</mi><mo>(</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mrow><mi>forgetful</mi><mo>(</mo><mn>7</mn><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>forgetful 5 = forgetful 5 ∧ forgetful 5 = forgetful 7</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{forgetful}\mathopen{}\left(5\right) = \mathrm{forgetful}\mathopen{}\left(5\right) \land \mathrm{forgetful}\mathopen{}\left(5\right) = \mathrm{forgetful}\mathopen{}\left(7\right)</code></pre></details>
@@ -983,7 +983,7 @@ CLAIMS: physical
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-consecutive_squares_differ_by_the_odd_numbers">
-<p class="thm-label"><strong>Theorem 1284</strong> (<code>consecutive_squares_differ_by_the_odd_numbers</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_consecutive_squares_differ_by_the_odd_numbers.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1290</strong> (<code>consecutive_squares_differ_by_the_odd_numbers</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_consecutive_squares_differ_by_the_odd_numbers.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ n : Nat, (n + 1) ^ 2 - n * n = 2 * n + 1</code></pre>
 </div>
 <p class="thm-remark">── the capped rows above, proved for every value by induction and case analysis — no bound ────────────────── the_difference_of_consecutive_squares_is_the_odd_numbers checked n ≤ 500; this proves it for every n.</p>
@@ -991,7 +991,7 @@ CLAIMS: physical
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-every_multiple_of_three_four_five_is_pythagorean">
-<p class="thm-label"><strong>Theorem 1285</strong> (<code>every_multiple_of_three_four_five_is_pythagorean</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_every_multiple_of_three_four_five_is_pythagorean.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1291</strong> (<code>every_multiple_of_three_four_five_is_pythagorean</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_every_multiple_of_three_four_five_is_pythagorean.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k : Nat, (3 * k) ^ 2 + (4 * k) ^ 2 = (5 * k) ^ 2</code></pre>
 </div>
 <p class="thm-remark">there_are_infinitely_many_pythagorean_triples checked k ≤ 100; here every multiple of (3, 4, 5) is a triple, for every k. prior_art_theorem: every_multiple_of_three_four_five_is_pythagorean — the 3-4-5 triangle, known in antiquity</p>
@@ -999,21 +999,21 @@ CLAIMS: physical
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_product_of_three_consecutive_numbers_is_even">
-<p class="thm-label"><strong>Theorem 1286</strong> (<code>the_product_of_three_consecutive_numbers_is_even</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_product_of_three_consecutive_numbers_is_even.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1292</strong> (<code>the_product_of_three_consecutive_numbers_is_even</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_product_of_three_consecutive_numbers_is_even.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ n : Nat, n * (n + 1) * (n + 2) % 2 = 0</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_product_of_three_consecutive_numbers_is_a_multiple_of_three">
-<p class="thm-label"><strong>Theorem 1287</strong> (<code>the_product_of_three_consecutive_numbers_is_a_multiple_of_three</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_product_of_three_consecutive_numbers_is_a_multiple_of_three.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1293</strong> (<code>the_product_of_three_consecutive_numbers_is_a_multiple_of_three</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_product_of_three_consecutive_numbers_is_a_multiple_of_three.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ n : Nat, n * (n + 1) * (n + 2) % 3 = 0</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_product_of_any_three_consecutive_integers_is_divisible_by_six_for_every_n">
-<p class="thm-label"><strong>Theorem 1288</strong> (<code>the_product_of_any_three_consecutive_integers_is_divisible_by_six_for_every_n</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_product_of_any_three_consecutive_integers_is_divisible_by_six_for_every_n.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1294</strong> (<code>the_product_of_any_three_consecutive_integers_is_divisible_by_six_for_every_n</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_product_of_any_three_consecutive_integers_is_divisible_by_six_for_every_n.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ n : Nat, n * (n + 1) * (n + 2) % 6 = 0</code></pre>
 </div>
 <p class="thm-remark">the_product_of_any_three_consecutive_integers_is_divisible_by_six checked n ≤ 500; this proves it for every n.</p>
@@ -1021,7 +1021,7 @@ CLAIMS: physical
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-repeated_doubling_is_the_power_of_two_for_every_k">
-<p class="thm-label"><strong>Theorem 1289</strong> (<code>repeated_doubling_is_the_power_of_two_for_every_k</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_repeated_doubling_is_the_power_of_two_for_every_k.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1295</strong> (<code>repeated_doubling_is_the_power_of_two_for_every_k</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_repeated_doubling_is_the_power_of_two_for_every_k.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k : Nat, dbl k = 2 ^ k</code></pre>
 </div>
 <p class="thm-remark">── the capped rows above, proved for every value — no bound ───────────────────────────────────────────────── relation_digitroot_is_residue_mod9 (n ≤ 200), the_nine_times_table_always_digital_roots_to_nine (k ≤ 60), casting_out_nines_is_multiplicative (a, b ≤ 60), repeated_doubling_is_the_power_of_two (k ≤ 20) and the_moduli_dimensions (g ≤ 20) were checked up to a bound; these prove them for every value.</p>
@@ -1029,49 +1029,49 @@ CLAIMS: physical
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-relation_digitroot_is_residue_mod9_for_every_n">
-<p class="thm-label"><strong>Theorem 1290</strong> (<code>relation_digitroot_is_residue_mod9_for_every_n</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_digitroot_is_residue_mod9_for_every_n.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1296</strong> (<code>relation_digitroot_is_residue_mod9_for_every_n</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_relation_digitroot_is_residue_mod9_for_every_n.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ n : Nat, 0 &lt; n → DR n = (n - 1) % 9 + 1</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_nine_times_table_always_digital_roots_to_nine_for_every_k">
-<p class="thm-label"><strong>Theorem 1291</strong> (<code>the_nine_times_table_always_digital_roots_to_nine_for_every_k</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_nine_times_table_always_digital_roots_to_nine_for_every_k.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1297</strong> (<code>the_nine_times_table_always_digital_roots_to_nine_for_every_k</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_nine_times_table_always_digital_roots_to_nine_for_every_k.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k : Nat, 0 &lt; k → DR (9 * k) = 9</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_digital_root_has_the_residue_of_its_number">
-<p class="thm-label"><strong>Theorem 1292</strong> (<code>the_digital_root_has_the_residue_of_its_number</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_digital_root_has_the_residue_of_its_number.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1298</strong> (<code>the_digital_root_has_the_residue_of_its_number</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_digital_root_has_the_residue_of_its_number.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ n : Nat, DR n % 9 = n % 9</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-a_digital_root_lies_between_one_and_nine">
-<p class="thm-label"><strong>Theorem 1293</strong> (<code>a_digital_root_lies_between_one_and_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_digital_root_lies_between_one_and_nine.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1299</strong> (<code>a_digital_root_lies_between_one_and_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_digital_root_lies_between_one_and_nine.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ n : Nat, 0 &lt; n → 1 ≤ DR n ∧ DR n ≤ 9</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-casting_out_nines_is_multiplicative_for_every_a_b">
-<p class="thm-label"><strong>Theorem 1294</strong> (<code>casting_out_nines_is_multiplicative_for_every_a_b</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_casting_out_nines_is_multiplicative_for_every_a_b.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1300</strong> (<code>casting_out_nines_is_multiplicative_for_every_a_b</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_casting_out_nines_is_multiplicative_for_every_a_b.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ a b : Nat, DR (a * b) = DR (DR a * DR b)</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_moduli_dimensions_are_three_g_minus_three_and_six_g_minus_six_for_every_g">
-<p class="thm-label"><strong>Theorem 1295</strong> (<code>the_moduli_dimensions_are_three_g_minus_three_and_six_g_minus_six_for_every_g</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_moduli_dimensions_are_three_g_minus_three_and_six_g_minus_six_for_every_g.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1301</strong> (<code>the_moduli_dimensions_are_three_g_minus_three_and_six_g_minus_six_for_every_g</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_moduli_dimensions_are_three_g_minus_three_and_six_g_minus_six_for_every_g.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ g : Nat, 3 * g - 3 = (6 * g - 6) / 2 ∧ 6 * g - 6 = 2 * (3 * g - 3)</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-DR_eq">
-<p class="thm-label"><strong>Theorem 1296</strong> (<code>DR_eq</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_DR_eq.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1302</strong> (<code>DR_eq</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_DR_eq.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ n : Nat, DR n = if n = 0 then 0 else 1 + (n - 1) % 9</code></pre>
 </div>
 <p class="thm-remark">── reflections, from the easy batch: each law beside its inverse (the 2×7 ↔ 1+6 wave) ──</p>
@@ -1079,49 +1079,49 @@ CLAIMS: physical
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-halving_undoes_every_doubling_step_for_every_k">
-<p class="thm-label"><strong>Theorem 1297</strong> (<code>halving_undoes_every_doubling_step_for_every_k</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_halving_undoes_every_doubling_step_for_every_k.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1303</strong> (<code>halving_undoes_every_doubling_step_for_every_k</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_halving_undoes_every_doubling_step_for_every_k.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k : Nat, dbl (k + 1) / 2 = dbl k</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-casting_out_nines_is_additive_for_every_a_b">
-<p class="thm-label"><strong>Theorem 1298</strong> (<code>casting_out_nines_is_additive_for_every_a_b</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_casting_out_nines_is_additive_for_every_a_b.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1304</strong> (<code>casting_out_nines_is_additive_for_every_a_b</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_casting_out_nines_is_additive_for_every_a_b.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ a b : Nat, DR (a + b) = DR (DR a + DR b)</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_digital_root_fixes_exactly_one_to_nine">
-<p class="thm-label"><strong>Theorem 1299</strong> (<code>the_digital_root_fixes_exactly_one_to_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_digital_root_fixes_exactly_one_to_nine.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1305</strong> (<code>the_digital_root_fixes_exactly_one_to_nine</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_digital_root_fixes_exactly_one_to_nine.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ d : Nat, 1 ≤ d → d ≤ 9 → DR d = d</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_digital_root_is_idempotent_for_every_n">
-<p class="thm-label"><strong>Theorem 1300</strong> (<code>the_digital_root_is_idempotent_for_every_n</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_digital_root_is_idempotent_for_every_n.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1306</strong> (<code>the_digital_root_is_idempotent_for_every_n</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_digital_root_is_idempotent_for_every_n.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ n : Nat, DR (DR n) = DR n</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-a_digital_root_of_nine_means_a_multiple_of_nine_for_every_n">
-<p class="thm-label"><strong>Theorem 1301</strong> (<code>a_digital_root_of_nine_means_a_multiple_of_nine_for_every_n</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_digital_root_of_nine_means_a_multiple_of_nine_for_every_n.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1307</strong> (<code>a_digital_root_of_nine_means_a_multiple_of_nine_for_every_n</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_a_digital_root_of_nine_means_a_multiple_of_nine_for_every_n.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ n : Nat, 0 &lt; n → DR n = 9 → n % 9 = 0</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_hypotenuse_reads_back_from_every_three_four_five_multiple">
-<p class="thm-label"><strong>Theorem 1302</strong> (<code>the_hypotenuse_reads_back_from_every_three_four_five_multiple</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_hypotenuse_reads_back_from_every_three_four_five_multiple.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1308</strong> (<code>the_hypotenuse_reads_back_from_every_three_four_five_multiple</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_hypotenuse_reads_back_from_every_three_four_five_multiple.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k c : Nat, (3 * k) ^ 2 + (4 * k) ^ 2 = c ^ 2 → c = 5 * k</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-mechanical-the_sixth_of_three_consecutive_integers_multiplies_back_for_every_n">
-<p class="thm-label"><strong>Theorem 1303</strong> (<code>the_sixth_of_three_consecutive_integers_multiplies_back_for_every_n</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_sixth_of_three_consecutive_integers_multiplies_back_for_every_n.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1309</strong> (<code>the_sixth_of_three_consecutive_integers_multiplies_back_for_every_n</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_mechanical_the_sixth_of_three_consecutive_integers_multiplies_back_for_every_n.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ n : Nat, n * (n + 1) * (n + 2) / 6 * 6 = n * (n + 1) * (n + 2)</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
