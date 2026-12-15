@@ -37,6 +37,7 @@
     "docs:build": "NODE_OPTIONS=--max-old-space-size=7168 vitepress build && node scripts/theorem-stamp.ts && node scripts/e2e.ts",
     "docs:preview": "vitepress preview",
     "crypto-kat": "node scripts/crypto-kat.ts",
+    "catalog:check": "node scripts/catalog.ts --check",
     "prose-trial": "node scripts/prose-trial.ts",
     "seal": "node scripts/seal.ts",
     "typecheck": "tsc --noEmit",

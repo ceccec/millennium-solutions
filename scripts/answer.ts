@@ -53,5 +53,5 @@ const value = answer.value ?? 'UNKNOWN'
 // The output shape of docs/ANSWER-SYSTEM.md: an UNKNOWN carries its blockingStep and no certificate; any other value carries its certificate.
 const shape = value === 'UNKNOWN'
   ? { value, question, kind, blockingStep: answer.reason ?? 'no reason given', checkedBy, ...(answer.problem ? { problem: answer.problem } : {}) }
-  : { value, question, kind, reason: answer.reason ?? '', certificate: answer.certificate ?? null, checkedBy }
+  : { value, question, kind, reason: answer.reason ?? '', certificate: answer.certificate ?? null, checkedBy, ...(answer.problem ? { problem: answer.problem } : {}) }
 console.log(JSON.stringify(shape, null, 1))
