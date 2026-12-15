@@ -37,15 +37,25 @@ console.log(`  every coin recomputes as toUuid("${registerSpec('<name>', 0).repl
 // third party's report of itself, used only as a join key against what qpu.lean records.
 const call = spawnSync('node', ['scripts/mcp-call.ts', 'connect', JSON.stringify({ connector: 'qpu', tool: 'clay', arguments: {} })],
   { encoding: 'utf8', timeout: 120_000, maxBuffer: 8 << 20 })
-let answer: unknown = null
-try { answer = JSON.parse(String(call.stdout)) } catch { /* no parseable answer */ }
-const text = JSON.stringify(answer ?? '')
+let answer: { status?: string; answer?: { result?: { content?: { text?: string }[] } } } | null = null
+try { answer = JSON.parse(String(call.stdout)) as typeof answer } catch { /* no parseable answer */ }
 
-// read each served constant by name from the connector's answer, as an integer next to its name
+// read each served constant from the clay tool's relations[].sides[] payload (never outer _meta envelope fields)
 const served = new Map<string, number>()
-for (const r of reg) {
-  const m = new RegExp(`"${r.name}"\\s*:\\s*(\\d+)`).exec(text)
-  if (m) served.set(r.name, Number(m[1]))
+if (answer?.status === 'ANSWERED') {
+  try {
+    const inner = JSON.parse(String(answer.answer?.result?.content?.[0]?.text ?? '')) as {
+      relations?: { sides?: { expression?: string; value?: unknown }[] }[]
+    }
+    const names = new Set(reg.map((r) => r.name))
+    for (const rel of inner.relations ?? []) {
+      for (const side of rel.sides ?? []) {
+        if (side.expression && names.has(side.expression) && typeof side.value === 'number') {
+          served.set(side.expression, side.value)
+        }
+      }
+    }
+  } catch { /* unparseable inner payload stays NOT MEASURED */ }
 }
 
 if (served.size === 0) {
