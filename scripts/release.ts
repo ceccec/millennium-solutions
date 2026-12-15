@@ -39,12 +39,13 @@ function nextVersion() {
 }
 const V = process.argv[2] || nextVersion()
 
-// Gate: every version component is a SINGLE DIGIT (0..9) — the vortex odometer, enforced.
-// (Roll over at 9; the historical 1.0.10..57 predate this rule and remain as immutable history.)
+// Gate: minor and patch are SINGLE DIGIT (0..9) — the vortex odometer rolls over at 9 (patch → minor → major),
+// while major advances monotonically past 9 (v10.0.0+) because published provenance tags are immutable.
+// (Historical 1.0.10..57 predate this rule and remain as immutable history.)
 {
   const vm = V.match(/^v(\d+)\.(\d+)\.(\d+)$/)
-  if (!vm || [vm[1], vm[2], vm[3]].some((x) => +x > 9)) {
-    console.error('release: ' + V + ' violates the single-digit rule (each of major.minor.patch must be 0..9; roll over at 9).')
+  if (!vm || [vm[2], vm[3]].some((x) => +x > 9)) {
+    console.error('release: ' + V + ' violates the single-digit minor/patch rule (minor and patch must be 0..9; roll over at 9).')
     process.exit(1)
   }
 }

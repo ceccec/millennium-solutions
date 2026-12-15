@@ -33,7 +33,7 @@ resonating with the 60° gold string (`π/3`). A content-address proves integrit
 
 - **Contribute 2.** The two coins `110 − 108 = 2 = −χ(genus-2)`, conserved; in verification terms the **2 bits**
   each membership check costs.
-- **Earn up to 64.** A seal is a fixed `128 bits = 64` two-bit fold-verifications; folding is `O(log N)`
+- **Earn up to 64.** Each RFC 9562 UUID is a fixed `128` bits (`122` free payload bits; arithmetic `128 / 2 = 64` two-bit units), and Merkle folding is `O(log N)` in leaf count
   (1024 leaves fold to one root in 10 levels). **Up to** 64, **conditional** on the re-addressable work —
   never a universal discount
   ([each seal is 128 bits](/theorem/lean_ledgerclaims_membership_is_logarithmic_not_linear) ·
@@ -49,7 +49,7 @@ resonating with the 60° gold string (`π/3`). A content-address proves integrit
 | --- | --- |
 | the two coins | `110 − 108 = 2` |
 | = −χ(genus-2) | `χ = 2 − 2·2 = −2 → −χ = 2` |
-| a seal is 128 bits | a uuid is 128 bits |
+| a seal is 128 bits | a UUID is 128 bits (122 free RFC 9562 payload bits) |
 | = 64 two-bit verifications | `128 / 2 = 64` |
 | fold depth of 1024 | `⌈log₂1024⌉ = 10`, and `2¹⁰ = 1024` |
 | fold beats linear | `1024 / 10 = 102.4×`, order-independent |
