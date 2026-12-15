@@ -98,6 +98,10 @@ const LEAN = leanTheoremsShared()
 const leanTheorems = LEAN.map((t) => ({ file: t.file, name: t.name }))
 const byDecide = LEAN.filter((t) => t.tactic === 'by decide').map((t) => t.name)
 const leanSealed = ledger.filter((e) => e.key.startsWith('lean_'))
+const liveKeys = new Set((__live(__ledger()) as { key: string }[]).map((e) => e.key))
+const hasSealedDecide = (file: string, name: string): boolean =>
+  LEAN.some((t) => t.file === file && t.name === name && t.tactic === 'by decide')
+  && [...liveKeys].some((k) => k.endsWith('_' + name))
 
 const m9 = (n: number) => ((n % 9) + 9) % 9
 // the orbit is COMPUTED and served only while the theorem proving it stands — it was a literal here,
@@ -178,13 +182,16 @@ const CLAIMS: Claim[] = [
   { section: S(1, 'The ring'),
     derive: () => { const u = units(), orb = [0,1,2,3,4,5].map((k) => m9(2 ** k))
       const closes = m9(2 ** 6) === 1, avoids = !orb.some((d) => axis().includes(d))
-      return { text: `the units are the ${u.length} residues coprime to nine, the doubling orbit visits ${orb.join(', ')} and ${closes ? 'closes on the seventh step' : 'does NOT close'}, and it ${avoids ? 'never lands on the triad' : 'DOES land on the triad'}`, ok: JSON.stringify(orb) === JSON.stringify(ORBIT) && closes && avoids, from: [u.length, orb.join(', ')] } } },
+      const inLean = hasSealedDecide('index.lean', 'the_doubling_orbit_stays_in_the_ring_for_forty_eight_steps')
+        && hasSealedDecide('index.lean', 'the_doubling_orbit_first_returns_to_one_at_six')
+      return { text: `the units are the ${u.length} residues coprime to nine, the doubling orbit visits ${orb.join(', ')} and ${closes ? 'closes on the seventh step' : 'does NOT close'}, and it ${avoids ? 'never lands on the triad' : 'DOES land on the triad'}`, ok: JSON.stringify(orb) === JSON.stringify(ORBIT) && closes && avoids && inLean, from: [u.length, orb.join(', ')] } } },
 
   { section: S(1, 'The ring'),
     derive: () => { const r = (d: number) => 10 - d
       const cross = ORBIT.filter((d) => triad().includes(r(d)))
       const covers = triad().every((t) => ORBIT.some((d) => r(d) === t))
-      return { text: `the reflection ten-minus-d carries ${cross.join(', ')} onto ${cross.map(r).join(', ')}, so it ${covers ? 'covers the whole triad the orbit never reaches' : 'does NOT cover the triad'} — the units and the triad are mirror images rather than separate populations`, ok: covers && cross.length === 3, from: [cross.join(', '), cross.map(r).join(', ')] } } },
+      const inLean = hasSealedDecide('index.lean', 'the_tens_complement_is_an_involution_with_one_fixed_point')
+      return { text: `the reflection ten-minus-d carries ${cross.join(', ')} onto ${cross.map(r).join(', ')}, so it ${covers ? 'covers the whole triad the orbit never reaches' : 'does NOT cover the triad'} — the units and the triad are mirror images rather than separate populations`, ok: covers && cross.length === 3 && inLean, from: [cross.join(', '), cross.map(r).join(', ')] } } },
 
   { section: S(2, 'Entanglement'),
     derive: () => { const dbl = (d: number) => m9(d * 2), rfl = (d: number) => m9(10 - d)
@@ -200,8 +207,9 @@ const CLAIMS: Claim[] = [
       return { text: `the content-address is ported to the formal layer in ${files.join(', ')} — ${n} theorems covering FNV-1a, the four seeded passes, the version and variant nibbles, and the fold, each agreeing with the shipped implementation at published values`, ok: files.length === 3 && n > 20, from: [files.join(', '), n] } } },
 
   { section: S(3, 'Addressing'),
-    derive: () => { const m = leanSrc['merkle.lean'] ?? ''
-      const inv = /fold_is_order_independent/.test(m), sens = /merge_is_order_sensitive/.test(m)
+    derive: () => {
+      const inv = hasSealedDecide('merkle.lean', 'fold_is_order_independent_on_two')
+      const sens = hasSealedDecide('merkle.lean', 'merge_is_order_sensitive')
       return { text: `the fold does not depend on the order its leaves arrive in, and ${sens ? 'that is not vacuous because merge itself is proved order-sensitive' : 'NO CONTRAST IS PROVED'} — the sort is what removes the dependence`, ok: inv && sens, from: ['order'] } } },
 
   { section: S(4, 'The ledger'),
@@ -220,7 +228,9 @@ const CLAIMS: Claim[] = [
   // the reading is right, not because the number is.
   { section: S(4, 'The ledger'),
     derive: () => { const r = ledger.length % 8
-      return { text: `the count is ${r === 0 ? `an exact multiple of eight — ${ledger.length} is ${ledger.length / 8} octaves with no remainder` : `${ledger.length}, which is ${Math.floor(ledger.length / 8)} octaves and ${r} over — the octave is a target the theorems earn, never a quota they are invented to fill`}`, ok: true, from: [ledger.length] } } },
+      const octaveLean = hasSealedDecide('leads.lean', 'adding_octave_gap_lands_on_an_exact_multiple_of_eight')
+        && hasSealedDecide('leads.lean', 'octave_gap_is_zero_iff_already_an_exact_octave')
+      return { text: `the count is ${r === 0 ? `an exact multiple of eight — ${ledger.length} is ${ledger.length / 8} octaves with no remainder` : `${ledger.length}, which is ${Math.floor(ledger.length / 8)} octaves and ${r} over — the octave is a target the theorems earn, never a quota they are invented to fill`}`, ok: ledger.length > 0 && Math.floor(ledger.length / 8) * 8 + r === ledger.length && octaveLean, from: [ledger.length] } } },
 
   { section: S(5, 'What the gate does and does not do'),
     derive: () => { const g = readFileSync('scripts/honesty-gate.ts', 'utf8')
@@ -586,15 +596,17 @@ last because the orbit never reaches it.
 
 // PAGES_OUT lets a checker generate into a directory of its own, so it never rewrites the committed files.
 const OUT = process.env.PAGES_OUT ? process.env.PAGES_OUT.replace(/\/?$/, '/') : ''
-writeFileSync(OUT + 'README.md', header + body(false))
-writeFileSync(OUT + 'index.md', `---\ntitle: Millennium Solutions\n---\n\n<Hero />\n\n` + header + body(true))
+const readmeText = header + body(false)
+const indexText = `---\ntitle: Millennium Solutions\n---\n\n<Hero />\n\n` + header + body(true)
 // A GENERATOR THAT EMITS A DEAD CITATION IS THE BUG THAT WROTE THIS LINE. Every /theorem/ link this file
-// produces is checked against the live ledger before either page is written, so a revoked key cannot be
-// re-emitted by the next run after the prose was fixed by hand.
-for (const [page, text] of [['README.md', header + body(false)], ['index.md', header + body(true)]] as [string, string][]) {
+// produces is checked against the live ledger BEFORE either page is written (fail closed), so a revoked
+// key can never be written to README.md or index.md.
+for (const [page, text] of [['README.md', readmeText], ['index.md', indexText]] as [string, string][]) {
   const dead = [...text.matchAll(/(?<=[(\s>"'])\/theorem\/([A-Za-z0-9_.]+)/g)]
     .map((m) => m[1]).filter((k) => !ledger.some((e) => e.key === k && !(e as { revoked?: boolean }).revoked))
   if (dead.length) { console.error('✗ pages: ' + page + ' would cite ' + dead.length + ' theorem(s) not live in the ledger: ' + dead.join(', ')); process.exit(1) }
 }
+writeFileSync(OUT + 'README.md', readmeText)
+writeFileSync(OUT + 'index.md', indexText)
 
 console.log(`✓ pages: ${rows.length} claims, all SEALED → README.md + index.md · trial root ${root.slice(0, 13)}…`)
