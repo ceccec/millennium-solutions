@@ -1,5 +1,5 @@
 {
-  "produced": "74a4ebbc8",
+  "produced": "3d452853a",
   "method": "recomputed from git history of src/ledger/discovered.json and the ledger itself; re-runnable with `npm run forensic`",
   "establishes": "what changed, when, in which commit, and the reason recorded at the time",
   "doesNotEstablish": [
@@ -63,5 +63,5 @@
     ]
   ],
   "totalStateChangingCommits": 1,
-  "address": "0cd59ca2-f4e2-8470-abf5-0cf052e77cb7"
+  "address": "d71ab84b-1fa3-85da-ba14-a4f1a9db7abf"
 }
