@@ -8,6 +8,15 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/group#thm-group-the_9_collapsing_maps_are_exactly_those_outside_the_group_that_kill_the_ring"><code>the_9_collapsing_maps_are_exactly_those_outside_the_group_that_kill_the_ring</code> <span>group.lean</span></a>
+<a href="/paper/ledgerclaims#thm-ledgerclaims-the_967_receipt_case"><code>the_967_receipt_case</code> <span>ledgerclaims.lean</span></a>
+<a href="/paper/light#thm-light-the_absent_residues_are_the_primes_below_nine"><code>the_absent_residues_are_the_primes_below_nine</code> <span>light.lean</span></a>
+<a href="/paper/planck#thm-planck-the_acoustic_and_planck_frequencies_are_forty_orders_apart_not_eighteen"><code>the_acoustic_and_planck_frequencies_are_forty_orders_apart_not_eighteen</code> <span>planck.lean</span></a>
+<a href="/paper/reached#thm-reached-the_additive_generators_are_exactly_the_multiplicative_units"><code>the_additive_generators_are_exactly_the_multiplicative_units</code> <span>reached.lean</span></a>
+<a href="/paper/coils#thm-coils-the_address_coil_first_holds_at_every_reservation"><code>the_address_coil_first_holds_at_every_reservation</code> <span>coils.lean</span></a>
+<a href="/paper/coils#thm-coils-the_address_coil_second_holds_at_every_reservation"><code>the_address_coil_second_holds_at_every_reservation</code> <span>coils.lean</span></a>
+<a href="/paper/ledgerclaims#thm-ledgerclaims-the_address_does_not_determine_the_payload"><code>the_address_does_not_determine_the_payload</code> <span>ledgerclaims.lean</span></a>
+<a href="/paper/address#thm-address-the_address_is_not_the_payload"><code>the_address_is_not_the_payload</code> <span>address.lean</span></a>
 <a href="/paper/address#thm-address-the_address_is_order_sensitive"><code>the_address_is_order_sensitive</code> <span>address.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-the_address_is_shipped_not_the_payload"><code>the_address_is_shipped_not_the_payload</code> <span>mechanical.lean</span></a>
 <a href="/paper/address#thm-address-the_address_is_sixteen_bytes_whatever_the_input_length"><code>the_address_is_sixteen_bytes_whatever_the_input_length</code> <span>address.lean</span></a>
@@ -2499,15 +2508,6 @@ aside: false
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_tetB_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_tetB_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_tetB_survives_reversal"><code>the_chain_of_aff_8_8_over_tetB_survives_reversal</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_triad_survives_reversal"><code>the_chain_of_aff_8_8_over_triad_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_units_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_units_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_0_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_0_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_1_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_1_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_2_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_2_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_3_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_3_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_4_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_4_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_6_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_6_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_7_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_7_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_8_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_8_image_survives_reversal</code> <span>imagined_25.lean</span></a>
 </div>
 
 </div>

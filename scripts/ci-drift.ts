@@ -67,7 +67,7 @@ const byDesign: { file: string; cmd: string; script: string }[] = []
 for (const { file, cmd } of found) {
   const c = norm(cmd)
   if (CI_ONLY.test(c) || known.has(c) || known.has(cmd)) continue
-  const script = c.match(/scripts\/([a-z0-9-]+)\.ts/)?.[1]
+  const script = (c.includes(' -- ') ? c.slice(c.indexOf(' -- ') + 4) : c).match(/scripts\/([a-z0-9-]+)\.ts/)?.[1]
   if (script && UNRUN_BY_DESIGN[script]) { byDesign.push({ file, cmd: c, script }); continue }
   fail(`${file} runs \`${c}\` and scripts/ci-local.ts neither runs it nor records why it is skipped`)
 }

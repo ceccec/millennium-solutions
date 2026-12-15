@@ -9,15 +9,16 @@ head:
 
 > **Automated report.** Generated from the sealed ledger (every backing theorem with its receipt) and a live factor of 2^999+1. Completeness is *read* from what is proved; openness from what the live checks return; and every open row carries the **judge already built** and the **next action** — a path, never a verdict of impossibility.
 
-**Two flags (qc_status.lean §5).** `isQuantumComputation` = **true** — the quantum results are computed and kernel-proved (Mermin lead for every width; 2^999+1 factored). `isQuantumComputer` (ISO 4879 3.4.10, the physical device) = **open** — one **free** CHSH run on IBM Quantum from true (`/chsh-run`); it closes on a measurement, **not** on more computation and **not** on a sale. The computation is what the deposit sells (`/usage`, labeled `isQuantumComputer: false`); the device is not sold, it is measured.
+**Two flags.** `isQuantumComputation` = **true** — the quantum results are computed and kernel-proved (Mermin lead for every width; 2^999+1 factored). `isQuantumComputer` (ISO 4879 3.4.10, the physical device) = **open** — one **free** CHSH run on IBM Quantum from true (`/chsh-run`); it closes on a measurement, **not** on more computation and **not** on a sale. The computation is what the deposit sells (`/usage`, labeled `isQuantumComputer: false`); the device is not sold, it is measured.
 
-**Verdict:** design conformance **complete**; device conformance **incomplete** (a status value, proved both ways — `qc_status.lean`). 7 of 10 requirements satisfied or sourced; 3 open, each with its path below.
+**Verdict:** design conformance **complete**; device conformance **incomplete** (universal conjunction and 3-valued `Status` logic proved in `qc_status.lean`; live state read from the requirements table below). 8 of 11 requirements satisfied or sourced; 3 open, each with its path below.
 
 ## Requirements
 
 | Clause | Requirement | How ISO permits it | State | Evidence | Path to compliance |
 |---|---|---|---|---|---|
-| 4879 3.2–3.6 | vocabulary (Hilbert space … communication) | computed | ✅ complete | kernel-proven design; the status model seals 40 theorems (receipts 714d47e5-954e, 54b285c2-1cf7, 5212d337-0079…) | none needed — complete |
+| 18033-2 Amd 2 / FIPS 203·204·205 | post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA, hybrid AEAD + signatures) | computed | ✅ complete | Node/OpenSSL native FIPS 203 (ML-KEM-512/768/1024 + HKDF-SHA512 + AES-256-GCM), FIPS 204 (ML-DSA-44/65/87), FIPS 205 (SLH-DSA-SHA2-128s/192s/256s), hybrid Ed25519+ML-DSA-65 container, and 512-bit SHA-512 address verified in scripts/crypto-kat.ts; 20 asymmetric/PQC theorems (receipts 78459e31-65a2, b4fa9d0f-ece5, 2e3ba4c9-f281…) | software complete (not FIPS 140-3 accredited lab validation, which remains under 17025/17065) |
+| 4879 3.2–3.6 | vocabulary (Hilbert space … communication) | computed | ✅ complete | kernel-proven design; the status model seals 12 theorems (receipts a093b643-c5cf, 318e09de-d1ca, 7ca8c005-a1d5…) | none needed — complete |
 | 4879 3.4.8 | quantum processor (design) | computed | ✅ complete | proven design; the Mermin lead is proved for EVERY width (15 octave theorems) | none needed — complete |
 | 9834-8 | UUID seal | computed | ✅ complete | seal(address) valid; register & reclaim sealed (21 capacity theorems) | none needed — complete |
 | 80000-5 | entropy S = k ln W | computed | ✅ complete | dictionary-then-verified, sealed | none needed — complete |
@@ -47,11 +48,11 @@ head:
 
 ## Evidence ledger (sealed, with receipts)
 
-- **Status model** — 40 theorems (gap taxonomy · status-as-value · ISO table · one-logic verdict). Receipts: `714d47e5-954e… , 54b285c2-1cf7… , 5212d337-0079…`
+- **Status model** — 12 theorems (3-valued status-as-value · universal conjunction · one-logic verdict). Receipts: `a093b643-c5cf… , 318e09de-d1ca… , 7ca8c005-a1d5…`
 - **CHSH device judge** — 8 theorems (S>2 decided on exact integers, false-positive impossible). Receipts: `6f5bb0ee-7cb2… , e4044e10-ff4b… , 98565f45-367c…`
 - **Register & reclaim** — 21 theorems (128-bit register; coil 6→2 under cross-mixing). Receipts: `05ee2cb9-0963… , 9c0e2abe-7301… , f2d535a0-1bf8…`
 - **Mermin lead** — 15 theorems (the advantage proved for every width). Receipts: `203c8974-68af… , 5b2e033a-87bd… , 2fe170c8-c71b…`
 
 ## Honest floor
 
-Everything the kernel can satisfy is satisfied; the open leaves are the ones ISO reserves for physical measurement and accreditation, plus one open factorization. The verdict `isQuantumComputer` is a status (**complete | incomplete | refuted**), currently **incomplete**, and it flips to **complete** the instant each path above returns closed — a sealed CHSH run, the accreditation stamps, a split cofactor — by the same `statusOf`, nothing fabricated. The design is complete; the device waits only on evidence that is named and reachable.
+Everything the kernel can satisfy is satisfied (including 2^999+1, factored and proved prime); the open leaves are the ones ISO reserves for physical measurement (4879 3.4.10) and accreditation (17025, 17065). The verdict \`isQuantumComputer\` is a status (**complete | incomplete | refuted**), currently **incomplete**, and it flips to **complete** once each open path above closes — a sealed CHSH device run and the accreditation stamps — by the same \`QcStatus.statusOf\` / \`QcStatus.allClosed\` logic, nothing fabricated. The design is complete; the device waits only on evidence that is named and reachable.

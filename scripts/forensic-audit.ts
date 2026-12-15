@@ -37,6 +37,7 @@ import { writeFileSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 import { toUuid } from '../src/0/index.ts'
 import { ledger, statusOf } from '../src/api/index.ts'
+import { escapeHtml } from '../src/html/index.ts'
 
 const sh = (c: string): string => { try { return execSync(c, { stdio: 'pipe', maxBuffer: 64e6 }).toString() } catch { return '' } }
 const FILE = 'src/ledger/discovered.json'
@@ -149,7 +150,7 @@ At least one of them was recoverable: \`thue_morse_doubling_recurrence\` was wit
 
 | date | net withdrawn | commit | subject |
 |---|---:|---|---|
-${withdrawals.slice(0, 5).map((w) => `| ${w.date} | ${w.dRev.toLocaleString('en')} | \`${w.commit}\` | ${w.subject.replace(/\|/g, '·').replace(/</g, '&lt;').replace(/>/g, '&gt;').slice(0, 62)} |`).join('\n')}
+${withdrawals.slice(0, 5).map((w) => `| ${w.date} | ${w.dRev.toLocaleString('en')} | \`${w.commit}\` | ${escapeHtml(w.subject).replace(/\|/g, '·').slice(0, 62)} |`).join('\n')}
 
 ## What this record does NOT establish
 

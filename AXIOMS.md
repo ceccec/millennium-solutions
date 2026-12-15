@@ -4,12 +4,11 @@ title: The axiom index — what is assumed
 
 # The axiom index
 
-Every declaration in `src/proof` is checked with `#print axioms` on each build, and a dependency on any
-axiom fails the build rather than earning a footnote. All **26,357** report the same thing:
-*does not depend on any axioms*.
+Every declaration in `src/iso/` is checked with `#print axioms` on each build: `sorry`, `native_decide`, `Classical.choice`, and custom `axiom` declarations fail the build rather than earning a footnote.
+All **26,121** `by decide` declarations report *does not depend on any axioms*; the remaining **229** universally quantified tactic proofs may depend only on Lean's standard kernel axioms (`propext`, `Quot.sound`), never `Classical.choice` or custom axioms.
 
 That is a real property, and it is not the whole picture. **Axiom-free is not assumption-free.** These
-theorems rest on **1,134** definitions, and every one of them is a choice. A theorem about
+theorems rest on **1,137** definitions, and every one of them is a choice. A theorem about
 `fall` is a theorem about the digital root only because `fall` is *defined* to be it. Both halves are
 indexed below, and the second is the longer one.
 
@@ -49,8 +48,7 @@ decided rather than argued, and it is measured on every run rather than asserted
 **What is here instead.** no quotient is formed. Where a quotient would be natural — ℤ/9 — the deposit works with the representatives 0..8 and `% 9` directly, so the ring is a computation on Nat rather than a quotient type. Concretely: `fall`, `refl` and the residue maps are functions on Nat that the kernel evaluates.
 
 There is no fourth. Lean 4's axiom base is exactly these three, so an index of them is complete rather
-than a selection — and "depends on no axioms" means depends on none of these three, which is the whole
-of what could have been depended on.
+than a selection — and for the 26,121 finite-domain `by decide` declarations, "depends on no axioms" means depends on none of these three (while universally quantified proofs use only `propext` / `Quot.sound`, never `Classical.choice`).
 
 ## What this check cannot see, and why it does not bite here
 
@@ -90,7 +88,7 @@ The pins in the control fixture follow the community practice of guarding `#prin
 `#guard_msgs`, which turns the axiom footprint into an executable regression test: the assertion is
 checked by the elaborator, and drift fails the build with a mismatch instead of passing unnoticed.
 
-## What IS assumed: the 1,134 definitions
+## What IS assumed: the 1,137 definitions
 
 Each of these is a primitive of this deposit — not derived, not proved, chosen. They are listed per Lean
 file under `AXIOMS/` (ISO/IEC 25010 page weight: the index is not a 1.5&nbsp;MB monolith). A reader
@@ -105,7 +103,7 @@ axiom count and hides its definition count is reporting the flattering half.
 | [`answer_route.lean`](/AXIOMS/answer_route) | 3 | 6 |
 | [`apis.lean`](/AXIOMS/apis) | 11 | 4 |
 | [`arith.lean`](/AXIOMS/arith) | 3 | 7 |
-| [`asymmetric.lean`](/AXIOMS/asymmetric) | 13 | 11 |
+| [`asymmetric.lean`](/AXIOMS/asymmetric) | 17 | 19 |
 | [`asymmetry.lean`](/AXIOMS/asymmetry) | 7 | 8 |
 | [`authority.lean`](/AXIOMS/authority) | 7 | 8 |
 | [`capacity.lean`](/AXIOMS/capacity) | 7 | 16 |
@@ -134,8 +132,9 @@ axiom count and hides its definition count is reporting the flattering half.
 | [`fnv.lean`](/AXIOMS/fnv) | 13 | 14 |
 | [`group.lean`](/AXIOMS/group) | 6 | 8 |
 | [`handle.lean`](/AXIOMS/handle) | 9 | 8 |
+| [`hexbit_route.lean`](/AXIOMS/hexbit_route) | 1 | 8 |
 | [`imprint.lean`](/AXIOMS/imprint) | 12 | 9 |
-| [`index.lean`](/AXIOMS/lean-index) | 5 | 11 |
+| [`index.lean`](/AXIOMS/lean-index) | 8 | 19 |
 | [`instruments.lean`](/AXIOMS/instruments) | 21 | 28 |
 | [`interference.lean`](/AXIOMS/interference) | 6 | 2 |
 | [`involution.lean`](/AXIOMS/involution) | 7 | 8 |
@@ -154,7 +153,7 @@ axiom count and hides its definition count is reporting the flattering half.
 | [`preimage.lean`](/AXIOMS/preimage) | 8 | 8 |
 | [`priorart.lean`](/AXIOMS/priorart) | 5 | 9 |
 | [`program.lean`](/AXIOMS/program) | 29 | 21 |
-| [`qc_status.lean`](/AXIOMS/qc_status) | 15 | 40 |
+| [`qc_status.lean`](/AXIOMS/qc_status) | 10 | 12 |
 | [`qec.lean`](/AXIOMS/qec) | 3 | 8 |
 | [`qpu.lean`](/AXIOMS/qpu) | 35 | 24 |
 | [`qpu_crypto.lean`](/AXIOMS/qpu_crypto) | 48 | 64 |
@@ -199,6 +198,6 @@ axiom count and hides its definition count is reporting the flattering half.
 
 ---
 
-**26,357** declarations, **0** axiom dependencies, **1,134** definitions they rest on.
+**26,350** declarations, **0** axiom dependencies, **1,137** definitions they rest on.
 A content-address proves integrity, not truth, and an axiom index proves neither: it states what was
 assumed, so a reader can disagree with the assumptions rather than guess at them.

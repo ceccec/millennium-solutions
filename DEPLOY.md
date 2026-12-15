@@ -13,14 +13,14 @@ git push -u origin main --tags
   carrying the honest abstract, your ORCID, CC BY-NC-ND 4.0, and the funding.
 
 ## 3. Verify the formal layer
-The formal layer is `src/proof/*.lean` and needs no Mathlib and no `lake`:
+The formal layer is `src/iso/**/*.lean` and needs no Mathlib and no `lake`:
 ```bash
 node scripts/lean.ts          # compiles every file, reports axioms and any sorry
 node scripts/seal-lean.ts     # checks each one against its ledger entry
 ```
 The `lake` + Mathlib instructions that stood here built `Vortex.lean` and the per-digit
 `src/<d>/vortex.lean` files. Those were removed on 2026-09-20 — no gate compiled them, Mathlib was never
-fetched, and what they held is decided in `src/proof` instead. See [Proofs](/proofs).
+fetched, and what they held is decided under `src/iso/` instead. See [Proofs](/proofs).
 
 ## Reproduce everything
 ```bash

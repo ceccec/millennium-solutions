@@ -60,3 +60,29 @@ export const claimsIn = (sentence: string): string[] => {
   return DETECTORS.filter(([re]) => { const m = re.exec(sentence); return m !== null && !refused(negs, m.index) })
     .map(([, what]) => what)
 }
+
+// ── SYMMETRIC FALSE-UNDERCLAIM DETECTORS ──────────────────────────────────────────────────────────────────
+export const PQC_FALSE_DENIAL = /\b(?:ML-KEM|ML-DSA|SLH-DSA|SPHINCS\+|FIPS\s*(?:203|204|205)|post-quantum(?:\s+cryptography)?|PQC)\b[^.\n]{0,80}\b(?:not\s+implemented|unimplemented|absent|missing|unsupported|not\s+yet\s+implemented)\b|\b(?:no|zero)\s+(?:ML-KEM|ML-DSA|SLH-DSA|SPHINCS\+|post-quantum|PQC)\s+(?:implementation|support|algorithms?)\b/i
+
+export const UNIV_FALSE_DENIAL = /\b(?:no|zero)\s+universal(?:\s+∀)?\s+proofs?\b|\bevery\s+(?:Lean\s+)?theorem\s+(?:here\s+)?(?:is\s+)?only\s+finite\b|\bno\s+∀\s+proofs?\b/i
+
+export const GAP_FALSE_DENIAL = /\b(?:seven|clay)\s+gaps?\s+(?:are|remain)\s+(?:unproved|prose[-\s]only|not\s+formal(?:ised|ized))\b/i
+
+export const UNDERCLAIM_SCOPED = /\b(?:browser|Web\s*Crypto|FIPS\s*140-3|accredited|lab[-\s]certif|hardware|toy|encodeQuantumLattice|quantum\s+hardware|IBM\s+Quantum|classical\s+device|stateful\s+hash|SP\s*800-208|14888-4)\b/i
+
+export const UNDERCLAIM_DETECTORS: readonly [RegExp, string, 'pqc' | 'universal' | 'gaps'][] = [
+  [PQC_FALSE_DENIAL, 'falsely denies native FIPS 203/204/205 PQC verified in pqc/index.ts & asymmetric.lean', 'pqc'],
+  [UNIV_FALSE_DENIAL, 'falsely denies universally quantified ∀ proofs verified in Lean 4', 'universal'],
+  [GAP_FALSE_DENIAL, 'falsely denies Lean 4 gap-separation proofs in index.lean', 'gaps'],
+]
+
+export const underclaimsIn = (
+  sentence: string,
+  active: { pqc?: boolean; universal?: boolean; gaps?: boolean } = { pqc: true, universal: true, gaps: true },
+): string[] => {
+  if (UNDERCLAIM_SCOPED.test(sentence)) return []
+  return UNDERCLAIM_DETECTORS
+    .filter(([, , key]) => active[key] !== false)
+    .filter(([re]) => re.test(sentence))
+    .map(([, reason]) => reason)
+}

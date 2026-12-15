@@ -91,12 +91,13 @@ for (const f of leanFiles())
   if (/^axiom\s+/m.test(leanSource(f))) fail(`${leanPathOf(f)} declares an axiom of its own`)
 
 // ── the page ─────────────────────────────────────────────────────────────────────────────────────────────
+const byDecide = T.filter((t) => t.tactic === 'by decide').length
+const universal = T.length - byDecide
 const n = (x: number) => x.toLocaleString('en-US')
 let o = `---\ntitle: The axiom index — what is assumed\n---\n\n`
 o += `# The axiom index\n\n`
-o += `Every declaration in \`src/proof\` is checked with \`#print axioms\` on each build, and a dependency on any\n`
-o += `axiom fails the build rather than earning a footnote. All **${n(T.length)}** report the same thing:\n`
-o += `*does not depend on any axioms*.\n\n`
+o += `Every declaration in \`src/iso/\` is checked with \`#print axioms\` on each build: \`sorry\`, \`native_decide\`, \`Classical.choice\`, and custom \`axiom\` declarations fail the build rather than earning a footnote.\n`
+o += `All **${n(byDecide)}** \`by decide\` declarations report *does not depend on any axioms*; the remaining **${n(universal)}** universally quantified tactic proofs may depend only on Lean's standard kernel axioms (\`propext\`, \`Quot.sound\`), never \`Classical.choice\` or custom axioms.\n\n`
 o += `That is a real property, and it is not the whole picture. **Axiom-free is not assumption-free.** These\n`
 o += `theorems rest on **${n(defs.length)}** definitions, and every one of them is a choice. A theorem about\n`
 o += `\`fall\` is a theorem about the digital root only because \`fall\` is *defined* to be it. Both halves are\n`
@@ -116,8 +117,7 @@ for (const a of AXIOMS) {
   o += `### \`${a.name}\`\n\n**What it buys.** ${a.buys}.\n\n**What is here instead.** ${a.instead}\n\n`
 }
 o += `There is no fourth. Lean 4's axiom base is exactly these three, so an index of them is complete rather\n`
-o += `than a selection — and "depends on no axioms" means depends on none of these three, which is the whole\n`
-o += `of what could have been depended on.\n\n`
+o += `than a selection — and for the ${n(byDecide)} finite-domain \`by decide\` declarations, "depends on no axioms" means depends on none of these three (while universally quantified proofs use only \`propext\` / \`Quot.sound\`, never \`Classical.choice\`).\n\n`
 
 o += `## What this check cannot see, and why it does not bite here\n\n`
 o += `\`#print axioms\` had a known gap: \`Lean.collectAxioms\` did not collect axioms referenced *by other\n`

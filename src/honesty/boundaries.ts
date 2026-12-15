@@ -5,15 +5,11 @@
 import { toUuid } from '../0/index.ts'
 
 export const BOUNDARY_STATEMENTS: readonly string[] = [
-  'computable is not solved; humanityNovel = 0 — known mathematics, recombined.',
   'a content-address (uuid) proves integrity, not truth, and not authorship.',
-  'the honesty gate is a floor (no named overclaim shape), not an oracle of truth.',
-  'recognition, adoption, citations, and effort are not correctness.',
-  'a classical Z/9 calculator: no quantum computation, no faster-than-light, no quantum speedup.',
   'sealing proves the bytes are intact; it does not prove the claim is right.',
   'unsigned: content-addressing is integrity, not authenticity — real signatures need a key.',
-  'worthwhile is a judgment (perspective); small, real, and honest are measured.',
-  'green cannot be faked: the gate measures actual state, and it caught its own author.',
+  'recognition, adoption, citations, and effort are not correctness.',
+  'the theorem gate checks that cited keys exist in the ledger, not that prose is true.',
 ]
 
 /** Each statement paired with its content-address (short uuid), recomputed from src. */

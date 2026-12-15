@@ -12,6 +12,7 @@
 // that own it.
 import { readFileSync, readdirSync, existsSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
 import { execSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 
 export const LEDGER_PATH = 'src/ledger/discovered.json'
 // Oleans and the verification cache are build artefacts, not sources — they live in a gitignored build dir
@@ -152,8 +153,21 @@ export const generatedLean = (file: string, text: string, o: { emit: boolean; ke
     }
     process.exit(1)
   }
-  writeFileSync(p, text)
+  const unchanged = existsSync(p) && readFileSync(p, 'utf8') === text
+  if (!unchanged) writeFileSync(p, text)
   if (!o.kernel) { console.log(`\n✓ ${o.label}: ${o.summary ? o.summary + ' ' : ''}written to ${p} — run npm run lean to put it to the kernel`); return }
+  const cachePath = `${OLEAN_DIR}/.lean-cache.json`
+  if (unchanged && existsSync(cachePath)) {
+    try {
+      const lc = JSON.parse(readFileSync(cachePath, 'utf8')) as Record<string, { hash: string; format: number; ok: boolean }>
+      const hit = lc[file]
+      const h = createHash('sha256').update(text).digest('hex')
+      if (hit && hit.format === 3 && hit.ok && hit.hash === h) {
+        console.log(`\n✓ ${o.label}: ${o.summary ?? p} — unchanged, kernel verdict cached`)
+        return
+      }
+    } catch { /* corrupt cache falls through to lean */ }
+  }
   console.log(`\nwrote ${p} — putting it to the kernel:`)
   let out = ''
   mkdirSync(OLEAN_DIR, { recursive: true })
@@ -281,12 +295,34 @@ export const leanTheorems = (): LeanTheorem[] => {
  *  statement. One definition: scripts/leandoc.ts and scripts/pages.ts each had their own copy of this,
  *  byte-identical, so the number a theorem page prints and the number the front pages rank by could
  *  drift apart on the next edit to either. */
+const splitTopConjuncts = (s: string): string[] => {
+  const parts: string[] = []
+  let depth = 0, start = 0
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i]
+    if (c === '(' || c === '[' || c === '{') depth++
+    else if (c === ')' || c === ']' || c === '}') depth--
+    else if (depth === 0) {
+      if (c === '∧') { parts.push(s.slice(start, i)); start = i + 1 }
+      else if (c === '&' && s[i + 1] === '&') { parts.push(s.slice(start, i)); start = i + 2; i++ }
+    }
+  }
+  parts.push(s.slice(start))
+  return parts.map((p) => p.trim()).filter(Boolean)
+}
+const iteratedCount = (clause: string): number => {
+  let n = 1, found = false
+  for (const m of clause.matchAll(/List\.range'\s+\d+\s+(\d+)/g)) { n *= Number(m[1]); found = true }
+  for (const m of clause.matchAll(/List\.range\s+(\d+)/g)) { n *= Number(m[1]); found = true }
+  for (const m of clause.matchAll(/\[([0-9,\s]+)\](?=(?:\s|\))*\.(?:all|any|filter|map|foldl|foldr)\b)/g)) {
+    n *= Math.max(1, m[1].split(',').filter((x) => x.trim()).length)
+    found = true
+  }
+  return found ? n : 1
+}
 export const domainOf = (statement: string): number => {
-  let n = 1
-  for (const m of statement.matchAll(/List\.range'\s+\d+\s+(\d+)/g)) n *= Number(m[1])
-  for (const m of statement.matchAll(/List\.range\s+(\d+)/g)) n *= Number(m[1])
-  for (const m of statement.matchAll(/\[([0-9,\s]+)\]/g)) n *= Math.max(1, m[1].split(',').filter((x) => x.trim()).length)
-  return n
+  const parts = splitTopConjuncts(statement)
+  return parts.reduce((sum, p) => sum + iteratedCount(p), 0)
 }
 
 /** How many theorems there are, and how many ledger keys name them — which are NOT the same number.

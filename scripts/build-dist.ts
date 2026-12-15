@@ -121,8 +121,8 @@ if (process.env.NO_BAKE === '1') {
     const a = once(name)
     const wrote = [...dirt()].filter(([p, h]) => before.get(p) !== h).map(([p]) => p)
     if (wrote.length) { notBaked[name] = `the bare call wrote to the tree (${wrote.slice(0, 3).join(', ')}${wrote.length > 3 ? ', …' : ''}) — a writer is not baked`; continue }
-    if (!a.ok) { notBaked[name] = a.why; continue }
-    const c = once(name); if (!c.ok) { notBaked[name] = c.why; continue }
+    if ('why' in a) { notBaked[name] = a.why; continue }
+    const c = once(name); if ('why' in c) { notBaked[name] = c.why; continue }
     if (a.answer !== c.answer) { notBaked[name] = 'the bare call answered differently on two runs of one tree — not an answer, not baked'; continue }
     if (Buffer.byteLength(a.answer) > budgetBytes) { notBaked[name] = `the bare answer is ${Math.round(Buffer.byteLength(a.answer) / 1024)} KB, over the 4 MB bake budget`; continue }
     writeFileSync(join(dir, name + '.json'), JSON.stringify({ tool: name, bytes: Buffer.byteLength(a.answer), answer: a.answer }))

@@ -13,7 +13,6 @@ import { doubleTorusGravity } from '../src/the/apple/index.ts'
 import { toUuid } from '../src/0/index.ts'
 import { readFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { join } from 'node:path'
 
 /** Where scripts/lean.ts records each file's kernel verification, keyed by a hash of its bytes. */
 import { ledger as __ledger, live, leanTheorems, fileOfKey, leanPathOf, OLEAN_DIR } from '../src/api/index.ts'

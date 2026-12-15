@@ -172,8 +172,8 @@ const CLAIMS: Claim[] = [
       return { text: `${d} of those ${n} are THEOREMS by this deposit's own rule — they close by decide, which is to say the kernel evaluates the proposition over its whole finite domain rather than accepting a declaration; ${other} more are proved for every value by a tactic block over a quantifier, which are theorems and not declarations; and ${r} close by rfl`, ok: d > 0 && d + other + r === n, from: [d, n] } } },
 
   { section: S(0, 'What is proved'),
-    derive: () => { const k = leanSealed.length, chained = leanSealed.every((e) => e.receipt.length === 36)
-      return { text: `${k} of them are sealed into the ledger, each carrying a receipt derived from the one before it`, ok: k > 0 && chained, from: [k] } } },
+    derive: () => { const liveSealed = CENSUS.sealedTheorems, totalHist = leanSealed.length, chained = leanSealed.every((e) => e.receipt.length === 36)
+      return { text: `${liveSealed} of those ${leanTheorems.length} live declarations are sealed in the ledger (${totalHist} total append-only lean_* ledger entries including retired history), each carrying a receipt derived from the one before it`, ok: liveSealed > 0 && liveSealed <= leanTheorems.length && chained, from: [liveSealed, leanTheorems.length, totalHist] } } },
 
   { section: S(1, 'The ring'),
     derive: () => { const u = units(), orb = [0,1,2,3,4,5].map((k) => m9(2 ** k))
@@ -377,12 +377,12 @@ const body = (site: boolean) => {
     }
     md += '\n'
   }
-  md += `Every one of the **${REGISTERED.length} registered claims** above recomputes from the artefact it names.\n\n`
+  md += `Every one of the **${rows.length} claims** above (alongside ${REGISTERED.length} registered claims in \`src/claims/index.ts\`) recomputes from the artefact it names.\n\n`
   md += `## ${ORBIT[5] ?? 5} · What the kernel decided the most of\n\n`
   md += `Ranked by the size of the domain each theorem was decided over — the count of cases \`by decide\` actually\nwalked, computed from the statements themselves. Nothing is chosen for this table.\n\n`
   md += `| cases decided | theorem | file |\n|---:|---|---|\n`
   for (const r of ranked.slice(0, 8)) md += `| ${r.cases.toLocaleString('en-US')} | \`${r.name}\` | \`${r.file}\` |\n`
-  md += `\nThe largest domain settled here is **${ranked[0].cases.toLocaleString('en-US')} cases**, and it is finite — as every\nentry in this ledger is, because \`by decide\` works by exhausting a domain and an infinite one cannot be\nexhausted. Each of the seven Clay conjectures ranges over an infinite domain. So a proof of one could not\nappear in this table however high it ranked, and none does. That is not a disclaimer added underneath the\nresults; it is the result, read off the same arithmetic that produced the table.\n\n`
+  md += `\nThe largest finite exhaustion settled \`by decide\` here is **${ranked[0].cases.toLocaleString('en-US')} cases** (this table ranks the ${byDecide.length} finite \`by decide\` exhaustions only; ${CENSUS.proved} further theorems in the tree are universally quantified \`∀\` proofs closed by tactics over infinite domains on \`propext\` and \`Quot.sound\`). None of those theorems proves any of the seven Clay conjectures.\n\n`
   // ── THE WINGS, WRITTEN BY THE PROOFS THEMSELVES ────────────────────────────────────────────────────────
   // Every line below is read out of src/proof: the frontmatter names the wing and the title, the header
   // comment is the summary, and each theorem's own comment is its description. Nothing here is authored in
@@ -520,7 +520,7 @@ const body = (site: boolean) => {
     md += `- A 1,000-bit integer supplied through the factor tool (301 decimal digits): ${describe(supplied)}.\n\n`
     md += `A thousand-bit integer is not solved on this page. Where no factor is found below the trial bound and the cofactor is not proved prime, the result is PARTIAL and names the step that is missing. Nothing is reported as a factor that was not checked.\n\n`
   }
-  md += `## Run it\n\nEverything here recomputes. Nothing below needs a key, an account or a network — clone the tree and run\nit, and the numbers on this page reappear or the command fails.\n\n\`\`\`bash\nnpm ci\nnpm run all               # every gate at once, with the parallel ratio measured on your machine\nnpm run lean              # compile and audit every Lean file: sorry-free, axiom-free, no Mathlib\nnpm run axiom-index       # what is NOT assumed, checked against a control, and the definitions that are\nnpm run contradictions    # the prose and the proof tree must agree\nnpm run zenodo            # the per-theorem deposition records, held to the tree and the published DOI\nnode scripts/forensics.ts # re-verify the append-only chain from its first receipt\nnode scripts/pages.ts     # regenerate this file and the homepage\n\`\`\`\n\n**Where to read next.** [The axiom index](/AXIOMS) states what this deposit does not assume and, at\ngreater length, the definitions it does. [The quantum field](/quantum) renders quantum.lean in three\ndimensions with every coordinate read from a theorem. [Prior art](/PRIOR-ART) records, per source file,\nwhether the work restates someone earlier. [The paper](/paper) typesets every statement.\n\n`
+  md += `## Run it\n\nEverything here recomputes. Nothing below needs a key, an account or a network — clone the tree and run\nit, and the numbers on this page reappear or the command fails.\n\n\`\`\`bash\nnpm ci\nnpm run all               # every gate at once, with the parallel ratio measured on your machine\nnpm run lean              # compile and audit every Lean file: sorry-free, no Mathlib (by decide axiom-free; ∀-proofs ≤ propext + Quot.sound)\nnpm run axiom-index       # what is NOT assumed, checked against a control, and the definitions that are\nnpm run contradictions    # the prose and the proof tree must agree\nnpm run zenodo            # the per-theorem deposition records, held to the tree and the published DOI\nnode scripts/forensics.ts # re-verify the append-only chain from its first receipt\nnode scripts/pages.ts     # regenerate this file and the homepage\n\`\`\`\n\n**Where to read next.** [The axiom index](/AXIOMS) states what this deposit does not assume and, at\ngreater length, the definitions it does. [The quantum field](/quantum) renders quantum.lean in three\ndimensions with every coordinate read from a theorem. [Prior art](/PRIOR-ART) records, per source file,\nwhether the work restates someone earlier. [The paper](/paper) typesets every statement.\n\n`
   // README.md is the GitHub/npm front page, not a VitePress page, so it carries the ISO 690 references in its
   // own markdown. Every VitePress page (the homepage included) gets the same list from the global <References>
   // component in the layout-bottom slot, so it is not repeated into index.md here.
@@ -551,8 +551,9 @@ const header = `# Millennium Solutions — the ℤ/9 Vortex Framework
 **Author:** Tsvetan Rouschev · License: CC BY-NC-ND 4.0 · DOI [10.5281/zenodo.21819217](https://doi.org/10.5281/zenodo.21819217)
 
 Machine-checked Lean 4 theorems, content-addressed UUIDs and a recomputable ledger: the seven Clay Millennium
-problems' involutions, a thousand-bit cryptographic surface, and the ISO/IEC 4879 quantum computer — every quantum
-computing model decided exactly, the Bell test scaled to 128 qubits, and a CHSH run on real IBM Quantum hardware.
+problems' finite arithmetic windows, a thousand-bit cryptographic surface, and an ISO/IEC 4879 quantum-computing
+specification and verification harness — every quantum computing model decided exactly on ideal states, the Bell
+test scaled to 128 qubits, and a CHSH harness targeting IBM Quantum hardware (not yet run).
 
 \`\`\`bash
 npm install @ceccec/millennium-solutions

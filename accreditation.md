@@ -19,7 +19,7 @@ head:
 | 17025 | 4.2 | Confidentiality | ✅ supplied | public deposit; no client data; CC BY-NC-ND licence states handling | — |
 | 17025 | 6.4 | Equipment | ◧ partial | the apparatus is specified (chip sketch qpu_arith.v + ℤ[ω] theorems) | physical equipment and its records at the lab |
 | 17025 | 6.5 | Metrological traceability | ✅ supplied | exact-integer arithmetic, no float; CHSH traces to the Tsirelson bound 2√2 and ISO units — receipts 6f5bb0ee-7cb2, e4044e10-ff4b… | physical calibration certificates for the device |
-| 17025 | 7.2 | Methods & validation | ✅ supplied | every method is a kernel-decided theorem, validated by the Lean kernel — receipts 714d47e5-954e, 54b285c2-1cf7… | — |
+| 17025 | 7.2 | Methods & validation | ✅ supplied | every method is a kernel-decided theorem, validated by the Lean kernel — receipts a093b643-c5cf, 318e09de-d1ca… | — |
 | 17025 | 7.5 | Technical records | ✅ supplied | the sealed ledger: every result content-addressed with a chained receipt, immutable and reproducible | — |
 | 17025 | 7.6 | Measurement uncertainty | ✅ supplied | the decision rule carries ZERO float uncertainty — CHSH S>2 is decided on exact integers; physical shot-noise lives only in the counts | — |
 | 17025 | 7.7 | Ensuring validity of results | ✅ supplied | the gates (reconcile, recompute, the pre-commit court) re-verify every result each build | the body's proficiency testing |

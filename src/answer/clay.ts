@@ -14,7 +14,7 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { MILLENNIUM } from '../millennium/index.ts'
+import { MILLENNIUM, AUTHOR_CLAIM } from '../millennium/index.ts'
 import { ledger, leanTheorems, domainOf } from '../api/index.ts'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -74,6 +74,8 @@ export type ClayFusion = {
   formal: { file: string; name: string; declared: boolean } | null
   formalGap: string | null
   adjacentTheorem: { name: string; key: string | null; receipt: string | null; cases: number; claim: string; gap: string; bound: string; decidedBy: string | null } | null
+  gapTheorem: { name: string; key: string | null; receipt: string | null; cases: number; gapKind: 'open gap' | 'formalization gap'; decidedBy: string | null } | null
+  authorClaim: { who: string; text: string; deposits: readonly { readonly label: string; readonly href: string }[]; note: string }
   outlet: string | null
   external: { citation: string; why: string; arxiv?: string; titleHead?: string } | null
 }
@@ -81,8 +83,12 @@ export type ClayFusion = {
 /** The fused record for one problem. Every field is measured now; a missing key is reported as null, never invented. */
 export const fuse = (p: ClayProblem): ClayFusion => {
   const m = MILLENNIUM[p.adjacent]
-  const thm = leanTheorems().find((t) => t.file === 'index.lean' && t.name === p.adjacent)
-  const live = ledger().find((e) => !e.revoked && e.key.endsWith('_' + p.adjacent))
+  const thms = leanTheorems()
+  const liveLedger = ledger().filter((e) => !e.revoked)
+  const thm = thms.find((t) => t.file === 'index.lean' && t.name === p.adjacent)
+  const live = liveLedger.find((e) => e.key.endsWith('_' + p.adjacent))
+  const gapThm = m ? thms.find((t) => t.file === 'index.lean' && t.name === m.gapTheorem) : undefined
+  const gapLive = m ? liveLedger.find((e) => e.key.endsWith('_' + m.gapTheorem)) : undefined
   return {
     problem: p.name,
     formal: p.formal ? { file: STATEMENTS, name: p.formal, declared: formalDeclared(p.formal) } : null,
@@ -97,6 +103,20 @@ export const fuse = (p: ClayProblem): ClayFusion => {
       bound: m.bound,
       decidedBy: thm.tactic,
     } : null,
+    gapTheorem: m && gapThm ? {
+      name: m.gapTheorem,
+      key: gapLive?.key ?? null,
+      receipt: gapLive?.receipt ?? null,
+      cases: domainOf(gapThm.statement),
+      gapKind: m.gapKind,
+      decidedBy: gapThm.tactic,
+    } : null,
+    authorClaim: {
+      who: AUTHOR_CLAIM.who,
+      text: AUTHOR_CLAIM.text,
+      deposits: AUTHOR_CLAIM.deposits,
+      note: AUTHOR_CLAIM.note,
+    },
     outlet: m?.outlet ?? null,
     external: p.external ?? null,
   }

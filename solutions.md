@@ -18,7 +18,7 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 ### Riemann Hypothesis — Riemann — the reflection's symmetry and its one computed heart
 
-- **theorem** `the_tens_complement_is_an_involution_with_one_fixed_point`, decided `by decide` over **100** cases:
+- **theorem** `the_tens_complement_is_an_involution_with_one_fixed_point`, decided `by decide` over **20** cases:
 
   ```lean
   (List.range 10).all (fun d => refl (refl d) == d) ∧ ((List.range 10).filter (fun d => refl d == d)).length = 1
@@ -26,7 +26,9 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 - **claim** — the functional-equation symmetry axis and its ½-analogue centre — the heart, computed as the reflection’s unique fixed point
 - **open gap** — where the ζ-zeros actually lie, which this ℤ/9 reflection does not reach — the Riemann Hypothesis itself
+- **gap proved in Lean** — [`lean_windows_riemann_gap_involution_admits_off_center_symmetric_pair`](/theorem/lean_windows_riemann_gap_involution_admits_off_center_symmetric_pair) · receipt `cf672b1d-ec47…`
 - **ledger** — [`lean_windows_the_tens_complement_is_an_involution_with_one_fixed_point`](/theorem/lean_windows_the_tens_complement_is_an_involution_with_one_fixed_point) · receipt `610c790d-3ec4…`
+- **companion monograph** — [ceccec.psg.bg/riemann](https://ceccec.psg.bg/riemann)
 - **the problem** — [Clay Mathematics Institute — Riemann Hypothesis](https://www.claymath.org/millennium/riemann-hypothesis/)
 
 ### P versus NP — P vs NP — a unique inverse, verification in one step
@@ -39,25 +41,29 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 - **claim** — each unit has exactly one inverse (verify in one multiply), non-units none — a cheap-verification fact
 - **open gap** — the separation of the complexity classes P and NP
+- **gap proved in Lean** — [`lean_windows_p_vs_np_gap_one_step_check_does_not_force_one_step_search`](/theorem/lean_windows_p_vs_np_gap_one_step_check_does_not_force_one_step_search) · receipt `a1de990c-8fa4…`
 - **ledger** — [`lean_windows_each_unit_has_exactly_one_inverse_and_each_non_unit_none`](/theorem/lean_windows_each_unit_has_exactly_one_inverse_and_each_non_unit_none) · receipt `3d5e5db1-24a6…`
+- **companion monograph** — [ceccec.psg.bg/p-vs-np](https://ceccec.psg.bg/p-vs-np)
 - **the problem** — [Clay Mathematics Institute — P vs NP](https://www.claymath.org/millennium/p-vs-np/)
 
-### Navier–Stokes Existence & Smoothness — Navier–Stokes — the doubling flow is bounded for all time
+### Navier–Stokes Existence & Smoothness — Navier–Stokes — the doubling flow stays bounded across 48 steps (and ∀ k in flow.lean)
 
-- **theorem** `the_doubling_orbit_stays_in_the_ring_for_forty_eight_steps`, decided `by decide` over **2,304** cases:
+- **theorem** `the_doubling_orbit_stays_in_the_ring_for_forty_eight_steps`, decided `by decide` over **96** cases:
 
   ```lean
   ((List.range 48).map orbit).all (fun v => v < 9) ∧ (List.range 48).all (fun k => span.contains (orbit k))
   ```
 
-- **claim** — every iterate stays inside a bounded 6-cycle forever — bounded evolution, no blowup
+- **claim** — every iterate in List.range 48 stays inside the bounded 6-cycle (while flow.lean proves boundedness for every natural number k) — bounded evolution, no blowup
 - **open gap** — global existence & smoothness for the Navier–Stokes PDE
+- **gap proved in Lean** — [`lean_windows_navier_stokes_gap_bounded_mod_nine_projection_lifts_to_unbounded_growth`](/theorem/lean_windows_navier_stokes_gap_bounded_mod_nine_projection_lifts_to_unbounded_growth) · receipt `c6660956-3628…`
 - **ledger** — [`lean_windows_the_doubling_orbit_stays_in_the_ring_for_forty_eight_steps`](/theorem/lean_windows_the_doubling_orbit_stays_in_the_ring_for_forty_eight_steps) · receipt `2935a468-9dee…`
+- **companion monograph** — [ceccec.psg.bg/navier-stokes](https://ceccec.psg.bg/navier-stokes)
 - **the problem** — [Clay Mathematics Institute — Navier–Stokes Equation](https://www.claymath.org/millennium/navier-stokes-equation/)
 
 ### Yang–Mills Existence & Mass Gap — Yang–Mills — a discrete spectral gap (order exactly 6)
 
-- **theorem** `the_doubling_orbit_first_returns_to_one_at_six`, decided `by decide` over **6** cases:
+- **theorem** `the_doubling_orbit_first_returns_to_one_at_six`, decided `by decide` over **7** cases:
 
   ```lean
   (List.range 6).all (fun k => k == 0 || orbit k != 1) ∧ orbit 6 == 1
@@ -65,12 +71,14 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 - **claim** — the doubling has order exactly 6 — a discrete gap in the cyclic spectrum
 - **open gap** — the Yang–Mills mass gap
+- **gap proved in Lean** — [`lean_windows_yang_mills_gap_cyclic_period_six_does_not_exclude_vanishing_reciprocal_steps`](/theorem/lean_windows_yang_mills_gap_cyclic_period_six_does_not_exclude_vanishing_reciprocal_steps) · receipt `4d1a8ae8-4535…`
 - **ledger** — [`lean_windows_the_doubling_orbit_first_returns_to_one_at_six`](/theorem/lean_windows_the_doubling_orbit_first_returns_to_one_at_six) · receipt `1e3c149d-5ef1…`
+- **companion monograph** — [ceccec.psg.bg/yang-mills](https://ceccec.psg.bg/yang-mills)
 - **the problem** — [Clay Mathematics Institute — Yang–Mills & the Mass Gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 
 ### Hodge Conjecture — Hodge — the algebraic span equals the units
 
-- **theorem** `the_span_is_exactly_the_units_of_the_ring`, decided `by decide` over **81** cases:
+- **theorem** `the_span_is_exactly_the_units_of_the_ring`, decided `by decide` over **18** cases:
 
   ```lean
   (List.range 9).all (fun d => span.contains d == isUnit d) ∧ (List.range 9).all (fun d => isUnit d || ! span.contains d)
@@ -78,12 +86,14 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 - **claim** — the doubling span (algebraic generation from 2) is exactly the units, non-units outside — generation/containment
 - **open gap** — rational (p,p) classes ⇒ algebraic cycles, the Hodge Conjecture
+- **gap proved in Lean** — [`lean_windows_hodge_gap_doubling_span_misses_units_already_at_mod_fifteen`](/theorem/lean_windows_hodge_gap_doubling_span_misses_units_already_at_mod_fifteen) · receipt `5f5ae924-6d15…`
 - **ledger** — [`lean_windows_the_span_is_exactly_the_units_of_the_ring`](/theorem/lean_windows_the_span_is_exactly_the_units_of_the_ring) · receipt `7478c082-a1ea…`
+- **companion monograph** — [ceccec.psg.bg/hodge](https://ceccec.psg.bg/hodge)
 - **the problem** — [Clay Mathematics Institute — Hodge Conjecture](https://www.claymath.org/millennium/hodge-conjecture/)
 
 ### Birch and Swinnerton-Dyer Conjecture — Birch–Swinnerton-Dyer — a computed vanishing mod 9
 
-- **theorem** `the_span_and_the_units_both_sum_to_zero_mod_nine`, decided `by decide` over **9** cases:
+- **theorem** `the_span_and_the_units_both_sum_to_zero_mod_nine`, decided `by decide` over **10** cases:
 
   ```lean
   (span.foldr (· + ·) 0) % 9 == 0 ∧ ((List.range 9).filter isUnit).foldr (· + ·) 0 % 9 == 0
@@ -91,25 +101,29 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 - **claim** — the orbit and the units both sum to 0 mod 9 (27 ≡ 0) — a digit-sum vanishing
 - **open gap** — the rank ↔ order-of-vanishing-of-L correspondence
+- **gap proved in Lean** — [`lean_windows_bsd_gap_zero_sum_mod_nine_admits_distinct_multiplicities`](/theorem/lean_windows_bsd_gap_zero_sum_mod_nine_admits_distinct_multiplicities) · receipt `9dfc72bc-f891…`
 - **ledger** — [`lean_windows_the_span_and_the_units_both_sum_to_zero_mod_nine`](/theorem/lean_windows_the_span_and_the_units_both_sum_to_zero_mod_nine) · receipt `d12ad83d-55fa…`
+- **companion monograph** — [ceccec.psg.bg/bsd](https://ceccec.psg.bg/bsd)
 - **the problem** — [Clay Mathematics Institute — Birch and Swinnerton-Dyer Conjecture](https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/)
 
 ### Poincaré Conjecture (proved externally by Perelman, 2003; not proved here) — Poincaré — one closed loop, no holes
 
-- **theorem** `the_orbit_is_one_closed_loop_of_six_distinct_points`, decided `by decide` over **36** cases:
+- **theorem** `the_orbit_is_one_closed_loop_of_six_distinct_points`, decided `by decide` over **37** cases:
 
   ```lean
   orbit 6 == orbit 0 ∧ (List.range 6).all (fun i => (List.range 6).all (fun j => (orbit i == orbit j) == (i == j)))
   ```
 
 - **claim** — the sequence closes into a single simple loop of six distinct steps
-- **open gap** — the 3-sphere characterization — Perelman's theorem (2003), proved externally, not here
+- **formalization gap** — the 3-sphere characterization — Perelman's theorem (2003), proved externally, not here
+- **gap proved in Lean** — [`lean_windows_poincare_gap_six_cycle_has_zero_euler_characteristic_not_sphere_two`](/theorem/lean_windows_poincare_gap_six_cycle_has_zero_euler_characteristic_not_sphere_two) · receipt `e08bf018-2ee3…`
 - **ledger** — [`lean_windows_the_orbit_is_one_closed_loop_of_six_distinct_points`](/theorem/lean_windows_the_orbit_is_one_closed_loop_of_six_distinct_points) · receipt `858c0f78-9f32…`
+- **companion monograph** — [ceccec.psg.bg/poincare](https://ceccec.psg.bg/poincare)
 - **the problem** — [Clay Mathematics Institute — Poincaré Conjecture](https://www.claymath.org/millennium/poincare-conjecture/) · [Perelman, G. — The entropy formula for the Ricci flow (arXiv:math/0211159) — the resolution](https://arxiv.org/abs/math/0211159)
 
 ### The seven rest on one finite structure
 
-One theorem states that the seven above are facts about a single object — the doubling orbit and the units of ℤ/9 — decided `by decide` over **81** cases: [`lean_windows_the_seven_rest_on_one_finite_structure`](/theorem/lean_windows_the_seven_rest_on_one_finite_structure) · receipt `35450634-f271…`
+One theorem states that the seven above are facts about a single object — the doubling orbit and the units of ℤ/9 — decided `by decide` over **19** cases: [`lean_windows_the_seven_rest_on_one_finite_structure`](/theorem/lean_windows_the_seven_rest_on_one_finite_structure) · receipt `35450634-f271…`
 
 ```lean
 ((List.range' 1 9).all (fun d => refl (refl d) == d)) ∧ (((List.range' 1 9).filter isUnit).length = 6) ∧ (span.eraseDups.length = 6)

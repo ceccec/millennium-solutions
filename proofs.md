@@ -7,8 +7,8 @@ All results recompute at page-load from the digit-folder mesh — see
 
 ## Formal layer (Lean)
 
-Every theorem lives in `src/proof/*.lean` and is checked by `node scripts/lean.ts` on every run: no Mathlib,
-no axioms, no `sorry`, no `native_decide`. Each one that closes by exhaustion is sealed into the append-only
+Every theorem lives under `src/iso/**/*.lean` and is checked by `node scripts/lean.ts` on every run: no Mathlib,
+no `sorry`, no `native_decide`, no `Classical.choice`, and no custom axioms (the `by decide` theorems are completely axiom-free; universally quantified tactic proofs use only Lean's standard kernel axioms `propext`/`Quot.sound`). Each one that closes by exhaustion is sealed into the append-only
 ledger, so a statement on a page and a statement in the kernel cannot drift apart without a gate saying so.
 
 This section used to list a different set: `Vortex.lean` and a per-digit `src/<d>/vortex.lean` file, fifteen
@@ -17,7 +17,7 @@ repository carries no `lake-manifest.json` and no `.lake` — so no gate compile
 built here at all. The note under them said no toolchain was checked in, which was true and easy to read
 past beneath a heading that says Proofs.
 
-They were removed on 2026-09-20. Almost everything they held is decided already in `src/proof`, axiom-free:
+They were removed on 2026-09-20. Almost everything they held was decided already in the checked tree (now organized under `src/iso/`), axiom-free:
 3² ≡ 6² ≡ 0, the inverse pairs, the doubling circuit and its order six, the ten's complement and its single
 fixed digit, the (ℤ/7)* orbit, 432 = 2⁴·3³. That was two derivations of one fact, and the unchecked one was
 the second. Three facts existed nowhere else and were brought under the kernel first, because deleting the

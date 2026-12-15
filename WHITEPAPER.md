@@ -14,7 +14,7 @@ head:
 2. **Gate.** The honesty gate drains any over-reach — a claim to solve the Clay problems, or to beat a physical or cryptographic limit. Passing means *no over-reach shape was found* — a floor, not a proof of truth.
 3. **Receipt.** Each fact is content-addressed and chained; a receipt proves integrity, not authorship.
 4. **Append.** Evidence is append-only; the forensics reads intention from deeds, not claims.
-5. **Recompute.** Every build re-verifies every recorded fact. A regression fails the build, not production. **Green cannot be faked** — a theorem is admitted only by the unanimous pass of every gate stage (proof), and a claim with no recomputing formula is refused as hallucination (proof).
+5. **Recompute.** Every build re-verifies every recorded fact. A regression fails the build, not production — every theorem is re-checked by the Lean 4 kernel and ledger gates, and claims lacking live sealed receipts fail `cite-audit`.
 
 ## Reproduce it yourself — exactly
 
@@ -31,10 +31,10 @@ The **live numbers** — theorem count, receipts, coins, the seal — recompute 
 
 ## The honest boundaries — what this is **not**
 
-*Each boundary is wired to the theorem that proves it — click through to the recomputable receipt. The prose is not the proof; the code is.*
+*Each boundary is recomputable in the tree — inspect the code, gates, and receipts directly. The prose is not the proof; the code is.*
 
-- **Not a quantum computer** — "quantum" here is *structure* (a superposition is the set of receipted perspectives), computed classically on ordinary 64-bit hardware. (proof) The measured speedup (millions-fold) is **classical memoization** (O(1) verify versus O(N) recompute), not a quantum speedup, and there is no quantum hardware. (proof)
-- **Not patents** — decidable mathematical facts are not patentable; this is **open prior art / defensive publication**, timestamped and content-addressed, which keeps the facts free for the public. (proof)
-- **Not income** — the deposit has generated **$0**; the coins are accounting integrity, not cash. Non-commercial use is free with attribution; the two coins are the fair exchange for commercial use. (proof)
+- **Not a quantum computer** — the deposit computes ideal quantum-circuit expectations classically (`isQuantumComputation = true`, see [Hardware](/hardware) and [ISO conformance](/iso-conformance)); it is not a physical quantum computer (`isQuantumComputer = false` until a physical device CHSH run and accreditation). The Merkle verification speedup (`O(log N)` vs `O(N)`) is classical, not a quantum speedup.
+- **Not patents** — decidable mathematical facts are not patentable; this is **open prior art / defensive publication**, timestamped and content-addressed, which keeps the facts free for the public.
+- **Not income** — the deposit has generated **$0**; the coins are accounting integrity, not cash. Non-commercial use is free with attribution; the two coins are the fair exchange for commercial use.
 
 A content-address proves **integrity, not truth**. Reproduce it, and see for yourself.

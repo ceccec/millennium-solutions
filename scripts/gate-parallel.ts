@@ -25,6 +25,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { toUuid } from '../src/0/index.ts'
+import { hexbitClusterWitness } from '../src/iso/iec-9834-8-identifiers/qubit-space.ts'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const git = (...args: string[]): string => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim()
@@ -34,7 +36,7 @@ const COMMIT_PHASE1: Check[] = [
   { name: 'anti-fake', cmd: ['node', 'scripts/anti-fake.ts', '--staged'] },
   { name: 'constants', cmd: ['node', 'scripts/constants-gate.ts'] },
   { name: 'mcp-gate', cmd: ['node', 'scripts/mcp-gate.ts'] },
-  { name: 'hardcode-gate', cmd: ['node', 'scripts/hardcode-gate.ts'] },
+  { name: 'gate-fold', cmd: ['node', 'scripts/gate-fold.ts'] },
   { name: 'theorem-only', cmd: ['node', 'scripts/theorem-only-check.ts', ROOT] },
   // The checks the deploy runs, in the commit as well: a violation found only at deploy is a violation the hooks missed.
   { name: 'contradictions', cmd: ['node', 'scripts/contradictions.ts'] },
@@ -47,6 +49,7 @@ const COMMIT_PHASE1: Check[] = [
 const PUSH_PHASE1: Check[] = [
   { name: 'anti-fake', cmd: ['node', 'scripts/anti-fake.ts', '--all'] },
   { name: 'mcp-gate', cmd: ['node', 'scripts/mcp-gate.ts'] },
+  { name: 'gate-fold', cmd: ['node', 'scripts/gate-fold.ts'] },
   { name: 'theorem-only', cmd: ['node', 'scripts/theorem-only-check.ts', ROOT] },
   { name: 'contradictions', cmd: ['node', 'scripts/contradictions.ts'] },
   { name: 'orphan', cmd: ['node', 'scripts/orphan-gate.ts'] },
@@ -184,7 +187,13 @@ const main = async () => {
     console.log(`\n✗ gate-parallel: refused by ${second.failed}. The steps that passed stay sealed; ${second.failed} and the steps it needs run next time.`)
     process.exit(1)
   }
+  const cluster = hexbitClusterWitness(
+    `gate-parallel:${mode}`,
+    [...phase1, ...phase2].map((c) => toUuid(`gate-parallel:${mode}:${c.name}:${BASE?.tree ?? 'worktree'}:pass`)),
+  )
   console.log(`\n✓ gate-parallel: every step green (${toRun1.length + toRun2.length} run, ${phase1.length + phase2.length - toRun1.length - toRun2.length} reused)`)
+  const reg = cluster.register
+  console.log(`  rfc9562 register: ${reg.bits.free}/122 classical payload bits (v${reg.version}) · ${cluster.leanProofs.verified}/${cluster.leanProofs.total} sealed Lean theorems · gaps ${cluster.gaps} · root ${cluster.root}`)
   process.exit(0)
 }
 

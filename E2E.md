@@ -19,11 +19,11 @@ Last run: **10 of 10 passed**.
 | the data file parses as JSON-LD | ✓ | parses |
 | it declares the schema.org context | ✓ | ["https://schema.org",{"wing":"https://schema.org/genre","source":"https://schem |
 | it is an ItemList | ✓ | ItemList |
-| numberOfItems matches what the list holds | ✓ | declared 26357, holds 26357 |
-| the page and the data agree on the count | ✓ | page says 26357, data holds 26357 |
-| the catalogue holds every theorem the kernel holds now | ✓ | data holds 26357, kernel holds 26357 |
-| every linked theorem page is built | ✓ | 1615 links, 0 dead |
-| every item carries the three facets the widget filters by | ✓ | 26357 of 26357 complete |
+| numberOfItems matches what the list holds | ✓ | declared 26350, holds 26350 |
+| the page and the data agree on the count | ✓ | page says 26350, data holds 26350 |
+| the catalogue holds every theorem the kernel holds now | ✓ | data holds 26350, kernel holds 26350 |
+| every linked theorem page is built | ✓ | 1608 links, 0 dead |
+| every item carries the three facets the widget filters by | ✓ | 26350 of 26350 complete |
 
 ## What this cannot tell you
 

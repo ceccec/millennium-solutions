@@ -11,6 +11,7 @@
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { leanTheorems } from '../src/api/index.ts'
+import { stripTags } from '../src/html/index.ts'
 import * as HARDWARE from '../src/iso/iec-4879-quantum/hardware/hardware.ts'
 import { TERMS, coinOf, unresolvedTools } from '../src/iso/iec-4879-quantum/terms/terminology.ts'
 
@@ -64,7 +65,7 @@ const auditPage = (checks: Checks, p: string, html: string) => {
   const dup = ids.filter((id, i) => ids.indexOf(id) !== i)
   check('ISO/IEC 40500 (WCAG 2.0)', '4.1.1 parsing — no duplicate id', p, dup.length === 0, [...new Set(dup)].slice(0, 3).join(', '))
   for (const a of html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? []) {
-    const text = a.replace(/<[^>]+>/g, '').trim()
+    const text = stripTags(a).trim()
     check('ISO/IEC 40500 (WCAG 2.0)', '2.4.4 every link has discernible text', p, text !== '' || /aria-label="[^"]+"|title="[^"]+"|<img[^>]+alt="[^"]+"/.test(a), a.slice(0, 80))
   }
 
@@ -87,8 +88,8 @@ const auditPage = (checks: Checks, p: string, html: string) => {
     // A BARE `title` IS A REACTIVE BINDING NOT YET RESOLVED: Vue renders `:title="x"` with x empty at build as a valueless
     // attribute, and the script fills it on hydration — the rendered page WCAG evaluates has the name. Counted apart, as
     // named by script, never folded into the pass.
-    if (/\stitle(\s|>)/.test(b.match(/<button\b[^>]*>/)![0]) && b.replace(/<[^>]+>/g, '').trim() === '') { record(checks, 'ISO/IEC 40500 (WCAG 2.0)', '4.1.2 buttons named only by script after hydration (measured apart)', p, true); continue }
-    check('ISO/IEC 40500 (WCAG 2.0)', '4.1.2 every button has an accessible name', p, b.replace(/<[^>]+>/g, '').trim() !== '' || /aria-label="[^"]+"|title="[^"]+"|aria-labelledby="/.test(b), b.slice(0, 80))
+    if (/\stitle(\s|>)/.test(b.match(/<button\b[^>]*>/)![0]) && stripTags(b).trim() === '') { record(checks, 'ISO/IEC 40500 (WCAG 2.0)', '4.1.2 buttons named only by script after hydration (measured apart)', p, true); continue }
+    check('ISO/IEC 40500 (WCAG 2.0)', '4.1.2 every button has an accessible name', p, stripTags(b).trim() !== '' || /aria-label="[^"]+"|title="[^"]+"|aria-labelledby="/.test(b), b.slice(0, 80))
   }
   for (const m of html.matchAll(/<input\b[^>]*>/g)) {
     const i = m[0]

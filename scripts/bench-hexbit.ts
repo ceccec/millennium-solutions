@@ -85,3 +85,5 @@ console.log(`\n  WHAT IT WOULD COST: changing the encoding changes every content
 console.log(`  append-only ledger. The hex form is fixed by RFC 9562 §5.8, which is what makes these`)
 console.log(`  addresses uuids rather than a private string. Shorter is not free when the format is the`)
 console.log(`  interoperability.`)
+
+export {}

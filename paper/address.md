@@ -38,7 +38,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{rawBytes}\mathopen{}\left(A\right) = [88,\,118,\,248,\,251,\,63,\,149,\,14,\,202,\,10,\,251,\,189,\,97,\,221,\,134,\,206,\,204]</code></pre></details>
 </div>
 <p class="thm-remark">── AGREEMENT with the shipped implementation, byte for byte ──</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 16 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-to_uuid_bytes_of_a">
 <p class="thm-label"><strong>Theorem 2</strong> (<code>to_uuid_bytes_of_a</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_to_uuid_bytes_of_a.html">sealed</a>.</p>
@@ -46,7 +46,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <pre class="thm-statement"><code>toUuidBytes A = [88, 118, 248, 251, 63, 149, 142, 202, 138, 251, 189, 97, 221, 134, 206, 204]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{toUuidBytes}\mathopen{}\left(A\right) = [88,\,118,\,248,\,251,\,63,\,149,\,142,\,202,\,138,\,251,\,189,\,97,\,221,\,134,\,206,\,204]</code></pre></details>
 </div>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 16 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-to_uuid_bytes_of_uuidna">
 <p class="thm-label"><strong>Theorem 3</strong> (<code>to_uuid_bytes_of_uuidna</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_to_uuid_bytes_of_uuidna.html">sealed</a>.</p>
@@ -54,7 +54,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <pre class="thm-statement"><code>toUuidBytes UUIDNA = [252, 81, 21, 50, 110, 138, 132, 24, 165, 34, 165, 27, 29, 70, 167, 12]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{toUuidBytes}\mathopen{}\left(\mathrm{UUIDNA}\right) = [252,\,81,\,21,\,50,\,110,\,138,\,132,\,24,\,165,\,34,\,165,\,27,\,29,\,70,\,167,\,12]</code></pre></details>
 </div>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 16 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-address_is_sixteen_bytes">
 <p class="thm-label"><strong>Theorem 4</strong> (<code>address_is_sixteen_bytes</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_address_is_sixteen_bytes.html">sealed</a>.</p>
@@ -80,7 +80,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\frac{\mathrm{toUuidBytes}\mathopen{}\left(A\right)_{6}}{16} = 8 \land \frac{\mathrm{toUuidBytes}\mathopen{}\left(\mathrm{UUIDNA}\right)_{6}}{16} = 8</code></pre></details>
 </div>
 <p class="thm-remark">── the version and variant nibbles are FORCED, whatever the hash produced ──</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-variant_bits_are_forced">
 <p class="thm-label"><strong>Theorem 7</strong> (<code>variant_bits_are_forced</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_variant_bits_are_forced.html">sealed</a>.</p>
@@ -88,7 +88,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <pre class="thm-statement"><code>((toUuidBytes A).get! 8) / 64 = 2 ∧ ((toUuidBytes UUIDNA).get! 8) / 64 = 2</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\frac{\mathrm{toUuidBytes}\mathopen{}\left(A\right)_{8}}{64} = 2 \land \frac{\mathrm{toUuidBytes}\mathopen{}\left(\mathrm{UUIDNA}\right)_{8}}{64} = 2</code></pre></details>
 </div>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-addressing_is_deterministic">
 <p class="thm-label"><strong>Theorem 8</strong> (<code>addressing_is_deterministic</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_addressing_is_deterministic.html">sealed</a>.</p>
@@ -148,7 +148,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\mathrm{toUuidBytes}\mathopen{}\left([97]\right)\right| = 16 \land \left|\mathrm{toUuidBytes}\mathopen{}\left([98]\right)\right| = 16 \land \left|\mathrm{toUuidBytes}\mathopen{}\left([117,\,117,\,105,\,100,\,110,\,97]\right)\right| = 16 \land \left|\mathrm{toUuidBytes}\mathopen{}\left([116,\,104,\,101,\,32,\,115,\,97,\,109,\,101,\,32,\,102,\,97,\,99,\,116]\right)\right| = 16 \land \left|\mathrm{toUuidBytes}\mathopen{}\left([120]\right)\right| = 16 \land \left|\mathrm{toUuidBytes}\mathopen{}\left([100,\,101,\,112,\,111,\,115,\,105,\,116]\right)\right| = 16 \land \left|\mathrm{toUuidBytes}\mathopen{}\left([104,\,117,\,109,\,97,\,110,\,105,\,116,\,121]\right)\right| = 16</code></pre></details>
 </div>
 <p class="thm-remark">inputs of length 1 to 13 all give 16 bytes — a length-preserving function fails this</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4,368 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 7 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-distinct_inputs_give_distinct_addresses">
 <p class="thm-label"><strong>Theorem 15</strong> (<code>distinct_inputs_give_distinct_addresses</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_distinct_inputs_give_distinct_addresses.html">sealed</a>.</p>
@@ -157,7 +157,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{toUuidBytes}\mathopen{}\left([97]\right) \neq \mathrm{toUuidBytes}\mathopen{}\left([98]\right) \land \mathrm{toUuidBytes}\mathopen{}\left([117,\,117,\,105,\,100,\,110,\,97]\right) \neq \mathrm{toUuidBytes}\mathopen{}\left([120]\right) \land \mathrm{toUuidBytes}\mathopen{}\left([100,\,101,\,112,\,111,\,115,\,105,\,116]\right) \neq \mathrm{toUuidBytes}\mathopen{}\left([104,\,117,\,109,\,97,\,110,\,105,\,116,\,121]\right)</code></pre></details>
 </div>
 <p class="thm-remark">a constant function makes all of these EQUAL, so it fails every conjunct</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 336 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_address_is_not_the_payload">
 <p class="thm-label"><strong>Theorem 16</strong> (<code>the_address_is_not_the_payload</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_address_is_not_the_payload.html">sealed</a>.</p>
@@ -166,7 +166,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{toUuidBytes}\mathopen{}\left([97]\right) \neq [97] \land \mathrm{toUuidBytes}\mathopen{}\left([117,\,117,\,105,\,100,\,110,\,97]\right) \neq [117,\,117,\,105,\,100,\,110,\,97]</code></pre></details>
 </div>
 <p class="thm-remark">the identity function fails this — the output would BE the input</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 36 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_address_is_order_sensitive">
 <p class="thm-label"><strong>Theorem 17</strong> (<code>the_address_is_order_sensitive</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_address_is_order_sensitive.html">sealed</a>.</p>
@@ -175,7 +175,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{toUuidBytes}\mathopen{}\left([97,\,98]\right) \neq \mathrm{toUuidBytes}\mathopen{}\left([98,\,97]\right)</code></pre></details>
 </div>
 <p class="thm-remark">any function of the multiset alone makes these equal</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_version_stamp_keeps_the_low_nibble_of_every_byte">
 <p class="thm-label"><strong>Theorem 18</strong> (<code>the_version_stamp_keeps_the_low_nibble_of_every_byte</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_version_stamp_keeps_the_low_nibble_of_every_byte.html">sealed</a>.</p>
@@ -194,21 +194,21 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <p class="thm-label"><strong>Theorem 20</strong> (<code>stamping_twice_is_stamping_once</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_stamping_twice_is_stamping_once.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ b : Nat, b &lt; 256 → or8 (and8 (or8 (and8 b 15) 128) 15) 128 = or8 (and8 b 15) 128 ∧ or8 (and8 (or8 (and8 b 63) 128) 63) 128 = or8 (and8 b 63) 128</code></pre>
 </div>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_third_group_is_version_eight_over_twelve_hash_bits">
 <p class="thm-label"><strong>Theorem 21</strong> (<code>the_third_group_is_version_eight_over_twelve_hash_bits</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_third_group_is_version_eight_over_twelve_hash_bits.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ b6 b7 : Nat, b6 &lt; 256 → b7 &lt; 256 → (or8 (and8 b6 15) 128) * 256 + b7 = 8 * 4096 + (b6 % 16 * 256 + b7) ∧ b6 % 16 * 256 + b7 &lt; 4096</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
-  intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+  intro</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_fourth_group_is_variant_two_over_fourteen_hash_bits">
 <p class="thm-label"><strong>Theorem 22</strong> (<code>the_fourth_group_is_variant_two_over_fourteen_hash_bits</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_fourth_group_is_variant_two_over_fourteen_hash_bits.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ b8 b9 : Nat, b8 &lt; 256 → b9 &lt; 256 → (or8 (and8 b8 63) 128) * 256 + b9 = 2 * 16384 + (b8 % 64 * 256 + b9) ∧ b8 % 64 * 256 + b9 &lt; 16384</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
-  intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+  intro</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_unstamped_bits_read_back_from_every_stamped_byte">
 <p class="thm-label"><strong>Theorem 23</strong> (<code>the_unstamped_bits_read_back_from_every_stamped_byte</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_unstamped_bits_read_back_from_every_stamped_byte.html">sealed</a>.</p>
@@ -216,21 +216,21 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 </div>
 <p class="thm-remark">── reflections, from the xor batch: each law beside its inverse (the 2×7 ↔ 1+6 wave) ── REFLECTIONS: the unstamped bits read back from the stamped byte, and the hash bits from the group</p>
 <p class="thm-proof"><em>Proof.</em> <code>by
-  decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+  decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_twelve_hash_bits_read_back_from_the_third_group">
 <p class="thm-label"><strong>Theorem 24</strong> (<code>the_twelve_hash_bits_read_back_from_the_third_group</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_twelve_hash_bits_read_back_from_the_third_group.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ b6 b7 : Nat, b6 &lt; 256 → b7 &lt; 256 → ((or8 (and8 b6 15) 128) * 256 + b7) / 4096 = 8 ∧ ((or8 (and8 b6 15) 128) * 256 + b7) % 4096 = b6 % 16 * 256 + b7</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
-  intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+  intro</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_fourteen_hash_bits_read_back_from_the_fourth_group">
 <p class="thm-label"><strong>Theorem 25</strong> (<code>the_fourteen_hash_bits_read_back_from_the_fourth_group</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_fourteen_hash_bits_read_back_from_the_fourth_group.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ b8 b9 : Nat, b8 &lt; 256 → b9 &lt; 256 → ((or8 (and8 b8 63) 128) * 256 + b9) / 16384 = 2 ∧ ((or8 (and8 b8 63) 128) * 256 + b9) % 16384 = b8 % 64 * 256 + b9</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by
-  intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+  intro</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_second_seed_is_the_first_hex_word_of_the_golden_ratio">
 <p class="thm-label"><strong>Theorem 26</strong> (<code>the_second_seed_is_the_first_hex_word_of_the_golden_ratio</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_second_seed_is_the_first_hex_word_of_the_golden_ratio.html">sealed</a>.</p>
@@ -239,7 +239,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{bracketsPhi}\mathopen{}\left(\mathrm{SEEDS.getD}\mathopen{}\left(1,\,0\right)\right) = \mathrm{true} \land \mathrm{bracketsPhi}\mathopen{}\left(\mathrm{SEEDS.getD}\mathopen{}\left(1,\,0\right) + 1\right) = \mathrm{false} \land \mathrm{bracketsPhi}\mathopen{}\left(\mathrm{SEEDS.getD}\mathopen{}\left(1,\,0\right) - 1\right) = \mathrm{false}</code></pre></details>
 </div>
 <p class="thm-remark">the bracket is tight: the seed passes and neither neighbour does, so exactly one word is φ's</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_third_seed_is_the_first_hex_word_of_pi_by_bbp">
 <p class="thm-label"><strong>Theorem 27</strong> (<code>the_third_seed_is_the_first_hex_word_of_pi_by_bbp</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_third_seed_is_the_first_hex_word_of_pi_by_bbp.html">sealed</a>.</p>
@@ -256,7 +256,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>1000 &lt; \mathrm{bbp}\mathopen{}\left(24,\,24\right) \bmod 16^{16} \land \mathrm{bbp}\mathopen{}\left(24,\,24\right) \bmod 16^{16} + 1000 &lt; 16^{16}</code></pre></details>
 </div>
 <p class="thm-remark">twenty-four terms, four floors each: the dropped remainders are below 100, and the tail of the series below 1; the digit boundary is more than a thousand away on either side</p>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_fourth_seed_is_the_first_hex_word_of_e_not_of_pi">
 <p class="thm-label"><strong>Theorem 29</strong> (<code>the_fourth_seed_is_the_first_hex_word_of_e_not_of_pi</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_fourth_seed_is_the_first_hex_word_of_e_not_of_pi.html">sealed</a>.</p>
@@ -264,7 +264,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <pre class="thm-statement"><code>eSeries 24 30 / 16 ^ 16 = 2 * 16 ^ 8 + SEEDS.getD 3 0 ∧ SEEDS.getD 3 0 ≠ SEEDS.getD 2 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\frac{\mathrm{eSeries}\mathopen{}\left(24,\,30\right)}{16^{16}} = 2 \cdot 16^{8} + \mathrm{SEEDS.getD}\mathopen{}\left(3,\,0\right) \land \mathrm{SEEDS.getD}\mathopen{}\left(3,\,0\right) \neq \mathrm{SEEDS.getD}\mathopen{}\left(2,\,0\right)</code></pre></details>
 </div>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_series_truncation_cannot_cross_the_digit_boundary">
 <p class="thm-label"><strong>Theorem 30</strong> (<code>the_series_truncation_cannot_cross_the_digit_boundary</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_series_truncation_cannot_cross_the_digit_boundary.html">sealed</a>.</p>
@@ -272,7 +272,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <pre class="thm-statement"><code>1000 &lt; eSeries 24 30 % 16 ^ 16 ∧ eSeries 24 30 % 16 ^ 16 + 1000 &lt; 16 ^ 16</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>1000 &lt; \mathrm{eSeries}\mathopen{}\left(24,\,30\right) \bmod 16^{16} \land \mathrm{eSeries}\mathopen{}\left(24,\,30\right) \bmod 16^{16} + 1000 &lt; 16^{16}</code></pre></details>
 </div>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_fnv_prime_is_prime_at_two_to_the_24_plus_two_to_the_8_plus_0x93">
 <p class="thm-label"><strong>Theorem 31</strong> (<code>the_fnv_prime_is_prime_at_two_to_the_24_plus_two_to_the_8_plus_0x93</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_fnv_prime_is_prime_at_two_to_the_24_plus_two_to_the_8_plus_0x93.html">sealed</a>.</p>
@@ -280,7 +280,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <pre class="thm-statement"><code>FNV_PRIME = 2 ^ 24 + 2 ^ 8 + 0x93 ∧ 4096 * 4096 &lt; FNV_PRIME ∧ FNV_PRIME &lt; 4097 * 4097 ∧ (List.range 4095).all (fun d =&gt; FNV_PRIME % (d + 2) != 0)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{FNV\_PRIME} = 2^{24} + 2^{8} + 0\mathopen{}\left(\mathrm{x93}\right) \land 4096 \cdot 4096 &lt; \mathrm{FNV\_PRIME} \land \mathrm{FNV\_PRIME} &lt; 4097 \cdot 4097 \land \forall d \in \{0,\dots,4094\},\; \mathrm{FNV\_PRIME} \bmod d + 2 \neq 0</code></pre></details>
 </div>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4,095 cases. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4,098 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_fnv_basis_is_fnv0_of_its_signature">
 <p class="thm-label"><strong>Theorem 32</strong> (<code>the_fnv_basis_is_fnv0_of_its_signature</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_fnv_basis_is_fnv0_of_its_signature.html">sealed</a>.</p>
@@ -288,7 +288,7 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <pre class="thm-statement"><code>fnv0 SIGNATURE = FNV_OFFSET ∧ SIGNATURE.length = 32</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{fnv0}\mathopen{}\left(\mathrm{SIGNATURE}\right) = \mathrm{FNV\_OFFSET} \land \mathrm{SIGNATURE.length} = 32</code></pre></details>
 </div>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-address-the_finalizer_constants_are_units_mod_two_to_the_32">
 <p class="thm-label"><strong>Theorem 33</strong> (<code>the_finalizer_constants_are_units_mod_two_to_the_32</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_address_the_finalizer_constants_are_units_mod_two_to_the_32.html">sealed</a>.</p>
@@ -296,6 +296,6 @@ SIGNATURE := [99, 104, 111, 110, 103, 111, 32, 60, 76, 97, 110, 100, 111, 110, 3
 <pre class="thm-statement"><code>(0x85ebca6b * 2781581891) % M32 = 1 ∧ (0xc2b2ae35 * 2127672349) % M32 = 1</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>0\mathopen{}\left(\mathrm{x85ebca6b}\right) \cdot 2781581891 \bmod \mathrm{M32} = 1 \land 0\mathopen{}\left(\mathrm{xc2b2ae35}\right) \cdot 2127672349 \bmod \mathrm{M32} = 1</code></pre></details>
 </div>
-<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
+<p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 </div>

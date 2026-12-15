@@ -13,11 +13,32 @@
 // A run that proved only the first and reported "verified" would be the overclaim this tree exists to stop,
 // so the negative cases are checked as hard as the positive ones: an altered message, an altered signature
 // and another party's key must each be REFUSED.
+import { readFileSync } from 'node:fs'
 import { sha512, hex, unhex } from '../src/iso/iec-18033-cryptography/hash/sha512.ts'
 import { publicKey, sign, verify, PUBLIC_KEY_BYTES, SIGNATURE_BYTES } from '../src/iso/iec-18033-cryptography/sign/ed25519.ts'
 import { encode, decode, signContainer, verifyContainer, PROGRAM_BITS, MESSAGE_BITS, CHECK_BITS } from '../src/iso/iec-18033-cryptography/container/program.ts'
 import { factor, millerRabin } from '../src/iso/iec-18033-cryptography/factor/index.ts'
 import { verifyFactors } from '../src/iso/iec-18033-cryptography/factor/verify.ts'
+import {
+  PQC_SPEC,
+  generateMlKemKeyPair,
+  mlKemEncapsulate,
+  mlKemDecapsulate,
+  mlKemSeal,
+  mlKemOpen,
+  generateMlDsaKeyPair,
+  mlDsaSign,
+  mlDsaVerify,
+  generateSlhDsaKeyPair,
+  slhDsaSign,
+  slhDsaVerify,
+  pqcAddress,
+  signContainerHybrid,
+  verifyContainerHybrid,
+  type MlKemVariant,
+  type MlDsaVariant,
+  type SlhDsaVariant,
+} from '../src/iso/iec-18033-cryptography/pqc/index.ts'
 
 let bad = 0
 const check = (ok: boolean, what: string, detail = '') => {
@@ -130,10 +151,124 @@ console.log('\nfactoring — generated from primes, decoded back, and a default 
     '2^999 + 1 returns the sealed PARTIAL — 14 factors and a cofactor proved composite, not a factorisation', s.status)
 }
 
+// ── post-quantum cryptography — FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), hybrid ─────────
+console.log('\npost-quantum — PQC_SPEC cross-checked against Lean 4 asymmetric.lean:')
+{
+  const asymLean = readFileSync('src/iso/iec-18033-cryptography/asymmetric.lean', 'utf8')
+  const parseTuples = (name: string): number[][] => {
+    const m = asymLean.match(new RegExp(`def ${name}\\s*:[^\\n]*:=\\s*\\[([^\\]]+)\\]`))
+    if (!m) return []
+    return [...m[1]!.matchAll(/\(([^)]+)\)/g)].map((t) => t[1]!.split(',').map((s) => Number(s.trim())))
+  }
+  const leanKem = parseTuples('mlKemSizes')
+  const leanDsa = parseTuples('mlDsaSizes')
+  const leanSlh = parseTuples('slhDsaSizes')
+  check(leanKem.length === 3 && leanDsa.length === 3 && leanSlh.length === 3,
+    'asymmetric.lean defines all 9 ML-KEM / ML-DSA / SLH-DSA tuple entries')
+  for (const [bits, cat, pk, ct, ss] of leanKem) {
+    const s = PQC_SPEC.kem[`ml-kem-${bits}` as MlKemVariant]
+    check(Boolean(s) && s.category === cat && s.publicKeyBytes === pk && s.ciphertextBytes === ct && s.sharedKeyBytes === ss,
+      `ml-kem-${bits} matches Lean 4 asymmetric.lean (cat=${cat}, pk=${pk}B, ct=${ct}B, ss=${ss}B)`)
+  }
+  for (const [v, cat, pk, sig] of leanDsa) {
+    const s = PQC_SPEC.dsa[`ml-dsa-${v}` as MlDsaVariant]
+    check(Boolean(s) && s.category === cat && s.publicKeyBytes === pk && s.signatureBytes === sig,
+      `ml-dsa-${v} matches Lean 4 asymmetric.lean (cat=${cat}, pk=${pk}B, sig=${sig}B)`)
+  }
+  for (const [bits, cat, pk, sig] of leanSlh) {
+    const s = PQC_SPEC.slhDsa[`slh-dsa-sha2-${bits}s` as SlhDsaVariant]
+    check(Boolean(s) && s.category === cat && s.publicKeyBytes === pk && s.signatureBytes === sig,
+      `slh-dsa-sha2-${bits}s matches Lean 4 asymmetric.lean (cat=${cat}, pk=${pk}B, sig=${sig}B)`)
+  }
+}
+
+console.log('\npost-quantum — FIPS 203 ML-KEM + HKDF-SHA512 + AES-256-GCM AEAD:')
+{
+  const kemVariants = Object.keys(PQC_SPEC.kem) as MlKemVariant[]
+  for (const variant of kemVariants) {
+    const spec = PQC_SPEC.kem[variant]
+    const kp = generateMlKemKeyPair(variant)
+    const wrongKp = generateMlKemKeyPair(variant)
+    const { ciphertext, sharedKey } = mlKemEncapsulate(kp.publicKey)
+    const recovered = mlKemDecapsulate(kp.privateKey, ciphertext)
+    const badCt = Buffer.from(ciphertext)
+    badCt[0] ^= 1
+    const rejected = mlKemDecapsulate(kp.privateKey, badCt)
+    const wrongSecret = mlKemDecapsulate(wrongKp.privateKey, ciphertext)
+    check(ciphertext.length === spec.ciphertextBytes && sharedKey.length === spec.sharedKeyBytes,
+      `${variant} matches FIPS 203 sizes (ct=${spec.ciphertextBytes}B, ss=${spec.sharedKeyBytes}B)`)
+    check(sharedKey.equals(recovered) && !sharedKey.equals(rejected) && !sharedKey.equals(wrongSecret),
+      `${variant} round-trips shared secret & implicitly rejects tampered ciphertext and wrong key`)
+  }
+
+  const kp1024 = generateMlKemKeyPair('ml-kem-1024')
+  const wrong1024 = generateMlKemKeyPair('ml-kem-1024')
+  const aad = Buffer.from('iso-18033-pqc-aad')
+  const plain = Buffer.from('post-quantum authenticated payload over ML-KEM-1024 + AES-256-GCM')
+  const env = mlKemSeal(kp1024.publicKey, plain, aad)
+  const opened = mlKemOpen(kp1024.privateKey, env, aad)
+  check(opened.equals(plain), 'ML-KEM-1024 + HKDF-SHA512 + AES-256-GCM decrypts intact')
+  const fails = (fn: () => void) => { try { fn(); return false } catch { return true } }
+  const badKem = { ...env, kemCiphertext: Buffer.from(env.kemCiphertext) }; badKem.kemCiphertext[0] ^= 1
+  const badCt = { ...env, ciphertext: Buffer.from(env.ciphertext) }; badCt.ciphertext[0] ^= 1
+  const badTag = { ...env, authTag: Buffer.from(env.authTag) }; badTag.authTag[0] ^= 1
+  check(fails(() => mlKemOpen(kp1024.privateKey, badKem, aad))
+    && fails(() => mlKemOpen(kp1024.privateKey, badCt, aad))
+    && fails(() => mlKemOpen(kp1024.privateKey, badTag, aad))
+    && fails(() => mlKemOpen(kp1024.privateKey, env, Buffer.from('wrong-aad')))
+    && fails(() => mlKemOpen(wrong1024.privateKey, env, aad)),
+    'ML-KEM-1024 AEAD refuses tampered KEM ciphertext, ciphertext, tag, wrong AAD, and wrong private key')
+}
+
+console.log('\npost-quantum — FIPS 204 ML-DSA & FIPS 205 SLH-DSA signatures:')
+{
+  const msg = Buffer.from('millennium-solutions:post-quantum-signature-kat')
+  const alteredMsg = Buffer.from('millennium-solutions:post-quantum-signature-tampered')
+  for (const variant of Object.keys(PQC_SPEC.dsa) as MlDsaVariant[]) {
+    const spec = PQC_SPEC.dsa[variant]
+    const kp = generateMlDsaKeyPair(variant)
+    const wrongKp = generateMlDsaKeyPair(variant)
+    const sig = mlDsaSign(kp.privateKey, msg)
+    const badSig = Buffer.from(sig); badSig[0] ^= 1
+    check(sig.length === spec.signatureBytes && mlDsaVerify(kp.publicKey, msg, sig),
+      `${variant} (${spec.signatureBytes}B) signs and verifies`)
+    check(!mlDsaVerify(kp.publicKey, alteredMsg, sig) && !mlDsaVerify(kp.publicKey, msg, badSig) && !mlDsaVerify(wrongKp.publicKey, msg, sig),
+      `${variant} refuses altered message, altered signature, and wrong key`)
+  }
+  for (const variant of Object.keys(PQC_SPEC.slhDsa) as SlhDsaVariant[]) {
+    const spec = PQC_SPEC.slhDsa[variant]
+    const kp = generateSlhDsaKeyPair(variant)
+    const wrongKp = generateSlhDsaKeyPair(variant)
+    const sig = slhDsaSign(kp.privateKey, msg)
+    const badSig = Buffer.from(sig); badSig[0] ^= 1
+    check(sig.length === spec.signatureBytes && slhDsaVerify(kp.publicKey, msg, sig),
+      `${variant} (${spec.signatureBytes}B) signs and verifies`)
+    check(!slhDsaVerify(kp.publicKey, alteredMsg, sig) && !slhDsaVerify(kp.publicKey, msg, badSig) && !slhDsaVerify(wrongKp.publicKey, msg, sig),
+      `${variant} refuses altered message, altered signature, and wrong key`)
+  }
+}
+
+console.log('\npost-quantum — SHA-512 content address & Hybrid Ed25519 + ML-DSA-65 container:')
+{
+  const addr = pqcAddress('millennium:pqc-container')
+  check(addr.bits === 512 && addr.sha512.length === 128 && addr.preimageGroverBits === 256 && addr.collisionBhtBits === 170 && addr.clearsIso128Floor,
+    'pqcAddress pairs 128-bit UUID with 512-bit SHA-512 digest (256-bit Grover preimage / 170-bit collision floor)')
+  const prog = '101010'.repeat(7), msgBits = '1100'.repeat(12)
+  const uuid = encode(prog, msgBits)
+  const mlDsa = generateMlDsaKeyPair('ml-dsa-65')
+  const hybrid = signContainerHybrid(unhex(ED[0][0]), mlDsa.privateKey, mlDsa.publicKey, uuid)
+  const hv = verifyContainerHybrid(hybrid)
+  check(hv.intact && hv.digestMatches && hv.classicalSigned && hv.pqcSigned && hv.hybridValid,
+    'hybrid container verifies checksum + SHA-512 digest + Ed25519 + ML-DSA-65')
+  const forgedEd = { ...hybrid, edSignature: [...hybrid.edSignature.slice(0, -1), hybrid.edSignature[hybrid.edSignature.length - 1]! ^ 1] }
+  const forgedPqc = { ...hybrid, mlDsaSignature: Buffer.from(hybrid.mlDsaSignature) }; forgedPqc.mlDsaSignature[0] ^= 1
+  const forgedDigest = { ...hybrid, sha512Digest: Uint8Array.from(hybrid.sha512Digest) }; forgedDigest.sha512Digest[0] ^= 1
+  check(!verifyContainerHybrid(forgedEd).hybridValid && !verifyContainerHybrid(forgedPqc).hybridValid && !verifyContainerHybrid(forgedDigest).hybridValid,
+    'hybrid container refuses classical Ed25519 forgery, PQC ML-DSA forgery, and SHA-512 digest mismatch')
+}
+
 console.log(bad
   ? `\n✗ crypto-kat: ${bad} check(s) failed — a primitive here does not do what its name says`
-  : '\n✓ crypto-kat: SHA-512 and Ed25519 agree with FIPS 180-4 and RFC 8032, refuse every forgery put to them,'
-    + '\n  the container round-trips and catches all 122 single-bit flips, and the factoriser decodes its own generated'
-    + '\n  primes, finds the default integer cold, and returns the sealed PARTIAL on 2^999 + 1.'
-    + '\n  Honest: these are implementations of published standards (and an honest partial factoriser), not new schemes, and not constant-time.')
+  : '\n✓ crypto-kat: SHA-512, Ed25519, FIPS 203 ML-KEM (512/768/1024 + AES-256-GCM AEAD), FIPS 204 ML-DSA (44/65/87), FIPS 205 SLH-DSA (128s/192s/256s), and hybrid containers agree with standards & refuse every forgery.'
+    + '\n  Honest: backed by Node/OpenSSL native primitives and published standards (not FIPS 140-3 accredited lab certification), plus a partial integer factoriser on 2^999 + 1.')
 process.exit(bad ? 1 : 0)

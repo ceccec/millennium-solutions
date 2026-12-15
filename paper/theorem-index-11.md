@@ -8,6 +8,15 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_units_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_units_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_0_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_0_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_1_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_1_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_2_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_2_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_3_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_3_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_4_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_4_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_6_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_6_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_7_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_7_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_aff_0_8_image_survives_reversal"><code>the_chain_of_pow_2_over_aff_0_8_image_survives_reversal</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_orbit_survives_reversal"><code>the_chain_of_pow_2_over_orbit_survives_reversal</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_orbit_survives_rotation"><code>the_chain_of_pow_2_over_orbit_survives_rotation</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_pow_2_over_pow_5_image_survives_reversal"><code>the_chain_of_pow_2_over_pow_5_image_survives_reversal</code> <span>imagined_25.lean</span></a>
@@ -148,8 +157,6 @@ aside: false
 <a href="/paper/planck#thm-planck-the_collider_sits_between_fourteen_and_fifteen_orders_below_the_planck_energy"><code>the_collider_sits_between_fourteen_and_fifteen_orders_below_the_planck_energy</code> <span>planck.lean</span></a>
 <a href="/paper/capacity#thm-capacity-the_collision_exponent_follows_the_free_bits"><code>the_collision_exponent_follows_the_free_bits</code> <span>capacity.lean</span></a>
 <a href="/paper/entangled#thm-entangled-the_comma_is_within_one_and_a_half_percent_of_closing"><code>the_comma_is_within_one_and_a_half_percent_of_closing</code> <span>entangled.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_computation_flag_is_true"><code>the_computation_flag_is_true</code> <span>qc_status.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_computation_needs_no_world_evidence"><code>the_computation_needs_no_world_evidence</code> <span>qc_status.lean</span></a>
 <a href="/paper/involution#thm-involution-the_constant_sum_is_rare"><code>the_constant_sum_is_rare</code> <span>involution.lean</span></a>
 <a href="/paper/widths#thm-widths-the_constants_are_instances_of_the_law_and_not_the_law"><code>the_constants_are_instances_of_the_law_and_not_the_law</code> <span>widths.lean</span></a>
 <a href="/paper/digits#thm-digits-the_constants_are_ten_times_the_repunits"><code>the_constants_are_ten_times_the_repunits</code> <span>digits.lean</span></a>
@@ -178,23 +185,16 @@ aside: false
 <a href="/paper/qpu_crypto#thm-qpu_crypto-the_cubic_descent_reaches_the_thirty_seven_bit_base"><code>the_cubic_descent_reaches_the_thirty_seven_bit_base</code> <span>qpu_crypto.lean</span></a>
 <a href="/paper/qpu_crypto#thm-qpu_crypto-the_cubic_descent_runs_from_the_thousand_bit_witness_to_one_eleven"><code>the_cubic_descent_runs_from_the_thousand_bit_witness_to_one_eleven</code> <span>qpu_crypto.lean</span></a>
 <a href="/paper/qpu_crypto#thm-qpu_crypto-the_cubic_descent_splits_the_witness_at_the_small_and_thousand_bit_scales"><code>the_cubic_descent_splits_the_witness_at_the_small_and_thousand_bit_scales</code> <span>qpu_crypto.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_current_status_is_incomplete"><code>the_current_status_is_incomplete</code> <span>qc_status.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-the_cyclic_number_142857_is_the_repetend_of_one_seventh"><code>the_cyclic_number_142857_is_the_repetend_of_one_seventh</code> <span>mechanical.lean</span></a>
 <a href="/paper/pauli_paths#thm-pauli_paths-the_cz_rule_is_the_matrix_conjugation_on_all_sixteen_paulis"><code>the_cz_rule_is_the_matrix_conjugation_on_all_sixteen_paulis</code> <span>pauli_paths.lean</span></a>
 <a href="/paper/planck#thm-planck-the_decidable_part_is_finished_and_the_theory_is_not"><code>the_decidable_part_is_finished_and_the_theory_is_not</code> <span>planck.lean</span></a>
 <a href="/paper/phenomena#thm-phenomena-the_definitional_half_is_the_whole_si"><code>the_definitional_half_is_the_whole_si</code> <span>phenomena.lean</span></a>
 <a href="/paper/light#thm-light-the_definitions_are_seven_and_travel_fixes_zero"><code>the_definitions_are_seven_and_travel_fixes_zero</code> <span>light.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_deposit_computes_and_is_not_yet_the_device"><code>the_deposit_computes_and_is_not_yet_the_device</code> <span>qc_status.lean</span></a>
 <a href="/paper/demand#thm-demand-the_derangement_recurrence_holds"><code>the_derangement_recurrence_holds</code> <span>demand.lean</span></a>
 <a href="/paper/reached#thm-reached-the_derangements_are_n_times_the_previous_with_one_alternating_correction"><code>the_derangements_are_n_times_the_previous_with_one_alternating_correction</code> <span>reached.lean</span></a>
 <a href="/paper/reached#thm-reached-the_derangements_follow_the_subfactorial_recurrence"><code>the_derangements_follow_the_subfactorial_recurrence</code> <span>reached.lean</span></a>
 <a href="/paper/qpu_crypto#thm-qpu_crypto-the_descent_base_thirty_seven_sits_on_the_vortex_identity"><code>the_descent_base_thirty_seven_sits_on_the_vortex_identity</code> <span>qpu_crypto.lean</span></a>
 <a href="/paper/qpu_crypto#thm-qpu_crypto-the_descent_halts_because_the_base_carries_no_more_threes"><code>the_descent_halts_because_the_base_carries_no_more_threes</code> <span>qpu_crypto.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_design_conformance_is_complete"><code>the_design_conformance_is_complete</code> <span>qc_status.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_device_conformance_is_incomplete"><code>the_device_conformance_is_incomplete</code> <span>qc_status.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_device_flag_is_open"><code>the_device_flag_is_open</code> <span>qc_status.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_device_flips_only_when_the_world_gaps_close"><code>the_device_flips_only_when_the_world_gaps_close</code> <span>qc_status.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_device_requires_computation_and_the_world_gaps"><code>the_device_requires_computation_and_the_world_gaps</code> <span>qc_status.lean</span></a>
 <a href="/paper/diagonal#thm-diagonal-the_diagonal_disagrees_with_subject_i_about_label_i"><code>the_diagonal_disagrees_with_subject_i_about_label_i</code> <span>diagonal.lean</span></a>
 <a href="/paper/domain#thm-domain-the_diagonal_does_not_run_out_at_nine"><code>the_diagonal_does_not_run_out_at_nine</code> <span>domain.lean</span></a>
 <a href="/paper/closure#thm-closure-the_diagonal_escapes_nine_and_stops"><code>the_diagonal_escapes_nine_and_stops</code> <span>closure.lean</span></a>
@@ -754,7 +754,6 @@ aside: false
 <a href="/paper/mechanical#thm-mechanical-the_hexagon_and_the_square_metrics"><code>the_hexagon_and_the_square_metrics</code> <span>mechanical.lean</span></a>
 <a href="/paper/speed#thm-speed-the_high_term_never_reaches_the_wrap"><code>the_high_term_never_reaches_the_wrap</code> <span>speed.lean</span></a>
 <a href="/paper/elementary#thm-elementary-the_hockey_stick_identity_holds_across_the_range"><code>the_hockey_stick_identity_holds_across_the_range</code> <span>elementary.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_honest_value_is_incomplete_not_a_false_boolean"><code>the_honest_value_is_incomplete_not_a_false_boolean</code> <span>qc_status.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-the_hypotenuse_reads_back_from_every_three_four_five_multiple"><code>the_hypotenuse_reads_back_from_every_three_four_five_multiple</code> <span>mechanical.lean</span></a>
 <a href="/paper/widths#thm-widths-the_identifier_holds_neither_the_key_nor_the_signature"><code>the_identifier_holds_neither_the_key_nor_the_signature</code> <span>widths.lean</span></a>
 <a href="/paper/coils#thm-coils-the_identity_of_10_to_the_n"><code>the_identity_of_10_to_the_n</code> <span>coils.lean</span></a>
@@ -783,7 +782,6 @@ aside: false
 <a href="/paper/pauli_paths#thm-pauli_paths-the_inverse_t_gate_splits_them_the_other_way"><code>the_inverse_t_gate_splits_them_the_other_way</code> <span>pauli_paths.lean</span></a>
 <a href="/paper/group#thm-group-the_invertible_affine_maps_are_a_group_of_order_54"><code>the_invertible_affine_maps_are_a_group_of_order_54</code> <span>group.lean</span></a>
 <a href="/paper/families#thm-families-the_involutions_are_counted_by_the_telephone_numbers"><code>the_involutions_are_counted_by_the_telephone_numbers</code> <span>families.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_iso_conformance_documents_ten_requirements"><code>the_iso_conformance_documents_ten_requirements</code> <span>qc_status.lean</span></a>
 <a href="/paper/width#thm-width-the_iso_floor_is_cleared_exactly_from_width_sixteen"><code>the_iso_floor_is_cleared_exactly_from_width_sixteen</code> <span>width.lean</span></a>
 <a href="/paper/reached#thm-reached-the_josephus_survivor_is_twice_the_remainder_above_a_power_of_two_plus_one"><code>the_josephus_survivor_is_twice_the_remainder_above_a_power_of_two_plus_one</code> <span>reached.lean</span></a>
 <a href="/paper/widths#thm-widths-the_key_and_the_signature_together_are_six_identifiers"><code>the_key_and_the_signature_together_are_six_identifiers</code> <span>widths.lean</span></a>
@@ -862,7 +860,6 @@ aside: false
 <a href="/paper/sequences#thm-sequences-the_odd_step_sets_exactly_one_further_bit"><code>the_odd_step_sets_exactly_one_further_bit</code> <span>sequences.lean</span></a>
 <a href="/paper/sequences#thm-sequences-the_odd_step_sets_exactly_one_further_bit_for_every_n"><code>the_odd_step_sets_exactly_one_further_bit_for_every_n</code> <span>sequences.lean</span></a>
 <a href="/paper/quantum_hardware#thm-quantum_hardware-the_one_count_control_is_four_hundred_ninety_nine_agreements_short_of_five_hundred"><code>the_one_count_control_is_four_hundred_ninety_nine_agreements_short_of_five_hundred</code> <span>quantum_hardware.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_open_gaps_are_one_computed_one_measured_three_accredited"><code>the_open_gaps_are_one_computed_one_measured_three_accredited</code> <span>qc_status.lean</span></a>
 <a href="/paper/theology#thm-theology-the_orbit_has_no_doubling_closed_part_but_nothing_and_itself"><code>the_orbit_has_no_doubling_closed_part_but_nothing_and_itself</code> <span>theology.lean</span></a>
 <a href="/paper/planck#thm-planck-the_orbit_holds_two_thirds_of_the_ring_so_landing_on_it_says_little"><code>the_orbit_holds_two_thirds_of_the_ring_so_landing_on_it_says_little</code> <span>planck.lean</span></a>
 <a href="/paper/theology#thm-theology-the_orbit_is_antipodal_and_each_opposite_pair_sums_to_nine"><code>the_orbit_is_antipodal_and_each_opposite_pair_sums_to_nine</code> <span>theology.lean</span></a>
@@ -984,7 +981,6 @@ aside: false
 <a href="/paper/verdict#thm-verdict-the_rule_is_decided_and_the_search_quality_is_not"><code>the_rule_is_decided_and_the_search_quality_is_not</code> <span>verdict.lean</span></a>
 <a href="/paper/handle#thm-handle-the_same_message_at_two_positions_never_seals_alike"><code>the_same_message_at_two_positions_never_seals_alike</code> <span>handle.lean</span></a>
 <a href="/paper/planck#thm-planck-the_same_search_does_reach_the_magnitude"><code>the_same_search_does_reach_the_magnitude</code> <span>planck.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_satisfied_requirements_are_the_computed_design"><code>the_satisfied_requirements_are_the_computed_design</code> <span>qc_status.lean</span></a>
 <a href="/paper/t_count_wall#thm-t_count_wall-the_schoolbook_shor_construction_has_t_count_twenty_eight_n_cubed"><code>the_schoolbook_shor_construction_has_t_count_twenty_eight_n_cubed</code> <span>t_count_wall.lean</span></a>
 <a href="/paper/ranking#thm-ranking-the_score_runs_from_zero_to_eleven"><code>the_score_runs_from_zero_to_eleven</code> <span>ranking.lean</span></a>
 <a href="/paper/qpu_crypto#thm-qpu_crypto-the_seal_exponent_is_an_rsa_permutation_of_the_residues_mod_ninety_one"><code>the_seal_exponent_is_an_rsa_permutation_of_the_residues_mod_ninety_one</code> <span>qpu_crypto.lean</span></a>
@@ -1041,8 +1037,6 @@ aside: false
 <a href="/paper/families#thm-families-the_squares_sum_to_their_closed_form_for_every_n"><code>the_squares_sum_to_their_closed_form_for_every_n</code> <span>families.lean</span></a>
 <a href="/paper/coils#thm-coils-the_staircase_and_the_handshake_never_agree_above_zero"><code>the_staircase_and_the_handshake_never_agree_above_zero</code> <span>coils.lean</span></a>
 <a href="/paper/qc_status#thm-qc_status-the_status_function_covers_its_three_cases"><code>the_status_function_covers_its_three_cases</code> <span>qc_status.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_status_has_ten_gaps_two_of_them_world"><code>the_status_has_ten_gaps_two_of_them_world</code> <span>qc_status.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_status_is_incomplete_not_refused"><code>the_status_is_incomplete_not_refused</code> <span>qc_status.lean</span></a>
 <a href="/paper/reached#thm-reached-the_step_base_factors_as_two_to_the_fourth_times_three_cubed"><code>the_step_base_factors_as_two_to_the_fourth_times_three_cubed</code> <span>reached.lean</span></a>
 <a href="/paper/reached#thm-reached-the_step_is_the_circle_divided_by_the_base_and_nine_steps_close_it"><code>the_step_is_the_circle_divided_by_the_base_and_nine_steps_close_it</code> <span>reached.lean</span></a>
 <a href="/paper/instruments#thm-instruments-the_strict_order_is_what_is_admitted"><code>the_strict_order_is_what_is_admitted</code> <span>instruments.lean</span></a>
@@ -1111,7 +1105,6 @@ aside: false
 <a href="/paper/rays#thm-rays-the_two_by_seven_reads_more_than_the_seven"><code>the_two_by_seven_reads_more_than_the_seven</code> <span>rays.lean</span></a>
 <a href="/paper/instruments#thm-instruments-the_two_causes_occur_together_and_stay_apart"><code>the_two_causes_occur_together_and_stay_apart</code> <span>instruments.lean</span></a>
 <a href="/paper/demand3#thm-demand3-the_two_coin_fare_is_minus_the_euler_characteristic_at_genus_two"><code>the_two_coin_fare_is_minus_the_euler_characteristic_at_genus_two</code> <span>demand3.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_two_flags_are_distinct"><code>the_two_flags_are_distinct</code> <span>qc_status.lean</span></a>
 <a href="/paper/qpu_gateway#thm-qpu_gateway-the_two_gateway_bits_are_always_the_pattern_two"><code>the_two_gateway_bits_are_always_the_pattern_two</code> <span>qpu_gateway.lean</span></a>
 <a href="/paper/ranking#thm-ranking-the_two_heaviest_signals_outweigh_all_the_others"><code>the_two_heaviest_signals_outweigh_all_the_others</code> <span>ranking.lean</span></a>
 <a href="/paper/sdk_correspondence#thm-sdk_correspondence-the_two_legs_share_shape_and_efficiency"><code>the_two_legs_share_shape_and_efficiency</code> <span>sdk_correspondence.lean</span></a>
@@ -1145,7 +1138,6 @@ aside: false
 <a href="/paper/qpu_gateway#thm-qpu_gateway-the_variant_nibble_is_always_eight_through_eleven"><code>the_variant_nibble_is_always_eight_through_eleven</code> <span>qpu_gateway.lean</span></a>
 <a href="/paper/address#thm-address-the_variant_stamp_keeps_the_low_six_bits_of_every_byte"><code>the_variant_stamp_keeps_the_low_six_bits_of_every_byte</code> <span>address.lean</span></a>
 <a href="/paper/separation#thm-separation-the_varying_reading_separates_every_pair"><code>the_varying_reading_separates_every_pair</code> <span>separation.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_verdict_conjunction_is_open"><code>the_verdict_conjunction_is_open</code> <span>qc_status.lean</span></a>
 <a href="/paper/qc_status#thm-qc_status-the_verdict_has_four_cases"><code>the_verdict_has_four_cases</code> <span>qc_status.lean</span></a>
 <a href="/paper/speed#thm-speed-the_verify_in_nanoseconds_reads_back_its_microseconds"><code>the_verify_in_nanoseconds_reads_back_its_microseconds</code> <span>speed.lean</span></a>
 <a href="/paper/speed#thm-speed-the_verify_path_is_the_exponent"><code>the_verify_path_is_the_exponent</code> <span>speed.lean</span></a>
@@ -1160,7 +1152,6 @@ aside: false
 <a href="/paper/closure#thm-closure-the_witness_is_decided_here_and_is_no_kind_of_limit"><code>the_witness_is_decided_here_and_is_no_kind_of_limit</code> <span>closure.lean</span></a>
 <a href="/paper/closure#thm-closure-the_witness_is_none_of_the_nine_named_properties"><code>the_witness_is_none_of_the_nine_named_properties</code> <span>closure.lean</span></a>
 <a href="/paper/closure#thm-closure-the_witness_is_this_table"><code>the_witness_is_this_table</code> <span>closure.lean</span></a>
-<a href="/paper/qc_status#thm-qc_status-the_world_gaps_dominate_the_verdict"><code>the_world_gaps_dominate_the_verdict</code> <span>qc_status.lean</span></a>
 <a href="/paper/speed#thm-speed-the_wrap_commutes_with_the_next_multiply_by_the_prime"><code>the_wrap_commutes_with_the_next_multiply_by_the_prime</code> <span>speed.lean</span></a>
 <a href="/paper/rays#thm-rays-the_wrap_is_what_makes_it_a_torus"><code>the_wrap_is_what_makes_it_a_torus</code> <span>rays.lean</span></a>
 <a href="/paper/elementary#thm-elementary-the_wythoff_sequences_partition_the_integers"><code>the_wythoff_sequences_partition_the_integers</code> <span>elementary.lean</span></a>
@@ -1196,6 +1187,7 @@ aside: false
 <a href="/paper/speed#thm-speed-time_saturates_when_the_lanes_reach_the_batch"><code>time_saturates_when_the_lanes_reach_the_batch</code> <span>speed.lean</span></a>
 <a href="/paper/address#thm-address-to_uuid_bytes_of_a"><code>to_uuid_bytes_of_a</code> <span>address.lean</span></a>
 <a href="/paper/address#thm-address-to_uuid_bytes_of_uuidna"><code>to_uuid_bytes_of_uuidna</code> <span>address.lean</span></a>
+<a href="/paper/qc_status#thm-qc_status-toBool_true_iff_complete"><code>toBool_true_iff_complete</code> <span>qc_status.lean</span></a>
 <a href="/paper/verdict#thm-verdict-too_few_terms_precedes_every_other_test"><code>too_few_terms_precedes_every_other_test</code> <span>verdict.lean</span></a>
 <a href="/paper/families#thm-families-totient_at_prime_powers"><code>totient_at_prime_powers</code> <span>families.lean</span></a>
 <a href="/paper/families#thm-families-totient_at_prime_powers_through_thirteen"><code>totient_at_prime_powers_through_thirteen</code> <span>families.lean</span></a>
@@ -1361,6 +1353,7 @@ aside: false
 <a href="/paper/nim#thm-nim-xor_undoes_itself_when_the_fuel_suffices"><code>xor_undoes_itself_when_the_fuel_suffices</code> <span>nim.lean</span></a>
 <a href="/paper/nim#thm-nim-xor_zero_is_identity"><code>xor_zero_is_identity</code> <span>nim.lean</span></a>
 <a href="/paper/nim#thm-nim-xor_zero_is_identity_for_every_a"><code>xor_zero_is_identity_for_every_a</code> <span>nim.lean</span></a>
+<a href="/paper/index#thm-index-yang_mills_gap_cyclic_period_six_does_not_exclude_vanishing_reciprocal_steps"><code>yang_mills_gap_cyclic_period_six_does_not_exclude_vanishing_reciprocal_steps</code> <span>index.lean</span></a>
 <a href="/paper/mirror#thm-mirror-zero_alone_has_no_mirror_inside_the_ring"><code>zero_alone_has_no_mirror_inside_the_ring</code> <span>mirror.lean</span></a>
 <a href="/paper/priorart#thm-priorart-zero_claims_is_not_full_attribution"><code>zero_claims_is_not_full_attribution</code> <span>priorart.lean</span></a>
 <a href="/paper/reached#thm-reached-zero_has_no_multiplicative_inverse"><code>zero_has_no_multiplicative_inverse</code> <span>reached.lean</span></a>

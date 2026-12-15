@@ -11,9 +11,12 @@ set_option maxRecDepth 8000000
 --   file that appeared to would be claiming a result nobody has.
 -- Author: Tsvetan Rouschev · License: CC BY-NC-ND 4.0
 --
--- WHAT THIS FILE IS FOR. Everything cryptographic in this deposit before now was SYMMETRIC — FNV, SHA-256,
--- HMAC, ChaCha20-Poly1305 — and a symmetric tag proves possession of a shared secret. It cannot say WHO
--- produced something, because both parties can produce it. That is a boundary the deposit kept in prose.
+-- WHAT THIS FILE IS FOR. Everything cryptographic in this deposit originally shipped symmetric — FNV, SHA-256,
+-- HMAC, ChaCha20-Poly1305 — where a shared secret proves possession without naming who produced a message.
+-- Classical Ed25519 (RFC 8032) solved attribution beside the container; alongside it,
+-- `src/iso/iec-18033-cryptography/pqc/index.ts` now implements native FIPS 203 (ML-KEM-512/768/1024 + HKDF-SHA512 +
+-- AES-256-GCM), FIPS 204 (ML-DSA-44/65/87), FIPS 205 (SLH-DSA-SHA2-128s/192s/256s), and hybrid Ed25519+ML-DSA-65
+-- container signing, while §Post-Quantum below decides their exact parameter widths and Grover floors.
 --
 -- Two facts are decidable, and they are the two that keep the container honest:
 --
@@ -21,9 +24,10 @@ set_option maxRecDepth 8000000
 --       function of the payload, so anyone who edits the payload recomputes it. Deciding this needs no
 --       cryptography at all — it is a counting statement about what a public function can distinguish.
 --
---   2 · THE SIGNATURE DOES NOT FIT. An Ed25519 public key is 32 bytes and a signature is 64. A uuid is 16
---       bytes in total, of which 6 BITS are already spoken for. So a signature is carried beside the
---       identifier, never inside it, and "the signature is in the uuid" is arithmetic, not policy.
+--   2 · THE SIGNATURE AND POST-QUANTUM KEYS DO NOT FIT. An Ed25519 public key is 32 bytes and signature 64
+--       bytes; ML-KEM/ML-DSA/SLH-DSA keys and signatures are larger still (32B to 29,792B). A uuid is 16 bytes
+--       in total, of which 6 BITS are reserved. So asymmetric and PQC material travels beside the identifier,
+--       never inside it.
 --
 -- No axioms, no Mathlib, no sorry.
 
@@ -160,7 +164,48 @@ theorem the_cofactor_is_bracketed_at_eight :
   ∧ p / L = 7 ∧ 7 * L ≤ p ∧ p < 8 * L
   ∧ 4 * L < p ∧ L < p := by decide
 
-def settledHere : Nat := 11
+-- ── POST-QUANTUM PARAMETERS AND SECURITY FLOORS (FIPS 203 · FIPS 204 · FIPS 205) ───────────────────────
+-- Exact published parameter byte sizes for ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205),
+-- the 128-bit Grover/post-quantum floor, and the hybrid classical + post-quantum soundness table.
+def isoFloor : Nat := 128
+def mlKemSizes : List (Nat × Nat × Nat × Nat × Nat) := [(512, 1, 800, 768, 32), (768, 3, 1184, 1088, 32), (1024, 5, 1568, 1568, 32)]
+def mlDsaSizes : List (Nat × Nat × Nat × Nat) := [(44, 2, 1312, 2420), (65, 3, 1952, 3309), (87, 5, 2592, 4627)]
+def slhDsaSizes : List (Nat × Nat × Nat × Nat) := [(128, 1, 32, 7856), (192, 3, 48, 16224), (256, 5, 64, 29792)]
+
+theorem ml_kem_ciphertext_and_key_sizes_exceed_one_uuid :
+  mlKemSizes.all (fun (_, _, pk, ct, ss) => uuidBytes < pk && uuidBytes < ct && uuidBytes < ss && containersOf ss = 2) = true := by decide
+
+theorem ml_dsa_signature_and_key_sizes_grow_strictly_across_categories :
+  1312 < 1952 ∧ 1952 < 2592 ∧ 2420 < 3309 ∧ 3309 < 4627
+  ∧ mlDsaSizes.all (fun (_, _, pk, sig) => uuidBytes < pk && uuidBytes < sig) = true := by decide
+
+theorem slh_dsa_stateless_hash_signatures_trade_tiny_keys_for_large_signatures :
+  slhDsaSizes.all (fun (_, _, pk, sig) => 32 ≤ pk && pk ≤ 64 && pk < sig && 7856 ≤ sig) = true := by decide
+
+theorem symmetric_and_hash_grover_floors_clear_one_hundred_twenty_eight_bits :
+  (List.range 65).all (fun k => (bitsOf k / 2 ≥ isoFloor) == (k ≥ 32))
+  ∧ (List.range 65).all (fun k => (bitsOf k / 3 ≥ isoFloor) == (k ≥ 48))
+  ∧ 256 / 2 = isoFloor ∧ 256 / 3 < isoFloor ∧ 512 / 2 ≥ isoFloor ∧ 512 / 3 ≥ isoFloor := by decide
+
+theorem hybrid_ed25519_plus_ml_dsa_65_escort_container_count :
+  containersOf (publicKeyBytes + signatureBytes + 1952 + 3309) = 335
+  ∧ publicKeyBytes + signatureBytes + 1952 + 3309 = 5357 := by decide
+
+theorem ml_kem_shared_secret_halved_by_grover_meets_the_iso_floor :
+  bitsOf 32 / 2 = isoFloor ∧ bitsOf 16 / 2 < isoFloor := by decide
+
+theorem classical_ed25519_alone_fails_post_quantum_and_hybrid_preserves_both :
+  ([false, true].foldl (fun acc c => [false, true].foldl (fun n q => n + if !c then 1 else 0) acc) 0 = 2)
+  ∧ ([false, true].foldl (fun acc c => [false, true].foldl (fun n q => n + if !(c && q) then 1 else 0) acc) 0 = 3) := by decide
+
+theorem all_three_nist_pqc_standards_exceed_classical_uuid_and_clear_floor :
+  mlKemSizes.length = 3 ∧ mlDsaSizes.length = 3 ∧ slhDsaSizes.length = 3
+  ∧ mlKemSizes.all (fun (_, _, pk, ct, ss) => containersOf pk > 1 && containersOf ct > 1 && bitsOf ss / 2 ≥ isoFloor)
+  ∧ mlDsaSizes.all (fun (_, _, pk, sig) => containersOf pk > 1 && containersOf sig > 1)
+  ∧ slhDsaSizes.all (fun (_, _, pk, sig) => containersOf pk > 1 && containersOf sig > 1)
+  ∧ 512 / 2 = 256 ∧ isoFloor ≤ 256 / 2 ∧ isoFloor ≤ 512 / 3 := by decide
+
+def settledHere : Nat := 19
 -- The count above is checked against this file's contents in src/iso/690-record/settled.lean, which reads this
 -- very def and compares it to a parse of the theorems here. A tautology stood in this place: it stated
 -- `settledHere = N` by rfl, which compares the constant to itself and is why seal-lean refused to seal

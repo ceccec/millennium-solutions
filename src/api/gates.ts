@@ -21,7 +21,7 @@ import { readFileSync, existsSync } from 'node:fs'
 // file would make that file dirty — which --check deliberately ignores, because an in-progress edit is not a
 // stale commit — so the mutation would fire for the wrong reason or not at all, the 1-in-39 mistake again. Its
 // subject is the committed tree; it is exercised by committing a stale file (the catch-test), not by mutation.
-export const META = new Set(['all', 'ci-local', 'gates-fire', 'precommit', 'control-probe', 'leads', 'wire', 'metrics', 'release', 'leads-closed', 'push-when-green', 'reconcile'])
+export const META = new Set(['all', 'ci-local', 'gates-fire', 'precommit', 'control-probe', 'leads', 'wire', 'metrics', 'release', 'leads-closed', 'push-when-green', 'reconcile', 'gate-fold'])
 /** Scripts whose subject is a remote nobody here may perturb. */
 // `release-live` joins NETWORK: its refusal is ABSENT, a fact about npm's registry and Zenodo's, and no
 // mutation of any file in this tree can produce it. It is exercised by ARGUMENT instead —
@@ -99,7 +99,7 @@ export const runByChain = (): Set<string> => {
   // `gate:leads`), not by path, so its npm names are expanded as well. Reading only its paths left the thousand-bit
   // gate and the leads gate outside every chain, and both were reported as unrun while the push refused on them.
   let files = ''
-  for (const c of ['scripts/ci-local.ts', 'scripts/gate.ts', 'scripts/precommit.ts', 'scripts/all.ts', 'scripts/gate-parallel.ts']) {
+  for (const c of ['scripts/ci-local.ts', 'scripts/gate.ts', 'scripts/precommit.ts', 'scripts/all.ts', 'scripts/gate-parallel.ts', 'scripts/gate-fold.ts']) {
     try { files += readFileSync(c, 'utf8') + ' ' } catch { /* absent chains are not chains */ }
   }
   for (const m of files.matchAll(/npm run (?:--silent )?([a-zA-Z0-9:._-]+)/g)) expand(m[1])

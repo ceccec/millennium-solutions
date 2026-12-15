@@ -26,7 +26,7 @@
  *  directory. Everything before it runs, gates-fire included.
  *
  *  usage:  node scripts/verify-clone.ts [--ref HEAD] [--keep] */
-import { readFileSync, writeFileSync, rmSync, symlinkSync, readdirSync, unlinkSync } from 'node:fs'
+import { readFileSync, writeFileSync, rmSync, symlinkSync } from 'node:fs'
 import { execFileSync, execSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'

@@ -41,6 +41,15 @@ byte fails authentication.
 
 <Crypt />
 
+## Post-Quantum Cryptography (FIPS 203 · 204 · 205)
+
+Backed by native OpenSSL 3.5 / Node 26 primitives in [`src/iso/iec-18033-cryptography/pqc/index.ts`](https://github.com/ceccec/millennium-solutions/blob/main/src/iso/iec-18033-cryptography/pqc/index.ts), verified on every `npm run crypto-kat` run and bounded in Lean 4 by `src/iso/iec-18033-cryptography/asymmetric.lean` and `src/iso/iec-9834-8-identifiers/width.lean`:
+
+- **Key Encapsulation & AEAD (FIPS 203 / ISO 18033-2 Amd 2):** `ML-KEM-512`, `ML-KEM-768`, and `ML-KEM-1024`, paired with `HKDF-SHA512` and `AES-256-GCM` (`mlKemSeal` / `mlKemOpen`), clearing the 128-bit Grover floor while rejecting tampered ciphertexts, auth tags, AAD, and wrong keys.
+- **Post-Quantum Signatures (FIPS 204 & 205):** `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`, and stateless hash-based `SLH-DSA-SHA2-128s`, `192s`, `256s`, each verified with negative forgery controls.
+- **Hybrid Classical + PQC Containers & Addressing:** `signContainerHybrid` / `verifyContainerHybrid` binds both classical Ed25519 (RFC 8032) and ML-DSA-65 (FIPS 204) over the UUID bytes and 512-bit SHA-512 digest (`pqcAddress`, 256-bit Grover preimage / 170-bit collision floor).
+- **Honest scope:** standard OpenSSL FIPS 203/204/205 algorithms running locally; not an accredited FIPS 140-3 laboratory validation.
+
 ## How cryptography relates to all domains
 
 The **same ℤ/9 fold** that seals the cipher envelope is the algebra the [rosetta](/) uses to relate every

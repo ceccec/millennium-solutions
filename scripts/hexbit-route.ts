@@ -14,6 +14,7 @@ import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { toUuid } from '../src/0/index.ts'
 import { leanFiles, leanPathOf } from '../src/api/index.ts'
+import { inspectUuidRegister } from '../src/iso/iec-9834-8-identifiers/qubit-space.ts'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const handleOf = (seed: string): string => toUuid(seed).replace(/-/g, '').slice(0, 8)
@@ -27,20 +28,28 @@ for (const f of files) {
 
 if (process.argv.includes('--index')) {
   const lines = [...index.entries()].sort((a, b) => b[1].length - a[1].length).map(([h, fs]) => `${h}  ${fs.length} file(s): ${fs.join(' ')}`)
-  console.log(JSON.stringify({ folders: index.size, files: files.length, index: lines }, null, 1))
+  const u = inspectUuidRegister(toUuid('index'))
+  console.log(JSON.stringify({
+    folders: index.size,
+    files: files.length,
+    index: lines,
+    register: { freePayloadBits: u.bits.free, handleBits: u.bits.handle, version: u.version, variantRfc: u.variantRfc },
+  }, null, 1))
   process.exit(0)
 }
 
 const input = readFileSync(0, 'utf8')
+const uuid = toUuid(input)
 const handle = handleOf(input)
 const inside = index.get(handle) ?? []
 // the check: every file the route returns must recompute to the same handle from its own bytes
 const refused = inside.filter((f) => handleOf(readFileSync(join(ROOT, f), 'utf8')) !== handle)
 const result = {
   input: input.slice(0, 80),
-  uuid: toUuid(input),
+  uuid,
   folder: handle,
   files: refused.length ? [] : inside,
+  register: inspectUuidRegister(uuid),
   status: refused.length ? 'REFUSED: a file does not recompute to this handle' : inside.length ? 'ROUTED' : 'ROUTED to an empty folder: no repository file shares this handle',
 }
 console.log(JSON.stringify(result, null, 1))

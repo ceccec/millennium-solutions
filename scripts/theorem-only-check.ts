@@ -10,13 +10,13 @@
 // finite domain, closed by `decide`, and delete the runtime test. The check exits 1 when any violation is found.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join, relative } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import { passedBefore, recordPasses } from './verified-cache.ts'
 import { CI_ONLY_SCRIPTS } from '../src/ci-only.ts'
 import { leanTheorems } from '../src/api/index.ts'
 
 const DEFAULT = [join(homedir(), 'github', 'ceccec', 'millennium-solutions'), join(homedir(), 'github', 'uuidna', 'qpu')]
-const repos = process.argv.length > 2 ? process.argv.slice(2).map((r) => r.replace(/^~/, homedir())) : DEFAULT
+const repos = (process.argv.length > 2 ? process.argv.slice(2).map((r) => r.replace(/^~/, homedir())) : DEFAULT).map((r) => resolve(r))
 
 // Generated output is not source: build bundles are skipped by name, and nothing else is.
 const SKIP = new Set(['node_modules', 'dist', '.git', '.lake', '.claude', '.vitepress', '.next', '.open-next', '.wrangler', '.vercel', 'build', 'coverage'])

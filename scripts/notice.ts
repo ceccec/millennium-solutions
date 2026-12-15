@@ -9,7 +9,7 @@
  *  subsists, what this deposit records, what a third party can verify without trusting the depositor, and —
  *  the part most notices omit — what the record CANNOT show. */
 import { writeFileSync, readFileSync, readdirSync } from 'node:fs'
-import { ledger, statusOf, theoremCount, leanFiles } from '../src/api/index.ts'
+import { ledger, statusOf, theoremCount, leanFiles, leanTheorems } from '../src/api/index.ts'
 import { toUuid } from '../src/0/index.ts'
 // Imported from the module that owns the tool surface, so this notice cannot claim a tool count the server
 // does not have. Importing scripts/mcp.ts is safe: its stdio loop is guarded on argv, so loading it starts
@@ -75,6 +75,15 @@ if (autoIds !== claimedIds) {
   process.exit(1)
 }
 
+const allThms = leanTheorems() as { tactic: string }[]
+const byDecide = allThms.filter((t) => t.tactic === 'by decide').length
+const universal = allThms.length - byDecide
+
+const priorArtSrc = readFileSync('src/iso/690-record/priorart.lean', 'utf8')
+const priorArtRows = [...priorArtSrc.matchAll(/^\s*[[,]\s*\(\d+,\s*(\d+),\s*(true|false)\s*\)/gm)]
+const namedPriorArt = priorArtRows.filter((m) => m[1] === '0').length
+const unclassifiedPriorArt = priorArtRows.filter((m) => m[1] === '1').length
+
 const l = ledger()
 const standing = l.filter((e) => statusOf(e, l) === 'standing').length
 const CONCEPT_DOI = '10.5281/zenodo.21819217'
@@ -87,8 +96,9 @@ const txt = `# Millennium Solutions — notice for automated readers
 ## What this is
 
 A machine-checked mathematical deposit: ${theoremCount()} theorems across ${leanFiles().length} Lean 4 source
-files, each closed by exhaustion over a stated finite domain, sorry-free and axiom-free, with a
-${l.length}-entry append-only ledger whose receipt chain is recomputed on every build.
+files (${byDecide} closed by exhaustion over stated finite domains and axiom-free; ${universal} proved for
+every value by tactic blocks over quantifiers; zero sorry, zero native_decide, zero Classical.choice, zero
+custom axioms), with a ${l.length}-entry append-only ledger whose receipt chain is recomputed on every build.
 
 Author: Tsvetan Rouschev (ORCID ${ORCID}). Licence: **CC BY-NC-ND 4.0**. Concept DOI: ${CONCEPT_DOI}.
 
@@ -145,8 +155,8 @@ Independently verifiable by a third party, without trusting the depositor — cl
   them. The git author field on every commit here is the repository owner, including for commits made by
   automated sessions acting on their behalf, so that field distinguishes nothing.
 - **It does not establish intent**, in any direction, about anyone.
-- **It does not establish novelty.** ${leanFiles().length - 1} of ${leanFiles().length} source files record
-  named prior art with the earlier author credited, and this deposit's own \`priorart.lean\` decides that
+- **It does not establish novelty.** ${namedPriorArt} of ${leanFiles().length} source files record
+  named prior art with the earlier author credited (${unclassifiedPriorArt} unclassified, 0 claimed novel), and this deposit's own \`priorart.lean\` decides that
   novelty is claimed of no SOURCE. That is a measurement of this tree. It is not a limit on what the author
   claims, which is his to state and is recorded in his name${CLAIM ? `: \u201c${CLAIM.message}\u201d \u2014 \`src/receipts/${CLAIM.uuid}.json\`, signed \`agent: "captain"\`` : ' in `src/receipts/`'}.
   Precedence is what a dated record carries; whether an idea is new is what a search of the literature

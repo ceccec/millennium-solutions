@@ -104,15 +104,18 @@ const related = [...new Map(raw.map((r) => [r.identifier, r])).values()]
 
 // THE QUANTUM SENTENCE, COUNTED: the theorems in the quantum_*.lean files and the device receipt, if one exists — so the
 // record says "no device run" until scripts/quantum-hardware.ts writes one, and says what it returned once it has.
-const quantum = (leanTheorems() as { file: string }[]).filter((t) => t.file.startsWith('quantum_')).length
+const allThms = leanTheorems() as { file: string; tactic: string }[]
+const byDecide = allThms.filter((t) => t.tactic === 'by decide').length
+const universal = allThms.length - byDecide
+const quantum = allThms.filter((t) => t.file.startsWith('quantum_')).length
 const deviceRun: { status?: string; backend?: string } | null =
   existsSync('evidence/quantum-hardware/latest.json') ? JSON.parse(readFileSync('evidence/quantum-hardware/latest.json', 'utf8')) : null
 const quantumSentence = `${quantum} of them decide every quantum computing model ISO/IEC 4879:2024 names, exactly, and scale `
   + `Mermin's GHZ test to 128 qubits; ${deviceRun ? `a run on ${deviceRun.backend} returned ${deviceRun.status}` : 'no run on real quantum hardware is recorded yet'}. `
 
 const computed =
-  `${OPEN} At this release: ${theoremCount()} theorems across ${leanFiles().length} Lean 4 files, each closed by `
-  + `exhaustion over a stated finite domain, sorry-free and axiom-free; an append-only ledger of ${rows.length} entries, `
+  `${OPEN} At this release: ${theoremCount()} theorems across ${leanFiles().length} Lean 4 files `
+  + `(${byDecide} closed by exhaustion over stated finite domains and axiom-free, ${universal} proved for every value by tactic blocks, sorry-free and free of Classical.choice or custom axioms); an append-only ledger of ${rows.length} entries, `
   + `${live.length} standing, across ${families.length} domain families, with a receipt chain recomputed on every build. `
   + quantumSentence
   + `Prior art, over the ${kinds().size} source(s) carrying a classification: ${novelty}`

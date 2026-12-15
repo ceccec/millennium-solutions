@@ -3,8 +3,9 @@
 **Author:** Tsvetan Rouschev · License: CC BY-NC-ND 4.0 · DOI [10.5281/zenodo.21819217](https://doi.org/10.5281/zenodo.21819217)
 
 Machine-checked Lean 4 theorems, content-addressed UUIDs and a recomputable ledger: the seven Clay Millennium
-problems' involutions, a thousand-bit cryptographic surface, and the ISO/IEC 4879 quantum computer — every quantum
-computing model decided exactly, the Bell test scaled to 128 qubits, and a CHSH run on real IBM Quantum hardware.
+problems' finite arithmetic windows, a thousand-bit cryptographic surface, and an ISO/IEC 4879 quantum-computing
+specification and verification harness — every quantum computing model decided exactly on ideal states, the Bell
+test scaled to 128 qubits, and a CHSH harness targeting IBM Quantum hardware (not yet run).
 
 ```bash
 npm install @ceccec/millennium-solutions
@@ -66,7 +67,7 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 ### Riemann Hypothesis — Riemann — the reflection's symmetry and its one computed heart
 
-- **theorem** `the_tens_complement_is_an_involution_with_one_fixed_point`, decided `by decide` over **100** cases:
+- **theorem** `the_tens_complement_is_an_involution_with_one_fixed_point`, decided `by decide` over **20** cases:
 
   ```lean
   (List.range 10).all (fun d => refl (refl d) == d) ∧ ((List.range 10).filter (fun d => refl d == d)).length = 1
@@ -74,7 +75,9 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 - **claim** — the functional-equation symmetry axis and its ½-analogue centre — the heart, computed as the reflection’s unique fixed point
 - **open gap** — where the ζ-zeros actually lie, which this ℤ/9 reflection does not reach — the Riemann Hypothesis itself
+- **gap proved in Lean** — [`lean_windows_riemann_gap_involution_admits_off_center_symmetric_pair`](/theorem/lean_windows_riemann_gap_involution_admits_off_center_symmetric_pair) · receipt `cf672b1d-ec47…`
 - **ledger** — [`lean_windows_the_tens_complement_is_an_involution_with_one_fixed_point`](/theorem/lean_windows_the_tens_complement_is_an_involution_with_one_fixed_point) · receipt `610c790d-3ec4…`
+- **companion monograph** — [ceccec.psg.bg/riemann](https://ceccec.psg.bg/riemann)
 - **the problem** — [Clay Mathematics Institute — Riemann Hypothesis](https://www.claymath.org/millennium/riemann-hypothesis/)
 
 ### P versus NP — P vs NP — a unique inverse, verification in one step
@@ -87,25 +90,29 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 - **claim** — each unit has exactly one inverse (verify in one multiply), non-units none — a cheap-verification fact
 - **open gap** — the separation of the complexity classes P and NP
+- **gap proved in Lean** — [`lean_windows_p_vs_np_gap_one_step_check_does_not_force_one_step_search`](/theorem/lean_windows_p_vs_np_gap_one_step_check_does_not_force_one_step_search) · receipt `a1de990c-8fa4…`
 - **ledger** — [`lean_windows_each_unit_has_exactly_one_inverse_and_each_non_unit_none`](/theorem/lean_windows_each_unit_has_exactly_one_inverse_and_each_non_unit_none) · receipt `3d5e5db1-24a6…`
+- **companion monograph** — [ceccec.psg.bg/p-vs-np](https://ceccec.psg.bg/p-vs-np)
 - **the problem** — [Clay Mathematics Institute — P vs NP](https://www.claymath.org/millennium/p-vs-np/)
 
-### Navier–Stokes Existence & Smoothness — Navier–Stokes — the doubling flow is bounded for all time
+### Navier–Stokes Existence & Smoothness — Navier–Stokes — the doubling flow stays bounded across 48 steps (and ∀ k in flow.lean)
 
-- **theorem** `the_doubling_orbit_stays_in_the_ring_for_forty_eight_steps`, decided `by decide` over **2,304** cases:
+- **theorem** `the_doubling_orbit_stays_in_the_ring_for_forty_eight_steps`, decided `by decide` over **96** cases:
 
   ```lean
   ((List.range 48).map orbit).all (fun v => v < 9) ∧ (List.range 48).all (fun k => span.contains (orbit k))
   ```
 
-- **claim** — every iterate stays inside a bounded 6-cycle forever — bounded evolution, no blowup
+- **claim** — every iterate in List.range 48 stays inside the bounded 6-cycle (while flow.lean proves boundedness for every natural number k) — bounded evolution, no blowup
 - **open gap** — global existence & smoothness for the Navier–Stokes PDE
+- **gap proved in Lean** — [`lean_windows_navier_stokes_gap_bounded_mod_nine_projection_lifts_to_unbounded_growth`](/theorem/lean_windows_navier_stokes_gap_bounded_mod_nine_projection_lifts_to_unbounded_growth) · receipt `c6660956-3628…`
 - **ledger** — [`lean_windows_the_doubling_orbit_stays_in_the_ring_for_forty_eight_steps`](/theorem/lean_windows_the_doubling_orbit_stays_in_the_ring_for_forty_eight_steps) · receipt `2935a468-9dee…`
+- **companion monograph** — [ceccec.psg.bg/navier-stokes](https://ceccec.psg.bg/navier-stokes)
 - **the problem** — [Clay Mathematics Institute — Navier–Stokes Equation](https://www.claymath.org/millennium/navier-stokes-equation/)
 
 ### Yang–Mills Existence & Mass Gap — Yang–Mills — a discrete spectral gap (order exactly 6)
 
-- **theorem** `the_doubling_orbit_first_returns_to_one_at_six`, decided `by decide` over **6** cases:
+- **theorem** `the_doubling_orbit_first_returns_to_one_at_six`, decided `by decide` over **7** cases:
 
   ```lean
   (List.range 6).all (fun k => k == 0 || orbit k != 1) ∧ orbit 6 == 1
@@ -113,12 +120,14 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 - **claim** — the doubling has order exactly 6 — a discrete gap in the cyclic spectrum
 - **open gap** — the Yang–Mills mass gap
+- **gap proved in Lean** — [`lean_windows_yang_mills_gap_cyclic_period_six_does_not_exclude_vanishing_reciprocal_steps`](/theorem/lean_windows_yang_mills_gap_cyclic_period_six_does_not_exclude_vanishing_reciprocal_steps) · receipt `4d1a8ae8-4535…`
 - **ledger** — [`lean_windows_the_doubling_orbit_first_returns_to_one_at_six`](/theorem/lean_windows_the_doubling_orbit_first_returns_to_one_at_six) · receipt `1e3c149d-5ef1…`
+- **companion monograph** — [ceccec.psg.bg/yang-mills](https://ceccec.psg.bg/yang-mills)
 - **the problem** — [Clay Mathematics Institute — Yang–Mills & the Mass Gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 
 ### Hodge Conjecture — Hodge — the algebraic span equals the units
 
-- **theorem** `the_span_is_exactly_the_units_of_the_ring`, decided `by decide` over **81** cases:
+- **theorem** `the_span_is_exactly_the_units_of_the_ring`, decided `by decide` over **18** cases:
 
   ```lean
   (List.range 9).all (fun d => span.contains d == isUnit d) ∧ (List.range 9).all (fun d => isUnit d || ! span.contains d)
@@ -126,12 +135,14 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 - **claim** — the doubling span (algebraic generation from 2) is exactly the units, non-units outside — generation/containment
 - **open gap** — rational (p,p) classes ⇒ algebraic cycles, the Hodge Conjecture
+- **gap proved in Lean** — [`lean_windows_hodge_gap_doubling_span_misses_units_already_at_mod_fifteen`](/theorem/lean_windows_hodge_gap_doubling_span_misses_units_already_at_mod_fifteen) · receipt `5f5ae924-6d15…`
 - **ledger** — [`lean_windows_the_span_is_exactly_the_units_of_the_ring`](/theorem/lean_windows_the_span_is_exactly_the_units_of_the_ring) · receipt `7478c082-a1ea…`
+- **companion monograph** — [ceccec.psg.bg/hodge](https://ceccec.psg.bg/hodge)
 - **the problem** — [Clay Mathematics Institute — Hodge Conjecture](https://www.claymath.org/millennium/hodge-conjecture/)
 
 ### Birch and Swinnerton-Dyer Conjecture — Birch–Swinnerton-Dyer — a computed vanishing mod 9
 
-- **theorem** `the_span_and_the_units_both_sum_to_zero_mod_nine`, decided `by decide` over **9** cases:
+- **theorem** `the_span_and_the_units_both_sum_to_zero_mod_nine`, decided `by decide` over **10** cases:
 
   ```lean
   (span.foldr (· + ·) 0) % 9 == 0 ∧ ((List.range 9).filter isUnit).foldr (· + ·) 0 % 9 == 0
@@ -139,25 +150,29 @@ For each problem, in the Clay Mathematics Institute's order: the author's pairin
 
 - **claim** — the orbit and the units both sum to 0 mod 9 (27 ≡ 0) — a digit-sum vanishing
 - **open gap** — the rank ↔ order-of-vanishing-of-L correspondence
+- **gap proved in Lean** — [`lean_windows_bsd_gap_zero_sum_mod_nine_admits_distinct_multiplicities`](/theorem/lean_windows_bsd_gap_zero_sum_mod_nine_admits_distinct_multiplicities) · receipt `9dfc72bc-f891…`
 - **ledger** — [`lean_windows_the_span_and_the_units_both_sum_to_zero_mod_nine`](/theorem/lean_windows_the_span_and_the_units_both_sum_to_zero_mod_nine) · receipt `d12ad83d-55fa…`
+- **companion monograph** — [ceccec.psg.bg/bsd](https://ceccec.psg.bg/bsd)
 - **the problem** — [Clay Mathematics Institute — Birch and Swinnerton-Dyer Conjecture](https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/)
 
 ### Poincaré Conjecture (proved externally by Perelman, 2003; not proved here) — Poincaré — one closed loop, no holes
 
-- **theorem** `the_orbit_is_one_closed_loop_of_six_distinct_points`, decided `by decide` over **36** cases:
+- **theorem** `the_orbit_is_one_closed_loop_of_six_distinct_points`, decided `by decide` over **37** cases:
 
   ```lean
   orbit 6 == orbit 0 ∧ (List.range 6).all (fun i => (List.range 6).all (fun j => (orbit i == orbit j) == (i == j)))
   ```
 
 - **claim** — the sequence closes into a single simple loop of six distinct steps
-- **open gap** — the 3-sphere characterization — Perelman's theorem (2003), proved externally, not here
+- **formalization gap** — the 3-sphere characterization — Perelman's theorem (2003), proved externally, not here
+- **gap proved in Lean** — [`lean_windows_poincare_gap_six_cycle_has_zero_euler_characteristic_not_sphere_two`](/theorem/lean_windows_poincare_gap_six_cycle_has_zero_euler_characteristic_not_sphere_two) · receipt `e08bf018-2ee3…`
 - **ledger** — [`lean_windows_the_orbit_is_one_closed_loop_of_six_distinct_points`](/theorem/lean_windows_the_orbit_is_one_closed_loop_of_six_distinct_points) · receipt `858c0f78-9f32…`
+- **companion monograph** — [ceccec.psg.bg/poincare](https://ceccec.psg.bg/poincare)
 - **the problem** — [Clay Mathematics Institute — Poincaré Conjecture](https://www.claymath.org/millennium/poincare-conjecture/) · [Perelman, G. — The entropy formula for the Ricci flow (arXiv:math/0211159) — the resolution](https://arxiv.org/abs/math/0211159)
 
 ### The seven rest on one finite structure
 
-One theorem states that the seven above are facts about a single object — the doubling orbit and the units of ℤ/9 — decided `by decide` over **81** cases: [`lean_windows_the_seven_rest_on_one_finite_structure`](/theorem/lean_windows_the_seven_rest_on_one_finite_structure) · receipt `35450634-f271…`
+One theorem states that the seven above are facts about a single object — the doubling orbit and the units of ℤ/9 — decided `by decide` over **19** cases: [`lean_windows_the_seven_rest_on_one_finite_structure`](/theorem/lean_windows_the_seven_rest_on_one_finite_structure) · receipt `35450634-f271…`
 
 ```lean
 ((List.range' 1 9).all (fun d => refl (refl d) == d)) ∧ (((List.range' 1 9).filter isUnit).length = 6) ∧ (span.eraseDups.length = 6)
@@ -180,19 +195,19 @@ All 1127 commits in this repository are authored by Tsvetan Rouschev (1127). Mea
 
 The seven above are the floor; this is the cryptographic surface the same involution runs on, as a create/decode key. Every line is read out of `src/iso/iec-18033-cryptography/qpu_crypto.lean` and the ledger on each build: the theorem, the number of cases `by decide` walked, the **bound** — what it decides and, in the same sentence, what it does not — and its receipt.
 
-*The author frames these as uuid quantum programs running in infinite trinities of qubits, always enough for the next task. That is his vision of the capacity, recorded in his name. What the kernel decides below is finite, and for the thousand-bit integer it is PARTIAL — stated beside his framing and never folded into it.*
+*The author frames these as uuid quantum programs running in infinite trinities of qubits, always enough for the next task. That is his vision of the capacity, recorded in his name. What the kernel decides below is finite, and on the built-in JS factor() route for 2^999 + 1 it is PARTIAL — stated beside his framing and never folded into it.*
 
-- **`the_free_register_is_one_hundred_twenty_two_on_both_sides`** · `by decide`, 9 cases — a 128-bit UUID is thirty-two four-qubit hexbits; six bits are reserved (RFC 9562), leaving 122 — the register the programs compute in, not a count of hardware qubits.
+- **`the_free_register_is_one_hundred_twenty_two_on_both_sides`** · `by decide`, 14 cases — a 128-bit UUID is thirty-two four-qubit hexbits; six bits are reserved (RFC 9562), leaving 122 — the register the programs compute in, not a count of hardware qubits.
   <sub>[`lean_qpucrypto_the_free_register_is_one_hundred_twenty_two_on_both_sides`](/theorem/lean_qpucrypto_the_free_register_is_one_hundred_twenty_two_on_both_sides) · receipt `326edcf3-72dd…`</sub>
-- **`one_coin_sits_sixty_seven_bits_below_the_iso_post_quantum_floor_under_grover`** · `by decide`, 300 cases — under Grover the collision exponent is the trinity free / 3 = 40 and the square-root exponent free / 2 = 61 — sixty-seven bits BELOW the ISO 128-bit post-quantum floor, not a clearance of it.
+- **`one_coin_sits_sixty_seven_bits_below_the_iso_post_quantum_floor_under_grover`** · `by decide`, 309 cases — under Grover the collision exponent is the trinity free / 3 = 40 and the square-root exponent free / 2 = 61 — sixty-seven bits BELOW the ISO 128-bit post-quantum floor, not a clearance of it.
   <sub>[`lean_qpucrypto_one_coin_sits_sixty_seven_bits_below_the_iso_post_quantum_floor_under_grover`](/theorem/lean_qpucrypto_one_coin_sits_sixty_seven_bits_below_the_iso_post_quantum_floor_under_grover) · receipt `ff9ca0d0-791c…`</sub>
-- **`the_sigma_trapdoor_is_fermats_difference_of_squares`** · `by decide`, 9 cases — factoring N = p·q is Fermat's difference of squares about the centre (p + q) / 2 — decided at p = 5, q = 13; a trapdoor the create/decode doors mint and open, never a factoring of an integer whose witness is unknown.
+- **`the_sigma_trapdoor_is_fermats_difference_of_squares`** · `by decide`, 5 cases — factoring N = p·q is Fermat's difference of squares about the centre (p + q) / 2 — decided at p = 5, q = 13; a trapdoor the create/decode doors mint and open, never a factoring of an integer whose witness is unknown.
   <sub>[`lean_qpucrypto_the_sigma_trapdoor_is_fermats_difference_of_squares`](/theorem/lean_qpucrypto_the_sigma_trapdoor_is_fermats_difference_of_squares) · receipt `c6b38fad-65f3…`</sub>
-- **`an_impossible_integer_with_twin_primes_is_opened_blind_in_one_reflection`** · `by decide`, 5 cases — 'impossible' is a statement about the gap between the primes: a twin-prime semiprime opens blind in ONE reflection, and the blind cost grows with the gap — not a hardness claim about any given modulus.
+- **`an_impossible_integer_with_twin_primes_is_opened_blind_in_one_reflection`** · `by decide`, 7 cases — 'impossible' is a statement about the gap between the primes: a twin-prime semiprime opens blind in ONE reflection, and the blind cost grows with the gap — not a hardness claim about any given modulus.
   <sub>[`lean_qpucrypto_an_impossible_integer_with_twin_primes_is_opened_blind_in_one_reflection`](/theorem/lean_qpucrypto_an_impossible_integer_with_twin_primes_is_opened_blind_in_one_reflection) · receipt `8d734da1-4537…`</sub>
-- **`the_thousand_bit_integer_has_a_thousand_bits_and_exactly_four_threes`** · `by decide`, 6 cases — 2^999 + 1 has a thousand bits and exactly four factors of three (lifting-the-exponent), split by a³ + 1 = (a + 1)(a² − a + 1) down to 2^37 + 1 = 3 · 1777 · 25781083 — a factorisation of this one integer, by exhaustion.
+- **`the_thousand_bit_integer_has_a_thousand_bits_and_exactly_four_threes`** · `by decide`, 13 cases — 2^999 + 1 has a thousand bits and exactly four factors of three (lifting-the-exponent), split by a³ + 1 = (a + 1)(a² − a + 1) down to 2^37 + 1 = 3 · 1777 · 25781083 — a factorisation of this one integer, by exhaustion.
   <sub>[`lean_qpucrypto_the_thousand_bit_integer_has_a_thousand_bits_and_exactly_four_threes`](/theorem/lean_qpucrypto_the_thousand_bit_integer_has_a_thousand_bits_and_exactly_four_threes) · receipt `a27fc1e7-abce…`</sub>
-- **`this_deposits_factor_route_returns_a_partial_answer_that_multiplies_back`** · `by decide`, 1 cases — the factor route returns PARTIAL on 2^999 + 1 — fourteen factors and a 244-digit cofactor Pollard rho did not split; the kernel adds only that the account is an identity and that 2 is a Fermat witness against the cofactor. It does not factor the integer and does not say it does.
+- **`this_deposits_factor_route_returns_a_partial_answer_that_multiplies_back`** · `by decide`, 9 cases — the built-in JS factor() route returns PARTIAL on 2^999 + 1 — fourteen factors and a 244-digit cofactor Pollard rho did not split (separate from the external ECPP factorisation in scripts/factor-999.ts); the kernel adds only that the account is an identity and that 2 is a Fermat witness against the cofactor. It does not factor the integer inside factor() and does not say it does.
   <sub>[`lean_qpucrypto_this_deposits_factor_route_returns_a_partial_answer_that_multiplies_back`](/theorem/lean_qpucrypto_this_deposits_factor_route_returns_a_partial_answer_that_multiplies_back) · receipt `215f8bbc-e55e…`</sub>
 
 ## The σ-reflection, characterised — this deposit's own contribution
@@ -205,20 +220,20 @@ The trapdoor above is Fermat's difference of squares; six octaves in `src/iso/ie
   <sub>[`lean_qpucrypto_the_reflection_carries_the_maximal_to_its_witness_at_every_octave_width`](/theorem/lean_qpucrypto_the_reflection_carries_the_maximal_to_its_witness_at_every_octave_width) · receipt `ece413e8-b2e0…`</sub>
 - **`the_reflection_is_one_rule_for_every_width`** · `by intro`, proved for every value — and proved for EVERY width, not sampled — a tactic over the quantifier, so 2^3 + 1 and 2^999 + 1 are two instances of one rule.
   <sub>[`lean_qpucrypto_the_reflection_is_one_rule_for_every_width`](/theorem/lean_qpucrypto_the_reflection_is_one_rule_for_every_width) · receipt `f99156ef-7699…`</sub>
-- **`the_cubic_descent_runs_from_the_thousand_bit_witness_to_one_eleven`** · `by decide`, 1 cases — the witness side descends by a³ + 1 = (a + 1)(a² − a + 1): 2^999 + 1 = (2^333 + 1)(2^666 − 2^333 + 1), three steps down to the base 2^37 + 1.
+- **`the_cubic_descent_runs_from_the_thousand_bit_witness_to_one_eleven`** · `by decide`, 2 cases — the witness side descends by a³ + 1 = (a + 1)(a² − a + 1): 2^999 + 1 = (2^333 + 1)(2^666 − 2^333 + 1), three steps down to the base 2^37 + 1.
   <sub>[`lean_qpucrypto_the_cubic_descent_runs_from_the_thousand_bit_witness_to_one_eleven`](/theorem/lean_qpucrypto_the_cubic_descent_runs_from_the_thousand_bit_witness_to_one_eleven) · receipt `8dbbaef2-8bc3…`</sub>
 - **`the_maximal_splits_by_difference_of_squares`** · `by decide`, 1 cases — the maximal side descends by difference of squares: 2^1000 − 1 = (2^500 − 1)(2^500 + 1), down to the odd core 5³ = 125 — the mirror of the witness halting at 37.
   <sub>[`lean_qpucrypto_the_maximal_splits_by_difference_of_squares`](/theorem/lean_qpucrypto_the_maximal_splits_by_difference_of_squares) · receipt `f3ab116e-717d…`</sub>
-- **`the_blind_cost_is_one_two_three_seven_twelve_as_the_gap_widens`** · `by decide`, 1 cases — the trapdoor's blind-decode cost grows with the prime gap — 1, 2, 3, 7, 12 across widening gaps; cheap only for a small or known gap.
+- **`the_blind_cost_is_one_two_three_seven_twelve_as_the_gap_widens`** · `by decide`, 5 cases — the trapdoor's blind-decode cost grows with the prime gap — 1, 2, 3, 7, 12 across widening gaps; cheap only for a small or known gap.
   <sub>[`lean_qpucrypto_the_blind_cost_is_one_two_three_seven_twelve_as_the_gap_widens`](/theorem/lean_qpucrypto_the_blind_cost_is_one_two_three_seven_twelve_as_the_gap_widens) · receipt `28dfd99e-2e90…`</sub>
-- **`the_security_margin_is_the_arithmetic_minus_the_geometric_mean`** · `by decide`, 1 cases — the security margin IS the gap between the arithmetic mean (p + q)/2 — the digital centre — and the geometric mean √(p·q) — the analog root; zero only when p = q, so a hard semiprime's security is its unknown distance from a perfect square.
+- **`the_security_margin_is_the_arithmetic_minus_the_geometric_mean`** · `by decide`, 3 cases — the security margin IS the gap between the arithmetic mean (p + q)/2 — the digital centre — and the geometric mean √(p·q) — the analog root; zero only when p = q, so a hard semiprime's security is its unknown distance from a perfect square.
   <sub>[`lean_qpucrypto_the_security_margin_is_the_arithmetic_minus_the_geometric_mean`](/theorem/lean_qpucrypto_the_security_margin_is_the_arithmetic_minus_the_geometric_mean) · receipt `4b3da601-f04b…`</sub>
 
 ## Cross-verified against external authorities
 
 The ℤ/9 mathematics is self-contained — the kernel is its authority, and a `by decide` proof needs no outside source. Where the deposit touches EXTERNAL reality it is anchored to the standard that defines it and cross-checked on every build. Two facts are PROVEN in Lean below; the cross-checks beside them are RE-RUN each build and are measurements, not kernel theorems: the SHA-512 and Ed25519 primitives are held to the published FIPS 180-4 and RFC 8032 vectors (`npm run crypto-kat`) and refuse every forgery; the CERN counts below are a DATED measurement, re-measurable against the live portal, which grows; and the trial (`npm run verify`) holds the record to zero DRAINED — a citation to a theorem that is not sealed fails the build.
 
-- **`the_square_root_is_the_floor_and_not_one_short`** · `by decide`, 1 cases — NIST FIPS 180-4: the SHA-512 initial-hash words are the fractional parts of the square roots of the first primes, computed from the standard's own recipe and proven the exact floor — derived, not copied literals.
+- **`the_square_root_is_the_floor_and_not_one_short`** · `by decide`, 2 cases — NIST FIPS 180-4: the SHA-512 initial-hash words are the fractional parts of the square roots of the first primes, computed from the standard's own recipe and proven the exact floor — derived, not copied literals.
   <sub>[`lean_roots_the_square_root_is_the_floor_and_not_one_short`](/theorem/lean_roots_the_square_root_is_the_floor_and_not_one_short) · receipt `73292676-fefa…`</sub>
 - **`the_cube_root_is_the_floor`** · `by decide`, 1 cases — and the round constants K[t] are the cube-root fractions, likewise derived from FIPS and proven — the constant table reproduced, not trusted.
   <sub>[`lean_roots_the_cube_root_is_the_floor`](/theorem/lean_roots_the_cube_root_is_the_floor) · receipt `60dc4761-9a49…`</sub>
@@ -245,13 +260,13 @@ Every quantum computing model ISO/IEC 4879 names is decided at its known optimum
   <sub>[`lean_quantumhardware_one_count_above_s_two_is_above_classical`](/theorem/lean_quantumhardware_one_count_above_s_two_is_above_classical) · receipt `98565f45-367c…`</sub>
 - **§3.4.14 one-way** · `one_way_measurement_applies_h_rz_for_every_angle_and_both_outcomes` · decided by exhaustion over 16 cases — measuring a cluster qubit applies J(θ) = H·diag(1, e^{iθ}) to its neighbour with an X^m byproduct, every π/4 angle and both outcomes.
   <sub>[`lean_quantummodels_one_way_measurement_applies_h_rz_for_every_angle_and_both_outcomes`](/theorem/lean_quantummodels_one_way_measurement_applies_h_rz_for_every_angle_and_both_outcomes) · receipt `769136b1-2e36…`</sub>
-- **§3.4.16 topological** · `ising_anyon_braids_generate_exactly_the_twenty_four_clifford_classes` · decided by exhaustion — Ising braids generate exactly 24 classes up to phase, closed — the single-qubit Clifford group — so braiding alone is not universal.
+- **§3.4.16 topological** · `ising_anyon_braids_generate_exactly_the_twenty_four_clifford_classes` · decided by exhaustion over 3 cases — Ising braids generate exactly 24 classes up to phase, closed — the single-qubit Clifford group — so braiding alone is not universal.
   <sub>[`lean_quantummodels_ising_anyon_braids_generate_exactly_the_twenty_four_clifford_classes`](/theorem/lean_quantummodels_ising_anyon_braids_generate_exactly_the_twenty_four_clifford_classes) · receipt `953f132c-e01e…`</sub>
-- **§3.5.8 boson sampling** · `every_balanced_beam_splitter_gives_a_full_depth_hong_ou_mandel_dip` · decided by exhaustion over 64 cases — every balanced beam splitter on the π/4 phase grid is unitary with permanent 0 — the full Hong–Ou–Mandel dip; distinguishable photons coincide half the time.
+- **§3.5.8 boson sampling** · `every_balanced_beam_splitter_gives_a_full_depth_hong_ou_mandel_dip` · decided by exhaustion over 66 cases — every balanced beam splitter on the π/4 phase grid is unitary with permanent 0 — the full Hong–Ou–Mandel dip; distinguishable photons coincide half the time.
   <sub>[`lean_quantummodels_every_balanced_beam_splitter_gives_a_full_depth_hong_ou_mandel_dip`](/theorem/lean_quantummodels_every_balanced_beam_splitter_gives_a_full_depth_hong_ou_mandel_dip) · receipt `f6d41c2d-7720…`</sub>
 - **§3.4.15 adiabatic** · `the_adiabatic_gap_is_smallest_exactly_at_the_midpoint_at_every_resolution` · proved for every value — for every rational schedule point the one-qubit gap is never below √2 and reaches it at the midpoint — proved for every value, not sampled.
   <sub>[`lean_quantummodels_the_adiabatic_gap_is_smallest_exactly_at_the_midpoint_at_every_resolution`](/theorem/lean_quantummodels_the_adiabatic_gap_is_smallest_exactly_at_the_midpoint_at_every_resolution) · receipt `f6e9816c-c2b7…`</sub>
-- **§3.4.31 annealer** · `the_frustrated_triangle_has_a_six_fold_ground_state_at_minus_one` · decided by exhaustion — the frustrated triangle's whole spectrum: ground state −1 six-fold, only all-up and all-down at +3.
+- **§3.4.31 annealer** · `the_frustrated_triangle_has_a_six_fold_ground_state_at_minus_one` · decided by exhaustion over 4 cases — the frustrated triangle's whole spectrum: ground state −1 six-fold, only all-up and all-down at +3.
   <sub>[`lean_quantummodels_the_frustrated_triangle_has_a_six_fold_ground_state_at_minus_one`](/theorem/lean_quantummodels_the_frustrated_triangle_has_a_six_fold_ground_state_at_minus_one) · receipt `5ad73761-1088…`</sub>
 - **128 qubits** · `octave_one_twenty_eight_qubits_the_uuid_width_leads_by_two_to_the_sixty_third` · rewritten from sealed theorems, then decided — on the UUID width the GHZ state's Mermin value is 2¹²⁷ against the classical 2⁶⁴ — a lead of 2⁶³ — recombined from eight sealed particles; exact classical computation of the ideal state, not a device result.
   <sub>[`lean_quantumoctave128_octave_one_twenty_eight_qubits_the_uuid_width_leads_by_two_to_the_sixty_third`](/theorem/lean_quantumoctave128_octave_one_twenty_eight_qubits_the_uuid_width_leads_by_two_to_the_sixty_third) · receipt `6dbff2e6-728f…`</sub>
@@ -259,22 +274,22 @@ Every quantum computing model ISO/IEC 4879 names is decided at its known optimum
   <sub>[`lean_quantumuuidcluster_the_124_qubit_ghz_state_leads_every_classical_assignment_by_two_to_the_sixty_first`](/theorem/lean_quantumuuidcluster_the_124_qubit_ghz_state_leads_every_classical_assignment_by_two_to_the_sixty_first) · receipt `e037d2bb-d19b…`</sub>
 - **124-qubit cluster** · `every_generator_of_the_124_qubit_cluster_is_z_x_z_on_its_neighbours` · decided by exhaustion over 124 cases — all 124 generators carried through the whole CZ chain become Z·X·Z on their neighbours; sealed particles prove the exact bit pattern, commutation and independence, beside a no-chain and a ring control.
   <sub>[`lean_quantumuuidcluster_every_generator_of_the_124_qubit_cluster_is_z_x_z_on_its_neighbours`](/theorem/lean_quantumuuidcluster_every_generator_of_the_124_qubit_cluster_is_z_x_z_on_its_neighbours) · receipt `6d9b30fa-2137…`</sub>
-- **textbook cross-check** · `the_group_generated_by_h_and_s_has_exactly_twenty_four_classes` · decided by exhaustion — qpu's Eastin–Knill 24 derived from ⟨H, S⟩ itself; quantum_textbooks.lean re-derives every qpu textbook number this way except Holevo's entropy, and each matches.
+- **textbook cross-check** · `the_group_generated_by_h_and_s_has_exactly_twenty_four_classes` · decided by exhaustion over 2 cases — qpu's Eastin–Knill 24 derived from ⟨H, S⟩ itself; quantum_textbooks.lean re-derives every qpu textbook number this way except Holevo's entropy, and each matches.
   <sub>[`lean_quantumtextbooks_the_group_generated_by_h_and_s_has_exactly_twenty_four_classes`](/theorem/lean_quantumtextbooks_the_group_generated_by_h_and_s_has_exactly_twenty_four_classes) · receipt `a3100a06-cbc5…`</sub>
 
 **The software, communication and error-correction layer** — the ISO/IEC 4879 terms beyond the computing models, shipped as the quantum_software.lean octave, each decided exactly over its whole finite domain beside its control:
 
-- **§3.6.1 quantum communication** · `superdense_coding_sends_two_classical_bits_through_one_qubit` · decided by exhaustion over 16 cases — with a shared Bell pair, Alice's X^x then Z^z on one qubit lets Bob's Bell measurement read all four two-bit messages on distinct basis states — two classical bits through one qubit; its control shows the same protocol on a product state leaves only two distinguishable distributions (one bit, the Holevo limit), so the entanglement is required — an exact-amplitude protocol on the ideal state, not a device channel.
+- **§3.6.1 quantum communication** · `superdense_coding_sends_two_classical_bits_through_one_qubit` · decided by exhaustion over 8 cases — with a shared Bell pair, Alice's X^x then Z^z on one qubit lets Bob's Bell measurement read all four two-bit messages on distinct basis states — two classical bits through one qubit; its control shows the same protocol on a product state leaves only two distinguishable distributions (one bit, the Holevo limit), so the entanglement is required — an exact-amplitude protocol on the ideal state, not a device channel.
   <sub>[`lean_quantumsoftware_superdense_coding_sends_two_classical_bits_through_one_qubit`](/theorem/lean_quantumsoftware_superdense_coding_sends_two_classical_bits_through_one_qubit) · receipt `5b5cd483-8cf1…`</sub>
 - **§3.4.6 quantum error correction** · `the_bit_flip_code_corrects_every_single_bit_flip_on_every_state` · decided by exhaustion over 4 cases — the three-qubit code a|000⟩ + b|111⟩ with the Z₀Z₁, Z₁Z₂ syndrome names and undoes any single bit flip, every a, b in −2..2 and every error in {none, X₀, X₁, X₂} — 100 cases; its control shows two flips complete a logical X, so it corrects one bit-flip error exactly, not a phase error and not two flips.
   <sub>[`lean_quantumsoftware_the_bit_flip_code_corrects_every_single_bit_flip_on_every_state`](/theorem/lean_quantumsoftware_the_bit_flip_code_corrects_every_single_bit_flip_on_every_state) · receipt `5408dd41-1aff…`</sub>
-- **§3.4.6 quantum error correction** · `the_phase_flip_code_corrects_every_single_phase_flip_on_every_state` · decided by exhaustion over 4 cases — the same code in the Hadamard basis names any single phase flip by the X₀X₁, X₁X₂ syndrome and undoes it, every a, b in −2..2 and every error in {none, Z₀, Z₁, Z₂}; with the bit-flip code these are the two halves Shor's nine-qubit code concatenates — one phase error, not two at once.
+- **§3.4.6 quantum error correction** · `the_phase_flip_code_corrects_every_single_phase_flip_on_every_state` · decided by exhaustion over 5 cases — the same code in the Hadamard basis names any single phase flip by the X₀X₁, X₁X₂ syndrome and undoes it, every a, b in −2..2 and every error in {none, Z₀, Z₁, Z₂}; with the bit-flip code these are the two halves Shor's nine-qubit code concatenates — one phase error, not two at once.
   <sub>[`lean_quantumsoftware_the_phase_flip_code_corrects_every_single_phase_flip_on_every_state`](/theorem/lean_quantumsoftware_the_phase_flip_code_corrects_every_single_phase_flip_on_every_state) · receipt `35bda5b6-d997…`</sub>
-- **§3.4.13 circuit-based** · `the_toffoli_gate_is_reversible_and_computes_and_which_no_affine_circuit_can` · decided by exhaustion over 1,024 cases — on all eight basis states Toffoli is its own inverse and writes a ∧ b, and its control checks that no affine GF(2) function c₀ ⊕ c₁a ⊕ c₂b equals a ∧ b — so CNOTs and NOTs alone cannot compute it; a reversibility and universality fact over the basis, not a gate run on a device.
+- **§3.4.13 circuit-based** · `the_toffoli_gate_is_reversible_and_computes_and_which_no_affine_circuit_can` · decided by exhaustion over 44 cases — on all eight basis states Toffoli is its own inverse and writes a ∧ b, and its control checks that no affine GF(2) function c₀ ⊕ c₁a ⊕ c₂b equals a ∧ b — so CNOTs and NOTs alone cannot compute it; a reversibility and universality fact over the basis, not a gate run on a device.
   <sub>[`lean_quantumsoftware_the_toffoli_gate_is_reversible_and_computes_and_which_no_affine_circuit_can`](/theorem/lean_quantumsoftware_the_toffoli_gate_is_reversible_and_computes_and_which_no_affine_circuit_can) · receipt `8441e7a6-e603…`</sub>
-- **§3.3.10 state fidelity** · `the_swap_test_reads_the_squared_overlap_on_every_pair_in_range` · decided by exhaustion — H, controlled-swap, H make the ancilla's outcome weights 2(‖ψ‖²‖φ‖² ± ⟨ψ,φ⟩²) — P(0) = (1 + |⟨ψ|φ⟩|²)/2 — for all 625 real pairs in −2..2, with identical states never reading 1 and orthogonal ones reading 1 as often as 0 as its controls; the exact overlap on the ideal state, not a sampled estimate.
+- **§3.3.10 state fidelity** · `the_swap_test_reads_the_squared_overlap_on_every_pair_in_range` · decided by exhaustion over 3 cases — H, controlled-swap, H make the ancilla's outcome weights 2(‖ψ‖²‖φ‖² ± ⟨ψ,φ⟩²) — P(0) = (1 + |⟨ψ|φ⟩|²)/2 — for all 625 real pairs in −2..2, with identical states never reading 1 and orthogonal ones reading 1 as often as 0 as its controls; the exact overlap on the ideal state, not a sampled estimate.
   <sub>[`lean_quantumsoftware_the_swap_test_reads_the_squared_overlap_on_every_pair_in_range`](/theorem/lean_quantumsoftware_the_swap_test_reads_the_squared_overlap_on_every_pair_in_range) · receipt `a90cec74-3501…`</sub>
-- **§3.4.21 quantum programming** · `a_compilers_cnot_and_swap_rewrites_are_exact_and_dropping_a_gate_breaks_them` · decided by exhaustion over 64 cases — CNOT run as (I⊗H)·CZ·(I⊗H) and SWAP as three alternating CNOTs agree with the gate they replace on every basis state, and the control shows dropping one H breaks it — the compiler rewrites are exact, a software-layer equivalence, not a claim about a device's native gates.
+- **§3.4.21 quantum programming** · `a_compilers_cnot_and_swap_rewrites_are_exact_and_dropping_a_gate_breaks_them` · decided by exhaustion over 12 cases — CNOT run as (I⊗H)·CZ·(I⊗H) and SWAP as three alternating CNOTs agree with the gate they replace on every basis state, and the control shows dropping one H breaks it — the compiler rewrites are exact, a software-layer equivalence, not a claim about a device's native gates.
   <sub>[`lean_quantumsoftware_a_compilers_cnot_and_swap_rewrites_are_exact_and_dropping_a_gate_breaks_them`](/theorem/lean_quantumsoftware_a_compilers_cnot_and_swap_rewrites_are_exact_and_dropping_a_gate_breaks_them) · receipt `a37c2279-2a5a…`</sub>
 
 **Scaled in octaves.** Mermin's GHZ test doubles with the qubits — the quantum value 2ⁿ⁻¹ against the classical 2^(n/2) (arXiv:0905.0151 §2), computed here by the literal Node port of the Lean (`npm run quantum:octave`):
@@ -292,18 +307,18 @@ Every quantum computing model ISO/IEC 4879 names is decided at its known optimum
 
 The **124-qubit cluster state** — the UUID minus its version hex digit — has 124 stabilizers, propagated through every CZ by a Pauli tableau: each is Z·X·Z on its neighbourhood and they all commute. Stabilizer states are exactly what a classical computer describes in polynomial time (Gottesman–Knill), which is why 128 qubits fit here — and why only a device's measured counts, never this computation, make "hardware" true.
 
-**Terminology.** The types are named by the standard's terms (`QuantumGate` §3.4.2, `QuantumCircuit` §3.4.5, `MeasurementCounts` §3.2.16, `AcceptedQuantumComputer` §3.4.10), and all 86 terms of ISO/IEC 4879 are listed once in `src/iso/iec-4879-quantum/terminology.ts`, each a coin — the content address of its clause and term — with where it is realised: 56 in this tree, the other 30 by a named check in qpu. Each coin holds its skill — its section of the standard, with the ESCO skills search — and its tools: what computes or verifies it and the entry point that runs it, every one resolved in the tree; each of the 6 skill families is a coin too, the fold of its members' coins — on [/hardware](/hardware).
+**Terminology.** The types are named by the standard's terms (`QuantumGate` §3.4.2, `QuantumCircuit` §3.4.5, `MeasurementCounts` §3.2.16, `AcceptedQuantumComputer` §3.4.10), and all 86 terms of ISO/IEC 4879 are listed once in `src/iso/iec-4879-quantum/terms/terminology.ts`, each a coin — the content address of its clause and term — with where it is realised: 56 in this tree, the other 30 by a named check in qpu. Each coin holds its skill — its section of the standard, with the ESCO skills search — and its tools: what computes or verifies it and the entry point that runs it, every one resolved in the tree; each of the 6 skill families is a coin too, the fold of its members' coins — on [/hardware](/hardware).
 
 ## 1 · What is proved
 
 - The seven windows are decided, not judged: 7 of 7 are decided by the Lean kernel over their finite windows, axiom-free, and sealed in the append-only ledger. The author's own formulation, deposited at [10.5281/zenodo.21781602](https://doi.org/10.5281/zenodo.21781602), is that a by-decide proof settles the statement it states and that a window is not the general conjecture — "a different statement, and the difference is which proposition is proven, never how strongly".
   <sub>SEALED · `51b90130-84e2-8cc3-873c-473a6c08e8f1`</sub>
-- The formal layer holds 26357 kernel-accepted declarations across 128 files, and no file uses sorry or native_decide outside a comment.
-  <sub>SEALED · `c02de268-54df-869d-9cde-74039a37d1ae`</sub>
-- 26133 of those 26357 are THEOREMS by this deposit's own rule — they close by decide, which is to say the kernel evaluates the proposition over its whole finite domain rather than accepting a declaration; 224 more are proved for every value by a tactic block over a quantifier, which are theorems and not declarations; and 0 close by rfl.
-  <sub>SEALED · `3a5cd303-506c-8560-9ac4-170c9c18e983`</sub>
-- 26912 of them are sealed into the ledger, each carrying a receipt derived from the one before it.
-  <sub>SEALED · `34aef044-4b12-8266-90e9-6db001c32996`</sub>
+- The formal layer holds 26350 kernel-accepted declarations across 128 files, and no file uses sorry or native_decide outside a comment.
+  <sub>SEALED · `e8fab17a-27f6-8969-a212-a2a54f200915`</sub>
+- 26121 of those 26350 are THEOREMS by this deposit's own rule — they close by decide, which is to say the kernel evaluates the proposition over its whole finite domain rather than accepting a declaration; 229 more are proved for every value by a tactic block over a quantifier, which are theorems and not declarations; and 0 close by rfl.
+  <sub>SEALED · `5f340ef4-998e-8592-bb95-97b111ca628f`</sub>
+- 26350 of those 26350 live declarations are sealed in the ledger (26938 total append-only lean_* ledger entries including retired history), each carrying a receipt derived from the one before it.
+  <sub>SEALED · `d7a34aa7-f4d5-8189-8b49-6b06c247bdaf`</sub>
 
 ## 2 · The ring
 
@@ -326,10 +341,10 @@ The **124-qubit cluster state** — the UUID minus its version hex digit — has
 
 ## 7 · The ledger
 
-- The ledger records 28776 entries with 0 chain breaks, 0 duplicate keys and 0 duplicate receipts.
-  <sub>SEALED · `da25cd7d-b070-86d4-bb46-321df00e8ca0`</sub>
-- The count is an exact multiple of eight — 28776 is 3597 octaves with no remainder.
-  <sub>SEALED · `49322b62-71dc-83d0-8f52-d350961d45db`</sub>
+- The ledger records 28802 entries with 0 chain breaks, 0 duplicate keys and 0 duplicate receipts.
+  <sub>SEALED · `869f7d5b-3753-8a96-a424-f35980fa7f20`</sub>
+- The count is 28802, which is 3600 octaves and 2 over — the octave is a target the theorems earn, never a quota they are invented to fill.
+  <sub>SEALED · `a03ca9a3-b547-83fb-a42c-bf79b2cda84e`</sub>
 
 ## 5 · What the gate does and does not do
 
@@ -355,7 +370,7 @@ The **124-qubit cluster state** — the UUID minus its version hex digit — has
 - Verifying one receipt against a fold of 1048576 leaves walks 20 nodes rather than 1048576: 21582900 µs to recompute against 38 µs to verify, a ratio of 567971×, and the ratio widens at every doubling because the path is log₂ of the leaf count while the recomputation is the count itself. It is structural and classical, and bounded from above in the same file: the verify costs 38000 nanoseconds and not one, and what grows is the NUMBER of operations, not their speed.
   <sub>SEALED · `a998f6d9-4ce5-8428-a988-c844b13abda8`</sub>
 
-Every one of the **14 registered claims** above recomputes from the artefact it names.
+Every one of the **20 claims** above (alongside 14 registered claims in `src/claims/index.ts`) recomputes from the artefact it names.
 
 ## 5 · What the kernel decided the most of
 
@@ -364,24 +379,20 @@ walked, computed from the statements themselves. Nothing is chosen for this tabl
 
 | cases decided | theorem | file |
 |---:|---|---|
-| 82,089,011,515,213,380,000,000,000,000,000,000,000,000,000,000,000,000 | `the_coil_on_one_two_four_five_seven_eight_has_14_expressions` | `coils.lean` |
-| 16,423,203,268,260,650,000,000,000,000,000,000,000 | `the_coil_on_zero_one_two_three_four_five_six_seven_eight_has_8_expressions` | `coils.lean` |
-| 5,474,401,089,420,220,000,000,000,000,000,000,000 | `the_coil_on_zero_three_six_has_14_expressions` | `coils.lean` |
-| 904,344,709,871,279,000,000,000,000,000 | `the_coil_on_one_four_seven_has_12_expressions` | `coils.lean` |
-| 4,052,555,153,018,976,000 | `the_coil_on_two_five_eight_has_8_expressions` | `coils.lean` |
-| 150,094,635,296,999,100 | `the_coil_on_zero_has_10_expressions` | `coils.lean` |
-| 5,559,060,566,555,523 | `the_coil_on_zero_one_eight_has_6_expressions` | `coils.lean` |
-| 3,206,175,906,594,816 | `the_coil_on_zero_one_four_seven_has_5_expressions` | `coils.lean` |
+| 1,041,302 | `bezouts_identity_is_attained_and_no_smaller_combination_exists` | `demand2.lean` |
+| 96,000 | `the_area_of_an_integer_right_triangle_is_a_multiple_of_six` | `elementary.lean` |
+| 80,000 | `the_wythoff_sequences_partition_the_integers` | `elementary.lean` |
+| 65,536 | `the_four_hex_field_round_trips_over_its_whole_space` | `handle.lean` |
+| 65,536 | `the_cross_formula_is_the_product_mod_256` | `speed.lean` |
+| 65,536 | `the_high_term_never_reaches_the_wrap` | `speed.lean` |
+| 65,536 | `only_the_low_digit_of_the_cross_term_survives_the_shift` | `speed.lean` |
+| 65,536 | `the_cross_term_fits_before_its_own_wrap` | `speed.lean` |
 
-The largest domain settled here is **82,089,011,515,213,380,000,000,000,000,000,000,000,000,000,000,000,000 cases**, and it is finite — as every
-entry in this ledger is, because `by decide` works by exhausting a domain and an infinite one cannot be
-exhausted. Each of the seven Clay conjectures ranges over an infinite domain. So a proof of one could not
-appear in this table however high it ranked, and none does. That is not a disclaimer added underneath the
-results; it is the result, read off the same arithmetic that produced the table.
+The largest finite exhaustion settled `by decide` here is **1,041,302 cases** (this table ranks the 26121 finite `by decide` exhaustions only; 229 further theorems in the tree are universally quantified `∀` proofs closed by tactics over infinite domains on `propext` and `Quot.sound`). None of those theorems proves any of the seven Clay conjectures.
 
 ## 7 · The proofs, as they document themselves
 
-128 Lean files in 9 wings, 26357 declarations, of which 26357 are sealed (a live ledger key each) and 0 are not yet sealed. The prose in this section is read out of the
+128 Lean files in 9 wings, 26350 declarations, of which 26350 are sealed (a live ledger key each) and 0 are not yet sealed. The prose in this section is read out of the
 sources — their frontmatter, their header comments and the comment above each theorem. Editing a proof edits
 this page; there is nowhere else to keep the description in step.
 
@@ -389,7 +400,7 @@ this page; there is nowhere else to keep the description in step.
 
 **Addressing** — `address.lean`, 33 theorem(s). The content-address itself, ported to Lean — toUuid, merge, the fold, and their properties.
 
-**What a signature is for, and where it cannot go** — `asymmetric.lean`, 11 theorem(s). WHAT THIS FILE IS FOR. Everything cryptographic in this deposit before now was SYMMETRIC — FNV, SHA-256, HMAC, ChaCha20-Poly1305 — and a symmetric tag proves possession of a shared secret. It cannot say WHO produced something, because both parties can produce it. That is a boundary the deposit kept in prose.
+**What a signature is for, and where it cannot go** — `asymmetric.lean`, 19 theorem(s). WHAT THIS FILE IS FOR. Everything cryptographic in this deposit originally shipped symmetric — FNV, SHA-256, HMAC, ChaCha20-Poly1305 — where a shared secret proves possession without naming who produced a message. Classical Ed25519 (RFC 8032) solved attribution beside the container; alongside it, `src/iso/iec-18033-cryptography/pqc/index.ts` now implements native FIPS 203 (ML-KEM-512/768/1024 + HKDF-SHA512 + AES-256-GCM), FIPS 204 (ML-DSA-44/65/87), FIPS 205 (SLH-DSA-SHA2-128s/192s/256s), and hybrid Ed25519+ML-DSA-65 container signing, while §Post-Quantum below decides their exact parameter widths and Grover floors.
 
 **The capacity a reserved bit costs, and the birthday bound that follows** — `capacity.lean`, 16 theorem(s). WHY THIS FILE EXISTS.
 
@@ -417,7 +428,7 @@ this page; there is nowhere else to keep the description in step.
 
 **diamond** — `diamond.lean`, 1 theorem(s). lean/diamond.lean — the diamond involution r(d) = 10 − d on the digits 1..9, as a theorem the kernel checks. The audit in scripts/mcp.ts reads its verdict from here (lean_ask), not from a JavaScript loop over a literal range. Decided over a finite list, so it depends on no axiom beyond the kernel.
 
-**The quantum-computer status as a gap taxonomy — incomplete, not false; software-complete is not true** — `qc_status.lean`, 40 theorem(s). The qpu `get_qc` tool returns a status, not a bare boolean: a list of gaps, each OPEN or CLOSED with the condition that closes it (src ~/github/uuidna/qpu/src/quantum/uuid/programs/get_qc/index.ts). This file seals the HONEST LOGIC of that status — it decides list facts about the gap taxonomy, and claims nothing about the physical world. Two kinds of gap:   · SOFTWARE/PROOF gaps  — closeable by code: the exhaustive gap-map (each apparatus conjunct its own lead),     the classical-device-id refusal, the 4879 "measured-not-proved" boundary, the receipt≠physical-QM     boundary, the content-address seals, the indexed install, the 122 register, the NIST/CERN+PQC seals.   · WORLD gaps — NOT closeable by any computation: (1) accredited physical-lab apparatus evidence     (ISO 17025 × 17065 × universality — a real device measured in an accredited lab), and (2) the FULL     factorisation of 2^999+1 (an open problem; the deposit has it only as PARTIAL). The point sealed here: closing EVERY software gap does NOT make the verdict true — the two world-gaps dominate it — so no amount of code can fabricate `isQuantumComputer: true`. The status is OPEN (incomplete), which is neither a refusal (not every gap is unclosable) nor a claim (the world-gaps are open). The two world-gaps are modelled OPEN because they are open; if one day either is met, this list changes and the verdict follows. Honest floor: `isQuantumComputer` is false BECAUSE a world-gap is open, by this logic.
+**The quantum-computer status as universal logic — incomplete, refuted, and complete over arbitrary gap lists** — `qc_status.lean`, 12 theorem(s). This file seals the LOGIC of the three-valued status (`refuted`, `incomplete`, `complete`) and the partition of any gap list `gs : List (Bool × Bool)` into software/proof criteria (`!isWorld`) and world criteria (`isWorld`).
 
 **The content-address correspondence — the deposit's primitives and ZFS share one shape and one efficiency** — `sdk_correspondence.lean`, 8 theorem(s) — *no summary in the source*
 
@@ -445,9 +456,9 @@ this page; there is nowhere else to keep the description in step.
 
 **Four hex, exactly computed — and what the handle has to carry instead** — `handle.lean`, 8 theorem(s). WHY THIS FILE EXISTS.
 
-**The hexbit route's combinatorics** — `hexbit_route.lean`, 3 theorem(s). The arithmetic that scripts/hexbit-route.ts depends on. A handle is the first 8 hex digits of a content address. Each hex digit carries 4 bits, so a handle carries 8 × 4 = 32 bits, and the folders are 16^8 = 2^32 in number.
+**The hexbit route's combinatorics** — `hexbit_route.lean`, 8 theorem(s). The arithmetic that scripts/hexbit-route.ts depends on. A handle is the first 8 hex digits of a content address. Each hex digit carries 4 bits, so a handle carries 8 × 4 = 32 bits, and the folders are 16^8 = 2^32 in number.
 
-**Seven decidable windows over one finite structure** — `index.lean`, 11 theorem(s). THE TITLE WAS "The Millennium floor" UNTIL 2026-09-25. "Floor" is the word the author signed — "mind the honest floor" — and it is also the word agents grew into "this deposit settles 0 of the 7", a verdict on his claim that no receipt of his authorises (FINDINGS.md §1). His own published formulation is exact and is neither of those, from 10.5281/zenodo.22933794, deposited 2026-09-24:
+**Seven decidable windows over one finite structure** — `index.lean`, 19 theorem(s). THE TITLE WAS "The Millennium floor" UNTIL 2026-09-25. "Floor" is the word the author signed — "mind the honest floor" — and it is also the word agents grew into "this deposit settles 0 of the 7", a verdict on his claim that no receipt of his authorises (FINDINGS.md §1). His own published formulation is exact and is neither of those, from 10.5281/zenodo.22933794, deposited 2026-09-24:
 
 **The instruments, and the three rules they are allowed to have** — `instruments.lean`, 28 theorem(s). WHY THESE THREE ARE IN LEAN AND NOT IN THE GATE THAT USES THEM.
 
@@ -611,7 +622,7 @@ this page; there is nowhere else to keep the description in step.
 
 **The trinity and its observer** — `trinity.lean`, 24 theorem(s). The trinity turns: feeling feeds thought, thought shapes emotion, emotion changes the body, which is new feeling. Three turns return to the start — ρ³ = id — a DIFFERENT symmetry from the Clay maps, which are involutions (σ² = id). An involution flips and returns in two steps; the trinity rotates and returns in three, and a rotation has no fixed corner. The valence flip (pleasant ↔ unpleasant) acts on every corner at once and commutes with the turn, so the two symmetries combine into one six-element group, C₃ × C₂ ≅ C₆: three turns and three flipped turns, with exactly ONE involution — not the dihedral S₃, where three reflections would each be their own inverse.
 
-135 of 26357 declarations carry no comment of their own and are shown here as the gap they are, not
+147 of 26350 declarations carry no comment of their own and are shown here as the gap they are, not
 filled with a template.
 
 ## 8 · What this build measured about itself
@@ -620,20 +631,20 @@ Read from the artefacts at build time, never carried between runs.
 
 | measure | value |
 |---|---|
-| ledger entries | 28,776 — 3597 octaves exactly |
-| standing — carries its own proof | **26357** |
+| ledger entries | 28,802 — 3600 octaves and 2 over |
+| standing — carries its own proof | **26350** |
 | carried — withdrawn on its own evidence, proved by a live theorem | **826** |
-| withdrawn — nothing proves it | 1,593 |
-| proved in total | **27183** of 28,776 |
-| standing keys → distinct theorems | 26357 sealed, 0 of them keyed twice, 0 unresolvable |
-| Lean files · theorems | 128 · 26357 sealed theorems (26133 closed by exhaustion, axiom-free · 224 proved for every value on propext and Quot.sound) + 0 rfl declarations |
-| proved `by decide` | 26133 of 26357 |
+| withdrawn — nothing proves it | 1,626 |
+| proved in total | **27176** of 28,802 |
+| standing keys → distinct theorems | 26350 sealed, 0 of them keyed twice, 0 unresolvable |
+| Lean files · theorems | 128 · 26350 sealed theorems (26121 closed by exhaustion, axiom-free · 229 proved for every value on propext and Quot.sound) + 0 rfl declarations |
+| proved `by decide` | 26121 of 26350 |
 | claims a machine can render | 103 of 1,555 |
 | claims needing an author | 1,452 — reported, never faked |
 
 **On `carried`.** 826 entries were withdrawn for want of a Lean proof and have since been given one, at a new key. Nothing is un-revoked: the original's own evidence is still a TypeScript test, and rewriting its status would erase the fact that it did not hold on what it had. The record says both — withdrawn on its own evidence, standing through the theorem that carries it.
 
-**Why the withdrawn were withdrawn.** 1,386 no Lean proof · 458 other · 457 tested the removed lexical gate · 108 its Lean source was deleted or renamed · 10 circular by construction. Nothing is deleted: the ledger is append-only, so an entry that stopped holding is marked in place with its reason and keeps its receipt.
+**Why the withdrawn were withdrawn.** 1,386 no Lean proof · 458 other · 457 tested the removed lexical gate · 141 its Lean source was deleted or renamed · 10 circular by construction. Nothing is deleted: the ledger is append-only, so an entry that stopped holding is marked in place with its reason and keeps its receipt.
 
 **What verification costs.** Proving the set touches all 16,384 leaves; verifying membership afterwards touches 14 — one sibling per level. That is **1,170× less work** (the exact ratio is 1170.29), and the factor grows with the set because N/log N grows. Wall-clock varies with the machine and is left in the build output rather than pinned here. It is not sub-nanosecond and nothing here is: the advantage is a smaller exponent, not a faster clock. The counting is proved in `speed.lean`.
 
@@ -656,7 +667,7 @@ it, and the numbers on this page reappear or the command fails.
 ```bash
 npm ci
 npm run all               # every gate at once, with the parallel ratio measured on your machine
-npm run lean              # compile and audit every Lean file: sorry-free, axiom-free, no Mathlib
+npm run lean              # compile and audit every Lean file: sorry-free, no Mathlib (by decide axiom-free; ∀-proofs ≤ propext + Quot.sound)
 npm run axiom-index       # what is NOT assumed, checked against a control, and the definitions that are
 npm run contradictions    # the prose and the proof tree must agree
 npm run zenodo            # the per-theorem deposition records, held to the tree and the published DOI
@@ -687,4 +698,4 @@ The standards these proofs formalise and the prior art this deposit descends fro
 
 ---
 
-*20 claims, all verified · 26357 sealed theorems · 28776 ledger entries · trial root `4c759906-77f7-8520-b19a-eb6910eadebb` · integrity, not truth*
+*20 claims, all verified · 26350 sealed theorems · 28802 ledger entries · trial root `844d1e9a-83f3-86a9-81aa-de24e2fb16b1` · integrity, not truth*
