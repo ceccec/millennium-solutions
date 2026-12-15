@@ -41,3 +41,48 @@ jobs:
         run: |
           node scripts/online-verify-e2e-test.ts
           node scripts/run-suite-security-test.ts
+      - name: QPU MCP compliance audit (live https://qpu.uuidna.com/api/mcp)
+        run: |
+          set -euo pipefail
+          node --input-type=module - <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import assert from 'node:assert/strict'
+          import { readFileSync } from 'node:fs'
+          const URL = 'https://qpu.uuidna.com/api/mcp'
+          let seq = 0
+          async function call(name, args) {
+            const res = await fetch(URL, {
+              method: 'POST', signal: AbortSignal.timeout(30_000),
+              headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+              body: JSON.stringify({ jsonrpc: '2.0', id: ++seq, method: 'tools/call', params: { name, arguments: args } }),
+            })
+            assert.equal(res.ok, true, `QPU ${name}: HTTP ${res.status}`)
+            const raw = await res.text()
+            const line = res.headers.get('content-type')?.includes('text/event-stream')
+              ? raw.split('\n').filter((l) => l.startsWith('data:')).pop()?.slice(5) ?? '' : raw
+            const msg = JSON.parse(line)
+            assert.equal(Boolean(msg.error), false, `QPU ${name}: ${msg.error?.message ?? 'rpc error'}`)
+            const txt = msg.result?.content?.find((c) => c.type === 'text')?.text
+            return msg.result?.structuredContent ?? JSON.parse(txt ?? '{}')
+          }
+          const metrics = await call('metrics', {})
+          const sec = metrics.quantumCapacity.security
+          assert.equal(metrics.quantumCapacity.gate.holds, true)
+          assert.equal(sec.address.meetsFloor, false)
+          assert.equal(sec.digest.meetsFloor, true)
+          assert.equal(metrics.quantumCapacity.zero.ftl, false)
+          assert.equal(metrics.quantumCapacity.zero.physics, false)
+          const leaks = await call('audit', { leaks: { texts: Object.fromEntries(['CITATION.cff', '.zenodo.json', 'PRIOR-ART.md'].map((f) => [f, readFileSync(f, 'utf8')])) } })
+          assert.equal(leaks.clean, true)
+          assert.equal(leaks.total, 0)
+          const prose = await call('prose', { tool: 'metrics', locale: 'en' })
+          assert.equal(prose.untranslated, 0)
+          const rel = await call('repository', { releasable: true })
+          console.log('## QPU MCP Compliance Audit (live)')
+          console.log('')
+          console.log('```text')
+          console.log(`metrics.quantumCapacity.gate.holds=${metrics.quantumCapacity.gate.holds} · address122.meetsFloor=${sec.address.meetsFloor} · digest256.meetsFloor=${sec.digest.meetsFloor} · ftl=${metrics.quantumCapacity.zero.ftl} · physics=${metrics.quantumCapacity.zero.physics}`)
+          console.log(`audit.leaks clean=${leaks.clean} total=${leaks.total} (CITATION.cff, .zenodo.json, PRIOR-ART.md)`)
+          console.log(`prose(metrics, en) untranslated=${prose.untranslated} · sentences=${prose.sentences}`)
+          console.log(`repository(releasable).holds=${rel.holds} · ${rel.says}`)
+          console.log('```')
+          EOF
