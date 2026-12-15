@@ -41,6 +41,15 @@ jobs:
         run: |
           node scripts/online-verify-e2e-test.ts
           node scripts/run-suite-security-test.ts
+  qpu-audit:
+    name: QPU MCP compliance audit (live https://qpu.uuidna.com/api/mcp)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/node
+        with:
+          deps: 'false'
       - name: QPU MCP compliance audit (live https://qpu.uuidna.com/api/mcp)
         run: |
           set -euo pipefail
