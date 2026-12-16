@@ -53,7 +53,7 @@ roots := [0, 12077, 12112, 12147, 12381, 12063, 12222, 12199, 12350, 12156]
 fixedDigits := (List.range 10).filter (fun d =&gt; reflect d == d)</code></pre>
 
 <div class="thm" id="thm-cern-records_are_numeric_plus_slug">
-<p class="thm-label"><strong>Theorem 243</strong> (<code>records_are_numeric_plus_slug</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_records_are_numeric_plus_slug.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 251</strong> (<code>records_are_numeric_plus_slug</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_records_are_numeric_plus_slug.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>exact</mi><mo>(</mo><mrow><mo>[</mo><mi>numericIds</mi><mo>,</mo><mi>slugAliases</mi><mo>]</mo></mrow><mo>,</mo><mi>records</mi><mo>)</mo></mrow><mo>=</mo><mi>true</mi></mrow></math></div>
 <pre class="thm-statement"><code>exact [numericIds, slugAliases] records = true</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{exact}\mathopen{}\left([\mathrm{numericIds},\,\mathrm{slugAliases}],\,\mathrm{records}\right) = \mathrm{true}</code></pre></details>
@@ -61,7 +61,7 @@ fixedDigits := (List.range 10).filter (fun d =&gt; reflect d == d)</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-cern-listed_urls_are_records_plus_duplicates">
-<p class="thm-label"><strong>Theorem 244</strong> (<code>listed_urls_are_records_plus_duplicates</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_listed_urls_are_records_plus_duplicates.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 252</strong> (<code>listed_urls_are_records_plus_duplicates</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_listed_urls_are_records_plus_duplicates.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>exact</mi><mo>(</mo><mrow><mo>[</mo><mi>records</mi><mo>,</mo><mi>duplicatedInSitemap</mi><mo>]</mo></mrow><mo>,</mo><mi>listedRecordUrls</mi><mo>)</mo></mrow><mo>=</mo><mi>true</mi></mrow></math></div>
 <pre class="thm-statement"><code>exact [records, duplicatedInSitemap] listedRecordUrls = true</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{exact}\mathopen{}\left([\mathrm{records},\,\mathrm{duplicatedInSitemap}],\,\mathrm{listedRecordUrls}\right) = \mathrm{true}</code></pre></details>
@@ -70,7 +70,7 @@ fixedDigits := (List.range 10).filter (fun d =&gt; reflect d == d)</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-cern-urls_are_listed_records_plus_non_records">
-<p class="thm-label"><strong>Theorem 245</strong> (<code>urls_are_listed_records_plus_non_records</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_urls_are_listed_records_plus_non_records.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 253</strong> (<code>urls_are_listed_records_plus_non_records</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_urls_are_listed_records_plus_non_records.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>exact</mi><mo>(</mo><mrow><mo>[</mo><mi>listedRecordUrls</mi><mo>,</mo><mi>nonRecordUrls</mi><mo>]</mo></mrow><mo>,</mo><mi>urls</mi><mo>)</mo></mrow><mo>=</mo><mi>true</mi></mrow></math></div>
 <pre class="thm-statement"><code>exact [listedRecordUrls, nonRecordUrls] urls = true</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{exact}\mathopen{}\left([\mathrm{listedRecordUrls},\,\mathrm{nonRecordUrls}],\,\mathrm{urls}\right) = \mathrm{true}</code></pre></details>
@@ -79,7 +79,7 @@ fixedDigits := (List.range 10).filter (fun d =&gt; reflect d == d)</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-cern-fixed_and_swapped_partition_the_records">
-<p class="thm-label"><strong>Theorem 246</strong> (<code>fixed_and_swapped_partition_the_records</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_fixed_and_swapped_partition_the_records.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 254</strong> (<code>fixed_and_swapped_partition_the_records</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_fixed_and_swapped_partition_the_records.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>exact</mi><mo>(</mo><mrow><mo>[</mo><mi>fixed</mi><mo>,</mo><mi>swapped</mi><mo>]</mo></mrow><mo>,</mo><mi>records</mi><mo>)</mo></mrow><mo>=</mo><mi>true</mi></mrow></math></div>
 <pre class="thm-statement"><code>exact [fixed, swapped] records = true</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{exact}\mathopen{}\left([\mathrm{fixed},\,\mathrm{swapped}],\,\mathrm{records}\right) = \mathrm{true}</code></pre></details>
@@ -88,7 +88,7 @@ fixedDigits := (List.range 10).filter (fun d =&gt; reflect d == d)</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-cern-oai_harvest_is_complete">
-<p class="thm-label"><strong>Theorem 247</strong> (<code>oai_harvest_is_complete</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_oai_harvest_is_complete.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 255</strong> (<code>oai_harvest_is_complete</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_oai_harvest_is_complete.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>exact</mi><mo>(</mo><mrow><mo>[</mo><mi>oaiHarvested</mi><mo>]</mo></mrow><mo>,</mo><mi>oaiCompleteListSize</mi><mo>)</mo></mrow><mo>=</mo><mi>true</mi></mrow></math></div>
 <pre class="thm-statement"><code>exact [oaiHarvested] oaiCompleteListSize = true</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{exact}\mathopen{}\left([\mathrm{oaiHarvested}],\,\mathrm{oaiCompleteListSize}\right) = \mathrm{true}</code></pre></details>
@@ -97,7 +97,7 @@ fixedDigits := (List.range 10).filter (fun d =&gt; reflect d == d)</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-cern-oai_union_is_the_sum_of_its_parts">
-<p class="thm-label"><strong>Theorem 248</strong> (<code>oai_union_is_the_sum_of_its_parts</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_oai_union_is_the_sum_of_its_parts.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 256</strong> (<code>oai_union_is_the_sum_of_its_parts</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_oai_union_is_the_sum_of_its_parts.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>exact</mi><mo>(</mo><mrow><mo>[</mo><mi>oaiInBoth</mi><mo>,</mo><mi>oaiOnly</mi><mo>]</mo></mrow><mo>,</mo><mi>oaiHarvested</mi><mo>)</mo></mrow><mo>=</mo><mi>true</mi></mrow><mo>∧</mo><mrow><mrow><mi>exact</mi><mo>(</mo><mrow><mo>[</mo><mi>oaiInBoth</mi><mo>,</mo><mi>oaiOnly</mi><mo>,</mo><mi>siteOnly</mi><mo>]</mo></mrow><mo>,</mo><mi>oaiUnion</mi><mo>)</mo></mrow><mo>=</mo><mi>true</mi></mrow></mrow></math></div>
 <pre class="thm-statement"><code>exact [oaiInBoth, oaiOnly] oaiHarvested = true ∧ exact [oaiInBoth, oaiOnly, siteOnly] oaiUnion = true</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{exact}\mathopen{}\left([\mathrm{oaiInBoth},\,\mathrm{oaiOnly}],\,\mathrm{oaiHarvested}\right) = \mathrm{true} \land \mathrm{exact}\mathopen{}\left([\mathrm{oaiInBoth},\,\mathrm{oaiOnly},\,\mathrm{siteOnly}],\,\mathrm{oaiUnion}\right) = \mathrm{true}</code></pre></details>
@@ -105,7 +105,7 @@ fixedDigits := (List.range 10).filter (fun d =&gt; reflect d == d)</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-cern-the_digit_buckets_sum_to_the_records">
-<p class="thm-label"><strong>Theorem 249</strong> (<code>the_digit_buckets_sum_to_the_records</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_the_digit_buckets_sum_to_the_records.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 257</strong> (<code>the_digit_buckets_sum_to_the_records</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_the_digit_buckets_sum_to_the_records.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>fold</mi><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>↦</mo><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mrow><mo>,</mo><mi>roots</mi><mo>,</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mi>records</mi></mrow></math></div>
 <pre class="thm-statement"><code>roots.foldl (fun a b =&gt; a + b) 0 = records</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\operatorname{fold}_{a,\,b \mapsto a + b}\left(\mathrm{roots},\, 0\right) = \mathrm{records}</code></pre></details>
@@ -113,7 +113,7 @@ fixedDigits := (List.range 10).filter (fun d =&gt; reflect d == d)</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-cern-the_fixed_count_is_the_bucket_of_digit_five">
-<p class="thm-label"><strong>Theorem 250</strong> (<code>the_fixed_count_is_the_bucket_of_digit_five</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_the_fixed_count_is_the_bucket_of_digit_five.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 258</strong> (<code>the_fixed_count_is_the_bucket_of_digit_five</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_the_fixed_count_is_the_bucket_of_digit_five.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mi>fixedDigits</mi><mo>=</mo><mrow><mo>[</mo><mn>5</mn><mo>]</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mi>bucketSum</mi><mo>(</mo><mi>roots</mi><mo>,</mo><mi>fixedDigits</mi><mo>)</mo></mrow><mo>=</mo><mi>fixed</mi></mrow></mrow><mo>∧</mo><mrow><mrow><mi>bucketSum</mi><mo>(</mo><mi>roots</mi><mo>,</mo><mrow><mo>{</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>∣</mo><mrow><mrow><mi>reflect</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow><mo>≠</mo><mi>d</mi></mrow><mo>}</mo></mrow><mo>)</mo></mrow><mo>=</mo><mi>swapped</mi></mrow></mrow><mo>∧</mo><mrow><mrow><mrow><mi>bucketSum</mi><mo>(</mo><mi>roots</mi><mo>,</mo><mi>fixedDigits</mi><mo>)</mo></mrow><mo>+</mo><mrow><mi>bucketSum</mi><mo>(</mo><mi>roots</mi><mo>,</mo><mrow><mo>{</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>∣</mo><mrow><mrow><mi>reflect</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow><mo>≠</mo><mi>d</mi></mrow><mo>}</mo></mrow><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mi>total</mi><mo>(</mo><mi>roots</mi><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>fixedDigits = [5] ∧ bucketSum roots fixedDigits = fixed ∧ bucketSum roots ((List.range 10).filter (fun d =&gt; reflect d != d)) = swapped ∧ bucketSum roots fixedDigits + bucketSum roots ((List.range 10).filter (fun d =&gt; reflect d != d)) = total roots</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{fixedDigits} = [5] \land \mathrm{bucketSum}\mathopen{}\left(\mathrm{roots},\,\mathrm{fixedDigits}\right) = \mathrm{fixed} \land \mathrm{bucketSum}\mathopen{}\left(\mathrm{roots},\,\{\, d \in \{0,\dots,9\} \mid \mathrm{reflect}\mathopen{}\left(d\right) \neq d \,\}\right) = \mathrm{swapped} \land \mathrm{bucketSum}\mathopen{}\left(\mathrm{roots},\,\mathrm{fixedDigits}\right) + \mathrm{bucketSum}\mathopen{}\left(\mathrm{roots},\,\{\, d \in \{0,\dots,9\} \mid \mathrm{reflect}\mathopen{}\left(d\right) \neq d \,\}\right) = \mathrm{total}\mathopen{}\left(\mathrm{roots}\right)</code></pre></details>
@@ -121,7 +121,7 @@ fixedDigits := (List.range 10).filter (fun d =&gt; reflect d == d)</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 22 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-cern-the_reflection_is_an_involution_on_the_digits">
-<p class="thm-label"><strong>Theorem 251</strong> (<code>the_reflection_is_an_involution_on_the_digits</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_the_reflection_is_an_involution_on_the_digits.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 259</strong> (<code>the_reflection_is_an_involution_on_the_digits</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_cern_the_reflection_is_an_involution_on_the_digits.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mn>10</mn><mo>-</mo><mrow><mn>10</mn><mo>-</mo><mi>d</mi></mrow></mrow><mo>=</mo><mi>d</mi></mrow></mrow><mo>=</mo><mi>true</mi></mrow></math></div>
 <pre class="thm-statement"><code>(List.range 10).all (fun d =&gt; 10 - (10 - d) == d) = true</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall d \in \{0,\dots,9\},\; 10 - 10 - d = d = \mathrm{true}</code></pre></details>

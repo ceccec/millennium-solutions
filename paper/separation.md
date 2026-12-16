@@ -52,7 +52,7 @@ labels := List.range 28
 pairs := hubs.flatMap (fun a =&gt; (hubs.filter (fun b =&gt; b != a)).map (fun b =&gt; (a, b)))</code></pre>
 
 <div class="thm" id="thm-separation-the_ring_is_the_same_around_every_hub">
-<p class="thm-label"><strong>Theorem 1001</strong> (<code>the_ring_is_the_same_around_every_hub</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_ring_is_the_same_around_every_hub.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1009</strong> (<code>the_ring_is_the_same_around_every_hub</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_ring_is_the_same_around_every_hub.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>p</mi><mo>∈</mo><mi>pairs</mi><mo>,</mo><mrow><mrow><mi>ring</mi><mo>(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>)</mo></mrow><mo>=</mo><mrow><mi>ring</mi><mo>(</mo><msub><mi>p</mi><mn>2</mn></msub><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>pairs.all (fun p =&gt; ring p.1 == ring p.2)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall p \in \mathrm{pairs},\; \mathrm{ring}\mathopen{}\left(p_{1}\right) = \mathrm{ring}\mathopen{}\left(p_{2}\right)</code></pre></details>
@@ -61,7 +61,7 @@ pairs := hubs.flatMap (fun a =&gt; (hubs.filter (fun b =&gt; b != a)).map (fun b
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-separation-the_ring_separates_no_two_subjects">
-<p class="thm-label"><strong>Theorem 1002</strong> (<code>the_ring_separates_no_two_subjects</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_ring_separates_no_two_subjects.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1010</strong> (<code>the_ring_separates_no_two_subjects</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_ring_separates_no_two_subjects.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>p</mi><mo>∈</mo><mi>pairs</mi><mo>,</mo><mrow><mo>¬</mo><mrow><mrow><mi>ring</mi><mo>(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>)</mo></mrow><mo>≠</mo><mrow><mi>ring</mi><mo>(</mo><msub><mi>p</mi><mn>2</mn></msub><mo>)</mo></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>pairs.all (fun p =&gt; !(ring p.1 != ring p.2))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall p \in \mathrm{pairs},\; \lnot \mathrm{ring}\mathopen{}\left(p_{1}\right) \neq \mathrm{ring}\mathopen{}\left(p_{2}\right)</code></pre></details>
@@ -70,7 +70,7 @@ pairs := hubs.flatMap (fun a =&gt; (hubs.filter (fun b =&gt; b != a)).map (fun b
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-separation-the_varying_reading_separates_every_pair">
-<p class="thm-label"><strong>Theorem 1003</strong> (<code>the_varying_reading_separates_every_pair</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_varying_reading_separates_every_pair.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1011</strong> (<code>the_varying_reading_separates_every_pair</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_varying_reading_separates_every_pair.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mrow><mo>|</mo><mi>pairs</mi><mo>|</mo></mrow><mo>=</mo><mn>6</mn></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mi>labels</mi><mo>|</mo></mrow><mo>=</mo><mn>28</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mi>hubs</mi><mo>|</mo></mrow><mo>=</mo><mn>3</mn></mrow></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>p</mi><mo>∈</mo><mi>pairs</mi><mo>,</mo><mrow><mrow><mi>window</mi><mo>(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>)</mo></mrow><mo>≠</mo><mrow><mi>window</mi><mo>(</mo><msub><mi>p</mi><mn>2</mn></msub><mo>)</mo></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>pairs.length == 6 &amp;&amp; labels.length == 28 &amp;&amp; hubs.length == 3 &amp;&amp; pairs.all (fun p =&gt; window p.1 != window p.2)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\mathrm{pairs}\right| = 6 \land \left|\mathrm{labels}\right| = 28 \land \left|\mathrm{hubs}\right| = 3 \land \forall p \in \mathrm{pairs},\; \mathrm{window}\mathopen{}\left(p_{1}\right) \neq \mathrm{window}\mathopen{}\left(p_{2}\right)</code></pre></details>
@@ -79,7 +79,7 @@ pairs := hubs.flatMap (fun a =&gt; (hubs.filter (fun b =&gt; b != a)).map (fun b
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-separation-the_ring_takes_one_value_and_the_control_takes_three">
-<p class="thm-label"><strong>Theorem 1004</strong> (<code>the_ring_takes_one_value_and_the_control_takes_three</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_ring_takes_one_value_and_the_control_takes_three.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1012</strong> (<code>the_ring_takes_one_value_and_the_control_takes_three</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_ring_takes_one_value_and_the_control_takes_three.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mi>valuesTaken</mi><mo>(</mo><mi>ring</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow><mo>∧</mo><mrow><mrow><mi>valuesTaken</mi><mo>(</mo><mi>window</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>valuesTaken ring == 1 &amp;&amp; valuesTaken window == 3</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{valuesTaken}\mathopen{}\left(\mathrm{ring}\right) = 1 \land \mathrm{valuesTaken}\mathopen{}\left(\mathrm{window}\right) = 3</code></pre></details>
@@ -88,7 +88,7 @@ pairs := hubs.flatMap (fun a =&gt; (hubs.filter (fun b =&gt; b != a)).map (fun b
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-separation-no_label_of_the_ring_narrows_the_subject">
-<p class="thm-label"><strong>Theorem 1005</strong> (<code>no_label_of_the_ring_narrows_the_subject</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_no_label_of_the_ring_narrows_the_subject.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1013</strong> (<code>no_label_of_the_ring_narrows_the_subject</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_no_label_of_the_ring_narrows_the_subject.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mi>labels</mi><mo>,</mo><mrow><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>h</mi><mo>∈</mo><mi>hubs</mi><mo>∣</mo><mrow><mi>d</mi><mo>∈</mo><mrow><mi>ring</mi><mo>(</mo><mi>h</mi><mo>)</mo></mrow></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mrow><mo>|</mo><mi>hubs</mi><mo>|</mo></mrow></mrow><mo>∨</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>h</mi><mo>∈</mo><mi>hubs</mi><mo>∣</mo><mrow><mi>d</mi><mo>∈</mo><mrow><mi>ring</mi><mo>(</mo><mi>h</mi><mo>)</mo></mrow></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>0</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>labels.all (fun d =&gt; (hubs.filter (fun h =&gt; (ring h).contains d)).length == hubs.length || (hubs.filter (fun h =&gt; (ring h).contains d)).length == 0)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall d \in \mathrm{labels},\; \left|\{\, h \in \mathrm{hubs} \mid d \in \mathrm{ring}\mathopen{}\left(h\right) \,\}\right| = \left|\mathrm{hubs}\right| \lor \left|\{\, h \in \mathrm{hubs} \mid d \in \mathrm{ring}\mathopen{}\left(h\right) \,\}\right| = 0</code></pre></details>
@@ -97,7 +97,7 @@ pairs := hubs.flatMap (fun a =&gt; (hubs.filter (fun b =&gt; b != a)).map (fun b
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-separation-every_label_of_the_varying_reading_names_one_subject">
-<p class="thm-label"><strong>Theorem 1006</strong> (<code>every_label_of_the_varying_reading_names_one_subject</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_every_label_of_the_varying_reading_names_one_subject.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1014</strong> (<code>every_label_of_the_varying_reading_names_one_subject</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_every_label_of_the_varying_reading_names_one_subject.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mi>labels</mi><mo>,</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>h</mi><mo>∈</mo><mi>hubs</mi><mo>∣</mo><mrow><mi>d</mi><mo>∈</mo><mrow><mi>window</mi><mo>(</mo><mi>h</mi><mo>)</mo></mrow></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>1</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>labels.all (fun d =&gt; (hubs.filter (fun h =&gt; (window h).contains d)).length == 1)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall d \in \mathrm{labels},\; \left|\{\, h \in \mathrm{hubs} \mid d \in \mathrm{window}\mathopen{}\left(h\right) \,\}\right| = 1</code></pre></details>
@@ -106,7 +106,7 @@ pairs := hubs.flatMap (fun a =&gt; (hubs.filter (fun b =&gt; b != a)).map (fun b
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-separation-the_printed_balance_holds_only_when_the_soil_is_zero">
-<p class="thm-label"><strong>Theorem 1007</strong> (<code>the_printed_balance_holds_only_when_the_soil_is_zero</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_printed_balance_holds_only_when_the_soil_is_zero.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1015</strong> (<code>the_printed_balance_holds_only_when_the_soil_is_zero</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_printed_balance_holds_only_when_the_soil_is_zero.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>m</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>23</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>∀</mo><mi>s</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>23</mn><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mi>m</mi><mo>=</mo><mrow><mi>m</mi><mo>+</mo><mi>s</mi></mrow></mrow><mo>=</mo><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range 24).all (fun m =&gt; (List.range 24).all (fun s =&gt; (m == m + s) == (s == 0)))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall m \in \{0,\dots,23\},\; \forall s \in \{0,\dots,23\},\; m = m + s = s = 0</code></pre></details>
@@ -115,7 +115,7 @@ pairs := hubs.flatMap (fun a =&gt; (hubs.filter (fun b =&gt; b != a)).map (fun b
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 576 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-separation-the_intended_update_is_injective_in_the_soil">
-<p class="thm-label"><strong>Theorem 1008</strong> (<code>the_intended_update_is_injective_in_the_soil</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_intended_update_is_injective_in_the_soil.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1016</strong> (<code>the_intended_update_is_injective_in_the_soil</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_separation_the_intended_update_is_injective_in_the_soil.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>m</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>23</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>∀</mo><mi>s</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>23</mn><mo>}</mo></mrow><mo>,</mo><mrow><mo>∀</mo><mi>t</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>23</mn><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mrow><mi>m</mi><mo>+</mo><mi>s</mi></mrow><mo>=</mo><mrow><mi>m</mi><mo>+</mo><mi>t</mi></mrow></mrow><mo>=</mo><mrow><mi>s</mi><mo>=</mo><mi>t</mi></mrow></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range 24).all (fun m =&gt; (List.range 24).all (fun s =&gt; (List.range 24).all (fun t =&gt; ((m + s) == (m + t)) == (s == t))))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall m \in \{0,\dots,23\},\; \forall s \in \{0,\dots,23\},\; \forall t \in \{0,\dots,23\},\; m + s = m + t = s = t</code></pre></details>

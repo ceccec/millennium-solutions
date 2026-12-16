@@ -6,7 +6,7 @@ head:
 ---
 # Prior art — what is restated, what is claimed, and the difference
 
-Of 26,356 machine-checked declarations, **26,303** restate work that already has an author and
+Of 26,364 machine-checked declarations, **26,311** restate work that already has an author and
 **53** are about this deposit's own construction. Each source file declares which it is, in its own
 frontmatter; [`src/iso/690-record/priorart.lean`](https://github.com/ceccec/millennium-solutions/blob/main/src/iso/690-record/priorart.lean)
 holds the same partition as a table the kernel decides over, and the build fails if the two disagree.
@@ -27,7 +27,7 @@ fact about the world, and this deposit does not assert it.
 
 | | theorems |
 |---|---|
-| attributed to named earlier work | **26,303** |
+| attributed to named earlier work | **26,311** |
 | unclassified — no search performed, status unknown | **53** |
 | claimed as novel | **0** |
 
@@ -47,7 +47,7 @@ searched, where, and when. An earlier version of this page claimed novelty for 7
 that nothing earlier exists because no one went to check is the same defect as asserting a proof because no
 one went to read it.
 
-## Restated from named earlier work — 121 sources, 26,303 theorems
+## Restated from named earlier work — 121 sources, 26,311 theorems
 
 No novelty is claimed over any of these. What is done here is to decide each over a stated finite domain,
 which is a contribution of verification, not of discovery.
@@ -57,7 +57,7 @@ which is a contribution of verification, not of discovery.
 <tr><td><code>answer.lean</code></td><td>8</td><td>primality certificates — a probable prime is not a proved prime (Miller–Rabin, 1976/1980; a proof is a certificate or a deterministic test)</td><td>the c2 rules restate that distinction and claim nothing of it; the c1 rules and the gate's own agreement with its rules are this deposit's answer system (src/answer), stated here so the TypeScript can be held to the file.</td></tr>
 <tr><td><code>apis.lean</code></td><td>4</td><td>public API directories — the OpenAPI catalogue of APIs.guru</td><td>the counts are over the APIs.guru directory (apis.guru), which is the named source; the partition identities are this tree's own arithmetic over its run.</td></tr>
 <tr><td><code>arith.lean</code></td><td>7</td><td>elementary number theory — trial division and primality</td><td>trial division is the classical method for finding a prime factor (Wikipedia, "Integer factorization"); Fermat's factorization method is a second classical route (Wikipedia, "Fermat's factorization method"). The file's decisions are kernel-checked instances of these; neither method is new here.</td></tr>
-<tr><td><code>asymmetric.lean</code></td><td>19</td><td>public-key signatures on elliptic curves</td><td>Ed25519 — Daniel J. Bernstein, Niels Duif, Tanja Lange, Peter Schwabe and Bo-Yin Yang, 2011; standardised as RFC 8032 (Josefsson and Liusvaara, 2017). SHA-512 is FIPS 180-4 (NIST). The curve, the signature scheme and the hash are all theirs and none is this deposit's. The implementation in src/iso/iec-18033-cryptography/sign/ed25519.ts is checked against their published vectors by scripts/crypto-kat.ts, which is where the assurance for the PRIMITIVE lives — not here. Nothing below decides that Ed25519 is secure, and a file that appeared to would be claiming a result nobody has.</td></tr>
+<tr><td><code>asymmetric.lean</code></td><td>27</td><td>public-key signatures on elliptic curves</td><td>Ed25519 — Daniel J. Bernstein, Niels Duif, Tanja Lange, Peter Schwabe and Bo-Yin Yang, 2011; standardised as RFC 8032 (Josefsson and Liusvaara, 2017). SHA-512 is FIPS 180-4 (NIST). The curve, the signature scheme and the hash are all theirs and none is this deposit's. The implementation in src/iso/iec-18033-cryptography/sign/ed25519.ts is checked against their published vectors by scripts/crypto-kat.ts, which is where the assurance for the PRIMITIVE lives — not here. Nothing below decides that Ed25519 is secure, and a file that appeared to would be claiming a result nobody has.</td></tr>
 <tr><td><code>asymmetry.lean</code></td><td>8</td><td>the injectivity of a map on a finite set, and the involution; the one-way function of cryptography, whose whole content is that a relation is easy in one direction and not the other.</td><td>NONE OF IT IS THIS DEPOSIT'S. An involution is its own inverse by definition, a non-injective map loses information by definition, and "easy forwards, hard backwards" is the premise of public-key cryptography (Diffie–Hellman 1976). What is this deposit's is neither: it is that its own cross formulas are sorted into the two kinds and the difference is decided rather than assumed, on the ring it reasons about.</td></tr>
 <tr><td><code>authority.lean</code></td><td>8</td><td>elementary set and order arithmetic over finite lists</td><td>NO NOVELTY IS CLAIMED AND NONE IS DENIED. Membership, set difference and monotonicity over finite lists are elementary and older than anyone could name. This row is kind 1 rather than kind 2 because kind 2 asserts a search was performed and found nothing, and none was performed for these. What is this deposit's is not the arithmetic: it is that a rule about WHOSE STATEMENT MAY STAND is decided by the kernel instead of argued inside the gate that applies it.</td></tr>
 <tr><td><code>bridge.lean</code></td><td>8</td><td>digit roots (casting out nines) and linear congruential recurrences over Z/n</td><td>That 2^n mod 9 cycles with period 6, and that x -&gt; ax+b mod n is the linear congruential map, are both standard. What is stated here is neither: it is that this deposit's OWN cross-subject families, computed in src/entangle, reduce to orbits of the affine maps its own src/iso/80000-2-mathematics/group.lean settles — the two halves of the deposit describing one object.</td></tr>
@@ -240,7 +240,7 @@ which is a contribution of verification, not of discovery.
 - **positional notation and the counting of subsets — powers of two** — 8 theorems, in `hexbit_route.lean`
 - **primality certificates — a probable prime is not a proved prime (Miller–Rabin, 1976/1980; a proof is a certificate or a deterministic test)** — 8 theorems, in `answer.lean`
 - **public API directories — the OpenAPI catalogue of APIs.guru** — 4 theorems, in `apis.lean`
-- **public-key signatures on elliptic curves** — 19 theorems, in `asymmetric.lean`
+- **public-key signatures on elliptic curves** — 27 theorems, in `asymmetric.lean`
 - **quantum teleportation (Bennett, Brassard, Crépeau, Jozsa, Peres, Wootters, Phys. Rev. Lett. 70, 1895, 1993), which sends two classical bits per teleported qubit and proves fewer than two would permit superluminal signalling, so the two bits are random and must be transmitted; and RFC 9562 (2024), which fixes the UUID variant field to the two-bit pattern 10.** — 8 theorems, in `qpu_gateway.lean`
 - **siteswap notation for juggling (Klimek, Tiemann and Magnusson, independently c. 1985; the average theorem and the permutation criterion are due to Buhler, Eisenbud, Graham and Wright, 1994); the Pythagorean comma (antiquity); Maekawa's and Kawasaki's theorems on flat-foldable vertices (1980s); the crystallographic restriction theorem (19th century, Bravais and after); the moment of inertia and angular acceleration (Euler, Newton); the least common multiple (Euclid).** — 8 theorems, in `entangled.lean`
 - **standard enumerative combinatorics — the factorial n!, the binomial coefficient C(n,k) with Pascal's rule C(n+1,k+1) = C(n,k+1) + C(n,k) and the symmetry C(n,k) = C(n,n−k), the triangular (handshake) numbers n(n+1)/2, the row sum ∑_k C(n,k) = 2^n, and the two-colour Ramsey number R(2,n) = n. These are textbook (Pascal; Ramsey 1930). Read from qpu.uuidna.com's Combinatorics.lean (~/github/uuidna/qpu), where each is stated as an rfl certificate on a single input, on 2026-11-09 and ported here.** — 8 theorems, in `combinatorics.lean`

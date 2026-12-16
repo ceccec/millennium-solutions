@@ -5,14 +5,14 @@ title: Every state change, dated
 # Provenance of this deposit's ledger
 
 **Recomputed on every build** from git history and the append-only ledger. Regenerate with
-`npm run forensic`. Content-address `0667f69d-8144-8d4f-bd49-bce4060be2b3`.
+`npm run forensic`. Content-address `65633382-923c-8b0a-90a4-f2ba666e7dbb`.
 
 ## What this record establishes
 
 | | |
 |---|---:|
-| ledger entries | **28,808** |
-| standing — proved and sealed | 26,356 |
+| ledger entries | **28,816** |
+| standing — proved and sealed | 26,364 |
 | carried — withdrawn, proved by a live theorem | 826 |
 | withdrawn — nothing currently proves them | 1,626 |
 | receipt chain, recomputed | **0 breaks — intact** |

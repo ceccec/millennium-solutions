@@ -2107,6 +2107,8 @@ aside: false
 <a href="/paper/authority#thm-authority-clearing_changes_no_seal"><code>clearing_changes_no_seal</code> <span>authority.lean</span></a>
 <a href="/paper/width#thm-width-clearing_the_floor_is_two_hundred_fifty_six_free_bits"><code>clearing_the_floor_is_two_hundred_fifty_six_free_bits</code> <span>width.lean</span></a>
 <a href="/paper/width#thm-width-clearing_the_floor_needs_a_cost_exponent_of_at_least_256"><code>clearing_the_floor_needs_a_cost_exponent_of_at_least_256</code> <span>width.lean</span></a>
+<a href="/paper/asymmetric#thm-asymmetric-cnsa2_allowlist_and_prohibited_sets_are_disjoint"><code>cnsa2_allowlist_and_prohibited_sets_are_disjoint</code> <span>asymmetric.lean</span></a>
+<a href="/paper/asymmetric#thm-asymmetric-cnsa2_hash_floors_clear_one_hundred_twenty_eight_bits"><code>cnsa2_hash_floors_clear_one_hundred_twenty_eight_bits</code> <span>asymmetric.lean</span></a>
 <a href="/paper/extension#thm-extension-coiling_over_a_grid_is_exactly_equality_of_extensions"><code>coiling_over_a_grid_is_exactly_equality_of_extensions</code> <span>extension.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-collapse_selects_one_state_deterministically"><code>collapse_selects_one_state_deterministically</code> <span>mechanical.lean</span></a>
 <a href="/paper/qc_status#thm-qc_status-complete_iff_not_disproven_and_done"><code>complete_iff_not_disproven_and_done</code> <span>qc_status.lean</span></a>
@@ -2371,6 +2373,7 @@ aside: false
 <a href="/paper/index#thm-index-hodge_gap_doubling_span_misses_units_already_at_mod_fifteen"><code>hodge_gap_doubling_span_misses_units_already_at_mod_fifteen</code> <span>index.lean</span></a>
 <a href="/paper/entangled#thm-entangled-holding_the_pole_wider_slows_every_fall"><code>holding_the_pole_wider_slows_every_fall</code> <span>entangled.lean</span></a>
 <a href="/paper/asymmetric#thm-asymmetric-hybrid_ed25519_plus_ml_dsa_65_escort_container_count"><code>hybrid_ed25519_plus_ml_dsa_65_escort_container_count</code> <span>asymmetric.lean</span></a>
+<a href="/paper/asymmetric#thm-asymmetric-hybrid_ed25519_plus_ml_dsa_87_escort_container_count"><code>hybrid_ed25519_plus_ml_dsa_87_escort_container_count</code> <span>asymmetric.lean</span></a>
 <a href="/paper/quantum_hardware#thm-quantum_hardware-ideal_counts_at_ten_thousand_shots_are_above_classical"><code>ideal_counts_at_ten_thousand_shots_are_above_classical</code> <span>quantum_hardware.lean</span></a>
 <a href="/paper/reached#thm-reached-in_a_magic_square_the_centre_is_five_and_the_corners_are_even"><code>in_a_magic_square_the_centre_is_five_and_the_corners_are_even</code> <span>reached.lean</span></a>
 <a href="/paper/qc_status#thm-qc_status-incomplete_needs_some_evidence_absent"><code>incomplete_needs_some_evidence_absent</code> <span>qc_status.lean</span></a>
@@ -2505,9 +2508,6 @@ aside: false
 <a href="/paper/widths#thm-widths-one_more_bit_doubles_the_space_at_every_width"><code>one_more_bit_doubles_the_space_at_every_width</code> <span>widths.lean</span></a>
 <a href="/paper/nim#thm-nim-one_more_step_of_fuel_changes_nothing_once_it_exceeds_an_argument"><code>one_more_step_of_fuel_changes_nothing_once_it_exceeds_an_argument</code> <span>nim.lean</span></a>
 <a href="/paper/energy#thm-energy-one_part_in_three_is_a_third_at_every_scale_for_every_m"><code>one_part_in_three_is_a_third_at_every_scale_for_every_m</code> <span>energy.lean</span></a>
-<a href="/paper/quantum_textbooks#thm-quantum_textbooks-one_query_recovers_every_three_bit_hidden_string"><code>one_query_recovers_every_three_bit_hidden_string</code> <span>quantum_textbooks.lean</span></a>
-<a href="/paper/quantum_textbooks#thm-quantum_textbooks-one_query_separates_every_balanced_from_every_constant_function"><code>one_query_separates_every_balanced_from_every_constant_function</code> <span>quantum_textbooks.lean</span></a>
-<a href="/paper/coin#thm-coin-one_side_is_reflected_onto_itself"><code>one_side_is_reflected_onto_itself</code> <span>coin.lean</span></a>
 </div>
 
 </div>

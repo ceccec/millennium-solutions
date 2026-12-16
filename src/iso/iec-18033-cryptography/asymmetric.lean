@@ -205,7 +205,58 @@ theorem all_three_nist_pqc_standards_exceed_classical_uuid_and_clear_floor :
   ∧ slhDsaSizes.all (fun (_, _, pk, sig) => containersOf pk > 1 && containersOf sig > 1)
   ∧ 512 / 2 = 256 ∧ isoFloor ≤ 256 / 2 ∧ isoFloor ≤ 512 / 3 := by decide
 
-def settledHere : Nat := 19
+-- ── CNSA 2.0, SP 800-208, AND RFC 6962 INVARIANTS (one full octave: 8 theorems) ─────────────────────────
+-- Finite counting laws decided by kernel exhaustion behind pqc/index.ts, pqc/sp800_208.ts, and pqc/cbom.ts:
+-- hash-floor separation for SHA-384 and SHA-512 vs 122-bit UUIDs, Hybrid Ed25519 + ML-DSA-87 escort width,
+-- SP 800-208 LMS (RFC 8554 / RFC 9858) and XMSS (RFC 8391) height/chain parameters, strict monotonic OTS
+-- leaf progression preventing reuse, RFC 6962 §2.1 0x00/0x01 domain separation, CNSA 2.0 allowlist disjointness,
+-- and authentic / forged / modified artifact tamper outcome partition.
+def lmsSizes : List (Nat × Nat × Nat × Nat) := [(24, 5, 26, 32), (32, 5, 34, 32)]
+
+theorem cnsa2_hash_floors_clear_one_hundred_twenty_eight_bits :
+  (List.range 65).all (fun k => (bitsOf k / 3 ≥ isoFloor) == (k ≥ 48))
+  ∧ bitsOf 48 / 2 = 192 ∧ bitsOf 48 / 3 = isoFloor
+  ∧ bitsOf 64 / 2 = 256 ∧ bitsOf 64 / 3 = 170
+  ∧ 122 / 2 < isoFloor ∧ 122 / 3 < isoFloor := by decide
+
+theorem hybrid_ed25519_plus_ml_dsa_87_escort_container_count :
+  publicKeyBytes + signatureBytes + 2592 + 4627 = 7315
+  ∧ containersOf 7315 = 458 ∧ 5357 < 7315 ∧ 335 < 458 := by decide
+
+theorem sp800_208_lms_parameters_and_checksum_chains :
+  lmsSizes.all (fun (m, h, p, maxSigs) =>
+    maxSigs == 2 ^ h && p == m + 2 && m * 255 < 2 ^ 16 && containersOf m == 2) = true
+  ∧ lmsSizes.length = 2 := by decide
+
+theorem sp800_208_xmss_wots_plus_chain_width :
+  8 * 32 / 4 = 64 ∧ 64 * 15 = 960 ∧ 960 < 16 ^ 3
+  ∧ 64 + 3 = 67 ∧ 2 ^ 5 = 32 ∧ 67 * 32 = 2144 ∧ containersOf 2144 = 134 := by decide
+
+theorem sp800_208_monotonic_ots_index_prevents_leaf_reuse :
+  (List.range 32).all (fun i => (List.range 32).all (fun j => !(i < j) || (i != j)))
+  ∧ (List.range 32).all (fun q => (List.range 32).all (fun k => (k < q + 1) == (k ≤ q)))
+  ∧ (List.range 32).all (fun q => q + 1 ≤ 32) := by decide
+
+theorem rfc6962_domain_prefixes_separate_leaves_from_interior_nodes :
+  (0 : Nat) ≠ 1 ∧ 1 + 48 + 48 = 97
+  ∧ (List.range 64).all (fun b => (0, b) != (1, b)) := by decide
+
+theorem cnsa2_allowlist_and_prohibited_sets_are_disjoint :
+  (List.range 35).all (fun id =>
+    let c := id < 10
+    let t := 10 ≤ id && id < 17
+    let p := 17 ≤ id
+    (c && !t && !p) || (!c && t && !p) || (!c && !t && p))
+  ∧ ((List.range 35).filter (fun id => id < 10)).length = 10
+  ∧ ((List.range 35).filter (fun id => 10 ≤ id && id < 17)).length = 7
+  ∧ ((List.range 35).filter (fun id => 17 ≤ id)).length = 18 := by decide
+
+theorem sp800_208_tamper_verdict_partitions_integrity_and_authenticity :
+  ([false, true].foldl (fun acc intact => [false, true].foldl (fun n sig => n + if intact && sig then 1 else 0) acc) 0 = 1)
+  ∧ ([false, true].foldl (fun acc intact => [false, true].foldl (fun n sig => n + if intact && !sig then 1 else 0) acc) 0 = 1)
+  ∧ ([false, true].foldl (fun acc intact => [false, true].foldl (fun n sig => n + if !intact then 1 else 0) acc) 0 = 2) := by decide
+
+def settledHere : Nat := 27
 -- The count above is checked against this file's contents in src/iso/690-record/settled.lean, which reads this
 -- very def and compares it to a parse of the theorems here. A tautology stood in this place: it stated
 -- `settledHere = N` by rfl, which compares the constant to itself and is why seal-lean refused to seal

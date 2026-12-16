@@ -8,6 +8,14 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_7_6"><code>tetB_is_closed_under_aff_7_6</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_8_1"><code>tetB_is_closed_under_aff_8_1</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_8_4"><code>tetB_is_closed_under_aff_8_4</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_8_7"><code>tetB_is_closed_under_aff_8_7</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_pow_3"><code>tetB_is_closed_under_pow_3</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_pow_5"><code>tetB_is_closed_under_pow_5</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_all"><code>tetB_lies_inside_all</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_orbit"><code>tetB_lies_inside_orbit</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_pow_5_image"><code>tetB_lies_inside_pow_5_image</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_units"><code>tetB_lies_inside_units</code> <span>imagined_22.lean</span></a>
 <a href="/paper/answer_route#thm-answer_route-text_only_when_nothing_else_holds"><code>text_only_when_nothing_else_holds</code> <span>answer_route.lean</span></a>
@@ -2500,14 +2508,6 @@ aside: false
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_7_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_7_image_survives_reversal</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_8_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_8_image_survives_reversal</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_all_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_all_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_cubes_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_cubes_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_orbit_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_orbit_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_pow_2_fixed_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_pow_2_fixed_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_pow_5_image_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_pow_5_image_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_pow_5_image_survives_reversal"><code>the_chain_of_aff_8_8_over_pow_5_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_primitives_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_primitives_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_reflfixed_survives_reversal"><code>the_chain_of_aff_8_8_over_reflfixed_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_selfinv_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_selfinv_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
 </div>
 
 </div>

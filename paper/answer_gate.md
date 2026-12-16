@@ -27,7 +27,7 @@ allBools := [false, true]
 allFlags := allVals.flatMap fun v =&gt; allCerts.flatMap fun c =&gt; allBools.flatMap fun ch =&gt; allBools.flatMap fun b =&gt;</code></pre>
 
 <div class="thm" id="thm-answer_gate-exactly_eleven_are_accepted">
-<p class="thm-label"><strong>Theorem 218</strong> (<code>exactly_eleven_are_accepted</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_exactly_eleven_are_accepted.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 226</strong> (<code>exactly_eleven_are_accepted</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_exactly_eleven_are_accepted.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>x</mi><mo>∈</mo><mi>allFlags</mi><mo>∣</mo><mi>ok</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>11</mn></mrow></math></div>
 <pre class="thm-statement"><code>(allFlags.filter ok).length = 11</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, x \in \mathrm{allFlags} \mid \mathrm{ok}\mathopen{}\left(x\right) \,\}\right| = 11</code></pre></details>
@@ -36,7 +36,7 @@ allFlags := allVals.flatMap fun v =&gt; allCerts.flatMap fun c =&gt; allBools.fl
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-answer_gate-truth_without_a_proof_is_refused">
-<p class="thm-label"><strong>Theorem 219</strong> (<code>truth_without_a_proof_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_truth_without_a_proof_is_refused.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 227</strong> (<code>truth_without_a_proof_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_truth_without_a_proof_is_refused.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>ok</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></math></div>
 <pre class="thm-statement"><code>ok f = false</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{ok}\mathopen{}\left(f\right) = \mathrm{false}</code></pre></details>
@@ -46,7 +46,7 @@ allFlags := allVals.flatMap fun v =&gt; allCerts.flatMap fun c =&gt; allBools.fl
   unfold</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-answer_gate-falsehood_without_a_proof_is_refused">
-<p class="thm-label"><strong>Theorem 220</strong> (<code>falsehood_without_a_proof_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_falsehood_without_a_proof_is_refused.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 228</strong> (<code>falsehood_without_a_proof_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_falsehood_without_a_proof_is_refused.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>ok</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></math></div>
 <pre class="thm-statement"><code>ok f = false</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{ok}\mathopen{}\left(f\right) = \mathrm{false}</code></pre></details>
@@ -56,7 +56,7 @@ allFlags := allVals.flatMap fun v =&gt; allCerts.flatMap fun c =&gt; allBools.fl
   unfold</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-answer_gate-sourced_without_a_doi_is_refused">
-<p class="thm-label"><strong>Theorem 221</strong> (<code>sourced_without_a_doi_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_sourced_without_a_doi_is_refused.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 229</strong> (<code>sourced_without_a_doi_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_sourced_without_a_doi_is_refused.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>ok</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></math></div>
 <pre class="thm-statement"><code>ok f = false</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{ok}\mathopen{}\left(f\right) = \mathrm{false}</code></pre></details>
@@ -66,7 +66,7 @@ allFlags := allVals.flatMap fun v =&gt; allCerts.flatMap fun c =&gt; allBools.fl
   unfold</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-answer_gate-unknown_with_a_certificate_is_refused">
-<p class="thm-label"><strong>Theorem 222</strong> (<code>unknown_with_a_certificate_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_unknown_with_a_certificate_is_refused.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 230</strong> (<code>unknown_with_a_certificate_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_unknown_with_a_certificate_is_refused.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>ok</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></math></div>
 <pre class="thm-statement"><code>ok f = false</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{ok}\mathopen{}\left(f\right) = \mathrm{false}</code></pre></details>
@@ -76,7 +76,7 @@ allFlags := allVals.flatMap fun v =&gt; allCerts.flatMap fun c =&gt; allBools.fl
   unfold</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-answer_gate-unknown_without_a_blocking_step_is_refused">
-<p class="thm-label"><strong>Theorem 223</strong> (<code>unknown_without_a_blocking_step_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_unknown_without_a_blocking_step_is_refused.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 231</strong> (<code>unknown_without_a_blocking_step_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_unknown_without_a_blocking_step_is_refused.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>ok</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></math></div>
 <pre class="thm-statement"><code>ok f = false</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{ok}\mathopen{}\left(f\right) = \mathrm{false}</code></pre></details>
@@ -86,7 +86,7 @@ allFlags := allVals.flatMap fun v =&gt; allCerts.flatMap fun c =&gt; allBools.fl
   unfold</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-answer_gate-unchecked_is_refused">
-<p class="thm-label"><strong>Theorem 224</strong> (<code>unchecked_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_unchecked_is_refused.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 232</strong> (<code>unchecked_is_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answergate_unchecked_is_refused.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>ok</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></math></div>
 <pre class="thm-statement"><code>ok f = false</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{ok}\mathopen{}\left(f\right) = \mathrm{false}</code></pre></details>

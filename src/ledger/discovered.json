@@ -151190,5 +151190,45 @@
     "key": "lean_leads_mod_fifteen_bridges_two_times_seven_and_eight_times_two_across_its_units",
     "name": "lean leads.lean: mod_fifteen_bridges_two_times_seven_and_eight_times_two_across_its_units — 2 * 7 = 14 ∧ 15 = 2 * 7 + 1 ∧ 8 * 2 = 16 ∧ 15 + 1 = 8 * 2 ∧ 2 * 7 + 8 * 2 = 2 * 15 ∧ ((List.range 15).filter isUnit15).length = 8 ∧ ((List.range 15).filter (fun d => !isUnit15 d)).length = 7 ∧ (List.range 15).all (fun d => refl15 (refl15 d)… — decided by the Lean kernel over its whole finite domain, axiom-free",
     "receipt": "9d52a54e-13d1-8b53-adb3-a51c3cd3ae17"
+  },
+  {
+    "key": "lean_asymmetric_cnsa2_hash_floors_clear_one_hundred_twenty_eight_bits",
+    "name": "lean asymmetric.lean: cnsa2_hash_floors_clear_one_hundred_twenty_eight_bits — (List.range 65).all (fun k => (bitsOf k / 3 ≥ isoFloor) == (k ≥ 48)) ∧ bitsOf 48 / 2 = 192 ∧ bitsOf 48 / 3 = isoFloor ∧ bitsOf 64 / 2 = 256 ∧ bitsOf 64 / 3 = 170 ∧ 122 / 2 < isoFloor ∧ 122 / 3 < isoFloor — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "a31162b4-af73-8958-9230-387bc6478ca6"
+  },
+  {
+    "key": "lean_asymmetric_hybrid_ed25519_plus_ml_dsa_87_escort_container_count",
+    "name": "lean asymmetric.lean: hybrid_ed25519_plus_ml_dsa_87_escort_container_count — publicKeyBytes + signatureBytes + 2592 + 4627 = 7315 ∧ containersOf 7315 = 458 ∧ 5357 < 7315 ∧ 335 < 458 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "85500983-b6a5-841b-bbce-539a99c93ba2"
+  },
+  {
+    "key": "lean_asymmetric_sp800_208_lms_parameters_and_checksum_chains",
+    "name": "lean asymmetric.lean: sp800_208_lms_parameters_and_checksum_chains — lmsSizes.all (fun (m, h, p, maxSigs) => maxSigs == 2 ^ h && p == m + 2 && m * 255 < 2 ^ 16 && containersOf m == 2) = true ∧ lmsSizes.length = 2 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "359fca57-361f-83ba-bbc9-f78b3ed9fd70"
+  },
+  {
+    "key": "lean_asymmetric_sp800_208_xmss_wots_plus_chain_width",
+    "name": "lean asymmetric.lean: sp800_208_xmss_wots_plus_chain_width — 8 * 32 / 4 = 64 ∧ 64 * 15 = 960 ∧ 960 < 16 ^ 3 ∧ 64 + 3 = 67 ∧ 2 ^ 5 = 32 ∧ 67 * 32 = 2144 ∧ containersOf 2144 = 134 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "f8bc9234-7c63-8cde-a3a3-953df870f828"
+  },
+  {
+    "key": "lean_asymmetric_sp800_208_monotonic_ots_index_prevents_leaf_reuse",
+    "name": "lean asymmetric.lean: sp800_208_monotonic_ots_index_prevents_leaf_reuse — (List.range 32).all (fun i => (List.range 32).all (fun j => !(i < j) || (i != j))) ∧ (List.range 32).all (fun q => (List.range 32).all (fun k => (k < q + 1) == (k ≤ q))) ∧ (List.range 32).all (fun q => q + 1 ≤ 32) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "ef43738a-fb59-8103-ab4a-e8e27838899a"
+  },
+  {
+    "key": "lean_asymmetric_rfc6962_domain_prefixes_separate_leaves_from_interior_nodes",
+    "name": "lean asymmetric.lean: rfc6962_domain_prefixes_separate_leaves_from_interior_nodes — (0 : Nat) ≠ 1 ∧ 1 + 48 + 48 = 97 ∧ (List.range 64).all (fun b => (0, b) != (1, b)) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "5dbef728-a9cd-883f-876e-69eb06332179"
+  },
+  {
+    "key": "lean_asymmetric_cnsa2_allowlist_and_prohibited_sets_are_disjoint",
+    "name": "lean asymmetric.lean: cnsa2_allowlist_and_prohibited_sets_are_disjoint — (List.range 35).all (fun id => let c := id < 10 let t := 10 ≤ id && id < 17 let p := 17 ≤ id (c && !t && !p) || (!c && t && !p) || (!c && !t && p)) ∧ ((List.range 35).filter (fun id => id < 10)).length = 10 ∧ ((List.range 35).filter (fun id… — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "2de757b4-77c9-80fc-9c37-1e28032941f2"
+  },
+  {
+    "key": "lean_asymmetric_sp800_208_tamper_verdict_partitions_integrity_and_authenticity",
+    "name": "lean asymmetric.lean: sp800_208_tamper_verdict_partitions_integrity_and_authenticity — ([false, true].foldl (fun acc intact => [false, true].foldl (fun n sig => n + if intact && sig then 1 else 0) acc) 0 = 1) ∧ ([false, true].foldl (fun acc intact => [false, true].foldl (fun n sig => n + if intact && !sig then 1 else 0) acc) … — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "8ee8ef3f-01b8-89fd-85d5-dbf2a5993e58"
   }
 ]

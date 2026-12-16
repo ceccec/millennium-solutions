@@ -19,7 +19,7 @@ wrong proposal can never become a TRUE or FALSE. The lemmas below say why a chec
 that a missing witness can never produce FALSE.
 
 <div class="thm" id="thm-arith-factor_rules_out_prime">
-<p class="thm-label"><strong>Theorem 190</strong> (<code>factor_rules_out_prime</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_factor_rules_out_prime.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 198</strong> (<code>factor_rules_out_prime</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_factor_rules_out_prime.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>primeB</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></math></div>
 <pre class="thm-statement"><code>primeB n = false</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{primeB}\mathopen{}\left(n\right) = \mathrm{false}</code></pre></details>
@@ -28,7 +28,7 @@ that a missing witness can never produce FALSE.
   unfold</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-arith-case_91_false">
-<p class="thm-label"><strong>Theorem 191</strong> (<code>case_91_false</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_case_91_false.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 199</strong> (<code>case_91_false</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_case_91_false.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>verdictOf</mi><mo>(</mo><mn>91</mn><mo>,</mo><mrow><mi>some</mi><mo>(</mo><mrow><mo>(</mo><mn>7</mn><mo>,</mo><mn>13</mn><mo>)</mo></mrow><mo>)</mo></mrow><mo>)</mo></mrow><mo>=</mo><mi>Value.FALSE</mi></mrow></math></div>
 <pre class="thm-statement"><code>verdictOf 91 (some (7, 13)) = Value.FALSE</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{verdictOf}\mathopen{}\left(91,\,\mathrm{some}\mathopen{}\left(\left(7,\,13\right)\right)\right) = \mathrm{Value.FALSE}</code></pre></details>
@@ -36,7 +36,7 @@ that a missing witness can never produce FALSE.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-arith-case_97_true">
-<p class="thm-label"><strong>Theorem 192</strong> (<code>case_97_true</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_case_97_true.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 200</strong> (<code>case_97_true</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_case_97_true.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>verdictOf</mi><mo>(</mo><mn>97</mn><mo>,</mo><mi>none</mi><mo>)</mo></mrow><mo>=</mo><mi>Value.TRUE</mi></mrow></math></div>
 <pre class="thm-statement"><code>verdictOf 97 none = Value.TRUE</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{verdictOf}\mathopen{}\left(97,\,\mathrm{none}\right) = \mathrm{Value.TRUE}</code></pre></details>
@@ -44,7 +44,7 @@ that a missing witness can never produce FALSE.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-arith-case_91_no_witness_unknown">
-<p class="thm-label"><strong>Theorem 193</strong> (<code>case_91_no_witness_unknown</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_case_91_no_witness_unknown.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 201</strong> (<code>case_91_no_witness_unknown</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_case_91_no_witness_unknown.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>verdictOf</mi><mo>(</mo><mn>91</mn><mo>,</mo><mi>none</mi><mo>)</mo></mrow><mo>=</mo><mi>Value.UNKNOWN</mi></mrow></math></div>
 <pre class="thm-statement"><code>verdictOf 91 none = Value.UNKNOWN</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{verdictOf}\mathopen{}\left(91,\,\mathrm{none}\right) = \mathrm{Value.UNKNOWN}</code></pre></details>
@@ -52,7 +52,7 @@ that a missing witness can never produce FALSE.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-arith-wrong_witness_refused">
-<p class="thm-label"><strong>Theorem 194</strong> (<code>wrong_witness_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_wrong_witness_refused.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 202</strong> (<code>wrong_witness_refused</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_wrong_witness_refused.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>verdictOf</mi><mo>(</mo><mn>97</mn><mo>,</mo><mrow><mi>some</mi><mo>(</mo><mrow><mo>(</mo><mn>7</mn><mo>,</mo><mn>13</mn><mo>)</mo></mrow><mo>)</mo></mrow><mo>)</mo></mrow><mo>=</mo><mi>Value.UNKNOWN</mi></mrow></math></div>
 <pre class="thm-statement"><code>verdictOf 97 (some (7, 13)) = Value.UNKNOWN</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{verdictOf}\mathopen{}\left(97,\,\mathrm{some}\mathopen{}\left(\left(7,\,13\right)\right)\right) = \mathrm{Value.UNKNOWN}</code></pre></details>
@@ -60,7 +60,7 @@ that a missing witness can never produce FALSE.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-arith-no_witness_never_false">
-<p class="thm-label"><strong>Theorem 195</strong> (<code>no_witness_never_false</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_no_witness_never_false.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 203</strong> (<code>no_witness_never_false</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_no_witness_never_false.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>verdictOf</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>none</mi><mo>)</mo></mrow><mo>≠</mo><mi>Value.FALSE</mi></mrow></math></div>
 <pre class="thm-statement"><code>verdictOf n none ≠ Value.FALSE</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{verdictOf}\mathopen{}\left(n,\,\mathrm{none}\right) \neq \mathrm{Value.FALSE}</code></pre></details>
@@ -69,7 +69,7 @@ that a missing witness can never produce FALSE.
   show</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-arith-false_implies_not_prime">
-<p class="thm-label"><strong>Theorem 196</strong> (<code>false_implies_not_prime</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_false_implies_not_prime.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 204</strong> (<code>false_implies_not_prime</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answer.arith_false_implies_not_prime.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>primeB</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></math></div>
 <pre class="thm-statement"><code>primeB n = false</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{primeB}\mathopen{}\left(n\right) = \mathrm{false}</code></pre></details>

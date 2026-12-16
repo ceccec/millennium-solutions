@@ -8,6 +8,9 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/quantum_textbooks#thm-quantum_textbooks-one_query_recovers_every_three_bit_hidden_string"><code>one_query_recovers_every_three_bit_hidden_string</code> <span>quantum_textbooks.lean</span></a>
+<a href="/paper/quantum_textbooks#thm-quantum_textbooks-one_query_separates_every_balanced_from_every_constant_function"><code>one_query_separates_every_balanced_from_every_constant_function</code> <span>quantum_textbooks.lean</span></a>
+<a href="/paper/coin#thm-coin-one_side_is_reflected_onto_itself"><code>one_side_is_reflected_onto_itself</code> <span>coin.lean</span></a>
 <a href="/paper/merkaba#thm-merkaba-one_tetrahedron_covers_half_the_units"><code>one_tetrahedron_covers_half_the_units</code> <span>merkaba.lean</span></a>
 <a href="/paper/quantum_models#thm-quantum_models-one_way_measurement_applies_h_rz_for_every_angle_and_both_outcomes"><code>one_way_measurement_applies_h_rz_for_every_angle_and_both_outcomes</code> <span>quantum_models.lean</span></a>
 <a href="/paper/quantum_models#thm-quantum_models-one_way_without_the_cluster_bond_does_not_apply_the_gate"><code>one_way_without_the_cluster_bond_does_not_apply_the_gate</code> <span>quantum_models.lean</span></a>
@@ -2333,6 +2336,7 @@ aside: false
 <a href="/paper/trinity#thm-trinity-reverse_turn_inverts_the_turn"><code>reverse_turn_inverts_the_turn</code> <span>trinity.lean</span></a>
 <a href="/paper/rays#thm-rays-reversing_the_sense_twice_is_the_identity"><code>reversing_the_sense_twice_is_the_identity</code> <span>rays.lean</span></a>
 <a href="/paper/instruments#thm-instruments-reverting_once_leaves_nothing_further_to_attribute"><code>reverting_once_leaves_nothing_further_to_attribute</code> <span>instruments.lean</span></a>
+<a href="/paper/asymmetric#thm-asymmetric-rfc6962_domain_prefixes_separate_leaves_from_interior_nodes"><code>rfc6962_domain_prefixes_separate_leaves_from_interior_nodes</code> <span>asymmetric.lean</span></a>
 <a href="/paper/hexbit_route#thm-hexbit_route-rfc9562_free_payload_partition_is_one_hundred_twenty_two"><code>rfc9562_free_payload_partition_is_one_hundred_twenty_two</code> <span>hexbit_route.lean</span></a>
 <a href="/paper/index#thm-index-riemann_gap_involution_admits_off_center_symmetric_pair"><code>riemann_gap_involution_admits_off_center_symmetric_pair</code> <span>index.lean</span></a>
 <a href="/paper/flow#thm-flow-ring_sums_agree_where_their_terms_agree"><code>ring_sums_agree_where_their_terms_agree</code> <span>flow.lean</span></a>
@@ -2384,6 +2388,10 @@ aside: false
 <a href="/paper/dimensions#thm-dimensions-some_targets_have_no_solution_at_all"><code>some_targets_have_no_solution_at_all</code> <span>dimensions.lean</span></a>
 <a href="/paper/merkle#thm-merkle-sorting_is_what_makes_the_fold_order_free"><code>sorting_is_what_makes_the_fold_order_free</code> <span>merkle.lean</span></a>
 <a href="/paper/answer_gate#thm-answer_gate-sourced_without_a_doi_is_refused"><code>sourced_without_a_doi_is_refused</code> <span>answer_gate.lean</span></a>
+<a href="/paper/asymmetric#thm-asymmetric-sp800_208_lms_parameters_and_checksum_chains"><code>sp800_208_lms_parameters_and_checksum_chains</code> <span>asymmetric.lean</span></a>
+<a href="/paper/asymmetric#thm-asymmetric-sp800_208_monotonic_ots_index_prevents_leaf_reuse"><code>sp800_208_monotonic_ots_index_prevents_leaf_reuse</code> <span>asymmetric.lean</span></a>
+<a href="/paper/asymmetric#thm-asymmetric-sp800_208_tamper_verdict_partitions_integrity_and_authenticity"><code>sp800_208_tamper_verdict_partitions_integrity_and_authenticity</code> <span>asymmetric.lean</span></a>
+<a href="/paper/asymmetric#thm-asymmetric-sp800_208_xmss_wots_plus_chain_width"><code>sp800_208_xmss_wots_plus_chain_width</code> <span>asymmetric.lean</span></a>
 <a href="/paper/widths#thm-widths-splitting_a_width_is_undone_by_either_part"><code>splitting_a_width_is_undone_by_either_part</code> <span>widths.lean</span></a>
 <a href="/paper/energy#thm-energy-splitting_then_burning_is_the_identity_at_every_ledger_value"><code>splitting_then_burning_is_the_identity_at_every_ledger_value</code> <span>energy.lean</span></a>
 <a href="/paper/energy#thm-energy-splitting_then_burning_is_the_identity_at_the_ideal"><code>splitting_then_burning_is_the_identity_at_the_ideal</code> <span>energy.lean</span></a>
@@ -2500,14 +2508,6 @@ aside: false
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_6_5"><code>tetB_is_closed_under_aff_6_5</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_6_8"><code>tetB_is_closed_under_aff_6_8</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_7_3"><code>tetB_is_closed_under_aff_7_3</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_7_6"><code>tetB_is_closed_under_aff_7_6</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_8_1"><code>tetB_is_closed_under_aff_8_1</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_8_4"><code>tetB_is_closed_under_aff_8_4</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_8_7"><code>tetB_is_closed_under_aff_8_7</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_pow_3"><code>tetB_is_closed_under_pow_3</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_pow_5"><code>tetB_is_closed_under_pow_5</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_all"><code>tetB_lies_inside_all</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_lies_inside_orbit"><code>tetB_lies_inside_orbit</code> <span>imagined_22.lean</span></a>
 </div>
 
 </div>

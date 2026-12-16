@@ -24,7 +24,7 @@ centre (the heart). That shared structure is real; it is still not a proof of an
 axioms, every proof `by decide`, no Mathlib.
 
 <div class="thm" id="thm-reflection-universal_reflection_involution">
-<p class="thm-label"><strong>Theorem 1418</strong> (<code>universal_reflection_involution</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_reflection_involution.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1426</strong> (<code>universal_reflection_involution</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_reflection_involution.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>10</mn><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mi>refl</mi><mo>(</mo><mrow><mi>refl</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>=</mo><mi>d</mi></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>∣</mo><mrow><mrow><mi>refl</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow><mo>=</mo><mi>d</mi></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>1</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range 11).all (fun d =&gt; refl (refl d) == d) ∧ ((List.range 10).filter (fun d =&gt; refl d == d)).length = 1</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall d \in \{0,\dots,10\},\; \mathrm{refl}\mathopen{}\left(\mathrm{refl}\mathopen{}\left(d\right)\right) = d \land \left|\{\, d \in \{0,\dots,9\} \mid \mathrm{refl}\mathopen{}\left(d\right) = d \,\}\right| = 1</code></pre></details>
@@ -33,7 +33,7 @@ axioms, every proof `by decide`, no Mathlib.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 21 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-reflection-universal_centre_is_five">
-<p class="thm-label"><strong>Theorem 1419</strong> (<code>universal_centre_is_five</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_centre_is_five.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1427</strong> (<code>universal_centre_is_five</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_centre_is_five.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>{</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>∣</mo><mrow><mrow><mi>refl</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow><mo>=</mo><mi>d</mi></mrow><mo>}</mo></mrow><mo>=</mo><mrow><mo>[</mo><mn>5</mn><mo>]</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>((List.range 10).filter (fun d =&gt; refl d == d)) = [5]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\{\, d \in \{0,\dots,9\} \mid \mathrm{refl}\mathopen{}\left(d\right) = d \,\} = [5]</code></pre></details>
@@ -42,7 +42,7 @@ axioms, every proof `by decide`, no Mathlib.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 10 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-reflection-universal_pairs_sum_to_ten">
-<p class="thm-label"><strong>Theorem 1420</strong> (<code>universal_pairs_sum_to_ten</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_pairs_sum_to_ten.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1428</strong> (<code>universal_pairs_sum_to_ten</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_pairs_sum_to_ten.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>10</mn><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mi>d</mi><mo>+</mo><mrow><mi>refl</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>10</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range 11).all (fun d =&gt; d + refl d == 10)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall d \in \{0,\dots,10\},\; d + \mathrm{refl}\mathopen{}\left(d\right) = 10</code></pre></details>
@@ -51,7 +51,7 @@ axioms, every proof `by decide`, no Mathlib.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 11 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-reflection-universal_reflection_reverses_the_domain">
-<p class="thm-label"><strong>Theorem 1421</strong> (<code>universal_reflection_reverses_the_domain</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_reflection_reverses_the_domain.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1429</strong> (<code>universal_reflection_reverses_the_domain</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_reflection_reverses_the_domain.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>refl</mi><mo>[</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>10</mn><mo>}</mo></mrow><mo>]</mo></mrow><mo>=</mo><mrow><mi>reverse</mi><mo>(</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>10</mn><mo>}</mo></mrow><mo>)</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range 11).map refl = (List.range 11).reverse</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{refl}[\{0,\dots,10\}] = \operatorname{reverse}\left(\{0,\dots,10\}\right)</code></pre></details>
@@ -60,7 +60,7 @@ axioms, every proof `by decide`, no Mathlib.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 121 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-reflection-universal_reflection_is_not_an_involution_above_ten">
-<p class="thm-label"><strong>Theorem 1422</strong> (<code>universal_reflection_is_not_an_involution_above_ten</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_reflection_is_not_an_involution_above_ten.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1430</strong> (<code>universal_reflection_is_not_an_involution_above_ten</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_reflection_is_not_an_involution_above_ten.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mrow><mi>k</mi><mo>+</mo><mn>11</mn></mrow><mo>∣</mo><mi>k</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>}</mo></mrow><mo>,</mo><mrow><mo>¬</mo><mrow><mrow><mi>refl</mi><mo>(</mo><mrow><mi>refl</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>=</mo><mi>d</mi></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>((List.range 10).map (fun k =&gt; k + 11)).all (fun d =&gt; ¬ (refl (refl d) == d))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall d \in \{\, k + 11 \mid k \in \{0,\dots,9\} \,\},\; \lnot \mathrm{refl}\mathopen{}\left(\mathrm{refl}\mathopen{}\left(d\right)\right) = d</code></pre></details>
@@ -69,7 +69,7 @@ axioms, every proof `by decide`, no Mathlib.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 10 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-reflection-universal_z9_reflection_permutes_the_units">
-<p class="thm-label"><strong>Theorem 1423</strong> (<code>universal_z9_reflection_permutes_the_units</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_z9_reflection_permutes_the_units.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1431</strong> (<code>universal_z9_reflection_permutes_the_units</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_z9_reflection_permutes_the_units.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>{</mo><mrow><mrow><mn>9</mn><mo>-</mo><mi>d</mi></mrow><mo>mod</mo><mn>9</mn></mrow><mo>∣</mo><mi>d</mi><mo>∈</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>}</mo></mrow><mo>=</mo><mrow><mo>[</mo><mn>8</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>([1, 2, 4, 5, 7, 8].map (fun d =&gt; (9 - d) % 9)) = [8, 7, 5, 4, 2, 1]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\{\, 9 - d \bmod 9 \mid d \in [1,\,2,\,4,\,5,\,7,\,8] \,\} = [8,\,7,\,5,\,4,\,2,\,1]</code></pre></details>
@@ -78,7 +78,7 @@ axioms, every proof `by decide`, no Mathlib.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 6 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-reflection-universal_millennium_reflection_escapes_the_units">
-<p class="thm-label"><strong>Theorem 1424</strong> (<code>universal_millennium_reflection_escapes_the_units</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_millennium_reflection_escapes_the_units.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1432</strong> (<code>universal_millennium_reflection_escapes_the_units</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_millennium_reflection_escapes_the_units.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>¬</mo><mrow><mo>∀</mo><mi>u</mi><mo>∈</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow><mo>,</mo><mrow><mrow><mi>refl</mi><mo>(</mo><mi>u</mi><mo>)</mo></mrow><mo>∈</mo><mrow><mo>[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>]</mo></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>¬ ([1, 2, 4, 5, 7, 8].all (fun u =&gt; [1, 2, 4, 5, 7, 8].contains (refl u)))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\lnot \forall u \in [1,\,2,\,4,\,5,\,7,\,8],\; \mathrm{refl}\mathopen{}\left(u\right) \in [1,\,2,\,4,\,5,\,7,\,8]</code></pre></details>
@@ -86,7 +86,7 @@ axioms, every proof `by decide`, no Mathlib.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 6 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-reflection-universal_reflection_is_the_vortex_reflection_shifted">
-<p class="thm-label"><strong>Theorem 1425</strong> (<code>universal_reflection_is_the_vortex_reflection_shifted</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_reflection_is_the_vortex_reflection_shifted.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1433</strong> (<code>universal_reflection_is_the_vortex_reflection_shifted</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_reflection_universal_reflection_is_the_vortex_reflection_shifted.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>9</mn><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mrow><mn>10</mn><mo>-</mo><mi>d</mi></mrow><mo>mod</mo><mn>9</mn></mrow><mo>=</mo><mrow><mrow><mrow><mrow><mn>9</mn><mo>-</mo><mi>d</mi></mrow><mo>mod</mo><mn>9</mn></mrow><mo>+</mo><mn>1</mn></mrow><mo>mod</mo><mn>9</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range 10).all (fun d =&gt; (10 - d) % 9 == ((9 - d) % 9 + 1) % 9)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall d \in \{0,\dots,9\},\; 10 - d \bmod 9 = 9 - d \bmod 9 + 1 \bmod 9</code></pre></details>

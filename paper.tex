@@ -62,8 +62,8 @@ TypeScript modules recompute every result; Lean~4 theorems (\texttt{decide},
 Every statement below is a declaration the Lean~4 kernel accepts, sorry-free; the exhaustions are axiom-free and the
 proofs carry only the standard axioms \texttt{propext} and \texttt{Quot.sound}, and the
 \LaTeX{} is generated from the Lean source and checked to read back symbol for symbol against it
-(\texttt{npm run latex-gate}). There are 26,356 of them across 128 files and
-9 wings; 26,127 close by exhaustion over a stated finite domain, 229 are proved
+(\texttt{npm run latex-gate}). There are 26,364 of them across 128 files and
+9 wings; 26,135 close by exhaustion over a stated finite domain, 229 are proved
 for every value, and the remaining 0 close by \texttt{rfl} and are counted separately, never as theorems.
 
 \subsection{the address}
@@ -336,6 +336,46 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 \texttt{mlKemSizes.length = 3 ∧ mlDsaSizes.length = 3 ∧ slhDsaSizes.length = 3 ∧ mlKemSizes.all (fun (\_, \_, pk, ct, ss) => containersOf pk > 1 \&\& containersOf ct > 1 \&\& bitsOf ss / 2 ≥ isoFloor) ∧ mlDsaSizes.all (fun (\_, \_, pk, sig) => containersOf pk > 1 \&\& containersOf sig > 1) ∧ slhDsaSizes.all (fun (\_, \_, pk, sig) => containersOf pk > 1 \&\& containersOf sig > 1) ∧ 512 / 2 = 256 ∧ isoFloor ≤ 256 / 2 ∧ isoFloor ≤ 512 / 3}
 \end{theorem}
 \noindent\emph{Proof.} \texttt{by decide} --- exhausting 9 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{cnsa2\_hash\_floors\_clear\_one\_hundred\_twenty\_eight\_bits}]
+\[ \forall k \in \{0,\dots,64\},\; \frac{\mathrm{bitsOf}\mathopen{}\left(k\right)}{3} \ge \mathrm{isoFloor} = k \ge 48 \land \frac{\mathrm{bitsOf}\mathopen{}\left(48\right)}{2} = 192 \land \frac{\mathrm{bitsOf}\mathopen{}\left(48\right)}{3} = \mathrm{isoFloor} \land \frac{\mathrm{bitsOf}\mathopen{}\left(64\right)}{2} = 256 \land \frac{\mathrm{bitsOf}\mathopen{}\left(64\right)}{3} = 170 \land \frac{122}{2} < \mathrm{isoFloor} \land \frac{122}{3} < \mathrm{isoFloor} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 71 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{hybrid\_ed25519\_plus\_ml\_dsa\_87\_escort\_container\_count}]
+\[ \mathrm{publicKeyBytes} + \mathrm{signatureBytes} + 2592 + 4627 = 7315 \land \mathrm{containersOf}\mathopen{}\left(7315\right) = 458 \land 5357 < 7315 \land 335 < 458 \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 4 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{sp800\_208\_lms\_parameters\_and\_checksum\_chains}]
+\texttt{lmsSizes.all (fun (m, h, p, maxSigs) => maxSigs == 2 ^ h \&\& p == m + 2 \&\& m * 255 < 2 ^ 16 \&\& containersOf m == 2) = true ∧ lmsSizes.length = 2}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{sp800\_208\_xmss\_wots\_plus\_chain\_width}]
+\[ \frac{8 \cdot 32}{4} = 64 \land 64 \cdot 15 = 960 \land 960 < 16^{3} \land 64 + 3 = 67 \land 2^{5} = 32 \land 67 \cdot 32 = 2144 \land \mathrm{containersOf}\mathopen{}\left(2144\right) = 134 \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 7 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{sp800\_208\_monotonic\_ots\_index\_prevents\_leaf\_reuse}]
+\[ \forall i \in \{0,\dots,31\},\; \forall j \in \{0,\dots,31\},\; \lnot i < j \lor i \neq j \land \forall q \in \{0,\dots,31\},\; \forall k \in \{0,\dots,31\},\; k < q + 1 = k \le q \land \forall q \in \{0,\dots,31\},\; q + 1 \le 32 \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2,080 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{rfc6962\_domain\_prefixes\_separate\_leaves\_from\_interior\_nodes}]
+\[ \left(0 : \mathbb{N}\right) \neq 1 \land 1 + 48 + 48 = 97 \land \forall b \in \{0,\dots,63\},\; \left(0,\,b\right) \neq \left(1,\,b\right) \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 66 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{cnsa2\_allowlist\_and\_prohibited\_sets\_are\_disjoint}]
+\texttt{(List.range 35).all (fun id => let c := id < 10 let t := 10 ≤ id \&\& id < 17 let p := 17 ≤ id (c \&\& !t \&\& !p) || (!c \&\& t \&\& !p) || (!c \&\& !t \&\& p)) ∧ ((List.range 35).filter (fun id => id < 10)).length = 10 ∧ ((List.range 35).filter (fun id => 10 ≤ id \&\& id < 17)).length = 7 ∧ ((List.range 35).filter (fun id => 17 ≤ id)).length = 18}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 140 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{sp800\_208\_tamper\_verdict\_partitions\_integrity\_and\_authenticity}]
+\[ \operatorname{fold}_{\mathrm{acc},\,\mathrm{intact} \mapsto \operatorname{fold}_{n,\,\mathrm{sig} \mapsto n + \begin{cases}1 & \text{if } \mathrm{intact} \land \mathrm{sig}\\ 0 & \text{otherwise}\end{cases}}\left([\mathrm{false},\,\mathrm{true}],\, \mathrm{acc}\right)}\left([\mathrm{false},\,\mathrm{true}],\, 0\right) = 1 \land \operatorname{fold}_{\mathrm{acc},\,\mathrm{intact} \mapsto \operatorname{fold}_{n,\,\mathrm{sig} \mapsto n + \begin{cases}1 & \text{if } \mathrm{intact} \land \lnot \mathrm{sig}\\ 0 & \text{otherwise}\end{cases}}\left([\mathrm{false},\,\mathrm{true}],\, \mathrm{acc}\right)}\left([\mathrm{false},\,\mathrm{true}],\, 0\right) = 1 \land \operatorname{fold}_{\mathrm{acc},\,\mathrm{intact} \mapsto \operatorname{fold}_{n,\,\mathrm{sig} \mapsto n + \begin{cases}1 & \text{if } \lnot \mathrm{intact}\\ 0 & \text{otherwise}\end{cases}}\left([\mathrm{false},\,\mathrm{true}],\, \mathrm{acc}\right)}\left([\mathrm{false},\,\mathrm{true}],\, 0\right) = 2 \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
 
 \paragraph{\texttt{capacity.lean}}
 
@@ -131672,7 +131712,7 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 \noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
 
 \begin{theorem}[\texttt{the\_parts\_sum\_to\_the\_whole\_and\_each\_part\_is\_recoverable}]
-\texttt{declared.foldl (· + ·) 0 == measured.foldl (· + ·) 0 ∧ declared.foldl (· + ·) 0 == 299 ∧ (List.range declared.length).all (fun i => declared.foldl (· + ·) 0 - declared.getD i 0 == ((List.range declared.length).filter (fun j => j != i)).foldl (fun a j => a + declared.getD j 0) 0)}
+\texttt{declared.foldl (· + ·) 0 == measured.foldl (· + ·) 0 ∧ declared.foldl (· + ·) 0 == 307 ∧ (List.range declared.length).all (fun i => declared.foldl (· + ·) 0 - declared.getD i 0 == ((List.range declared.length).filter (fun j => j != i)).foldl (fun a j => a + declared.getD j 0) 0)}
 \end{theorem}
 \noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
 

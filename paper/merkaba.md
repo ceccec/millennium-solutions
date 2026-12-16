@@ -28,7 +28,7 @@ tetA := [1, 4, 7]
 tetB := [2, 5, 8]</code></pre>
 
 <div class="thm" id="thm-merkaba-the_three_classes_partition_z9">
-<p class="thm-label"><strong>Theorem 881</strong> (<code>the_three_classes_partition_z9</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_the_three_classes_partition_z9.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 889</strong> (<code>the_three_classes_partition_z9</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_the_three_classes_partition_z9.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mrow><mrow><mo>|</mo><mi>axis</mi><mo>|</mo></mrow><mo>=</mo><mn>3</mn></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mi>tetA</mi><mo>|</mo></mrow><mo>=</mo><mn>3</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mi>tetB</mi><mo>|</mo></mrow><mo>=</mo><mn>3</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mrow><mrow><mi>axis</mi><mo>⧺</mo><mi>tetA</mi></mrow><mo>⧺</mo><mi>tetB</mi></mrow><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>9</mn></mrow></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>8</mn><mo>}</mo></mrow><mo>,</mo><mrow><mi>d</mi><mo>∈</mo><mrow><mrow><mi>axis</mi><mo>⧺</mo><mi>tetA</mi></mrow><mo>⧺</mo><mi>tetB</mi></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>axis.length = 3 ∧ tetA.length = 3 ∧ tetB.length = 3 ∧ (axis ++ tetA ++ tetB).eraseDups.length = 9 ∧ ((List.range 9).all (fun d =&gt; (axis ++ tetA ++ tetB).contains d))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\mathrm{axis}\right| = 3 \land \left|\mathrm{tetA}\right| = 3 \land \left|\mathrm{tetB}\right| = 3 \land \left|\operatorname{dedup}\left(\mathrm{axis} \mathbin{+\!\!+} \mathrm{tetA} \mathbin{+\!\!+} \mathrm{tetB}\right)\right| = 9 \land \forall d \in \{0,\dots,8\},\; d \in \mathrm{axis} \mathbin{+\!\!+} \mathrm{tetA} \mathbin{+\!\!+} \mathrm{tetB}</code></pre></details>
@@ -37,7 +37,7 @@ tetB := [2, 5, 8]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 13 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-merkaba-the_axis_is_closed_under_doubling">
-<p class="thm-label"><strong>Theorem 882</strong> (<code>the_axis_is_closed_under_doubling</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_the_axis_is_closed_under_doubling.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 890</strong> (<code>the_axis_is_closed_under_doubling</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_the_axis_is_closed_under_doubling.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mi>dbl</mi><mo>(</mo><mi>axis</mi><mo>)</mo></mrow><mo>,</mo><mrow><mi>d</mi><mo>∈</mo><mi>axis</mi></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(dbl axis).all (fun d =&gt; axis.contains d)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall d \in \mathrm{dbl}\mathopen{}\left(\mathrm{axis}\right),\; d \in \mathrm{axis}</code></pre></details>
@@ -46,7 +46,7 @@ tetB := [2, 5, 8]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-merkaba-doubling_counter_rotates_the_two_tetrahedra">
-<p class="thm-label"><strong>Theorem 883</strong> (<code>doubling_counter_rotates_the_two_tetrahedra</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_doubling_counter_rotates_the_two_tetrahedra.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 891</strong> (<code>doubling_counter_rotates_the_two_tetrahedra</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_doubling_counter_rotates_the_two_tetrahedra.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mrow><mi>dbl</mi><mo>(</mo><mi>tetA</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>3</mn></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mi>dbl</mi><mo>(</mo><mi>tetA</mi><mo>)</mo></mrow><mo>,</mo><mrow><mi>d</mi><mo>∈</mo><mi>tetB</mi></mrow></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mrow><mi>dbl</mi><mo>(</mo><mi>tetB</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>3</mn></mrow></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mi>dbl</mi><mo>(</mo><mi>tetB</mi><mo>)</mo></mrow><mo>,</mo><mrow><mi>d</mi><mo>∈</mo><mi>tetA</mi></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(dbl tetA).eraseDups.length = 3 ∧ (dbl tetA).all (fun d =&gt; tetB.contains d) ∧ (dbl tetB).eraseDups.length = 3 ∧ (dbl tetB).all (fun d =&gt; tetA.contains d)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\operatorname{dedup}\left(\mathrm{dbl}\mathopen{}\left(\mathrm{tetA}\right)\right)\right| = 3 \land \forall d \in \mathrm{dbl}\mathopen{}\left(\mathrm{tetA}\right),\; d \in \mathrm{tetB} \land \left|\operatorname{dedup}\left(\mathrm{dbl}\mathopen{}\left(\mathrm{tetB}\right)\right)\right| = 3 \land \forall d \in \mathrm{dbl}\mathopen{}\left(\mathrm{tetB}\right),\; d \in \mathrm{tetA}</code></pre></details>
@@ -55,7 +55,7 @@ tetB := [2, 5, 8]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-merkaba-the_counter_rotation_has_period_two">
-<p class="thm-label"><strong>Theorem 884</strong> (<code>the_counter_rotation_has_period_two</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_the_counter_rotation_has_period_two.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 892</strong> (<code>the_counter_rotation_has_period_two</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_the_counter_rotation_has_period_two.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mi>dbl</mi><mo>(</mo><mrow><mi>dbl</mi><mo>(</mo><mi>tetA</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>,</mo><mrow><mi>d</mi><mo>∈</mo><mi>tetA</mi></mrow></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>d</mi><mo>∈</mo><mrow><mi>dbl</mi><mo>(</mo><mrow><mi>dbl</mi><mo>(</mo><mi>tetB</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>,</mo><mrow><mi>d</mi><mo>∈</mo><mi>tetB</mi></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(dbl (dbl tetA)).all (fun d =&gt; tetA.contains d) ∧ (dbl (dbl tetB)).all (fun d =&gt; tetB.contains d)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall d \in \mathrm{dbl}\mathopen{}\left(\mathrm{dbl}\mathopen{}\left(\mathrm{tetA}\right)\right),\; d \in \mathrm{tetA} \land \forall d \in \mathrm{dbl}\mathopen{}\left(\mathrm{dbl}\mathopen{}\left(\mathrm{tetB}\right)\right),\; d \in \mathrm{tetB}</code></pre></details>
@@ -64,7 +64,7 @@ tetB := [2, 5, 8]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-merkaba-the_tetrahedra_residue_sums_cancel">
-<p class="thm-label"><strong>Theorem 885</strong> (<code>the_tetrahedra_residue_sums_cancel</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_the_tetrahedra_residue_sums_cancel.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 893</strong> (<code>the_tetrahedra_residue_sums_cancel</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_the_tetrahedra_residue_sums_cancel.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mi>m9</mi><mo>(</mo><mrow><mo>∑</mo><mi>tetA</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow><mo>∧</mo><mrow><mrow><mi>m9</mi><mo>(</mo><mrow><mo>∑</mo><mi>tetB</mi></mrow><mo>)</mo></mrow><mo>=</mo><mn>6</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mi>m9</mi><mo>(</mo><mrow><mrow><mo>∑</mo><mi>tetA</mi></mrow><mo>+</mo><mrow><mo>∑</mo><mi>tetB</mi></mrow></mrow><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>m9 (tetA.foldl (· + ·) 0) = 3 ∧ m9 (tetB.foldl (· + ·) 0) = 6 ∧ m9 (tetA.foldl (· + ·) 0 + tetB.foldl (· + ·) 0) = 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{m9}\mathopen{}\left(\sum \mathrm{tetA}\right) = 3 \land \mathrm{m9}\mathopen{}\left(\sum \mathrm{tetB}\right) = 6 \land \mathrm{m9}\mathopen{}\left(\sum \mathrm{tetA} + \sum \mathrm{tetB}\right) = 0</code></pre></details>
@@ -73,7 +73,7 @@ tetB := [2, 5, 8]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-merkaba-one_tetrahedron_covers_half_the_units">
-<p class="thm-label"><strong>Theorem 886</strong> (<code>one_tetrahedron_covers_half_the_units</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_one_tetrahedron_covers_half_the_units.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 894</strong> (<code>one_tetrahedron_covers_half_the_units</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_one_tetrahedron_covers_half_the_units.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>d</mi><mo>∈</mo><mi>units</mi><mo>∣</mo><mrow><mi>d</mi><mo>∈</mo><mi>tetA</mi></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>3</mn></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>d</mi><mo>∈</mo><mi>units</mi><mo>∣</mo><mrow><mi>d</mi><mo>∈</mo><mi>tetB</mi></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>3</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mi>units</mi><mo>|</mo></mrow><mo>=</mo><mn>6</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(units.filter (fun d =&gt; tetA.contains d)).length = 3 ∧ (units.filter (fun d =&gt; tetB.contains d)).length = 3 ∧ units.length = 6</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, d \in \mathrm{units} \mid d \in \mathrm{tetA} \,\}\right| = 3 \land \left|\{\, d \in \mathrm{units} \mid d \in \mathrm{tetB} \,\}\right| = 3 \land \left|\mathrm{units}\right| = 6</code></pre></details>
@@ -82,7 +82,7 @@ tetB := [2, 5, 8]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-merkaba-the_cube_and_the_tetrahedron_count_out">
-<p class="thm-label"><strong>Theorem 887</strong> (<code>the_cube_and_the_tetrahedron_count_out</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_the_cube_and_the_tetrahedron_count_out.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 895</strong> (<code>the_cube_and_the_tetrahedron_count_out</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_the_cube_and_the_tetrahedron_count_out.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></mrow><mo>∧</mo><mrow><mrow><mn>3</mn><mo>⋅</mo><msup><mn>2</mn><mn>2</mn></msup></mrow><mo>=</mo><mn>12</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mrow><mn>4</mn><mo>+</mo><mn>4</mn></mrow><mo>-</mo><mn>6</mn></mrow><mo>=</mo><mn>2</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>2 ^ 3 = 8 ∧ 3 * 2 ^ 2 = 12 ∧ 4 + 4 - 6 = 2</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2^{3} = 8 \land 3 \cdot 2^{2} = 12 \land 4 + 4 - 6 = 2</code></pre></details>
@@ -91,7 +91,7 @@ tetB := [2, 5, 8]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-merkaba-stacked_triangles_are_tetrahedral">
-<p class="thm-label"><strong>Theorem 888</strong> (<code>stacked_triangles_are_tetrahedral</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_stacked_triangles_are_tetrahedral.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 896</strong> (<code>stacked_triangles_are_tetrahedral</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_merkaba_stacked_triangles_are_tetrahedral.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>40</mn><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mi>sumTri</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mi>n</mi><mo>⋅</mo><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mrow><mo>⋅</mo><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow></mrow><mn>6</mn></mfrac></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(List.range' 1 40).all (fun n =&gt; sumTri n == n * (n + 1) * (n + 2) / 6)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall n \in \{1,\dots,40\},\; \mathrm{sumTri}\mathopen{}\left(n\right) = \frac{n \cdot n + 1 \cdot n + 2}{6}</code></pre></details>

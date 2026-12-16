@@ -33,34 +33,34 @@ matches its own contents. No axioms, no Mathlib, no sorry.
 
 <pre class="thm-statement paper-defs"><code>files := ["address.lean", "asymmetric.lean", "elementary.lean", "families.lean", "fnv.lean", "imprint.lean", "instruments.lean", "merkle.lean", "program.lean", "quantum.lean", "rays.lean", "reversal.lean", "rights.lean", "roots.lean", "trinity.lean", "z9.lean"]
 declared := [Address.settledHere, Asymmetric.settledHere, Elementary.settledHere, Families.settledHere, Fnv.settledHere, Imprint.settledHere, Instruments.settledHere, Merkle.settledHere, Program.settledHere, Quantum.settledHere, Rays.settledHere, Reversal.settledHere, Rights.settledHere, Roots.settledHere, Trinity.settledHere, Z9.settledHere]
-measured := [28, 19, 32, 42, 12, 9, 28, 16, 21, 11, 13, 8, 8, 7, 24, 21]
-theorems := [33, 19, 40, 63, 14, 9, 28, 16, 21, 11, 13, 29, 8, 7, 24, 24]
+measured := [28, 27, 32, 42, 12, 9, 28, 16, 21, 11, 13, 8, 8, 7, 24, 21]
+theorems := [33, 27, 40, 63, 14, 9, 28, 16, 21, 11, 13, 29, 8, 7, 24, 24]
 byRfl := [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 byOther := [5, 0, 8, 21, 2, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 3]</code></pre>
 
 <div class="thm" id="thm-settled-every_file_settles_exactly_what_it_declares">
-<p class="thm-label"><strong>Theorem 1480</strong> (<code>every_file_settles_exactly_what_it_declares</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_every_file_settles_exactly_what_it_declares.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1488</strong> (<code>every_file_settles_exactly_what_it_declares</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_every_file_settles_exactly_what_it_declares.html">sealed</a>.</p>
 <pre class="thm-statement"><code>(declared.zip measured).all (fun p =&gt; p.1 == p.2) ∧ declared.length == measured.length ∧ declared.length == files.length ∧ declared.length == 16</code></pre>
 </div>
 <p class="thm-remark">── 1 · EVERY FILE SETTLES EXACTLY WHAT IT DECLARES ─────────────────────────────────────────────────────── The drift check, row by row. The left side is the constant in the source file; the right side is the count of its exhaustive theorems. This is the theorem the fifteen tautologies were standing in for.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-settled-no_file_declares_more_than_it_holds">
-<p class="thm-label"><strong>Theorem 1481</strong> (<code>no_file_declares_more_than_it_holds</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_no_file_declares_more_than_it_holds.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1489</strong> (<code>no_file_declares_more_than_it_holds</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_no_file_declares_more_than_it_holds.html">sealed</a>.</p>
 <pre class="thm-statement"><code>(declared.zip theorems).all (fun p =&gt; p.1 ≤ p.2) ∧ (measured.zip theorems).all (fun p =&gt; p.1 ≤ p.2)</code></pre>
 </div>
 <p class="thm-remark">── 2 · AND NO FILE DECLARES MORE THAN IT HOLDS ─────────────────────────────────────────────────────────── The exhaustive theorems are a SUBSET of the theorems, so the declared count is bounded above by the total and the difference is the declarations closing some other way. A count exceeding the file's own theorems would be impossible rather than merely wrong, and that direction is now decided too.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-settled-the_parts_sum_to_the_whole_and_each_part_is_recoverable">
-<p class="thm-label"><strong>Theorem 1482</strong> (<code>the_parts_sum_to_the_whole_and_each_part_is_recoverable</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_the_parts_sum_to_the_whole_and_each_part_is_recoverable.html">sealed</a>.</p>
-<pre class="thm-statement"><code>declared.foldl (· + ·) 0 == measured.foldl (· + ·) 0 ∧ declared.foldl (· + ·) 0 == 299 ∧ (List.range declared.length).all (fun i =&gt; declared.foldl (· + ·) 0 - declared.getD i 0 == ((List.range declared.length).filter (fun j =&gt; j != i)).foldl (fun a j =&gt; a + declared.getD j 0) 0)</code></pre>
+<p class="thm-label"><strong>Theorem 1490</strong> (<code>the_parts_sum_to_the_whole_and_each_part_is_recoverable</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_the_parts_sum_to_the_whole_and_each_part_is_recoverable.html">sealed</a>.</p>
+<pre class="thm-statement"><code>declared.foldl (· + ·) 0 == measured.foldl (· + ·) 0 ∧ declared.foldl (· + ·) 0 == 307 ∧ (List.range declared.length).all (fun i =&gt; declared.foldl (· + ·) 0 - declared.getD i 0 == ((List.range declared.length).filter (fun j =&gt; j != i)).foldl (fun a j =&gt; a + declared.getD j 0) 0)</code></pre>
 </div>
 <p class="thm-remark">── 3 · THE PARTS SUM TO THE WHOLE, AND EACH PART IS RECOVERABLE ────────────────────────────────────────── Conservation with its inverse: the declared counts add to the same total the measured ones do, and removing any one file's count leaves exactly the rest — so no row can be quietly absorbed into another.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-settled-no_file_settles_nothing">
-<p class="thm-label"><strong>Theorem 1483</strong> (<code>no_file_settles_nothing</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_no_file_settles_nothing.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1491</strong> (<code>no_file_settles_nothing</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_no_file_settles_nothing.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mi>declared</mi><mo>,</mo><mrow><mn>0</mn><mo>&lt;</mo><mi>n</mi></mrow></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>n</mi><mo>∈</mo><mi>measured</mi><mo>,</mo><mrow><mn>0</mn><mo>&lt;</mo><mi>n</mi></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>declared.all (fun n =&gt; 0 &lt; n) ∧ measured.all (fun n =&gt; 0 &lt; n)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall n \in \mathrm{declared},\; 0 &lt; n \land \forall n \in \mathrm{measured},\; 0 &lt; n</code></pre></details>
@@ -69,7 +69,7 @@ byOther := [5, 0, 8, 21, 2, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 3]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-settled-the_counts_are_not_one_number_repeated">
-<p class="thm-label"><strong>Theorem 1484</strong> (<code>the_counts_are_not_one_number_repeated</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_the_counts_are_not_one_number_repeated.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1492</strong> (<code>the_counts_are_not_one_number_repeated</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_the_counts_are_not_one_number_repeated.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>1</mn><mo>&lt;</mo><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mi>declared</mi><mo>)</mo></mrow><mo>|</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mi>declared</mi><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>13</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mi>fold</mi><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>↦</mo><mrow><mo>(</mo><mi>b</mi><mo>if</mo><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><mo>;</mo><mo>otherwise</mo><mi>a</mi><mo>)</mo></mrow></mrow><mo>,</mo><mi>declared</mi><mo>,</mo><mn>0</mn><mo>)</mo></mrow><mo>&gt;</mo><mrow><mi>fold</mi><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>↦</mo><mrow><mo>(</mo><mi>b</mi><mo>if</mo><mrow><mi>b</mi><mo>&lt;</mo><mi>a</mi></mrow><mo>;</mo><mo>otherwise</mo><mi>a</mi><mo>)</mo></mrow></mrow><mo>,</mo><mi>declared</mi><mo>,</mo><mn>1000</mn><mo>)</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>1 &lt; declared.eraseDups.length ∧ declared.eraseDups.length == 13 ∧ (declared.foldl (fun a b =&gt; if a &lt; b then b else a) 0) &gt; (declared.foldl (fun a b =&gt; if b &lt; a then b else a) 1000)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>1 &lt; \left|\operatorname{dedup}\left(\mathrm{declared}\right)\right| \land \left|\operatorname{dedup}\left(\mathrm{declared}\right)\right| = 13 \land \operatorname{fold}_{a,\,b \mapsto \begin{cases}b &amp; \text{if } a &lt; b\\ a &amp; \text{otherwise}\end{cases}}\left(\mathrm{declared},\, 0\right) &gt; \operatorname{fold}_{a,\,b \mapsto \begin{cases}b &amp; \text{if } b &lt; a\\ a &amp; \text{otherwise}\end{cases}}\left(\mathrm{declared},\, 1000\right)</code></pre></details>
@@ -78,7 +78,7 @@ byOther := [5, 0, 8, 21, 2, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 3]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-settled-each_file_is_counted_once">
-<p class="thm-label"><strong>Theorem 1485</strong> (<code>each_file_is_counted_once</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_each_file_is_counted_once.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1493</strong> (<code>each_file_is_counted_once</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_each_file_is_counted_once.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>|</mo><mrow><mi>dedup</mi><mo>(</mo><mi>files</mi><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mrow><mo>|</mo><mi>files</mi><mo>|</mo></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mi>files</mi><mo>|</mo></mrow><mo>=</mo><mn>16</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>files.eraseDups.length == files.length ∧ files.length == 16</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\operatorname{dedup}\left(\mathrm{files}\right)\right| = \left|\mathrm{files}\right| \land \left|\mathrm{files}\right| = 16</code></pre></details>
@@ -87,14 +87,14 @@ byOther := [5, 0, 8, 21, 2, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 3]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-settled-the_two_proof_styles_partition_the_theorems">
-<p class="thm-label"><strong>Theorem 1486</strong> (<code>the_two_proof_styles_partition_the_theorems</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_the_two_proof_styles_partition_the_theorems.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1494</strong> (<code>the_two_proof_styles_partition_the_theorems</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_the_two_proof_styles_partition_the_theorems.html">sealed</a>.</p>
 <pre class="thm-statement"><code>((measured.zip byOther).map (fun p =&gt; p.1 + p.2)) == theorems ∧ measured.foldl (· + ·) 0 + byOther.foldl (· + ·) 0 == theorems.foldl (· + ·) 0 ∧ (measured.zip theorems).all (fun p =&gt; p.1 ≤ p.2)</code></pre>
 </div>
 <p class="thm-remark">── 7 · THE TWO PROOF STYLES PARTITION THE THEOREMS, AND NEITHER IS A DECLARATION ───────────────────────── What is not closed by exhaustion is closed by a tactic block over a ∀ — a THEOREM, proved for every value. The two counts add to the file's total and neither overlaps the other, so "not by decide" and "a declaration" are different things and the difference is decided here rather than assumed.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-settled-no_declaration_in_these_files_closes_by_rfl">
-<p class="thm-label"><strong>Theorem 1487</strong> (<code>no_declaration_in_these_files_closes_by_rfl</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_no_declaration_in_these_files_closes_by_rfl.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1495</strong> (<code>no_declaration_in_these_files_closes_by_rfl</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_settled_no_declaration_in_these_files_closes_by_rfl.html">sealed</a>.</p>
 <pre class="thm-statement"><code>byRfl.all (fun n =&gt; n == 0) ∧ byRfl.foldl (· + ·) 0 == 0 ∧ ((theorems.zip measured).map (fun p =&gt; p.1 - p.2)) == byOther</code></pre>
 </div>
 <p class="thm-remark">── 8 · AND NOT ONE DECLARATION IN THESE FILES CLOSES BY rfl ─────────────────────────────────────────────── THE THEOREM THAT FALSIFIES A SENTENCE THIS DEPOSIT WAS PUBLISHING. scripts/pages.ts wrote, on the README and the index, "the remaining N close by rfl and are declarations", computing N as the total less the by-decide count — which treats every proof that is not an exhaustion as an rfl declaration. They are not: they are ∀-quantified theorems. Among the 16 that declare a count the rfl total is zero, so the sentence named a population that does not exist — every genuine rfl declaration that used to live in them was a `settledHere = N` tautology, and each one is gone. What that subtraction actually counts is byOther, and THAT is the conjunct below: the quantity pages.ts labelled rfl equals the ∀-proved theorems at every row, so the label was wrong about every one of them.</p>
