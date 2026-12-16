@@ -382,9 +382,9 @@ reflWidths := [2, 4, 8, 16, 32, 64, 128]</code></pre>
 
 <div class="thm" id="thm-qpu_crypto-the_coin_reading_and_the_cause_agree_on_thirty_seven">
 <p class="thm-label"><strong>Theorem 972</strong> (<code>the_coin_reading_and_the_cause_agree_on_thirty_seven</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_qpucrypto_the_coin_reading_and_the_cause_agree_on_thirty_seven.html">sealed</a>.</p>
-<div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mn>37</mn><mo>=</mo><mrow><mn>36</mn><mo>+</mo><mn>1</mn></mrow></mrow><mo>∧</mo><mrow><mn>37</mn><mo>=</mo><mfrac><mn>999</mn><mn>27</mn></mfrac></mrow></mrow><mo>∧</mo><mrow><mrow><mrow><mn>36</mn><mo>+</mo><mn>1</mn></mrow><mo>⋅</mo><mn>27</mn></mrow><mo>=</mo><mn>999</mn></mrow></mrow></math></div>
-<pre class="thm-statement"><code>37 = 36 + 1 ∧ 37 = 999 / 27 ∧ (36 + 1) * 27 = 999</code></pre>
-<details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>37 = 36 + 1 \land 37 = \frac{999}{27} \land 36 + 1 \cdot 27 = 999</code></pre></details>
+<div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mi>cubicDescentBase</mi><mo>(</mo><mn>999</mn><mo>)</mo></mrow><mo>=</mo><mn>37</mn></mrow><mo>∧</mo><mrow><mn>37</mn><mo>=</mo><mrow><mn>36</mn><mo>+</mo><mn>1</mn></mrow></mrow></mrow><mo>∧</mo><mrow><mrow><mrow><mn>36</mn><mo>+</mo><mn>1</mn></mrow><mo>⋅</mo><mn>27</mn></mrow><mo>=</mo><mn>999</mn></mrow></mrow></math></div>
+<pre class="thm-statement"><code>cubicDescentBase 999 = 37 ∧ 37 = 36 + 1 ∧ (36 + 1) * 27 = 999</code></pre>
+<details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{cubicDescentBase}\mathopen{}\left(999\right) = 37 \land 37 = 36 + 1 \land 36 + 1 \cdot 27 = 999</code></pre></details>
 </div>
 <p class="thm-remark">the coin reading 36 + 1 and the cause 999/27 agree on 37 — both true, the first does not explain the second</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>

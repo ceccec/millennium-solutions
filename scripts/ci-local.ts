@@ -57,6 +57,7 @@ const STEPS: Step[] = [
   { name: 'e2e (the artefact a reader opens)', cmd: 'npm run docs:build' },
   { name: 'contradictions',                  cmd: 'node scripts/contradictions.ts' },
   { name: 'independent (claims stand alone)', cmd: 'node scripts/independent.ts' },
+  { name: 'next (--status: transition & chain)', cmd: 'node scripts/next.ts --status' },
   // THE WORKSPACE STEPS. packages/uuidna is NOT a declared npm workspace — package.json has no
   // `workspaces` field — so these only make sense from inside that directory, which is exactly what the
   // workflows do and exactly what I got wrong.

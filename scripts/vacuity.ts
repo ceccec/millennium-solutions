@@ -148,7 +148,7 @@ await lanes([...byFile.entries()], async ([file, rows]) => {
   const head = [...src.matchAll(/^(?:import\s+\S+|set_option\s+\S+\s+\S+)$/gm)].map((x) => x[0]).join('\n')
   const ns = src.match(/^namespace\s+(\S+)/m)?.[1]
   const opens = [...src.matchAll(/^open\s+.+$/gm)].map((x) => x[0]).join('\n')
-  const defs = [...src.matchAll(/^(?:\/--[\s\S]*?-\/\n)?(?:set_option[^\n]*in\n)*(?:def|abbrev)\s+[\s\S]*?(?=\n\n)/gm)].map((x) => x[0]).join('\n\n')
+  const defs = [...src.matchAll(/^(?:\/--[\s\S]*?-\/\n)?(?:set_option[^\n]*in\n)*(?:inductive|structure|def|abbrev|instance)\s+[\s\S]*?(?=\n\n)/gm)].map((x) => x[0]).join('\n\n')
   // one theorem per domain, each asserting the domain is NOT empty — a refusal means it is
   const body = rows.map((r, i) => `set_option maxRecDepth 4000000 in\ntheorem vacuity_${i} : ¬ (${r.dom}).isEmpty := by decide`).join('\n\n')
   const out = join(dir, `V_${file.replace('.lean', '')}.lean`)
@@ -256,7 +256,7 @@ await lanes([...byFile2.entries()], async ([file, rows]) => {
   const head = [...src.matchAll(/^(?:import\s+\S+|set_option\s+\S+\s+\S+)$/gm)].map((x) => x[0]).join('\n')
   const ns = src.match(/^namespace\s+(\S+)/m)?.[1]
   const opens = [...src.matchAll(/^open\s+.+$/gm)].map((x) => x[0]).join('\n')
-  const defs = [...src.matchAll(/^(?:\/--[\s\S]*?-\/\n)?(?:set_option[^\n]*in\n)*(?:def|abbrev)\s+[\s\S]*?(?=\n\n)/gm)].map((x) => x[0]).join('\n\n')
+  const defs = [...src.matchAll(/^(?:\/--[\s\S]*?-\/\n)?(?:set_option[^\n]*in\n)*(?:inductive|structure|def|abbrev|instance)\s+[\s\S]*?(?=\n\n)/gm)].map((x) => x[0]).join('\n\n')
   const owner: T[] = []          // owner[i] is the theorem that mutant i belongs to
   const parts: string[] = []
   const has = new Set<string>()

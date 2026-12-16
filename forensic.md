@@ -5,7 +5,7 @@ title: Every state change, dated
 # Provenance of this deposit's ledger
 
 **Recomputed on every build** from git history and the append-only ledger. Regenerate with
-`npm run forensic`. Content-address `87d2eb50-98da-8f12-aaaf-c82103a78900`.
+`npm run forensic`. Content-address `aaf98e50-748f-8dbb-9ff6-e16fb24310e7`.
 
 ## What this record establishes
 

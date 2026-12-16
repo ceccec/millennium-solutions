@@ -26,11 +26,11 @@ const DATE_PUBLISHED = (() => {
 const A432_HEART_HUE = 5 * A432_STEP // 200 — the heart's hue, derived not typed
 const THEME_COLOR = `hsl(${A432_HEART_HUE} 68% 45%)`
 
-// Config computed from the ledger: the site metadata reflects the LIVE count of decidable theorems,
+// Config computed from the ledger: the site metadata reflects the LIVE count of standing Lean 4 theorems,
 // recomputed from src/ledger/discovered.json at build — the config is derived by the theorems, not typed.
-const THEOREMS: number = (() => { try { return JSON.parse(readFileSync('src/ledger/discovered.json', 'utf8')).length } catch { return 0 } })()
+const THEOREMS: number = (() => { try { return (JSON.parse(readFileSync('src/ledger/discovered.json', 'utf8')) as { revoked?: boolean }[]).filter((e) => !e.revoked).length } catch { return 0 } })()
 // ONE keyword list for the JSON-LD and the meta tag, which had drifted into two copies of the same terms.
-const KEYWORDS = ['ℤ/9', 'vortex', 'Pliska rosette', 'Clay Millennium Problems', 'Lean 4', 'recomputable', THEOREMS + ' decidable theorems',
+const KEYWORDS = ['ℤ/9', 'vortex', 'Pliska rosette', 'Clay Millennium Problems', 'Lean 4', 'recomputable', THEOREMS + ' Lean 4 theorems',
   'ISO/IEC 4879', 'quantum computer', 'quantum hardware', 'Bell test', 'CHSH', 'Tsirelson bound', 'Mermin inequality', 'GHZ state',
   'cluster state', 'IBM Quantum', '128 qubits']
 
@@ -88,7 +88,7 @@ const LD = {
   // free research track under CC BY-NC-ND 4.0 — EUR is the author's jurisdiction (BG); commercial via uuidna.com
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', description: 'free for public interest and independent research (CC BY-NC-ND 4.0)' },
   // structured-data count computed from the ledger, not a typed literal
-  mainEntity: { '@type': 'Collection', name: 'decidable theorems (ℤ/9, recomputable)', size: THEOREMS },
+  mainEntity: { '@type': 'Collection', name: 'standing Lean 4 theorems (ℤ/9, recomputable)', size: THEOREMS },
 }
 
 // THE DESCRIPTION IS THE LINE A SEARCH RESULT SHOWS, so it is written to fit one — `fit` (src/7/serp.ts),

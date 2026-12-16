@@ -441,9 +441,11 @@ theorem thirty_seven_is_prime_so_the_base_offers_no_further_descent :
 theorem the_base_primes_land_on_the_doubling_orbit :
   2 ^ 37 + 1 = 3 * 1777 * 25781083 ∧ 1777 % 9 = 4 ∧ 25781083 % 9 = 7 ∧ 3 % 9 = 3 := by decide
 
+def cubicDescentBase (exp : Nat) : Nat := exp / 27
+
 -- the coin reading 36 + 1 and the cause 999/27 agree on 37 — both true, the first does not explain the second
 theorem the_coin_reading_and_the_cause_agree_on_thirty_seven :
-  37 = 36 + 1 ∧ 37 = 999 / 27 ∧ (36 + 1) * 27 = 999 := by decide
+  cubicDescentBase 999 = 37 ∧ 37 = 36 + 1 ∧ (36 + 1) * 27 = 999 := by decide
 
 -- ── 11 · THE MAXIMAL SIDE DESCENDS BY DIFFERENCE OF SQUARES, AS THE WITNESS SIDE DESCENDS BY a^3 + 1 ───────
 -- The reflection pairs the maximal 2^n − 1 (width n) with the witness 2^(n-1) + 1 (width n − 1), one exponent

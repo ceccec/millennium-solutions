@@ -8,7 +8,7 @@ Every declaration in `src/iso/` is checked with `#print axioms` on each build: `
 All **26,159** `by decide` declarations report *does not depend on any axioms*; the remaining **229** universally quantified tactic proofs may depend only on Lean's standard kernel axioms (`propext`, `Quot.sound`), never `Classical.choice` or custom axioms.
 
 That is a real property, and it is not the whole picture. **Axiom-free is not assumption-free.** These
-theorems rest on **1,208** definitions, and every one of them is a choice. A theorem about
+theorems rest on **1,209** definitions, and every one of them is a choice. A theorem about
 `fall` is a theorem about the digital root only because `fall` is *defined* to be it. Both halves are
 indexed below, and the second is the longer one.
 
@@ -88,7 +88,7 @@ The pins in the control fixture follow the community practice of guarding `#prin
 `#guard_msgs`, which turns the axiom footprint into an executable regression test: the assertion is
 checked by the elaborator, and drift fails the build with a mismatch instead of passing unnoticed.
 
-## What IS assumed: the 1,208 definitions
+## What IS assumed: the 1,209 definitions
 
 Each of these is a primitive of this deposit — not derived, not proved, chosen. They are listed per Lean
 file under `AXIOMS/` (ISO/IEC 25010 page weight: the index is not a 1.5&nbsp;MB monolith). A reader
@@ -157,7 +157,7 @@ axiom count and hides its definition count is reporting the flattering half.
 | [`qc_status.lean`](/AXIOMS/qc_status) | 10 | 12 |
 | [`qec.lean`](/AXIOMS/qec) | 3 | 8 |
 | [`qpu.lean`](/AXIOMS/qpu) | 35 | 24 |
-| [`qpu_crypto.lean`](/AXIOMS/qpu_crypto) | 48 | 64 |
+| [`qpu_crypto.lean`](/AXIOMS/qpu_crypto) | 49 | 64 |
 | [`qpu_fold.lean`](/AXIOMS/qpu_fold) | 14 | 8 |
 | [`qpu_gateway.lean`](/AXIOMS/qpu_gateway) | 5 | 8 |
 | [`quantum.lean`](/AXIOMS/quantum) | 11 | 11 |
@@ -201,6 +201,6 @@ axiom count and hides its definition count is reporting the flattering half.
 
 ---
 
-**26,388** declarations, **0** axiom dependencies, **1,208** definitions they rest on.
+**26,388** declarations, **0** axiom dependencies, **1,209** definitions they rest on.
 A content-address proves integrity, not truth, and an axiom index proves neither: it states what was
 assumed, so a reader can disagree with the assumptions rather than guess at them.

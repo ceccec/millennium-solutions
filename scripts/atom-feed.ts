@@ -14,8 +14,8 @@ const esc = escapeHtml
 const titleOf = (h: string) => esc((h.match(/<title>([^<]*)<\/title>/i)?.[1] || '').replace(/\s*\|.*$/, '').trim())
 const descOf = (h: string) => esc(h.match(/name="description" content="([^"]*)"/i)?.[1] || '')
 
-const tag = execSync('git tag --sort=version:refname', { encoding: 'utf8' }).trim().split('\n').filter(Boolean).pop() || 'v1.0.0'
-const updated = execSync('git log -1 --format=%cI ' + tag, { encoding: 'utf8' }).trim() // RFC-3339 from git, not Date.now
+const tag = execSync('git tag --sort=version:refname', { encoding: 'utf8' }).trim().split('\n').filter(Boolean).pop()
+const updated = execSync('git log -1 --format=%cI ' + (tag || 'HEAD'), { encoding: 'utf8' }).trim() // RFC-3339 from git, not Date.now
 
 const pages = readdirSync(DIST).filter((f) => f.endsWith('.html') && f !== '404.html')
 const entries = pages.map((p) => {

@@ -8,7 +8,7 @@ aside: false
 <div class="paper-masthead">
 <h1 class="paper-title">The collected theorems of the ℤ/9 vortex framework</h1>
 <div class="paper-byline">Rouschev, T. · <em>Millennium Solutions</em> · DOI <a href="https://doi.org/10.5281/zenodo.21819217">10.5281/zenodo.21819217</a> · CC BY-NC-ND 4.0</div>
-<div class="paper-addr">26,159 theorems by exhaustion + 229 proved for every value + 0 rfl declarations · 130 sources · content-address <code>4b8a0157-c16a-8807-86c1-3ec74a9ccdb2</code></div>
+<div class="paper-addr">26,159 theorems by exhaustion + 229 proved for every value + 0 rfl declarations · 130 sources · content-address <code>01845605-e7b0-8d4f-8ae9-49cd7a2ad99e</code></div>
 </div>
 
 <h2 class="paper-h">Abstract</h2>

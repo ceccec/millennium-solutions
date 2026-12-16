@@ -160,6 +160,9 @@ jobs:
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
+      - name: next (--status: oriented transition & chain-of-custody)
+        run: node scripts/next.ts --status
+
       # --- mint the tag only if the content-address moved ---
       - name: release — mint the provenance tag if there is a delta
         id: rel

@@ -4,7 +4,7 @@ title: "Definitions in qpu_crypto.lean"
 
 [← axiom index](/AXIOMS)
 
-## `qpu_crypto.lean` — 48 definition(s), 64 theorem(s)
+## `qpu_crypto.lean` — 49 definition(s), 64 theorem(s)
 
 ```lean
 def sealModulus : Nat := Qpu.rays * (Qpu.faces - 1)
@@ -55,4 +55,5 @@ def reflSigma (n x : Nat) : Nat := reflCentre n - x
 def reflMaximal (n : Nat) : Nat := 2 ^ n - 1
 def reflWitness (n : Nat) : Nat := 2 ^ (n - 1) + 1
 def reflWidths : List Nat := [2, 4, 8, 16, 32, 64, 128]
+def cubicDescentBase (exp : Nat) : Nat := exp / 27
 ```

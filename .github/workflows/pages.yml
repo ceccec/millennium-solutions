@@ -28,6 +28,8 @@ jobs:
       # own composite action, and this repo requires every action pinned to a full commit SHA — a nested tag
       # ref cannot be pinned from here, so v3 is rejected at startup. v5 pins its internal ref to a SHA.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - uses: ./.github/actions/node
         with:
           deps: 'false'
@@ -54,6 +56,8 @@ jobs:
         # than hiding it, which is why it exits 0; `--enforce` reads the rows it just wrote and fails the
         # build on any FAIL. Both properties kept, the chain run once.
         run: npm run metrics:enforce
+      - name: next (--status: oriented transition & chain-of-custody)
+        run: node scripts/next.ts --status
       - name: disclosure (prior-art, attribution, Zenodo & 128-module ISO catalog)
         run: |
           set -euo pipefail

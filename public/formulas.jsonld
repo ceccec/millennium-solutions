@@ -464407,7 +464407,7 @@
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_coin_reading_and_the_cause_agree_on_thirty_seven",
-    "description": "37 = 36 + 1 ∧ 37 = 999 / 27 ∧ (36 + 1) * 27 = 999",
+    "description": "cubicDescentBase 999 = 37 ∧ 37 = 36 + 1 ∧ (36 + 1) * 27 = 999",
     "identifier": "lean_qpucrypto_the_coin_reading_and_the_cause_agree_on_thirty_seven",
     "receipt": "7e3f6dd6-6d00-8fbc-ade7-37e7c001a217",
     "url": "https://ceccec.psg.bg/millennium-solutions/theorem/lean_qpucrypto_the_coin_reading_and_the_cause_agree_on_thirty_seven",
