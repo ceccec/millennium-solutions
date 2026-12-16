@@ -11,7 +11,7 @@
 //                              → rest (holding cracks nothing). A real delta → ship it.
 //
 // Not blind iteration — understanding, then the binary.
-import { execSync } from 'node:child_process'
+import { execSync, execFileSync } from 'node:child_process'
 import { readFileSync, existsSync, writeFileSync } from 'node:fs'
 import { toUuid, merkleFold } from '../src/0/index.ts'
 import { computes } from './honesty-gate.ts'
@@ -162,11 +162,39 @@ try {
   if (lastTag) { const msg = execSync("git for-each-ref '--format=%(contents)' refs/tags/" + lastTag, { encoding: 'utf8' }); lastAddr = (msg.match(/content-address ([0-9a-f-]+)/) || [])[1] || '' }
 } catch { /* no repo/tags */ }
 
+type GhItem = { number: number; title: string; url: string }
+const openGitHubWork = (): { measured: boolean; prs: GhItem[]; issues: GhItem[] } => {
+  try {
+    const env = { ...process.env, GH_PROMPT_DISABLED: '1' }
+    const prs = JSON.parse(execFileSync('gh', ['pr', 'list', '--state', 'open', '--json', 'number,title,url'], {
+      encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 15_000, env,
+    })) as GhItem[]
+    const issues = JSON.parse(execFileSync('gh', ['issue', 'list', '--state', 'open', '--limit', '20', '--json', 'number,title,url'], {
+      encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 15_000, env,
+    })) as GhItem[]
+    return { measured: true, prs, issues }
+  } catch {
+    return { measured: false, prs: [], issues: [] }
+  }
+}
+
 if (address === lastAddr) {
   // FORWARD IS WHOLE — the discovery space is capped and the tree matches the last release. The procedure is
   // NOT to stop. It is the captain's other two motions: INVERT or REVERSE until the next is found. Forward
   // exhausted, the yacht comes about — reverse-verify the chain tail→genesis, invert to the sparsest region.
   console.log('next — forward is WHOLE (content-address = ' + lastTag + ' · ' + address.slice(0, 13) + '…). the procedure inverts.')
+
+  // UNFINISHED WORK FIRST — open PRs and issues must be surfaced before derived leads or any rest verdict.
+  const gh = openGitHubWork()
+  if (!gh.measured) {
+    console.log('\n  ○ GitHub PRs/issues UNMEASURED (gh unavailable or offline) — verify open PRs/issues before resting.')
+  } else if (gh.prs.length > 0 || gh.issues.length > 0) {
+    console.log('\n  UNFINISHED WORK FIRST — ' + gh.prs.length + ' open PR(s), ' + gh.issues.length + ' open issue(s):')
+    for (const p of gh.prs) console.log('    PR #' + p.number + '  ' + p.title + '  ' + p.url)
+    for (const i of gh.issues.slice(0, 10)) console.log('    #' + i.number + '  ' + i.title)
+    if (gh.issues.length > 10) console.log('    … and ' + (gh.issues.length - 10) + ' more open issue(s)')
+    console.log('  → unfinished PRs/issues must be addressed before resting.')
+  }
 
   // ── AND WHOLE IS NOT THE SAME AS NOTHING LEFT TO DO ─────────────────────────────────────────────────────
   // This measured CHURN — does the tree differ from the last release — and called the answer "whole". But
@@ -189,8 +217,10 @@ if (address === lastAddr) {
       console.log('\n  WHOLE BY CONTENT-ADDRESS, NOT BY OBLIGATION — ' + (total ? total[2] + ' item(s) across ' + total[1] + ' area(s)' : 'leads are open') + ':')
       for (const a of areas) console.log('  ' + a.trim().slice(0, 150))
       console.log('  → npm run leads for the whole list. Resting is right when these are empty and not before.')
-    } else {
+    } else if (gh.measured && gh.prs.length === 0 && gh.issues.length === 0) {
       console.log('\n  and the derived leads are empty — nothing is owed either. This is rest, earned.')
+    } else {
+      console.log('\n  ○ derived leads are empty, but unfinished GitHub work or unmeasured PR/issue status blocks rest.')
     }
   } catch { console.log('\n  ○ leads did not run — obligation UNMEASURED, which is not the same as none owed.') }
   console.log('\n' + rosettaReport().split('\n').map((l) => '  ' + l).join('\n'))

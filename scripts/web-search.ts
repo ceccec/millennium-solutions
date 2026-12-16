@@ -29,7 +29,7 @@ const get = async (url: string): Promise<string> => {
     const timer = setTimeout(() => controller.abort(), 30_000)
     try {
       const res = await fetch(url, { signal: controller.signal, headers: { 'user-agent': 'millennium-solutions-mcp/1 (web_search)' } })
-      if (res.status === 429 && attempt < 3) {
+      if ((res.status === 429 || res.status >= 500) && attempt < 3) {
         await new Promise((r) => setTimeout(r, 5000 * (attempt + 1)))
         continue
       }
@@ -50,7 +50,9 @@ const search = async () => {
     return (j.query?.search ?? []).map((h) => ({ title: h.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g, '_'))}`, snippet: strip(h.snippet) }))
   }
   if (source === 'openalex') {
-    const j = JSON.parse(await get(`https://api.openalex.org/works?search=${encodeURIComponent(query)}&per-page=${limit}`)) as { results?: { title?: string; display_name?: string; doi?: string; id?: string; publication_year?: number }[] }
+    const key = process.env.OPENALEX_API_KEY?.trim()
+    const keyParam = key ? `&api_key=${encodeURIComponent(key)}` : ''
+    const j = JSON.parse(await get(`https://api.openalex.org/works?search=${encodeURIComponent(query)}&per-page=${limit}${keyParam}`)) as { results?: { title?: string; display_name?: string; doi?: string; id?: string; publication_year?: number }[] }
     return (j.results ?? []).map((w) => ({ title: w.display_name ?? w.title ?? '', url: w.doi ?? w.id ?? '', snippet: w.publication_year ? `published ${w.publication_year}` : '' }))
   }
   if (source === 'arxiv') {

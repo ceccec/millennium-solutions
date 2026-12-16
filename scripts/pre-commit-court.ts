@@ -20,7 +20,7 @@ import { probe } from './environment.ts'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SUITES = ['mcp-gate', 'hardcode-gate', 'mcp-check', 'environment', 'clay-conditions-self-test']
-const QPU_AUDIT_SHARDS = 16
+const QPU_AUDIT_SHARDS = 32
 const QPU_AUDIT_CONCURRENCY = 2
 const QPU_AUDIT_TIMEOUT_S = 90
 const QPU_AUDIT_RETRIES = 2

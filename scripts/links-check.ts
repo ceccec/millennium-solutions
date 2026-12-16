@@ -23,19 +23,19 @@ const robots = new Map<string, string[]>()
 
 async function fetchOnce(url: string, method: 'HEAD' | 'GET'): Promise<{ status: number; err?: string }> {
   const c = new AbortController()
-  const t = setTimeout(() => c.abort(), 15000)
+  const t = setTimeout(() => c.abort(), 25000)
   try {
     const r = await fetch(url, { method, redirect: 'follow', headers: { 'user-agent': UA }, signal: c.signal })
     if (method === 'GET') await r.body?.cancel()
     return { status: r.status }
   } catch (e) {
-    return { status: 0, err: (e as Error).name === 'AbortError' ? 'timeout after 15 s' : String((e as Error).message).slice(0, 80) }
+    return { status: 0, err: (e as Error).name === 'AbortError' ? 'timeout after 25 s' : String((e as Error).message).slice(0, 80) }
   } finally {
     clearTimeout(t)
   }
 }
 
-// a request to one host at a time, with a pause; a 429 is backed off up to three times
+// a request to one host at a time, with a pause; 429, transient network drops (0), and 5xx are backed off up to three times
 async function request(url: string, method: 'HEAD' | 'GET'): Promise<{ status: number; err?: string }> {
   const host = new URL(url).host
   let last: { status: number; err?: string } = { status: 0 }
@@ -44,9 +44,9 @@ async function request(url: string, method: 'HEAD' | 'GET'): Promise<{ status: n
     if (wait > 0) await sleep(wait)
     lastAt.set(host, Date.now())
     last = await fetchOnce(url, method)
-    if (last.status !== 429) return last
+    if (last.status !== 429 && last.status !== 0 && last.status < 500) return last
   }
-  return { status: 429, err: 'rate limited (HTTP 429) after three retries' }
+  return last.status === 429 ? { status: 429, err: 'rate limited (HTTP 429) after three retries' } : last
 }
 
 async function disallowedBy(url: string): Promise<string | null> {
