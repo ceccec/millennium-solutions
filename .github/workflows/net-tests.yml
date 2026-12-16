@@ -14,6 +14,8 @@ jobs:
       CI: 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # release_reach, atom-feed, provenance, and forensic-audit read git tags and commit history
       # deps 'false' ran these suites with no node_modules: the first case to import a registry unit failed before it
       # measured anything, and the Lean pin was typed here a second time instead of read from lean-toolchain. The
       # composite action installs both from the one place each is declared.
@@ -49,6 +51,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # release_reach, atom-feed, provenance, and forensic-audit read git tags and commit history
       - uses: ./.github/actions/node
         with:
           deps: 'false'

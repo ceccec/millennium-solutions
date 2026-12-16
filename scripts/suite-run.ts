@@ -30,6 +30,7 @@ console.log(JSON.stringify({
   status: verdict,
   suite,
   exit: run.status,
+  ...(verdict === 'FAIL' ? { failures: lines.filter((l) => /^✗/.test(l)) } : {}),
   lastLines: lines.slice(-12),
   note: verdict === 'SKIPPED' ? 'skipped by the environment: not a pass' : 'verdict from the suite exit code',
 }, null, 1))

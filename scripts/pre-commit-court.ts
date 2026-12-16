@@ -20,8 +20,21 @@ import { probe } from './environment.ts'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SUITES = ['mcp-gate', 'hardcode-gate', 'mcp-check', 'environment', 'clay-conditions-self-test']
+const QPU_AUDIT_SHARDS = 16
+const QPU_AUDIT_CONCURRENCY = 2
+const QPU_AUDIT_TIMEOUT_S = 90
+const QPU_AUDIT_RETRIES = 2
 
 type Line = { court: string; verdict: 'PASS' | 'FAIL' | 'SKIPPED'; detail: string }
+type ParsedShard = {
+  text: string
+  connectorDown: boolean
+  servedRefused: boolean
+  total: number | null
+  passed: number | null
+  failed: number | null
+  failing: string[]
+}
 const lines: Line[] = []
 
 const viaMcpAsync = (tool: string, args: object): Promise<string> =>
@@ -33,16 +46,81 @@ const viaMcpAsync = (tool: string, args: object): Promise<string> =>
     child.on('close', () => done(out))
   })
 
+const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
+
+const isTransientAuditStatus = (text: string): boolean =>
+  /"status":\s*(429|502|503|504|"TIMEOUT"|"UNREACHABLE")\b/.test(text) && !/"status":\s*"ANSWERED"/.test(text)
+
+const fetchAuditShard = async (i: number): Promise<string> => {
+  let last = ''
+  for (let attempt = 0; attempt <= QPU_AUDIT_RETRIES; attempt++) {
+    last = await viaMcpAsync('connect', {
+      connector: 'qpu',
+      tool: 'audit',
+      arguments: { shard: { i, n: QPU_AUDIT_SHARDS } },
+      timeout: QPU_AUDIT_TIMEOUT_S,
+    })
+    if (!isTransientAuditStatus(last) || attempt === QPU_AUDIT_RETRIES) return last
+    await sleep(2000 * (attempt + 1))
+  }
+  return last
+}
+
+const parseAuditShard = (text: string): ParsedShard => {
+  const connectorDown = /"status":\s*"NOT MEASURED"/.test(text) && /"down":\s*\{/.test(text)
+  // an HTTP status is carried as a bare number, the named states as strings — both are the served unit not answering
+  const servedRefused = /"status":\s*("(REFUSED|UNPARSED|UNREACHABLE|TIMEOUT)"|\d{3}\b)/.test(text) && !/"status":\s*"ANSWERED"/.test(text)
+  try {
+    const outer = JSON.parse(text) as { answer?: { result?: { content?: { text?: string }[] } } }
+    const innerText = outer?.answer?.result?.content?.[0]?.text
+    if (typeof innerText === 'string' && innerText.length > 0) {
+      const inner = JSON.parse(innerText) as {
+        total?: unknown
+        passed?: unknown
+        failed?: unknown
+        checks?: { id?: string; passed?: boolean }[]
+      }
+      if (typeof inner.total === 'number' && typeof inner.passed === 'number') {
+        const failing = Array.isArray(inner.checks)
+          ? inner.checks.filter((c) => c.passed === false && typeof c.id === 'string').map((c) => c.id as string)
+          : []
+        return {
+          text,
+          connectorDown,
+          servedRefused,
+          total: inner.total,
+          passed: inner.passed,
+          failed: typeof inner.failed === 'number' ? inner.failed : inner.total - inner.passed,
+          failing,
+        }
+      }
+    }
+  } catch { /* fall back to regex extraction below */ }
+  const unescaped = text.replace(/\\"/g, '"')
+  const totalMatch = /"total":\s*(\d+)/.exec(unescaped)
+  const passedMatch = /"passed":\s*(\d+)/.exec(unescaped)
+  const failedMatch = /"failed":\s*(\d+)/.exec(unescaped)
+  const failing = [...unescaped.matchAll(/"id":"([^"]+)","passed":false/g)].map((m) => m[1])
+  return {
+    text,
+    connectorDown,
+    servedRefused,
+    total: totalMatch ? Number(totalMatch[1]) : null,
+    passed: passedMatch ? Number(passedMatch[1]) : null,
+    failed: failedMatch ? Number(failedMatch[1]) : null,
+    failing,
+  }
+}
+
 const main = async () => {
   // The local suites are independent of one another, so they run at the same time, not one after another.
-  // The remote court is requested at the same time as the local suites, so its network wait overlaps their runtime.
+  // The first batch of sharded remote audit checks runs in parallel with the local suites so its network wait
+  // overlaps their runtime; sharding keeps every qpu:audit call under the connector request budget (textbook_shards_cover).
   const env0 = await probe()
-  const courtRequest = env0.net.present
-    // THE DOOR MOVED (2026-11-02): qpu.uuidna.com 1.4.0 serves no `court`; its `audit` replays every example and every
-    // toolbox selftest and answers passed/total/failed with each check named — the same question under the name the
-    // unit serves. A door the unit does not serve is SKIPPED, not FAIL: a moved door is not a defect in this tree.
-    ? viaMcpAsync('connect', { connector: 'qpu', tool: 'audit', arguments: {}, timeout: 10 })
-    : Promise.resolve('')
+  const batch0Indices = Array.from({ length: QPU_AUDIT_CONCURRENCY }, (_, k) => k)
+  const batch0Promise = env0.net.present
+    ? Promise.all(batch0Indices.map((i) => fetchAuditShard(i)))
+    : Promise.resolve([] as string[])
   const results = await Promise.all(SUITES.map(async (suite) => ({ suite, text: await viaMcpAsync('run_suite', { suite }) })))
   for (const { suite, text } of results) {
     const verdict = /"status": "(PASS|FAIL|SKIPPED)"/.exec(text)?.[1] as Line['verdict'] | undefined
@@ -53,35 +131,61 @@ const main = async () => {
   if (!env.net.present) {
     lines.push({ court: 'qpu court', verdict: 'SKIPPED', detail: `no network: ${env.net.why}. The commit is NOT cleared by the court` })
   } else {
-    const text = await courtRequest
-    const unescaped = text.replace(/\\"/g, '"')
-    const total = /"total":\s*(\d+)/.exec(unescaped), passed = /"passed":\s*(\d+)/.exec(unescaped), failedN = /"failed":\s*(\d+)/.exec(unescaped)
+    const rawBatch0 = await batch0Promise
+    const shardsRaw: string[] = rawBatch0.length === QPU_AUDIT_CONCURRENCY
+      ? [...rawBatch0]
+      : await Promise.all(batch0Indices.map((i) => fetchAuditShard(i)))
+    const s0 = parseAuditShard(shardsRaw[0] ?? '')
     // A MOVED DOOR IS READ FROM THE CONNECTOR'S STRUCTURE, NOT FROM A PHRASE. The served unit refusing the name
     // (REFUSED), answering a page (UNPARSED) or an HTTP status, with the source fallback unable to answer either
     // (NOT MEASURED, FAILED, or no fallback at all), is "the unit serves no audit today" — SKIPPED, and the commit
-    // is not cleared by it. Matching the words `no tool audit` read one server's wording as the law, and the
-    // Payload MCP that now answers at /api/mcp words its refusal differently.
-    // an HTTP status is carried as a bare number, the named states as strings — both are the served unit not answering
-    const servedRefused = /"status":\s*("(REFUSED|UNPARSED|UNREACHABLE|TIMEOUT)"|\d{3}\b)/.test(text) && !/"status":\s*"ANSWERED"/.test(text)
+    // is not cleared by it.
     // THE CONNECTOR IS MARKED DOWN (src/mcp/connectors.ts): `connect` returns NOT MEASURED without calling the
-    // served endpoint or the source at all. That is SKIPPED here, like a moved door — not a defect in this tree,
-    // and not a failure of a court that never needed the connector (the verdicts are the tree's own Lean). It is
-    // distinct from a verdict the connector REFUSED, which would still be read.
-    const connectorDown = /"status":\s*"NOT MEASURED"/.test(text) && /"down":\s*\{/.test(text)
-    if (connectorDown) {
+    // served endpoint or the source at all. That is SKIPPED here, like a moved door — not a defect in this tree.
+    if (s0.connectorDown) {
       lines.push({ court: 'qpu court', verdict: 'SKIPPED', detail: `the qpu connector is marked down (src/mcp/connectors.ts) — both its served endpoint and its source entry are broken, so it was not called. Not a defect here; the tree's Lean holds the verdicts. The commit is NOT cleared by the court` })
-    } else if (servedRefused && (!total || !passed)) {
+    } else if (s0.servedRefused && (s0.total === null || s0.passed === null)) {
+      const text = s0.text
       const via = /"via":\s*"([^"]+)"/.exec(text)?.[1]
       const why = /"fallback":\s*\{[^}]*"why":\s*"((?:[^"\\]|\\.)*)"/.exec(text)?.[1]
       lines.push({ court: 'qpu court', verdict: 'SKIPPED', detail: `the unit serves no \`audit\` door today${via ? ` (asked at its source ${via} too)` : ''}${why ? ` — its source: ${why.slice(0, 200)}` : ''} — a moved door, not a defect here. The commit is NOT cleared by the court` })
-    } else if (!total || !passed) {
-      lines.push({ court: 'qpu court', verdict: 'FAIL', detail: 'the audit did not return passed/total counts through the connector: ' + text.replace(/\s+/g, ' ').slice(0, 160) })
     } else {
-      const pass = passed[1] === total[1] && (failedN ? failedN[1] === '0' : true)
-      // THE TEACHER: name each check that did not pass, by the id the unit gives it.
-      const failing = [...unescaped.matchAll(/"id":"([^"]+)","passed":false/g)].map((m) => m[1])
-      const named = failing.length ? ` — failing check(s): ${failing.slice(0, 8).join(', ')}${failing.length > 8 ? ', …' : ''}` : ''
-      lines.push({ court: 'qpu court', verdict: pass ? 'PASS' : 'FAIL', detail: `${passed[1]} of ${total[1]} of its checks pass${named}${pass ? '' : ': the commit is refused until all pass'}` })
+      for (let start = QPU_AUDIT_CONCURRENCY; start < QPU_AUDIT_SHARDS; start += QPU_AUDIT_CONCURRENCY) {
+        const indices = Array.from(
+          { length: Math.min(QPU_AUDIT_CONCURRENCY, QPU_AUDIT_SHARDS - start) },
+          (_, k) => start + k,
+        )
+        const batch = await Promise.all(indices.map((i) => fetchAuditShard(i)))
+        shardsRaw.push(...batch)
+      }
+      const parsed = shardsRaw.map((raw, i) => ({ i, ...parseAuditShard(raw) }))
+      const missing = parsed.filter((s) => s.total === null || s.passed === null)
+      if (missing.length) {
+        const snippet = missing[0]!.text.replace(/\s+/g, ' ').slice(0, 160)
+        lines.push({
+          court: 'qpu court',
+          verdict: 'FAIL',
+          detail: `audit shard(s) ${missing.map((s) => `${s.i}/${QPU_AUDIT_SHARDS}`).join(', ')} did not return passed/total counts through the connector: ${snippet}`,
+        })
+      } else {
+        let sumTotal = 0
+        let sumPassed = 0
+        let sumFailed = 0
+        const failing: string[] = []
+        for (const s of parsed) {
+          sumTotal += s.total!
+          sumPassed += s.passed!
+          sumFailed += s.failed ?? (s.total! - s.passed!)
+          for (const id of s.failing) failing.push(id)
+        }
+        const pass = sumPassed === sumTotal && sumFailed === 0
+        const named = failing.length ? ` — failing check(s): ${failing.slice(0, 8).join(', ')}${failing.length > 8 ? ', …' : ''}` : ''
+        lines.push({
+          court: 'qpu court',
+          verdict: pass ? 'PASS' : 'FAIL',
+          detail: `${sumPassed} of ${sumTotal} of its checks pass (${QPU_AUDIT_SHARDS}/${QPU_AUDIT_SHARDS} shards)${named}${pass ? '' : ': the commit is refused until all pass'}`,
+        })
+      }
     }
   }
 
