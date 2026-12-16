@@ -154,10 +154,21 @@ for (const key of ['nist-beacon', 'ct-sth', 'acme-directory', 'nvd-cves', 'tls-l
   requireOk(out.sources[key]?.status === 'read', `attest source ${key} status=${out.sources[key]?.status}`)
 }
 
+const mlKem = await callMcp('seal', { kem: 'ML-KEM-1024' }) as { agrees?: boolean; algorithm?: string; sizes?: Record<string, number> }
+requireOk(mlKem.agrees === true && mlKem.algorithm === 'ML-KEM-1024', `seal ML-KEM-1024 failed: ${JSON.stringify({ agrees: mlKem.agrees, algorithm: mlKem.algorithm })}`)
+
+const xWing = await callMcp('seal', { kem: 'X-Wing' }) as { agrees?: boolean; algorithm?: string; sizes?: Record<string, number> }
+requireOk(xWing.agrees === true && xWing.algorithm === 'X-Wing', `seal X-Wing failed: ${JSON.stringify({ agrees: xWing.agrees, algorithm: xWing.algorithm })}`)
+
+const obs = await callMcp('apis', { observe: true }) as { phase?: string; endpoint?: string }
+requireOk(obs.phase === 'observe' && obs.endpoint === 'https://api.cloudflare.com/client/v4/graphql', `apis observe failed: ${JSON.stringify({ phase: obs.phase, endpoint: obs.endpoint })}`)
+
 const cveIds = compactNvd.vulnerabilities.map((v) => String(v.cve.id)).join(', ')
 console.log(`✓ attest-live: ${out.passed}/${out.checked} checks passed (0 violations) — ${out.says}`)
 console.log(`  · nist-beacon pulse #${String(beaconPulse.pulseIndex)} · ct-sth tree_size=${String(ctRes.json.tree_size)} · acme=200`)
 console.log(`  · nvd-cves (${String(nvdRes.json.totalResults)} total): ${cveIds}`)
+console.log(`  · edge PQC KEM: ${mlKem.algorithm} agrees=${mlKem.agrees} (pk=${mlKem.sizes?.publicKey}B) · ${xWing.algorithm} agrees=${xWing.agrees} (pk=${xWing.sizes?.publicKey}B)`)
+console.log(`  · zone analytics observe query: phase=${obs.phase} endpoint=${obs.endpoint}`)
 for (const c of certResults) {
   console.log(`  · ${c.host}: ${c.cert.protocol} ${c.cert.notBefore}..${c.cert.notAfter} (${c.cert.issuer}) · TLS 1.2 refused (${c.tls12Refusal})`)
 }

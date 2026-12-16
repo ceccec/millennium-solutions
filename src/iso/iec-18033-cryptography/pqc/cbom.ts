@@ -503,6 +503,57 @@ export function detectWeakCryptoEvents(events: readonly EdgeTlsEvent[]): WeakCry
   }
 }
 
+export type CloudflareSslProtocolBucket = {
+  clientSslProtocol: string
+  requests: number
+}
+
+export type CloudflareZoneTlsReport = {
+  zone: string
+  totalTlsRequests: number
+  tls13Requests: number
+  legacyTlsRequests: number
+  plaintextRequests: number
+  legacyProtocols: Record<string, number>
+  clean: boolean
+}
+
+export function evaluateCloudflareZoneTls(
+  zone: string,
+  buckets: readonly CloudflareSslProtocolBucket[],
+): CloudflareZoneTlsReport {
+  let totalTlsRequests = 0
+  let tls13Requests = 0
+  let legacyTlsRequests = 0
+  let plaintextRequests = 0
+  const legacyProtocols: Record<string, number> = {}
+
+  for (const b of buckets) {
+    if (!Number.isFinite(b.requests) || b.requests <= 0) continue
+    const proto = b.clientSslProtocol.trim()
+    if (proto === 'none') {
+      plaintextRequests += b.requests
+    } else if (proto === 'TLSv1.3') {
+      tls13Requests += b.requests
+      totalTlsRequests += b.requests
+    } else {
+      legacyTlsRequests += b.requests
+      totalTlsRequests += b.requests
+      legacyProtocols[proto] = (legacyProtocols[proto] ?? 0) + b.requests
+    }
+  }
+
+  return {
+    zone,
+    totalTlsRequests,
+    tls13Requests,
+    legacyTlsRequests,
+    plaintextRequests,
+    legacyProtocols,
+    clean: legacyTlsRequests === 0,
+  }
+}
+
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const LEGACY_PHASEOUT_DEADLINE = '2030-12-31'
 

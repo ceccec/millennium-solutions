@@ -51,6 +51,7 @@ import {
   getRfc6962InclusionProof,
   verifyRfc6962InclusionProof,
   detectWeakCryptoEvents,
+  evaluateCloudflareZoneTls,
   createLegacyWaiver,
   signCnsa2Dossier,
   verifyCnsa2Dossier,
@@ -508,6 +509,25 @@ console.log('\npost-quantum — NSA PP-26-4956 Action 1 (Sharded CBOM + RFC 6962
   check(
     telemetryClean.clean && telemetryClean.flaggedCount === 0 && !telemetryWeak.clean && telemetryWeak.flaggedCount === 1,
     'detectWeakCryptoEvents clears clean TLSv1.3/AES-256-GCM telemetry and flags residual TLSv1.2/CBC/secp256k1',
+  )
+
+  const uuidnaZone = evaluateCloudflareZoneTls('uuidna.com', [
+    { clientSslProtocol: 'TLSv1.3', requests: 30675 },
+    { clientSslProtocol: 'none', requests: 111 },
+  ])
+  const psgZonePrePatch = evaluateCloudflareZoneTls('psg.bg', [
+    { clientSslProtocol: 'TLSv1.3', requests: 12802 },
+    { clientSslProtocol: 'TLSv1.2', requests: 7 },
+    { clientSslProtocol: 'none', requests: 721 },
+  ])
+  check(
+    uuidnaZone.clean
+      && uuidnaZone.legacyTlsRequests === 0
+      && uuidnaZone.tls13Requests === 30675
+      && !psgZonePrePatch.clean
+      && psgZonePrePatch.legacyTlsRequests === 7
+      && psgZonePrePatch.legacyProtocols['TLSv1.2'] === 7,
+    'evaluateCloudflareZoneTls clears TLSv1.3-only zone traffic and flags residual TLSv1.2 buckets',
   )
 
   const waiver = createLegacyWaiver({
