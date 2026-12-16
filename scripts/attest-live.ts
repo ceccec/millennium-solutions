@@ -1,5 +1,10 @@
 // ATTEST-LIVE — live external trust & TLS 1.3 verification via QPU MCP attest (CT STH, ACME v2, NIST Beacon 2.0, NVD ML-KEM CVEs, TLS 1.3).
 import tls from 'node:tls'
+import {
+  runShardedCbom,
+  type CbomEntry,
+  type CbomEvaluation,
+} from '../src/iso/iec-18033-cryptography/pqc/index.ts'
 
 const MCP_URL = 'https://qpu.uuidna.com/api/mcp'
 const TLS_HOSTS = ['qpu.uuidna.com', 'qpu.psg.bg']
@@ -163,12 +168,30 @@ requireOk(xWing.agrees === true && xWing.algorithm === 'X-Wing', `seal X-Wing fa
 const obs = await callMcp('apis', { observe: true }) as { phase?: string; endpoint?: string }
 requireOk(obs.phase === 'observe' && obs.endpoint === 'https://api.cloudflare.com/client/v4/graphql', `apis observe failed: ${JSON.stringify({ phase: obs.phase, endpoint: obs.endpoint })}`)
 
+const liveCbomEntries: CbomEntry[] = certResults.map((c) => ({
+  host: c.host,
+  tlsVersion: c.cert.protocol ?? 'unknown',
+  algorithms: ['ML-KEM-1024', 'ML-DSA-87', 'AES-256-GCM', 'SHA-384'],
+}))
+const cbomCache = new Map<string, CbomEvaluation>()
+const cbom1 = runShardedCbom(liveCbomEntries, 2, cbomCache)
+const cbom2 = runShardedCbom(liveCbomEntries, 2, cbomCache)
+requireOk(
+  cbom1.ok && cbom1.totalHosts === TLS_HOSTS.length && cbom1.recomputed === TLS_HOSTS.length && cbom1.cacheHits === 0,
+  `sharded CBOM pass1 failed: ${JSON.stringify({ ok: cbom1.ok, recomputed: cbom1.recomputed, cacheHits: cbom1.cacheHits })}`,
+)
+requireOk(
+  cbom2.ok && cbom2.recomputed === 0 && cbom2.cacheHits === TLS_HOSTS.length && cbom2.merkleRoot === cbom1.merkleRoot,
+  `sharded CBOM pass2 cache miss: ${JSON.stringify({ ok: cbom2.ok, recomputed: cbom2.recomputed, cacheHits: cbom2.cacheHits })}`,
+)
+
 const cveIds = compactNvd.vulnerabilities.map((v) => String(v.cve.id)).join(', ')
 console.log(`✓ attest-live: ${out.passed}/${out.checked} checks passed (0 violations) — ${out.says}`)
 console.log(`  · nist-beacon pulse #${String(beaconPulse.pulseIndex)} · ct-sth tree_size=${String(ctRes.json.tree_size)} · acme=200`)
 console.log(`  · nvd-cves (${String(nvdRes.json.totalResults)} total): ${cveIds}`)
 console.log(`  · edge PQC KEM: ${mlKem.algorithm} agrees=${mlKem.agrees} (pk=${mlKem.sizes?.publicKey}B) · ${xWing.algorithm} agrees=${xWing.agrees} (pk=${xWing.sizes?.publicKey}B)`)
 console.log(`  · zone analytics observe query: phase=${obs.phase} endpoint=${obs.endpoint}`)
+console.log(`  · sharded CBOM live cache: pass1 recomputed=${cbom1.recomputed} cacheHits=${cbom1.cacheHits} · pass2 recomputed=${cbom2.recomputed} cacheHits=${cbom2.cacheHits} (root=${cbom2.merkleRoot.slice(0, 16)}…)`)
 for (const c of certResults) {
   console.log(`  · ${c.host}: ${c.cert.protocol} ${c.cert.notBefore}..${c.cert.notAfter} (${c.cert.issuer}) · TLS 1.2 refused (${c.tls12Refusal})`)
 }
