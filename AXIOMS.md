@@ -5,10 +5,10 @@ title: The axiom index — what is assumed
 # The axiom index
 
 Every declaration in `src/iso/` is checked with `#print axioms` on each build: `sorry`, `native_decide`, `Classical.choice`, and custom `axiom` declarations fail the build rather than earning a footnote.
-All **26,151** `by decide` declarations report *does not depend on any axioms*; the remaining **229** universally quantified tactic proofs may depend only on Lean's standard kernel axioms (`propext`, `Quot.sound`), never `Classical.choice` or custom axioms.
+All **26,159** `by decide` declarations report *does not depend on any axioms*; the remaining **229** universally quantified tactic proofs may depend only on Lean's standard kernel axioms (`propext`, `Quot.sound`), never `Classical.choice` or custom axioms.
 
 That is a real property, and it is not the whole picture. **Axiom-free is not assumption-free.** These
-theorems rest on **1,196** definitions, and every one of them is a choice. A theorem about
+theorems rest on **1,208** definitions, and every one of them is a choice. A theorem about
 `fall` is a theorem about the digital root only because `fall` is *defined* to be it. Both halves are
 indexed below, and the second is the longer one.
 
@@ -48,7 +48,7 @@ decided rather than argued, and it is measured on every run rather than asserted
 **What is here instead.** no quotient is formed. Where a quotient would be natural — ℤ/9 — the deposit works with the representatives 0..8 and `% 9` directly, so the ring is a computation on Nat rather than a quotient type. Concretely: `fall`, `refl` and the residue maps are functions on Nat that the kernel evaluates.
 
 There is no fourth. Lean 4's axiom base is exactly these three, so an index of them is complete rather
-than a selection — and for the 26,151 finite-domain `by decide` declarations, "depends on no axioms" means depends on none of these three (while universally quantified proofs use only `propext` / `Quot.sound`, never `Classical.choice`).
+than a selection — and for the 26,159 finite-domain `by decide` declarations, "depends on no axioms" means depends on none of these three (while universally quantified proofs use only `propext` / `Quot.sound`, never `Classical.choice`).
 
 ## What this check cannot see, and why it does not bite here
 
@@ -88,7 +88,7 @@ The pins in the control fixture follow the community practice of guarding `#prin
 `#guard_msgs`, which turns the axiom footprint into an executable regression test: the assertion is
 checked by the elaborator, and drift fails the build with a mismatch instead of passing unnoticed.
 
-## What IS assumed: the 1,196 definitions
+## What IS assumed: the 1,208 definitions
 
 Each of these is a primitive of this deposit — not derived, not proved, chosen. They are listed per Lean
 file under `AXIOMS/` (ISO/IEC 25010 page weight: the index is not a 1.5&nbsp;MB monolith). A reader
@@ -184,6 +184,7 @@ axiom count and hides its definition count is reporting the flattering half.
 | [`separation.lean`](/AXIOMS/separation) | 6 | 8 |
 | [`sequences.lean`](/AXIOMS/sequences) | 7 | 28 |
 | [`settled.lean`](/AXIOMS/settled) | 6 | 8 |
+| [`shor_handoff.lean`](/AXIOMS/shor_handoff) | 12 | 8 |
 | [`speed.lean`](/AXIOMS/speed) | 20 | 28 |
 | [`split.lean`](/AXIOMS/split) | 8 | 22 |
 | [`synthesis.lean`](/AXIOMS/synthesis) | 8 | 8 |
@@ -200,6 +201,6 @@ axiom count and hides its definition count is reporting the flattering half.
 
 ---
 
-**26,380** declarations, **0** axiom dependencies, **1,196** definitions they rest on.
+**26,388** declarations, **0** axiom dependencies, **1,208** definitions they rest on.
 A content-address proves integrity, not truth, and an axiom index proves neither: it states what was
 assumed, so a reader can disagree with the assumptions rather than guess at them.

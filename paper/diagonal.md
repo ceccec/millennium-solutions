@@ -40,7 +40,7 @@ No axioms, no Mathlib, no sorry.
 <pre class="thm-statement paper-defs"><code>tables := (List.range 8).flatMap (fun a =&gt; (List.range 8).flatMap (fun b =&gt; (List.range 8).map (fun c =&gt; [a, b, c])))</code></pre>
 
 <div class="thm" id="thm-diagonal-no_ring_addresses_the_subject_built_from_its_diagonal">
-<p class="thm-label"><strong>Theorem 693</strong> (<code>no_ring_addresses_the_subject_built_from_its_diagonal</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_no_ring_addresses_the_subject_built_from_its_diagonal.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 701</strong> (<code>no_ring_addresses_the_subject_built_from_its_diagonal</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_no_ring_addresses_the_subject_built_from_its_diagonal.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>rows</mi><mo>∈</mo><mi>tables</mi><mo>,</mo><mrow><mo>¬</mo><mrow><mrow><mi>diagOf</mi><mo>(</mo><mi>rows</mi><mo>)</mo></mrow><mo>∈</mo><mi>rows</mi></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>tables.all (fun rows =&gt; !rows.contains (diagOf rows))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall \mathrm{rows} \in \mathrm{tables},\; \lnot \mathrm{diagOf}\mathopen{}\left(\mathrm{rows}\right) \in \mathrm{rows}</code></pre></details>
@@ -49,14 +49,14 @@ No axioms, no Mathlib, no sorry.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-diagonal-the_diagonal_disagrees_with_subject_i_about_label_i">
-<p class="thm-label"><strong>Theorem 694</strong> (<code>the_diagonal_disagrees_with_subject_i_about_label_i</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_the_diagonal_disagrees_with_subject_i_about_label_i.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 702</strong> (<code>the_diagonal_disagrees_with_subject_i_about_label_i</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_the_diagonal_disagrees_with_subject_i_about_label_i.html">sealed</a>.</p>
 <pre class="thm-statement"><code>tables.all (fun rows =&gt; (List.range 3).all (fun i =&gt; bit (diagOf rows) i != bit (rows.getD i 0) i))</code></pre>
 </div>
 <p class="thm-remark">── 2 · AND IT MISSES IT FOR A REASON YOU CAN POINT AT ──────────────────────────────────────────────────── Theorem 1 says the witness is absent. This says WHERE it differs from each subject — at that subject's own label — which is what makes it a construction rather than a lucky absence.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-diagonal-containment_takes_both_values_on_this_population">
-<p class="thm-label"><strong>Theorem 695</strong> (<code>containment_takes_both_values_on_this_population</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_containment_takes_both_values_on_this_population.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 703</strong> (<code>containment_takes_both_values_on_this_population</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_containment_takes_both_values_on_this_population.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>∃</mo><mi>rows</mi><mo>∈</mo><mi>tables</mi><mo>:</mo><mrow><mn>0</mn><mo>∈</mo><mi>rows</mi></mrow></mrow><mo>∧</mo><mrow><mo>∃</mo><mi>rows</mi><mo>∈</mo><mi>tables</mi><mo>:</mo><mrow><mo>¬</mo><mrow><mn>0</mn><mo>∈</mo><mi>rows</mi></mrow></mrow></mrow></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>rows</mi><mo>∈</mo><mi>tables</mi><mo>,</mo><mrow><mrow><mi>diagOf</mi><mo>(</mo><mi>rows</mi><mo>)</mo></mrow><mo>&lt;</mo><mn>8</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>tables.any (fun rows =&gt; rows.contains 0) &amp;&amp; tables.any (fun rows =&gt; !rows.contains 0) &amp;&amp; tables.all (fun rows =&gt; diagOf rows &lt; 8)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\exists \mathrm{rows} \in \mathrm{tables} : 0 \in \mathrm{rows} \land \exists \mathrm{rows} \in \mathrm{tables} : \lnot 0 \in \mathrm{rows} \land \forall \mathrm{rows} \in \mathrm{tables},\; \mathrm{diagOf}\mathopen{}\left(\mathrm{rows}\right) &lt; 8</code></pre></details>
@@ -65,7 +65,7 @@ No axioms, no Mathlib, no sorry.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-diagonal-the_enumeration_is_five_hundred_and_twelve_rings_of_three">
-<p class="thm-label"><strong>Theorem 696</strong> (<code>the_enumeration_is_five_hundred_and_twelve_rings_of_three</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_the_enumeration_is_five_hundred_and_twelve_rings_of_three.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 704</strong> (<code>the_enumeration_is_five_hundred_and_twelve_rings_of_three</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_the_enumeration_is_five_hundred_and_twelve_rings_of_three.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>|</mo><mi>tables</mi><mo>|</mo></mrow><mo>=</mo><mn>512</mn></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>rows</mi><mo>∈</mo><mi>tables</mi><mo>,</mo><mrow><mrow><mo>|</mo><mi>rows</mi><mo>|</mo></mrow><mo>=</mo><mn>3</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>tables.length == 512 &amp;&amp; tables.all (fun rows =&gt; rows.length == 3)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\mathrm{tables}\right| = 512 \land \forall \mathrm{rows} \in \mathrm{tables},\; \left|\mathrm{rows}\right| = 3</code></pre></details>
@@ -74,7 +74,7 @@ No axioms, no Mathlib, no sorry.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-diagonal-three_labels_take_at_most_eight_values">
-<p class="thm-label"><strong>Theorem 697</strong> (<code>three_labels_take_at_most_eight_values</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_three_labels_take_at_most_eight_values.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 705</strong> (<code>three_labels_take_at_most_eight_values</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_three_labels_take_at_most_eight_values.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>rows</mi><mo>∈</mo><mi>tables</mi><mo>,</mo><mrow><mrow><mrow><mi>distinct</mi><mo>(</mo><mi>rows</mi><mo>)</mo></mrow><mo>≤</mo><mn>8</mn></mrow><mo>∧</mo><mrow><mrow><mi>distinct</mi><mo>(</mo><mi>rows</mi><mo>)</mo></mrow><mo>≤</mo><msup><mn>2</mn><mn>3</mn></msup></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>tables.all (fun rows =&gt; distinct rows ≤ 8 &amp;&amp; distinct rows ≤ 2 ^ 3)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall \mathrm{rows} \in \mathrm{tables},\; \mathrm{distinct}\mathopen{}\left(\mathrm{rows}\right) \le 8 \land \mathrm{distinct}\mathopen{}\left(\mathrm{rows}\right) \le 2^{3}</code></pre></details>
@@ -83,7 +83,7 @@ No axioms, no Mathlib, no sorry.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-diagonal-the_bound_is_attained_and_so_is_its_floor">
-<p class="thm-label"><strong>Theorem 698</strong> (<code>the_bound_is_attained_and_so_is_its_floor</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_the_bound_is_attained_and_so_is_its_floor.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 706</strong> (<code>the_bound_is_attained_and_so_is_its_floor</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_the_bound_is_attained_and_so_is_its_floor.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>∃</mo><mi>rows</mi><mo>∈</mo><mi>tables</mi><mo>:</mo><mrow><mrow><mi>distinct</mi><mo>(</mo><mi>rows</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow></mrow><mo>∧</mo><mrow><mo>∃</mo><mi>rows</mi><mo>∈</mo><mi>tables</mi><mo>:</mo><mrow><mrow><mi>distinct</mi><mo>(</mo><mi>rows</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>tables.any (fun rows =&gt; distinct rows == 3) &amp;&amp; tables.any (fun rows =&gt; distinct rows == 1)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\exists \mathrm{rows} \in \mathrm{tables} : \mathrm{distinct}\mathopen{}\left(\mathrm{rows}\right) = 3 \land \exists \mathrm{rows} \in \mathrm{tables} : \mathrm{distinct}\mathopen{}\left(\mathrm{rows}\right) = 1</code></pre></details>
@@ -92,7 +92,7 @@ No axioms, no Mathlib, no sorry.
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-diagonal-the_drawn_ring_spent_none_of_its_twenty_eight_labels">
-<p class="thm-label"><strong>Theorem 699</strong> (<code>the_drawn_ring_spent_none_of_its_twenty_eight_labels</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_the_drawn_ring_spent_none_of_its_twenty_eight_labels.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 707</strong> (<code>the_drawn_ring_spent_none_of_its_twenty_eight_labels</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_diagonal_the_drawn_ring_spent_none_of_its_twenty_eight_labels.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><msup><mn>2</mn><mn>28</mn></msup><mo>=</mo><mn>268435456</mn></mrow><mo>∧</mo><mrow><msup><mn>2</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></mrow><mo>∧</mo><mrow><mrow><msup><mn>2</mn><mn>28</mn></msup><mo>-</mo><msup><mn>2</mn><mn>0</mn></msup></mrow><mo>=</mo><mn>268435455</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>2 ^ 28 == 268435456 &amp;&amp; 2 ^ 0 == 1 &amp;&amp; 2 ^ 28 - 2 ^ 0 == 268435455</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>2^{28} = 268435456 \land 2^{0} = 1 \land 2^{28} - 2^{0} = 268435455</code></pre></details>

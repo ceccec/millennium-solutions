@@ -62,8 +62,8 @@ TypeScript modules recompute every result; Lean~4 theorems (\texttt{decide},
 Every statement below is a declaration the Lean~4 kernel accepts, sorry-free; the exhaustions are axiom-free and the
 proofs carry only the standard axioms \texttt{propext} and \texttt{Quot.sound}, and the
 \LaTeX{} is generated from the Lean source and checked to read back symbol for symbol against it
-(\texttt{npm run latex-gate}). There are 26,380 of them across 129 files and
-8 wings; 26,151 close by exhaustion over a stated finite domain, 229 are proved
+(\texttt{npm run latex-gate}). There are 26,388 of them across 130 files and
+8 wings; 26,159 close by exhaustion over a stated finite domain, 229 are proved
 for every value, and the remaining 0 close by \texttt{rfl} and are counted separately, never as theorems.
 
 \subsection{the address}
@@ -2822,6 +2822,48 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 
 \begin{theorem}[\texttt{the\_cube\_and\_the\_square\_do\_not\_agree}]
 \[ \mathrm{frac64}\mathopen{}\left(3,\,2\right) \neq \mathrm{frac64}\mathopen{}\left(2,\,2\right) \land \mathrm{frac64}\mathopen{}\left(3,\,3\right) \neq \mathrm{frac64}\mathopen{}\left(2,\,3\right) \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
+
+\paragraph{\texttt{shor\_handoff.lean}}
+
+\begin{theorem}[\texttt{bsgs\_bound\_is\_four\_million\_one\_hundred\_ninety\_eight\_thousand\_four\_hundred\_one}]
+\[ \forall m \in \{2045,\dots,2053\},\; \mathrm{bsgsWindow}\mathopen{}\left(m\right) < \mathrm{bsgsWindow}\mathopen{}\left(m + 1\right) = \mathrm{true} \land \mathrm{bsgsWindow}\mathopen{}\left(\mathrm{babySteps}\right) = 4198401 \land \mathrm{bsgsBound} = \mathrm{bsgsWindow}\mathopen{}\left(\mathrm{babySteps}\right) \land \mathrm{bsgsBound} < 2^{23} \land 2^{21} < \mathrm{bsgsBound} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 13 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{shor\_fifteen\_inverse\_qft\_rotations\_decompose\_into\_forty\_two\_single\_qubit\_rz}]
+\[ \sum \mathrm{iqftCounts} = 21 \land 2 \cdot \sum \mathrm{iqftCounts} = 42 \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{ross\_selinger\_t\_synthesis\_adds\_to\_exact\_base\_ninety\_one\_for\_shor\_fifteen}]
+\[ \mathrm{shor15TotalT}\mathopen{}\left(10\right) = 1771 \land \mathrm{shor15TotalT}\mathopen{}\left(16\right) = 2527 \land \mathrm{shor15TotalT}\mathopen{}\left(20\right) = 3031 \land \mathrm{shor15TotalT}\mathopen{}\left(32\right) = 4543 \land \forall k \in [10,\,16,\,20,\,32],\; \mathrm{shor15TotalT}\mathopen{}\left(k\right) > \mathrm{shor15BaseT} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 8 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{handoff\_boundary\_splits\_classical\_bsgs\_from\_physical\_qpu\_at\_m\_squared}]
+\texttt{Nat.ble 15 bsgsBound = true ∧ Nat.ble 4198401 bsgsBound = true ∧ Nat.ble 4198402 bsgsBound = false ∧ (routeOrder false false false == .classicalBsgs) = true ∧ (routeOrder false true false == .awaitingPhysicalQpu) = true ∧ (routeOrder false true true == .verifiedPhysicalRun) = true}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 6 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{non\_coprime\_base\_short\_circuits\_to\_classical\_gcd\_without\_qpu\_handoff}]
+\texttt{[(15, 3), (15, 5), (21, 7), (35, 5), (77, 11)].all (fun p => let g := gcdFuel 64 p.2 p.1 1 < g \&\& g < p.1) = true ∧ (routeOrder true true false == .classicalGcd) = true ∧ (routeOrder true false false == .classicalGcd) = true}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{beauregard\_qubit\_budget\_for\_rsa\_scales\_linearly\_as\_two\_n\_plus\_three}]
+\[ \mathrm{beauregardQubits}[[4,\,100,\,330,\,1000,\,2048]] = [11,\,203,\,663,\,2003,\,4099] \land \forall n \in \{1,\dots,64\},\; \mathrm{beauregardQubits}\mathopen{}\left(n + 1\right) = \mathrm{beauregardQubits}\mathopen{}\left(n\right) + 2 \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 69 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{shor\_handoff\_verdict\_is\_total\_and\_mutually\_exclusive\_across\_all\_boundaries}]
+\texttt{[false, true].all (fun g => [false, true].all (fun e => [false, true].all (fun v => let r := routeOrder g e v ([HandoffRoute.classicalGcd, HandoffRoute.classicalBsgs, HandoffRoute.awaitingPhysicalQpu, HandoffRoute.verifiedPhysicalRun].filter (fun c => c == r)).length == 1))) = true}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{control\_classical\_simulator\_never\_satisfies\_physical\_qpu\_handoff\_acceptance}]
+\[ \forall \mathrm{chsh} \in [\mathrm{false},\,\mathrm{true}],\; \forall \mathrm{ord} \in [\mathrm{false},\,\mathrm{true}],\; \mathrm{acceptsPhysicalHandoff}\mathopen{}\left(\mathrm{false},\,\mathrm{chsh},\,\mathrm{ord}\right) = \mathrm{false} \land \mathrm{acceptsPhysicalHandoff}\mathopen{}\left(\mathrm{true},\,\mathrm{true},\,\mathrm{true}\right) = \mathrm{true} \]
 \end{theorem}
 \noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
 

@@ -6,7 +6,7 @@ head:
 ---
 # Prior art — what is restated, what is claimed, and the difference
 
-Of 26,380 machine-checked declarations, **26,327** restate work that already has an author and
+Of 26,388 machine-checked declarations, **26,335** restate work that already has an author and
 **53** are about this deposit's own construction. Each source file declares which it is, in its own
 frontmatter; [`src/iso/690-record/priorart.lean`](https://github.com/ceccec/millennium-solutions/blob/main/src/iso/690-record/priorart.lean)
 holds the same partition as a table the kernel decides over, and the build fails if the two disagree.
@@ -27,7 +27,7 @@ fact about the world, and this deposit does not assert it.
 
 | | theorems |
 |---|---|
-| attributed to named earlier work | **26,327** |
+| attributed to named earlier work | **26,335** |
 | unclassified — no search performed, status unknown | **53** |
 | claimed as novel | **0** |
 
@@ -47,7 +47,7 @@ searched, where, and when. An earlier version of this page claimed novelty for 7
 that nothing earlier exists because no one went to check is the same defect as asserting a proof because no
 one went to read it.
 
-## Restated from named earlier work — 122 sources, 26,327 theorems
+## Restated from named earlier work — 123 sources, 26,335 theorems
 
 No novelty is claimed over any of these. What is done here is to decide each over a stated finite domain,
 which is a contribution of verification, not of discovery.
@@ -161,6 +161,7 @@ which is a contribution of verification, not of discovery.
 <tr><td><code>sdk_correspondence.lean</code></td><td>8</td><td>content-addressable storage and Merkle trees (R. Merkle, 1979/1987); ZFS (Bonwick, Ahrens et al., 2005) — block checksums, copy-on-write snapshots, dedup; HTTP 304 Not Modified (RFC 7232) as serve-by-validator</td><td>ZFS's checksum-addressed Merkle block tree, copy-on-write and dedup are the SAME content-address shape this deposit builds in software (toUuid, merkleFold, the handle cache, the 304 involution). This file decides the shared EFFICIENCY (verify in one step vs recompute in n) and the bijection of the primitives — never any ZFS internal, which is documented in /sdk as architecture, not asserted here.</td></tr>
 <tr><td><code>separation.lean</code></td><td>8</td><td>the separation of points by a family of functions — the notion behind a separating family, a faithful functor, and the Stone–Weierstrass hypothesis. Also elementary cancellation in ℕ.</td><td>NEITHER IDEA IS THIS DEPOSIT'S. "A family of maps is worth having when it tells two points apart" is as old as the definition of a separating family, and `x = x + y → y = 0` is cancellation, which predates notation. What is this deposit's is neither: it is that the test is run by the kernel, on a specific ring of labels published on a specific day, with a control that fires.</td></tr>
 <tr><td><code>sequences.lean</code></td><td>28</td><td>integer sequences and identities</td><td>Cassini’s identity — G. D. Cassini, 1680; Lucas sequences — Édouard Lucas, 1878; the Brahmagupta–Fibonacci identity — Brahmagupta, 628; Pascal’s triangle mod 2 — Blaise Pascal, 1654</td></tr>
+<tr><td><code>shor_handoff.lean</code></td><td>8</td><td>Ross and Selinger optimal Clifford+T grid synthesis for single-qubit Rz rotations (Quantum Information &amp; Computation 2016, 3 log2(1/eps) + O(log log(1/eps))); Shanks baby-step giant-step order-finding bound m^2 (1971); Beauregard 2n + 3 qubit Shor architecture (2003); ISO/IEC 4879:2024 §3.4.8 (quantum processor) and §3.4.22 (quantum simulator).</td><td>none of the synthesis or order-finding bounds are new. Decided here over exact natural numbers are the 21 inverse-QFT controlled-phase rotations of the Shor N=15, a=7 circuit, their 42 single-qubit Rz synthesis T-counts added to the exact 91-T base, the babySteps = 2049 (m^2 = 4,198,401) routing threshold to a physical QPU handoff, and the ISO/IEC 4879 simulator-rejection control.</td></tr>
 <tr><td><code>speed.lean</code></td><td>28</td><td>hash trees and membership proofs</td><td>the structural claim is Merkle's and is credited here as merkle.lean already credits it: a hash tree over n leaves has an O(log n) membership proof, so the inclusion path at each power of two is exactly the exponent. Ralph Merkle, 1979 (thesis); CRYPTO 1987. `the_verify_path_is_the_exponent`, `membership_is_logarithmic_not_linear` and `the_gap_widens_with_every_doubling` RESTATE that property. This file was classified `unbounded` — "the subject is this deposit's own verification cost" — which was</td></tr>
 <tr><td><code>split.lean</code></td><td>22</td><td>elementary number theory — the unit group of ℤ/9</td><td>the classification this file rests on is standard and is credited: the units of ℤ/9 are {1,2,4,5,7,8} and the non-units {0,3,6}, exactly the residues coprime to 9. That is textbook abstract algebra — Wikipedia's "multiplicative group of integers modulo n", and every algebra course. So `the_singles_are_exactly_the_non_units` and `the_pairs_are_exactly_the_units_in_order` RESTATE known mathematics and claim nothing. Stated precisely so the credit does not run past the earlier work: what is NOT claimed as prior art is the tokenisation itself — reading the digits as 0|12|3|45|6|78|9 by concatenating consecutive units into two-digit tokens, and the arithmetic that follows from it (every token a multiple of three, closure of the tokens under addition and multiplication). That arrangement is this deposit's presentation of a standard fact, and its verification is by exhaustion here. Crediting an earlier author for a presentation they did not make is the same defect as claiming their result, pointed the other way.</td></tr>
 <tr><td><code>synthesis.lean</code></td><td>8</td><td>the order of the symplectic group Sp(2n, 2) = 2^(n²)·∏(4^j − 1) and the n-qubit Clifford group (Gottesman 1997; used in randomized benchmarking); Fibonacci- and Ising-anyon fusion-space dimensions in topological quantum computation (Freedman–Kitaev–Larsen–Wang 2003) — the Fibonacci number and 2^(m−1); the [[15, 1, 3]] Reed–Muller magic-state distillation code with cubic error suppression (Bravyi–Kitaev 2005); and QAOA circuit resource counts (Farhi–Goldstone–Gutmann 2014). Read from qpu.uuidna.com's Clifford.lean, Anyon.lean, Magic.lean and Qaoa.lean (~/github/uuidna/qpu) on 2026-11-08 and ported here.</td><td>none of this is new and none of it is this deposit's. qpu states each value as an rfl certificate on a single input; what is decided HERE is the same quantities as functions, over a range, by exhaustion, each with a control, and the honest bound that these are exact ABSTRACT group orders and resource counts, decided on the classical build device — not physical quantum gates synthesised or executed on hardware.</td></tr>
@@ -192,6 +193,7 @@ which is a contribution of verification, not of discovery.
 - **Mermin's inequality for the n-qubit GHZ state (Mermin, 1990): the quantum value 2^(n−1) against the local hidden-variable maximum 2^(n/2) for even n, an exponential violation; the GHZ state (Greenberger, Horne, Zeilinger, 1989); the Pauli operators X and Y and their action on computational basis states.** — 15 theorems, in `quantum_octaves.lean`
 - **Mermin's inequality for the n-qubit GHZ state (Mermin, 1990; values as restated in arXiv:0905.0151 §2, Eq. 5): quantum 2^(n−1), local hidden-variable maximum 2^(n/2) for even n.** — 17 theorems, in `quantum_octave_124.lean`, `quantum_octave_128.lean`
 - **RFC 9562's UUID layout (a 4-bit version field — one hex digit — and a 2-bit variant field); Mermin's inequality and its odd-n bound 2^((n−1)/2) (arXiv:0905.0151 §2, Eq. 5); the cluster state and its stabilizers K_j = Z_{j−1} X_j Z_{j+1} (Briegel, Raussendorf, 2001); Pauli conjugation by CZ, X_a ↦ X_a Z_b, and the stabilizer tableau (Gottesman–Knill; Aaronson, Gottesman, 2004).** — 8 theorems, in `quantum_uuid_cluster.lean`
+- **Ross and Selinger optimal Clifford+T grid synthesis for single-qubit Rz rotations (Quantum Information &amp; Computation 2016, 3 log2(1/eps) + O(log log(1/eps))); Shanks baby-step giant-step order-finding bound m^2 (1971); Beauregard 2n + 3 qubit Shor architecture (2003); ISO/IEC 4879:2024 §3.4.8 (quantum processor) and §3.4.22 (quantum simulator).** — 8 theorems, in `shor_handoff.lean`
 - **Tsirelson's bound (1980); the single-qubit Clifford group ⟨H, S⟩ of order 24 modulo phase and the Eastin–Knill theorem (2009); the T gate of order 8 and Solovay–Kitaev (1997); Simon's algorithm (1994); Bernstein–Vazirani (1993); Deutsch–Jozsa (1992); Grover's search (1996), certain after one iteration at N = 4; the no-cloning theorem (Wootters, Zurek; Dieks, 1982) and the optimal universal cloner of fidelity 5/6 (Bužek, Hillery, 1996).** — 8 theorems, in `quantum_textbooks.lean`
 - **additive scoring over binary criteria — a weighted sum, the simplest form of multi-criteria decision analysis; and the pigeonhole counting that says a sum over few weights cannot separate many subsets.** — 8 theorems, in `ranking.lean`
 - **an involution on a finite set decomposes into fixed points and transpositions — the cycle structure of an order-2 permutation. The tens-complement d ↦ 10 − d. 2 × 90° = 3 × 60° = 180°.** — 8 theorems, in `mirror.lean`
@@ -308,5 +310,5 @@ priority claim above, and it is the whole of it.
 
 ---
 
-Partition seal `2329c798-d30f-8bd1-865a-8b49c8464f8c` · recompute with `node scripts/priorart.ts` · the kernel re-decides
+Partition seal `989fa85b-8475-8977-a1ba-8607e1ef8c6b` · recompute with `node scripts/priorart.ts` · the kernel re-decides
 `priorart.lean` on every run. A content-address proves integrity, not truth.

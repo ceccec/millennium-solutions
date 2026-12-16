@@ -151310,5 +151310,45 @@
     "key": "lean_transition_control_projection_destroys_reversibility_and_referrer",
     "name": "lean transition.lean: control_projection_destroys_reversibility_and_referrer — (apply2 P0 ket0 == apply2 P0 ketPlus && apply2 (adj2 P0) (apply2 P0 ket1) != ket1) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
     "receipt": "fdb0c13d-a131-83ac-bf34-54d140d1b6b7"
+  },
+  {
+    "key": "lean_shorhandoff_bsgs_bound_is_four_million_one_hundred_ninety_eight_thousand_four_hundred_one",
+    "name": "lean shor_handoff.lean: bsgs_bound_is_four_million_one_hundred_ninety_eight_thousand_four_hundred_one — (List.range' 2045 9).all (fun m => bsgsWindow m < bsgsWindow (m + 1)) = true ∧ bsgsWindow babySteps = 4198401 ∧ bsgsBound = bsgsWindow babySteps ∧ bsgsBound < 2 ^ 23 ∧ 2 ^ 21 < bsgsBound — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "6b5827b6-0e05-8283-82d7-bee62e3892a2"
+  },
+  {
+    "key": "lean_shorhandoff_shor_fifteen_inverse_qft_rotations_decompose_into_forty_two_single_qubit_rz",
+    "name": "lean shor_handoff.lean: shor_fifteen_inverse_qft_rotations_decompose_into_forty_two_single_qubit_rz — iqftCounts.foldl (· + ·) 0 = 21 ∧ 2 * iqftCounts.foldl (· + ·) 0 = 42 — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "97cf680a-ac25-87db-9d59-6046f32c7acb"
+  },
+  {
+    "key": "lean_shorhandoff_ross_selinger_t_synthesis_adds_to_exact_base_ninety_one_for_shor_fifteen",
+    "name": "lean shor_handoff.lean: ross_selinger_t_synthesis_adds_to_exact_base_ninety_one_for_shor_fifteen — shor15TotalT 10 = 1771 ∧ shor15TotalT 16 = 2527 ∧ shor15TotalT 20 = 3031 ∧ shor15TotalT 32 = 4543 ∧ [10, 16, 20, 32].all (fun k => shor15TotalT k > shor15BaseT) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "5322a36f-22a0-8bd4-9b7b-e32cd84f3e68"
+  },
+  {
+    "key": "lean_shorhandoff_handoff_boundary_splits_classical_bsgs_from_physical_qpu_at_m_squared",
+    "name": "lean shor_handoff.lean: handoff_boundary_splits_classical_bsgs_from_physical_qpu_at_m_squared — Nat.ble 15 bsgsBound = true ∧ Nat.ble 4198401 bsgsBound = true ∧ Nat.ble 4198402 bsgsBound = false ∧ (routeOrder false false false == .classicalBsgs) = true ∧ (routeOrder false true false == .awaitingPhysicalQpu) = true ∧ (routeOrder false … — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "5efc1c31-a1c5-8e08-813a-94cda7c15535"
+  },
+  {
+    "key": "lean_shorhandoff_non_coprime_base_short_circuits_to_classical_gcd_without_qpu_handoff",
+    "name": "lean shor_handoff.lean: non_coprime_base_short_circuits_to_classical_gcd_without_qpu_handoff — [(15, 3), (15, 5), (21, 7), (35, 5), (77, 11)].all (fun p => let g := gcdFuel 64 p.2 p.1 1 < g && g < p.1) = true ∧ (routeOrder true true false == .classicalGcd) = true ∧ (routeOrder true false false == .classicalGcd) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "275ec186-6792-8cc3-9907-4002dc85fbb2"
+  },
+  {
+    "key": "lean_shorhandoff_beauregard_qubit_budget_for_rsa_scales_linearly_as_two_n_plus_three",
+    "name": "lean shor_handoff.lean: beauregard_qubit_budget_for_rsa_scales_linearly_as_two_n_plus_three — [4, 100, 330, 1000, 2048].map beauregardQubits = [11, 203, 663, 2003, 4099] ∧ (List.range' 1 64).all (fun n => beauregardQubits (n + 1) == beauregardQubits n + 2) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "26d3f979-a6cf-8765-88d1-040ca9e1c085"
+  },
+  {
+    "key": "lean_shorhandoff_shor_handoff_verdict_is_total_and_mutually_exclusive_across_all_boundaries",
+    "name": "lean shor_handoff.lean: shor_handoff_verdict_is_total_and_mutually_exclusive_across_all_boundaries — [false, true].all (fun g => [false, true].all (fun e => [false, true].all (fun v => let r := routeOrder g e v ([HandoffRoute.classicalGcd, HandoffRoute.classicalBsgs, HandoffRoute.awaitingPhysicalQpu, HandoffRoute.verifiedPhysicalRun].filte… — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "e8ec5e76-21a1-8b25-9bcb-2c2b52ac27d8"
+  },
+  {
+    "key": "lean_shorhandoff_control_classical_simulator_never_satisfies_physical_qpu_handoff_acceptance",
+    "name": "lean shor_handoff.lean: control_classical_simulator_never_satisfies_physical_qpu_handoff_acceptance — [false, true].all (fun chsh => [false, true].all (fun ord => acceptsPhysicalHandoff false chsh ord == false)) ∧ acceptsPhysicalHandoff true true true = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "ec6a4bc4-4309-8534-b857-5d710e5a9978"
   }
 ]

@@ -14,12 +14,14 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const cff = readFileSync(resolve(ROOT, 'CITATION.cff'), 'utf8')
+const readme = readFileSync(resolve(ROOT, 'README.md'), 'utf8')
 const canonicalDoi = /^doi:\s*"?([^"\s]+)"?/m.exec(cff)?.[1] ?? ''
 const canonicalTitle = /^title:\s*"(.+)"\s*$/m.exec(cff)?.[1] ?? ''
+const canonicalOrcid = /^[\s-]*orcid:\s*"?https:\/\/orcid\.org\/([^"\s]+)"?/m.exec(cff)?.[1] ?? ''
 // The record title carries the head of the citation title, before its colon: "The ℤ/9 Vortex Framework" (without the article).
 const titleHead = canonicalTitle.split(':')[0]!.replace(/^The\s+/, '').trim()
-if (!canonicalDoi || !canonicalTitle) {
-  console.log('✗ doi-precedence: CITATION.cff names no doi or title')
+if (!canonicalDoi || !canonicalTitle || !canonicalOrcid) {
+  console.log('✗ doi-precedence: CITATION.cff names no doi, title, or orcid')
   process.exit(1)
 }
 
@@ -34,19 +36,61 @@ const resolveDoi = (doi: string): { title: string | null; status: string } => {
   const out = spawnSync('node', ['scripts/mcp-call.ts', 'web_fetch', JSON.stringify({ url: `https://doi.org/${doi}`, pattern: '<title>[^<]{0,200}</title>', window: 0, raw: true })], { cwd: ROOT, encoding: 'utf8', timeout: 180_000 })
   try {
     const j = JSON.parse(String(out.stdout)) as { status: string; passages?: string[] }
-    const raw = (j.passages?.[0] ?? '').replace(/<\/?title>/g, '').replace(/\s*\|\s*Zenodo\s*$/, '').replace(/\s+/g, ' ').trim()
+    const m = /<title>([^<]{0,200})<\/title>/i.exec(j.passages?.[0] ?? '')
+    const raw = (m?.[1] ?? '').replace(/\s*\|\s*Zenodo\s*$/, '').replace(/\s+/g, ' ').trim()
     return { title: raw || null, status: j.status }
   } catch {
     return { title: null, status: 'UNPARSED' }
   }
 }
 
+const hasOrcidOnRecord = (doi: string, orcid: string): boolean => {
+  const out = spawnSync('node', ['scripts/mcp-call.ts', 'web_fetch', JSON.stringify({ url: `https://doi.org/${doi}`, pattern: `"identifier":\\s*"${orcid}"`, window: 0, raw: true })], { cwd: ROOT, encoding: 'utf8', timeout: 180_000 })
+  try {
+    const j = JSON.parse(String(out.stdout)) as { status: string; passages?: string[] }
+    return j.status === 'FETCHED' && (j.passages?.length ?? 0) > 0
+  } catch {
+    return false
+  }
+}
+
+const verifySameAuthorOrcid = (doi: string, orcid: string): { ok: boolean; via?: string } => {
+  if (hasOrcidOnRecord(doi, orcid)) return { ok: true, via: 'direct' }
+  const out = spawnSync('node', ['scripts/mcp-call.ts', 'web_fetch', JSON.stringify({ url: `https://doi.org/${doi}`, pattern: '"parent_doi":\\s*"https://doi\\.org/10\\.5281/zenodo\\.[0-9]+"', window: 0, raw: true })], { cwd: ROOT, encoding: 'utf8', timeout: 180_000 })
+  try {
+    const j = JSON.parse(String(out.stdout)) as { status: string; passages?: string[] }
+    if (j.status !== 'FETCHED') return { ok: false }
+    const m = /"parent_doi":\s*"https:\/\/doi\.org\/(10\.5281\/zenodo\.\d+)"/.exec(j.passages?.[0] ?? '')
+    const parentDoi = m?.[1] ?? ''
+    if (parentDoi && parentDoi !== doi && hasOrcidOnRecord(parentDoi, orcid)) {
+      return { ok: true, via: `parent ${parentDoi}` }
+    }
+    return { ok: false }
+  } catch {
+    return { ok: false }
+  }
+}
+
 let failed = 0
+const headerHasCanonical = readme.slice(0, 500).includes(canonicalDoi)
+if (!named.has(canonicalDoi) || !headerHasCanonical) {
+  failed++
+  console.log(`✗ canonical DOI ${canonicalDoi} missing from README header or named DOIs`)
+}
+
 for (const doi of [...named].sort()) {
   const r = resolveDoi(doi)
-  const same = r.title !== null && r.title.includes(titleHead)
-  if (!same) failed++
-  console.log(`${same ? '✓' : '✗'} ${doi} — ${r.status}: ${r.title ?? 'no title'}${same ? '' : `  (cited as this work, but its record is not the canonical title head "${titleHead}")`}`)
+  const sameTitle = r.title !== null && r.title.includes(titleHead)
+  if (doi === canonicalDoi) {
+    if (!sameTitle) failed++
+    console.log(`${sameTitle ? '✓' : '✗'} ${doi} — ${r.status}: ${r.title ?? 'no title'}  (canonical record)${sameTitle ? '' : `  (expected "${titleHead}")`}`)
+    continue
+  }
+  const companion = !sameTitle && doi.startsWith('10.5281/zenodo.') && r.status === 'FETCHED' ? verifySameAuthorOrcid(doi, canonicalOrcid) : { ok: false }
+  const ok = sameTitle || companion.ok
+  if (!ok) failed++
+  const tag = sameTitle ? 'canonical title' : companion.ok ? `companion deposit by ORCID ${canonicalOrcid} (${companion.via})` : `cited without canonical title "${titleHead}" or ORCID ${canonicalOrcid}`
+  console.log(`${ok ? '✓' : '✗'} ${doi} — ${r.status}: ${r.title ?? 'no title'}  (${tag})`)
 }
-console.log(`\n${failed === 0 ? '✓' : '✗'} doi-precedence: ${named.size - failed}/${named.size} DOIs resolve to the canonical record (${canonicalDoi})`)
+console.log(`\n${failed === 0 ? '✓' : '✗'} doi-precedence: ${named.size - failed}/${named.size} DOIs resolve to the canonical record (${canonicalDoi}) or same-author companion deposits`)
 process.exit(failed === 0 ? 0 : 1)

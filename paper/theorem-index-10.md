@@ -8,6 +8,14 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/imagined_22#thm-imagined_22-tetB_and_all_cover_the_ring_between_them"><code>tetB_and_all_cover_the_ring_between_them</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_and_pow_2_fixed_share_no_element"><code>tetB_and_pow_2_fixed_share_no_element</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_and_squares_share_no_element"><code>tetB_and_squares_share_no_element</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_and_tetA_share_no_element"><code>tetB_and_tetA_share_no_element</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_and_triad_share_no_element"><code>tetB_and_triad_share_no_element</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_1_3"><code>tetB_is_closed_under_aff_1_3</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_1_6"><code>tetB_is_closed_under_aff_1_6</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_2_1"><code>tetB_is_closed_under_aff_2_1</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_2_4"><code>tetB_is_closed_under_aff_2_4</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_2_7"><code>tetB_is_closed_under_aff_2_7</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_3_2"><code>tetB_is_closed_under_aff_3_2</code> <span>imagined_22.lean</span></a>
@@ -2500,14 +2508,6 @@ aside: false
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_all_ignores_the_listing_order"><code>the_chain_of_aff_8_7_over_all_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_cubes_ignores_the_listing_order"><code>the_chain_of_aff_8_7_over_cubes_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_orbit_ignores_the_listing_order"><code>the_chain_of_aff_8_7_over_orbit_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_pow_2_fixed_ignores_the_listing_order"><code>the_chain_of_aff_8_7_over_pow_2_fixed_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_pow_5_image_ignores_the_listing_order"><code>the_chain_of_aff_8_7_over_pow_5_image_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_pow_5_image_survives_reversal"><code>the_chain_of_aff_8_7_over_pow_5_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_primitives_ignores_the_listing_order"><code>the_chain_of_aff_8_7_over_primitives_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_reflfixed_survives_reversal"><code>the_chain_of_aff_8_7_over_reflfixed_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_selfinv_ignores_the_listing_order"><code>the_chain_of_aff_8_7_over_selfinv_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_squares_ignores_the_listing_order"><code>the_chain_of_aff_8_7_over_squares_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_tetA_ignores_the_listing_order"><code>the_chain_of_aff_8_7_over_tetA_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
 </div>
 
 </div>

@@ -2059,6 +2059,7 @@ aside: false
 <a href="/paper/mechanical#thm-mechanical-arts_nine_hues_distinct"><code>arts_nine_hues_distinct</code> <span>mechanical.lean</span></a>
 <a href="/paper/families#thm-families-at_a_zero_divisor_the_identity_is_carried_by_the_remainder"><code>at_a_zero_divisor_the_identity_is_carried_by_the_remainder</code> <span>families.lean</span></a>
 <a href="/paper/quantum_uuid_cluster#thm-quantum_uuid_cluster-at_odd_widths_the_classical_phase_stands_on_odd_eighths_and_the_bound_is_two_to_the_half_of_n_minus_one"><code>at_odd_widths_the_classical_phase_stands_on_odd_eighths_and_the_bound_is_two_to_the_half_of_n_minus_one</code> <span>quantum_uuid_cluster.lean</span></a>
+<a href="/paper/shor_handoff#thm-shor_handoff-beauregard_qubit_budget_for_rsa_scales_linearly_as_two_n_plus_three"><code>beauregard_qubit_budget_for_rsa_scales_linearly_as_two_n_plus_three</code> <span>shor_handoff.lean</span></a>
 <a href="/paper/demand2#thm-demand2-bezouts_identity_is_attained_and_no_smaller_combination_exists"><code>bezouts_identity_is_attained_and_no_smaller_combination_exists</code> <span>demand2.lean</span></a>
 <a href="/paper/sequences#thm-sequences-bits_above_the_number_add_nothing"><code>bits_above_the_number_add_nothing</code> <span>sequences.lean</span></a>
 <a href="/paper/quantum_circuits#thm-quantum_circuits-bob_at_angle_zero_correlates_fully_not_root_two_over_two"><code>bob_at_angle_zero_correlates_fully_not_root_two_over_two</code> <span>quantum_circuits.lean</span></a>
@@ -2074,6 +2075,7 @@ aside: false
 <a href="/paper/nim#thm-nim-bouton_lost_iff_heaps_equal"><code>bouton_lost_iff_heaps_equal</code> <span>nim.lean</span></a>
 <a href="/paper/nim#thm-nim-bouton_two_heaps_lost_iff_xor_zero"><code>bouton_two_heaps_lost_iff_xor_zero</code> <span>nim.lean</span></a>
 <a href="/paper/index#thm-index-bsd_gap_zero_sum_mod_nine_admits_distinct_multiplicities"><code>bsd_gap_zero_sum_mod_nine_admits_distinct_multiplicities</code> <span>index.lean</span></a>
+<a href="/paper/shor_handoff#thm-shor_handoff-bsgs_bound_is_four_million_one_hundred_ninety_eight_thousand_four_hundred_one"><code>bsgs_bound_is_four_million_one_hundred_ninety_eight_thousand_four_hundred_one</code> <span>shor_handoff.lean</span></a>
 <a href="/paper/energy#thm-energy-burning_then_splitting_is_the_identity_above_the_bond"><code>burning_then_splitting_is_the_identity_above_the_bond</code> <span>energy.lean</span></a>
 <a href="/paper/widths#thm-widths-bytes_to_bits_and_back_is_the_identity"><code>bytes_to_bits_and_back_is_the_identity</code> <span>widths.lean</span></a>
 <a href="/paper/answer#thm-answer-c1_exhaustive"><code>c1_exhaustive</code> <span>answer.lean</span></a>
@@ -2123,6 +2125,7 @@ aside: false
 <a href="/paper/diagonal#thm-diagonal-containment_takes_both_values_on_this_population"><code>containment_takes_both_values_on_this_population</code> <span>diagonal.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-content_address_is_keyless_integrity"><code>content_address_is_keyless_integrity</code> <span>mechanical.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-contribute_two_to_save_sixty_four"><code>contribute_two_to_save_sixty_four</code> <span>mechanical.lean</span></a>
+<a href="/paper/shor_handoff#thm-shor_handoff-control_classical_simulator_never_satisfies_physical_qpu_handoff_acceptance"><code>control_classical_simulator_never_satisfies_physical_qpu_handoff_acceptance</code> <span>shor_handoff.lean</span></a>
 <a href="/paper/transition#thm-transition-control_projection_destroys_reversibility_and_referrer"><code>control_projection_destroys_reversibility_and_referrer</code> <span>transition.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-cover_rotation_full_circle"><code>cover_rotation_full_circle</code> <span>mechanical.lean</span></a>
 <a href="/paper/retained#thm-retained-cube_is_involutive_on_cubes"><code>cube_is_involutive_on_cubes</code> <span>retained.lean</span></a>
@@ -2357,6 +2360,7 @@ aside: false
 <a href="/paper/z9plus#thm-z9plus-halving_undoes_doubling_at_every_step"><code>halving_undoes_doubling_at_every_step</code> <span>z9plus.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-halving_undoes_every_doubling_step_for_every_k"><code>halving_undoes_every_doubling_step_for_every_k</code> <span>mechanical.lean</span></a>
 <a href="/paper/hexbit_route#thm-hexbit_route-handle_has_thirty_two_bits"><code>handle_has_thirty_two_bits</code> <span>hexbit_route.lean</span></a>
+<a href="/paper/shor_handoff#thm-shor_handoff-handoff_boundary_splits_classical_bsgs_from_physical_qpu_at_m_squared"><code>handoff_boundary_splits_classical_bsgs_from_physical_qpu_at_m_squared</code> <span>shor_handoff.lean</span></a>
 <a href="/paper/counting-rocks#thm-counting-rocks-handshakes_five_people"><code>handshakes_five_people</code> <span>counting-rocks.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-harmonic_octave_2_1"><code>harmonic_octave_2_1</code> <span>mechanical.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-harmonic_pythagorean_comma"><code>harmonic_pythagorean_comma</code> <span>mechanical.lean</span></a>
@@ -2481,6 +2485,7 @@ aside: false
 <a href="/paper/entangled#thm-entangled-no_stack_of_pure_fifths_ever_closes_an_octave"><code>no_stack_of_pure_fifths_ever_closes_an_octave</code> <span>entangled.lean</span></a>
 <a href="/paper/theology#thm-theology-no_start_ever_crosses_between_the_units_and_the_non_units"><code>no_start_ever_crosses_between_the_units_and_the_non_units</code> <span>theology.lean</span></a>
 <a href="/paper/arith#thm-arith-no_witness_never_false"><code>no_witness_never_false</code> <span>arith.lean</span></a>
+<a href="/paper/shor_handoff#thm-shor_handoff-non_coprime_base_short_circuits_to_classical_gcd_without_qpu_handoff"><code>non_coprime_base_short_circuits_to_classical_gcd_without_qpu_handoff</code> <span>shor_handoff.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-nopayload_avalanche"><code>nopayload_avalanche</code> <span>mechanical.lean</span></a>
 <a href="/paper/asymmetric#thm-asymmetric-not_even_the_whole_uuid_would_hold_one"><code>not_even_the_whole_uuid_would_hold_one</code> <span>asymmetric.lean</span></a>
 <a href="/paper/bridge#thm-bridge-not_every_shared_reduction_is_an_orbit"><code>not_every_shared_reduction_is_an_orbit</code> <span>bridge.lean</span></a>
@@ -2503,11 +2508,6 @@ aside: false
 <a href="/paper/quantum_octaves#thm-quantum_octaves-octave_thirty_two_qubits_the_lead_is_two_to_the_fifteenth"><code>octave_thirty_two_qubits_the_lead_is_two_to_the_fifteenth</code> <span>quantum_octaves.lean</span></a>
 <a href="/paper/quantum_octaves#thm-quantum_octaves-octave_two_qubits_has_no_mermin_lead"><code>octave_two_qubits_has_no_mermin_lead</code> <span>quantum_octaves.lean</span></a>
 <a href="/paper/retained#thm-retained-octuple_collapses_reflfixed_to_one_value"><code>octuple_collapses_reflfixed_to_one_value</code> <span>retained.lean</span></a>
-<a href="/paper/demand3#thm-demand3-odd_divisor_count_iff_perfect_square"><code>odd_divisor_count_iff_perfect_square</code> <span>demand3.lean</span></a>
-<a href="/paper/coin#thm-coin-on_the_fixed_points_the_reflection_never_leaves"><code>on_the_fixed_points_the_reflection_never_leaves</code> <span>coin.lean</span></a>
-<a href="/paper/handle#thm-handle-one_address_two_messages_and_the_handle_is_what_tells_them_apart"><code>one_address_two_messages_and_the_handle_is_what_tells_them_apart</code> <span>handle.lean</span></a>
-<a href="/paper/qpu_crypto#thm-qpu_crypto-one_coin_sits_sixty_seven_bits_below_the_iso_post_quantum_floor_under_grover"><code>one_coin_sits_sixty_seven_bits_below_the_iso_post_quantum_floor_under_grover</code> <span>qpu_crypto.lean</span></a>
-<a href="/paper/quantum_hardware#thm-quantum_hardware-one_count_above_s_two_is_above_classical"><code>one_count_above_s_two_is_above_classical</code> <span>quantum_hardware.lean</span></a>
 </div>
 
 </div>

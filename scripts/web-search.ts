@@ -26,15 +26,21 @@ if (!source || !query) REFUSE('usage: web-search.ts <wikipedia|openalex|arxiv> <
 const get = async (url: string): Promise<string> => {
   for (let attempt = 0; ; attempt++) {
     const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 30_000)
+    const timer = setTimeout(() => controller.abort(), 20_000)
     try {
       const res = await fetch(url, { signal: controller.signal, headers: { 'user-agent': 'millennium-solutions-mcp/1 (web_search)' } })
-      if ((res.status === 429 || res.status >= 500) && attempt < 3) {
-        await new Promise((r) => setTimeout(r, 5000 * (attempt + 1)))
+      if ((res.status === 429 || res.status >= 500) && attempt < 2) {
+        await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)))
         continue
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       return await res.text()
+    } catch (err) {
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)))
+        continue
+      }
+      throw err
     } finally {
       clearTimeout(timer)
     }
@@ -56,7 +62,7 @@ const search = async () => {
     return (j.results ?? []).map((w) => ({ title: w.display_name ?? w.title ?? '', url: w.doi ?? w.id ?? '', snippet: w.publication_year ? `published ${w.publication_year}` : '' }))
   }
   if (source === 'arxiv') {
-    const xml = await get(`http://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(query)}&max_results=${limit}`)
+    const xml = await get(`https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(query)}&max_results=${limit}`)
     const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => m[1]!)
     return entries.map((e) => ({
       title: strip(e.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? ''),

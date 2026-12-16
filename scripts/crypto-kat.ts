@@ -20,6 +20,17 @@ import { encode, decode, signContainer, verifyContainer, PROGRAM_BITS, MESSAGE_B
 import { factor, millerRabin } from '../src/iso/iec-18033-cryptography/factor/index.ts'
 import { verifyFactors } from '../src/iso/iec-18033-cryptography/factor/verify.ts'
 import {
+  BABY_STEP_LIMIT,
+  BABY_STEP_BOUND_SQ,
+  SHOR_15_BASE_T_COUNT,
+  SHOR_15_IQFT_ROTATIONS,
+  rossSelingerRzTCount,
+  shor15TotalTCount,
+  evaluateOrderHandoff,
+  type OrderHandoffRoute,
+  type PhysicalQpuHandoffSpec,
+} from '../src/iso/iec-4879-quantum/hardware/handoff.ts'
+import {
   CNSA2_PROFILE,
   PQC_SPEC,
   generateMlKemKeyPair,
@@ -659,6 +670,49 @@ console.log('\nCloudflare Workers CNSA 2.0 runtime config (wrangler.jsonc):')
         return !res.compliant && res.prohibited.includes(weakTls)
       }),
     'CNSA2_PROFILE requires TLSv1.3, wrangler.jsonc permits no TLS < 1.3, and gate rejects TLSv1.2/1.1/1.0 configs',
+  )
+}
+
+console.log('\nShor physical QPU handoff contract (ISO/IEC 4879 §3.4.8 vs §3.4.22):')
+{
+  check(
+    BABY_STEP_LIMIT === 2049
+      && BABY_STEP_BOUND_SQ === 4_198_401n
+      && SHOR_15_BASE_T_COUNT === 91
+      && SHOR_15_IQFT_ROTATIONS.reduce((a, b) => a + b, 0) === 21,
+    'Shor handoff constants pin babySteps=2049 (m^2=4,198,401), 91-T base, and 21 inverse-QFT rotations',
+  )
+  check(
+    rossSelingerRzTCount(16) === 58
+      && shor15TotalTCount(10).totalT === 1771
+      && shor15TotalTCount(16).totalT === 2527
+      && shor15TotalTCount(20).totalT === 3031
+      && shor15TotalTCount(32).totalT === 4543,
+    'Ross-Selinger inverse-QFT T synthesis sums to 1771/2527/3031/4543 T gates for 10/16/20/32-bit precision',
+  )
+  const gcdSpec: PhysicalQpuHandoffSpec = evaluateOrderHandoff({ modulus: 15n, base: 3n })
+  check(
+    gcdSpec.route === ('classical_gcd' satisfies OrderHandoffRoute)
+      && gcdSpec.factor === '3'
+      && !gcdSpec.handoffRequired,
+    'non-coprime base a=3 mod 15 short-circuits to classical_gcd with factor 3',
+  )
+  const bsgsSpec = evaluateOrderHandoff({ modulus: 4_198_401n, base: 2n })
+  check(
+    bsgsSpec.route === ('classical_bsgs' satisfies OrderHandoffRoute)
+      && !bsgsSpec.handoffRequired,
+    'modulus at BSGS ceiling 4,198,401 routes to classical_bsgs without physical QPU handoff',
+  )
+  const rsa100 = 1522605027922533360535618378132637429718068114961380688657908494580122963258952897654000350692006139n
+  const qpuSpec = evaluateOrderHandoff({ modulus: rsa100, base: 2n })
+  check(
+    qpuSpec.route === ('physical_qpu_handoff' satisfies OrderHandoffRoute)
+      && qpuSpec.bound === 'textbook_rsa_beyond_bound'
+      && qpuSpec.targetReduction === 'textbook_shor_reduction'
+      && qpuSpec.status === 'AWAITING_PHYSICAL_QPU'
+      && qpuSpec.beauregardLogicalQubits === 2 * qpuSpec.bitLength + 3
+      && qpuSpec.acceptedBackends.length > 0,
+    'RSA-100 modulus routes to physical_qpu_handoff (textbook_shor_reduction, AWAITING_PHYSICAL_QPU)',
   )
 }
 
