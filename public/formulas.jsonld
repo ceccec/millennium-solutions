@@ -11,7 +11,7 @@
  "@type": "ItemList",
  "name": "Formulas — every proposition this deposit decides",
  "description": "Each entry is the statement the Lean 4 kernel accepted, character for character, with its source, its wing and how it was proved.",
- "numberOfItems": 26372,
+ "numberOfItems": 26380,
  "itemListOrder": "https://schema.org/ItemListUnordered",
  "author": {
   "@type": "Person",
@@ -473621,6 +473621,158 @@
    "position": 26229,
    "item": {
     "@type": "ScholarlyArticle",
+    "name": "unitary_adjoint_recovers_referrer_for_paulis_s_and_t",
+    "description": "exactGates.all (fun g => probeStates.all (fun v => apply2 (adj2 g) (apply2 g v) == v)) = true",
+    "identifier": "lean_transition_unitary_adjoint_recovers_referrer_for_paulis_s_and_t",
+    "receipt": "c1d2a05a-0f22-8c46-8197-58d816832601",
+    "url": "https://ceccec.psg.bg/millennium-solutions/theorem/lean_transition_unitary_adjoint_recovers_referrer_for_paulis_s_and_t",
+    "about": {
+     "@type": "DefinedTerm",
+     "name": "Transition"
+    },
+    "wing": "the floor",
+    "source": "transition.lean",
+    "proof": "by exhaustion"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 26230,
+   "item": {
+    "@type": "ScholarlyArticle",
+    "name": "hadamard_adjoint_recovers_referrer_up_to_norm_scale",
+    "description": "probeStates.all (fun v => apply2 (adj2 H2) (apply2 H2 v) == scaleVec (2, 0, 0, 0) v) = true",
+    "identifier": "lean_transition_hadamard_adjoint_recovers_referrer_up_to_norm_scale",
+    "receipt": "679dfeed-73c7-8110-ae52-b5571c97f82d",
+    "url": "https://ceccec.psg.bg/millennium-solutions/theorem/lean_transition_hadamard_adjoint_recovers_referrer_up_to_norm_scale",
+    "about": {
+     "@type": "DefinedTerm",
+     "name": "Transition"
+    },
+    "wing": "the floor",
+    "source": "transition.lean",
+    "proof": "by exhaustion"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 26231,
+   "item": {
+    "@type": "ScholarlyArticle",
+    "name": "next_superposition_chains_deterministically_from_referrer",
+    "description": "chainGates.all (fun g1 => chainGates.all (fun g2 => probeStates.all (fun v => apply2 g2 (apply2 g1 v) == apply2 (mul2 g2 g1) v))) = true",
+    "identifier": "lean_transition_next_superposition_chains_deterministically_from_referrer",
+    "receipt": "661c2827-afa2-880e-9905-375fe7cd7ef8",
+    "url": "https://ceccec.psg.bg/millennium-solutions/theorem/lean_transition_next_superposition_chains_deterministically_from_referrer",
+    "about": {
+     "@type": "DefinedTerm",
+     "name": "Transition"
+    },
+    "wing": "the floor",
+    "source": "transition.lean",
+    "proof": "by exhaustion"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 26232,
+   "item": {
+    "@type": "ScholarlyArticle",
+    "name": "reversing_a_two_step_chain_walks_back_in_reverse_order",
+    "description": "chainGates.all (fun g1 => chainGates.all (fun g2 => probeStates.all (fun v => apply2 (adj2 g1) (apply2 (adj2 g2) (apply2 g2 (apply2 g1 v))) == v))) = true",
+    "identifier": "lean_transition_reversing_a_two_step_chain_walks_back_in_reverse_order",
+    "receipt": "a9835b4f-d96a-8b2b-b0a6-8bc80b20e277",
+    "url": "https://ceccec.psg.bg/millennium-solutions/theorem/lean_transition_reversing_a_two_step_chain_walks_back_in_reverse_order",
+    "about": {
+     "@type": "DefinedTerm",
+     "name": "Transition"
+    },
+    "wing": "the floor",
+    "source": "transition.lean",
+    "proof": "by exhaustion"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 26233,
+   "item": {
+    "@type": "ScholarlyArticle",
+    "name": "distinct_referrers_yield_distinct_next_superpositions",
+    "description": "allUnitaries.all (fun g => (List.range 4).all (fun i => (List.range 4).all (fun j => let vi := probeStates.getD i ket0 let vj := probeStates.getD j ket0 (apply2 g vi == apply2 g vj) == (i == j)))) = true",
+    "identifier": "lean_transition_distinct_referrers_yield_distinct_next_superpositions",
+    "receipt": "afb4bb60-e029-8062-a42d-54ca421bf320",
+    "url": "https://ceccec.psg.bg/millennium-solutions/theorem/lean_transition_distinct_referrers_yield_distinct_next_superpositions",
+    "about": {
+     "@type": "DefinedTerm",
+     "name": "Transition"
+    },
+    "wing": "the floor",
+    "source": "transition.lean",
+    "proof": "by exhaustion"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 26234,
+   "item": {
+    "@type": "ScholarlyArticle",
+    "name": "oriented_direction_is_antisymmetric_between_forward_and_reverse",
+    "description": "exactGates.all (fun g => probeStates.all (fun v => let n := apply2 g v let fwd := direction v n let rev := direction n v rev == (zneg fwd.1, zneg fwd.2) && zadd fwd.1 rev.1 == z0 && zadd fwd.2 rev.2 == z0)) = true",
+    "identifier": "lean_transition_oriented_direction_is_antisymmetric_between_forward_and_reverse",
+    "receipt": "16dc5413-2e42-8189-ac48-1f120a56ea67",
+    "url": "https://ceccec.psg.bg/millennium-solutions/theorem/lean_transition_oriented_direction_is_antisymmetric_between_forward_and_reverse",
+    "about": {
+     "@type": "DefinedTerm",
+     "name": "Transition"
+    },
+    "wing": "the floor",
+    "source": "transition.lean",
+    "proof": "by exhaustion"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 26235,
+   "item": {
+    "@type": "ScholarlyArticle",
+    "name": "doubling_chain_on_z9_units_comes_from_next_and_goes_to_next",
+    "description": "z9Units.all (fun u => prevStep (nextStep u) == u && nextStep (prevStep u) == u && z9Units.contains (nextStep u) && z9Units.contains (prevStep u)) = true",
+    "identifier": "lean_transition_doubling_chain_on_z9_units_comes_from_next_and_goes_to_next",
+    "receipt": "c09322ce-de2d-8066-ae5c-b8f43a549d0d",
+    "url": "https://ceccec.psg.bg/millennium-solutions/theorem/lean_transition_doubling_chain_on_z9_units_comes_from_next_and_goes_to_next",
+    "about": {
+     "@type": "DefinedTerm",
+     "name": "Transition"
+    },
+    "wing": "the floor",
+    "source": "transition.lean",
+    "proof": "by exhaustion"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 26236,
+   "item": {
+    "@type": "ScholarlyArticle",
+    "name": "control_projection_destroys_reversibility_and_referrer",
+    "description": "(apply2 P0 ket0 == apply2 P0 ketPlus && apply2 (adj2 P0) (apply2 P0 ket1) != ket1) = true",
+    "identifier": "lean_transition_control_projection_destroys_reversibility_and_referrer",
+    "receipt": "fdb0c13d-a131-83ac-bf34-54d140d1b6b7",
+    "url": "https://ceccec.psg.bg/millennium-solutions/theorem/lean_transition_control_projection_destroys_reversibility_and_referrer",
+    "about": {
+     "@type": "DefinedTerm",
+     "name": "Transition"
+    },
+    "wing": "the floor",
+    "source": "transition.lean",
+    "proof": "by exhaustion"
+   }
+  },
+  {
+   "@type": "ListItem",
+   "position": 26237,
+   "item": {
+    "@type": "ScholarlyArticle",
     "name": "turn_cubed_is_identity",
     "description": "corners.all (fun x => turnC (turnC (turnC x)) == x)",
     "identifier": "lean_trinity_turn_cubed_is_identity",
@@ -473637,7 +473789,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26230,
+   "position": 26238,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "turn_fixes_no_corner",
@@ -473656,7 +473808,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26231,
+   "position": 26239,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "turn_is_not_an_involution",
@@ -473675,7 +473827,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26232,
+   "position": 26240,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "reverse_turn_inverts_the_turn",
@@ -473694,7 +473846,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26233,
+   "position": 26241,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_three_turns_are_a_three_cycle",
@@ -473713,7 +473865,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26234,
+   "position": 26242,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "valence_flip_is_an_involution",
@@ -473732,7 +473884,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26235,
+   "position": 26243,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "valence_flips_every_corner",
@@ -473751,7 +473903,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26236,
+   "position": 26244,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_group_has_six_elements",
@@ -473770,7 +473922,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26237,
+   "position": 26245,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_flip_commutes_with_the_turn",
@@ -473789,7 +473941,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26238,
+   "position": 26246,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "three_turns_and_three_flips_partition_it",
@@ -473808,7 +473960,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26239,
+   "position": 26247,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "exactly_one_nonidentity_element_is_its_own_inverse",
@@ -473827,7 +473979,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26240,
+   "position": 26248,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "one_element_generates_all_six",
@@ -473846,7 +473998,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26241,
+   "position": 26249,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "feel_takes_exactly_two_values",
@@ -473865,7 +474017,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26242,
+   "position": 26250,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_turn_preserves_what_is_felt",
@@ -473884,7 +474036,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26243,
+   "position": 26251,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_whole_turn_orbit_feels_the_same",
@@ -473903,7 +474055,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26244,
+   "position": 26252,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "feeling_has_no_story_yet",
@@ -473922,7 +474074,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26245,
+   "position": 26253,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "only_the_flip_changes_what_is_felt",
@@ -473941,7 +474093,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26246,
+   "position": 26254,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "feeling_returns_after_two_flips",
@@ -473960,7 +474112,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26247,
+   "position": 26255,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "three_feel_pleasant_and_three_unpleasant",
@@ -473979,7 +474131,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26248,
+   "position": 26256,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_felt_signal_and_the_corner_are_independent",
@@ -473998,7 +474150,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26249,
+   "position": 26257,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_observer_is_the_unique_fixed_point",
@@ -474017,7 +474169,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26250,
+   "position": 26258,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "negation_has_no_fixed_point",
@@ -474036,7 +474188,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26251,
+   "position": 26259,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "predicates_outnumber_states",
@@ -474055,7 +474207,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26252,
+   "position": 26260,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_diagonal_predicate_escapes_the_self_model",
@@ -474074,7 +474226,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26253,
+   "position": 26261,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "doubling_returns_in_six_two_or_one",
@@ -474093,7 +474245,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26254,
+   "position": 26262,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_long_loop_is_the_span_and_the_short_one_is_the_triad_pair",
@@ -474112,7 +474264,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26255,
+   "position": 26263,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "both_loops_complete_three_hundred_and_sixty_degrees",
@@ -474131,7 +474283,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26256,
+   "position": 26264,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "three_steps_of_the_long_loop_are_one_step_of_the_short",
@@ -474150,7 +474302,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26257,
+   "position": 26265,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_orbits_are_disjoint_and_cover_the_ring",
@@ -474169,7 +474321,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26258,
+   "position": 26266,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_reflection_leaves_four_loops_on_the_same_ring",
@@ -474188,7 +474340,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26259,
+   "position": 26267,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "no_orbit_fails_to_return_under_either_map",
@@ -474207,7 +474359,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26260,
+   "position": 26268,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_genus_is_the_definition_applied_to_the_count",
@@ -474226,7 +474378,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26261,
+   "position": 26269,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "every_input_receives_one_of_the_five_verdicts",
@@ -474245,7 +474397,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26262,
+   "position": 26270,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_five_classes_do_not_overlap",
@@ -474264,7 +474416,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26263,
+   "position": 26271,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "a_source_going_silent_never_cleans_the_verdict",
@@ -474283,7 +474435,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26264,
+   "position": 26272,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_clean_verdict_is_reachable_only_from_complete_evidence",
@@ -474302,7 +474454,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26265,
+   "position": 26273,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "a_relevant_hit_outranks_any_amount_of_silence",
@@ -474321,7 +474473,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26266,
+   "position": 26274,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "all_five_verdicts_occur",
@@ -474340,7 +474492,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26267,
+   "position": 26275,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "too_few_terms_precedes_every_other_test",
@@ -474359,7 +474511,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26268,
+   "position": 26276,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_rule_is_decided_and_the_search_quality_is_not",
@@ -474378,7 +474530,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26269,
+   "position": 26277,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_register_at_each_width",
@@ -474397,7 +474549,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26270,
+   "position": 26278,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_grover_exponent_at_each_width",
@@ -474416,7 +474568,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26271,
+   "position": 26279,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_iso_floor_is_cleared_exactly_from_width_sixteen",
@@ -474435,7 +474587,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26272,
+   "position": 26280,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "clearing_the_floor_is_two_hundred_fifty_six_free_bits",
@@ -474454,7 +474606,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26273,
+   "position": 26281,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_uuid_is_width_four_and_sits_sixty_seven_below",
@@ -474473,7 +474625,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26274,
+   "position": 26282,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_register_grows_strictly_with_the_width",
@@ -474492,7 +474644,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26275,
+   "position": 26283,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "clearing_the_floor_needs_a_cost_exponent_of_at_least_256",
@@ -474511,7 +474663,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26276,
+   "position": 26284,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_cost_exponent_is_more_than_the_square_root_exponent_at_every_width",
@@ -474530,7 +474682,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26277,
+   "position": 26285,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_uuid_width_is_one_fact_in_two_units",
@@ -474549,7 +474701,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26278,
+   "position": 26286,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "bytes_to_bits_and_back_is_the_identity",
@@ -474568,7 +474720,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26279,
+   "position": 26287,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_key_doubles_the_identifier_and_the_signature_doubles_the_key",
@@ -474587,7 +474739,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26280,
+   "position": 26288,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_doubling_survives_the_conversion",
@@ -474606,7 +474758,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26281,
+   "position": 26289,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_key_and_the_signature_together_are_six_identifiers",
@@ -474625,7 +474777,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26282,
+   "position": 26290,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "no_other_width_converts_to_this_container",
@@ -474644,7 +474796,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26283,
+   "position": 26291,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_constants_are_instances_of_the_law_and_not_the_law",
@@ -474663,7 +474815,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26284,
+   "position": 26292,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_binding_is_consistency_and_not_derivation",
@@ -474682,7 +474834,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26285,
+   "position": 26293,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_payload_and_the_check_exhaust_the_free_bits",
@@ -474701,7 +474853,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26286,
+   "position": 26294,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_check_is_exactly_what_the_payload_does_not_take",
@@ -474720,7 +474872,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26287,
+   "position": 26295,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "splitting_a_width_is_undone_by_either_part",
@@ -474739,7 +474891,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26288,
+   "position": 26296,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "reserving_and_freeing_are_inverse_at_every_width",
@@ -474758,7 +474910,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26289,
+   "position": 26297,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "one_more_bit_doubles_the_space_at_every_width",
@@ -474777,7 +474929,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26290,
+   "position": 26298,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_space_recovers_the_width_it_came_from",
@@ -474796,7 +474948,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26291,
+   "position": 26299,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_unit_conversion_is_a_bijection_on_multiples_of_eight",
@@ -474815,7 +474967,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26292,
+   "position": 26300,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_laws_separate_widths_rather_than_collapsing_them",
@@ -474834,7 +474986,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26293,
+   "position": 26301,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "fitting_is_the_order_and_not_fitting_is_its_negation",
@@ -474853,7 +475005,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26294,
+   "position": 26302,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_gap_is_what_is_left_and_adding_it_back_returns",
@@ -474872,7 +475024,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26295,
+   "position": 26303,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_identifier_holds_neither_the_key_nor_the_signature",
@@ -474891,7 +475043,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26296,
+   "position": 26304,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_conversion_carries_the_containment",
@@ -474910,7 +475062,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26297,
+   "position": 26305,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_gap_between_payload_and_check_is_their_difference",
@@ -474929,7 +475081,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26298,
+   "position": 26306,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "a_gap_in_bits_is_a_factor_in_space",
@@ -474948,7 +475100,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26299,
+   "position": 26307,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_laws_separate_the_order_rather_than_collapsing_it",
@@ -474967,7 +475119,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26300,
+   "position": 26308,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "truncation_reports_no_gap_where_the_order_reverses",
@@ -474986,7 +475138,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26301,
+   "position": 26309,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "units_are_six",
@@ -475005,7 +475157,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26302,
+   "position": 26310,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "units_count",
@@ -475024,7 +475176,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26303,
+   "position": 26311,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "hasinv_units",
@@ -475043,7 +475195,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26304,
+   "position": 26312,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "hasinv_triad_not",
@@ -475062,7 +475214,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26305,
+   "position": 26313,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "selfinv_exactly_one_and_eight",
@@ -475081,7 +475233,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26306,
+   "position": 26314,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "euler_units_pow_six",
@@ -475100,7 +475252,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26307,
+   "position": 26315,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "invpow_is_u_to_the_fifth",
@@ -475119,7 +475271,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26308,
+   "position": 26316,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "powsum_zero_at_six",
@@ -475138,7 +475290,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26309,
+   "position": 26317,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "powsum_zero_at_one",
@@ -475157,7 +475309,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26310,
+   "position": 26318,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "mulperm_iff_unit",
@@ -475176,7 +475328,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26311,
+   "position": 26319,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "addgen_iff_coprime",
@@ -475195,7 +475347,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26312,
+   "position": 26320,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "selfneg_only_zero",
@@ -475214,7 +475366,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26313,
+   "position": 26321,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "orbit_is_the_six",
@@ -475233,7 +475385,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26314,
+   "position": 26322,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "orbit_closes",
@@ -475252,7 +475404,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26315,
+   "position": 26323,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "orbit_distinct",
@@ -475271,7 +475423,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26316,
+   "position": 26324,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "orbit_covers_units",
@@ -475290,7 +475442,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26317,
+   "position": 26325,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_orbit_step_is_read_back_by_its_log",
@@ -475309,7 +475461,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26318,
+   "position": 26326,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "triad_never_reaches_one",
@@ -475328,7 +475480,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26319,
+   "position": 26327,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "triad_squares_vanish",
@@ -475347,7 +475499,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26320,
+   "position": 26328,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "add_group",
@@ -475366,7 +475518,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26321,
+   "position": 26329,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "neg_involution",
@@ -475385,7 +475537,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26322,
+   "position": 26330,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "orbit_repeats_every_six",
@@ -475404,7 +475556,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26323,
+   "position": 26331,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "orbit_is_its_exponent_mod_six",
@@ -475423,7 +475575,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26324,
+   "position": 26332,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_orbit_step_is_read_back_by_its_log_for_every_k",
@@ -475442,7 +475594,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26325,
+   "position": 26333,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "squares_land_exactly_in_zero_one_four_seven",
@@ -475461,7 +475613,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26326,
+   "position": 26334,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "five_is_not_a_square_mod_nine",
@@ -475480,7 +475632,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26327,
+   "position": 26335,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "cubes_land_exactly_in_zero_one_eight",
@@ -475499,7 +475651,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26328,
+   "position": 26336,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "primitive_roots_are_exactly_two_and_five",
@@ -475518,7 +475670,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26329,
+   "position": 26337,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "primitive_root_iff_generates_the_units",
@@ -475537,7 +475689,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26330,
+   "position": 26338,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "doubling_has_period_six",
@@ -475556,7 +475708,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26331,
+   "position": 26339,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "no_period_smaller_than_six",
@@ -475575,7 +475727,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26332,
+   "position": 26340,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "digital_root_agrees_with_the_residue",
@@ -475594,7 +475746,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26333,
+   "position": 26341,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "digital_root_is_the_digit_sum_residue",
@@ -475613,7 +475765,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26334,
+   "position": 26342,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "reversal_cannot_change_the_digital_root",
@@ -475632,7 +475784,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26335,
+   "position": 26343,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "orbit_digital_roots_have_period_six",
@@ -475651,7 +475803,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26336,
+   "position": 26344,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_orders_of_the_units_are_exact",
@@ -475670,7 +475822,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26337,
+   "position": 26345,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_unit_table_is_a_latin_square",
@@ -475689,7 +475841,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26338,
+   "position": 26346,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_orbit_never_meets_the_triad",
@@ -475708,7 +475860,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26339,
+   "position": 26347,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_reflected_orbit_covers_the_whole_triad",
@@ -475727,7 +475879,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26340,
+   "position": 26348,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "reflection_splits_the_orbit_in_half",
@@ -475746,7 +475898,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26341,
+   "position": 26349,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_crossing_pairs_are_one_four_seven",
@@ -475765,7 +475917,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26342,
+   "position": 26350,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "reflection_is_injective_on_the_orbit",
@@ -475784,7 +475936,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26343,
+   "position": 26351,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "doubling_alone_reaches_only_the_units",
@@ -475803,7 +475955,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26344,
+   "position": 26352,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "reflection_alone_reaches_only_two",
@@ -475822,7 +475974,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26345,
+   "position": 26353,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "doubling_and_reflection_together_reach_every_residue",
@@ -475841,7 +475993,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26346,
+   "position": 26354,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "every_residue_is_reachable_from_one",
@@ -475860,7 +476012,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26347,
+   "position": 26355,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_diameter_is_exactly_four",
@@ -475879,7 +476031,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26348,
+   "position": 26356,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_frontier_grows_by_two_each_round",
@@ -475898,7 +476050,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26349,
+   "position": 26357,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "product_of_the_units_is_minus_one",
@@ -475917,7 +476069,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26350,
+   "position": 26358,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "pisano_period_mod_nine_is_twenty_four",
@@ -475936,7 +476088,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26351,
+   "position": 26359,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "no_proper_divisor_of_twenty_four_is_a_period",
@@ -475955,7 +476107,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26352,
+   "position": 26360,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "fibonacci_recurrence_holds",
@@ -475974,7 +476126,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26353,
+   "position": 26361,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "consecutive_fibonacci_are_coprime",
@@ -475993,7 +476145,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26354,
+   "position": 26362,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "three_five_eight_are_consecutive_fibonacci",
@@ -476012,7 +476164,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26355,
+   "position": 26363,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "units_and_triad_partition_the_ring",
@@ -476031,7 +476183,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26356,
+   "position": 26364,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "both_parts_sum_to_zero",
@@ -476050,7 +476202,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26357,
+   "position": 26365,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "doubling_has_period_six_for_every_k",
@@ -476069,7 +476221,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26358,
+   "position": 26366,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "orbit_digital_roots_have_period_six_for_every_k",
@@ -476088,7 +476240,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26359,
+   "position": 26367,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_doubling_orbit_is_read_from_the_exponent_mod_six",
@@ -476107,7 +476259,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26360,
+   "position": 26368,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_orbit_never_meets_the_triad_for_every_k",
@@ -476126,7 +476278,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26361,
+   "position": 26369,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "fibonacci_residues_mod_nine_repeat_every_twenty_four_steps",
@@ -476145,7 +476297,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26362,
+   "position": 26370,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "pisano_period_mod_nine_is_twenty_four_for_every_k",
@@ -476164,7 +476316,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26363,
+   "position": 26371,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_fuelled_gcd_is_the_gcd_when_the_fuel_exceeds_the_second_argument",
@@ -476183,7 +476335,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26364,
+   "position": 26372,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "consecutive_fibonacci_numbers_are_coprime",
@@ -476202,7 +476354,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26365,
+   "position": 26373,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "consecutive_fibonacci_are_coprime_for_every_n",
@@ -476221,7 +476373,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26366,
+   "position": 26374,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "digital_root_agrees_with_the_residue_for_every_n",
@@ -476240,7 +476392,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26367,
+   "position": 26375,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "digital_root_is_the_digit_sum_residue_for_every_n",
@@ -476259,7 +476411,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26368,
+   "position": 26376,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "halving_undoes_doubling_at_every_step",
@@ -476278,7 +476430,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26369,
+   "position": 26377,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "halving_has_period_six_for_every_k",
@@ -476297,7 +476449,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26370,
+   "position": 26378,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "halving_orbit_digital_roots_have_period_six_for_every_k",
@@ -476316,7 +476468,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26371,
+   "position": 26379,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "the_reflected_orbit_meets_the_triad_exactly_at_one_four_seven_for_every_k",
@@ -476335,7 +476487,7 @@
   },
   {
    "@type": "ListItem",
-   "position": 26372,
+   "position": 26380,
    "item": {
     "@type": "ScholarlyArticle",
     "name": "reversal_cannot_change_the_digital_root_for_every_n",

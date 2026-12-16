@@ -8,24 +8,24 @@ aside: false
 <div class="paper-masthead">
 <h1 class="paper-title">The collected theorems of the ℤ/9 vortex framework</h1>
 <div class="paper-byline">Rouschev, T. · <em>Millennium Solutions</em> · DOI <a href="https://doi.org/10.5281/zenodo.21819217">10.5281/zenodo.21819217</a> · CC BY-NC-ND 4.0</div>
-<div class="paper-addr">26,143 theorems by exhaustion + 229 proved for every value + 0 rfl declarations · 128 sources · content-address <code>0661627d-e22f-8057-a9b4-df6364b1a448</code></div>
+<div class="paper-addr">26,151 theorems by exhaustion + 229 proved for every value + 0 rfl declarations · 129 sources · content-address <code>8e6ec78d-a186-809d-80f6-e63bae80b199</code></div>
 </div>
 
 <h2 class="paper-h">Abstract</h2>
 
-This document collects the 26,372 declarations of the ℤ/9 vortex framework that the Lean 4 kernel accepts — 26,143 of them THEOREMS closing by exhaustion, 229 PROVED for every value, and 0 rfl declarations shown and marked as such, across 128 source files. Each is stated exactly as the kernel received it, followed by the tactic that discharged it and, for an exhaustion, the size of the finite domain it walked. Every exhaustion is decidable and was checked sorry-free and axiom-free; every proof carries only the standard axioms propext and Quot.sound, printed per file. A content-address proves integrity, not truth: it fixes which statement was checked, not that the statement is significant. <h2 class="paper-h">The size of what was checked</h2>
+This document collects the 26,380 declarations of the ℤ/9 vortex framework that the Lean 4 kernel accepts — 26,151 of them THEOREMS closing by exhaustion, 229 PROVED for every value, and 0 rfl declarations shown and marked as such, across 129 source files. Each is stated exactly as the kernel received it, followed by the tactic that discharged it and, for an exhaustion, the size of the finite domain it walked. Every exhaustion is decidable and was checked sorry-free and axiom-free; every proof carries only the standard axioms propext and Quot.sound, printed per file. A content-address proves integrity, not truth: it fixes which statement was checked, not that the statement is significant. <h2 class="paper-h">The size of what was checked</h2>
 
-The domains sum to 2,316,160 cases, and that total should not be read as the weight of this work: **one theorem carries 44.958% of it**. The median theorem walks **2** cases, and **11,956** of 26,372 walk a single point — a check by evaluation, not by exhaustion. The honest summary is a distribution, not a sum, so it is drawn below rather than reported as one number.
+The domains sum to 2,316,183 cases, and that total should not be read as the weight of this work: **one theorem carries 44.958% of it**. The median theorem walks **2** cases, and **11,963** of 26,380 walk a single point — a check by evaluation, not by exhaustion. The honest summary is a distribution, not a sum, so it is drawn below rather than reported as one number.
 
 The distribution figures (every theorem as one mark, and theorems per wing) live on their own page so this index stays under a megabyte: [Figure 1 & 2 — domain sizes](/paper/distribution).
 
 <h2 class="paper-h">Method</h2>
 
-Each theorem is a proposition over a finite domain, discharged by exhaustion: the kernel evaluates the proposition at every point of that domain rather than accepting an argument about it. **26,143** of 26,372 are closed by `by decide` and are sealed in the append-only ledger. **229** are PROVED for every value — a proof, not an exhaustion, resting on the standard axioms that core Lean's lemmas carry — and are sealed as proofs, never as decisions. The remaining **0** are settled by `rfl` — a declaration that unfolds to itself — and are deliberately **not sealed**: they are shown here, and marked, because a definitional unfolding is not an exhaustion and must not be counted as one. This is a stronger check than a passing test, and a weaker claim than a proof about the infinite objects the Millennium Problems concern. No Mathlib, no `native_decide`, no `sorry`.
+Each theorem is a proposition over a finite domain, discharged by exhaustion: the kernel evaluates the proposition at every point of that domain rather than accepting an argument about it. **26,151** of 26,380 are closed by `by decide` and are sealed in the append-only ledger. **229** are PROVED for every value — a proof, not an exhaustion, resting on the standard axioms that core Lean's lemmas carry — and are sealed as proofs, never as decisions. The remaining **0** are settled by `rfl` — a declaration that unfolds to itself — and are deliberately **not sealed**: they are shown here, and marked, because a definitional unfolding is not an exhaustion and must not be counted as one. This is a stronger check than a passing test, and a weaker claim than a proof about the infinite objects the Millennium Problems concern. No Mathlib, no `native_decide`, no `sorry`.
 
 <h2 class="paper-h">How to read this document</h2>
 
-Sections are the Lean source files, ordered by the wing each declares in its own frontmatter; the prose under a section heading is that file's own header comment, and the remark under a theorem is the comment written above it in the source. Nothing here is authored: it is read out of the deposit's Lean sources on every build, so the paper cannot drift from the proofs it describes — a statement that differs from its source stops the build. A remark under a theorem is printed only when the source comment is that theorem's own: **25,896** of 26,372 have one. A comment that belongs to the enclosing section is not repeated under each theorem it precedes, because it is context for the section and not a statement about any one of them. Integrity, not truth.
+Sections are the Lean source files, ordered by the wing each declares in its own frontmatter; the prose under a section heading is that file's own header comment, and the remark under a theorem is the comment written above it in the source. Nothing here is authored: it is read out of the deposit's Lean sources on every build, so the paper cannot drift from the proofs it describes — a statement that differs from its source stops the build. A remark under a theorem is printed only when the source comment is that theorem's own: **25,904** of 26,380 have one. A comment that belongs to the enclosing section is not repeated under each theorem it precedes, because it is context for the section and not a statement about any one of them. Integrity, not truth.
 
 <h2 class="paper-h">Contents</h2>
 
@@ -45,7 +45,7 @@ Each Lean source is its own page — the collected paper is an index, not an 11&
 - [The register is a dial — a wider hexbit width clears the ISO floor, and costs exactly that much more to simulate](/paper/width) · `width.lean` · 8
 - [The byte constants and the bit constants are one fact, and neither file knew it](/paper/widths) · `widths.lean` · 24
 
-**the floor** — 393 theorems
+**the floor** — 401 theorems
 - [answer](/paper/answer) · `answer.lean` · 8
 - [The certificate gate, as kernel-checked rules](/paper/answer_gate) · `answer_gate.lean` · 7
 - [The router's priority, as kernel-checked rules](/paper/answer_route) · `answer_route.lean` · 6
@@ -80,6 +80,7 @@ Each Lean source is its own page — the collected paper is an index, not an 11&
 - [The T-count wall — why a classical Pauli-path computation, which has no width limit, still cannot run Shor's circuit on a thousand-bit modulus, and why a physical processor is needed there: a statement about cost, not a factoring](/paper/t_count_wall) · `t_count_wall.lean` · 8
 - [The readings, and the arithmetic under them](/paper/theology) · `theology.lean` · 8
 - [The thousand-bit case, decided — its octave/trinity/cube structure and its utilisation of the register](/paper/thousandbit) · `thousandbit.lean` · 16
+- [Oriented unitary transitions — (referrer, U_t, next_superposition) determines direction and U_t† U_t = I recovers the referrer](/paper/transition) · `transition.lean` · 8
 
 **the ring** — 544 theorems
 - [arith](/paper/arith) · `arith.lean` · 7
@@ -154,7 +155,7 @@ Each Lean source is its own page — the collected paper is an index, not an 11&
 
 <h2 class="paper-h">Index of theorems</h2>
 
-Every printed theorem by name: [index of theorems](/paper/theorem-index) (26,372 entries, letter-bucketed).
+Every printed theorem by name: [index of theorems](/paper/theorem-index) (26,380 entries, letter-bucketed).
 
 
 <h2 class="paper-h">Verification</h2>

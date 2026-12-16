@@ -62,8 +62,8 @@ TypeScript modules recompute every result; Lean~4 theorems (\texttt{decide},
 Every statement below is a declaration the Lean~4 kernel accepts, sorry-free; the exhaustions are axiom-free and the
 proofs carry only the standard axioms \texttt{propext} and \texttt{Quot.sound}, and the
 \LaTeX{} is generated from the Lean source and checked to read back symbol for symbol against it
-(\texttt{npm run latex-gate}). There are 26,372 of them across 128 files and
-8 wings; 26,143 close by exhaustion over a stated finite domain, 229 are proved
+(\texttt{npm run latex-gate}). There are 26,380 of them across 129 files and
+8 wings; 26,151 close by exhaustion over a stated finite domain, 229 are proved
 for every value, and the remaining 0 close by \texttt{rfl} and are counted separately, never as theorems.
 
 \subsection{the address}
@@ -3176,6 +3176,48 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 \[ 2^{999} < 2^{999} + 1 \land 2^{999} + 1 < 2^{1000} - 1 \land 2^{1000} - 1 < 2^{1000} \]
 \end{theorem}
 \noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
+
+\paragraph{\texttt{transition.lean}}
+
+\begin{theorem}[\texttt{unitary\_adjoint\_recovers\_referrer\_for\_paulis\_s\_and\_t}]
+\[ \forall g \in \mathrm{exactGates},\; \forall v \in \mathrm{probeStates},\; \mathrm{apply2}\mathopen{}\left(\mathrm{adj2}\mathopen{}\left(g\right),\,\mathrm{apply2}\mathopen{}\left(g,\,v\right)\right) = v = \mathrm{true} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{hadamard\_adjoint\_recovers\_referrer\_up\_to\_norm\_scale}]
+\[ \forall v \in \mathrm{probeStates},\; \mathrm{apply2}\mathopen{}\left(\mathrm{adj2}\mathopen{}\left(\mathrm{H2}\right),\,\mathrm{apply2}\mathopen{}\left(\mathrm{H2},\,v\right)\right) = \mathrm{scaleVec}\mathopen{}\left(\left(2,\,0,\,0,\,0\right),\,v\right) = \mathrm{true} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{next\_superposition\_chains\_deterministically\_from\_referrer}]
+\[ \forall \mathrm{g1} \in \mathrm{chainGates},\; \forall \mathrm{g2} \in \mathrm{chainGates},\; \forall v \in \mathrm{probeStates},\; \mathrm{apply2}\mathopen{}\left(\mathrm{g2},\,\mathrm{apply2}\mathopen{}\left(\mathrm{g1},\,v\right)\right) = \mathrm{apply2}\mathopen{}\left(\mathrm{mul2}\mathopen{}\left(\mathrm{g2},\,\mathrm{g1}\right),\,v\right) = \mathrm{true} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{reversing\_a\_two\_step\_chain\_walks\_back\_in\_reverse\_order}]
+\[ \forall \mathrm{g1} \in \mathrm{chainGates},\; \forall \mathrm{g2} \in \mathrm{chainGates},\; \forall v \in \mathrm{probeStates},\; \mathrm{apply2}\mathopen{}\left(\mathrm{adj2}\mathopen{}\left(\mathrm{g1}\right),\,\mathrm{apply2}\mathopen{}\left(\mathrm{adj2}\mathopen{}\left(\mathrm{g2}\right),\,\mathrm{apply2}\mathopen{}\left(\mathrm{g2},\,\mathrm{apply2}\mathopen{}\left(\mathrm{g1},\,v\right)\right)\right)\right) = v = \mathrm{true} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{distinct\_referrers\_yield\_distinct\_next\_superpositions}]
+\texttt{allUnitaries.all (fun g => (List.range 4).all (fun i => (List.range 4).all (fun j => let vi := probeStates.getD i ket0 let vj := probeStates.getD j ket0 (apply2 g vi == apply2 g vj) == (i == j)))) = true}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 16 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{oriented\_direction\_is\_antisymmetric\_between\_forward\_and\_reverse}]
+\texttt{exactGates.all (fun g => probeStates.all (fun v => let n := apply2 g v let fwd := direction v n let rev := direction n v rev == (zneg fwd.1, zneg fwd.2) \&\& zadd fwd.1 rev.1 == z0 \&\& zadd fwd.2 rev.2 == z0)) = true}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{doubling\_chain\_on\_z9\_units\_comes\_from\_next\_and\_goes\_to\_next}]
+\[ \forall u \in \mathrm{z9Units},\; \mathrm{prevStep}\mathopen{}\left(\mathrm{nextStep}\mathopen{}\left(u\right)\right) = u \land \mathrm{nextStep}\mathopen{}\left(\mathrm{prevStep}\mathopen{}\left(u\right)\right) = u \land \mathrm{nextStep}\mathopen{}\left(u\right) \in \mathrm{z9Units} \land \mathrm{prevStep}\mathopen{}\left(u\right) \in \mathrm{z9Units} = \mathrm{true} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{control\_projection\_destroys\_reversibility\_and\_referrer}]
+\[ \mathrm{apply2}\mathopen{}\left(\mathrm{P0},\,\mathrm{ket0}\right) = \mathrm{apply2}\mathopen{}\left(\mathrm{P0},\,\mathrm{ketPlus}\right) \land \mathrm{apply2}\mathopen{}\left(\mathrm{adj2}\mathopen{}\left(\mathrm{P0}\right),\,\mathrm{apply2}\mathopen{}\left(\mathrm{P0},\,\mathrm{ket1}\right)\right) \neq \mathrm{ket1} = \mathrm{true} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
 
 \subsection{the ring}
 

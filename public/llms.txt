@@ -5,10 +5,10 @@
 
 ## What this is
 
-A machine-checked mathematical deposit: 26372 theorems across 128 Lean 4 source
-files (26143 closed by exhaustion over stated finite domains and axiom-free; 229 proved for
+A machine-checked mathematical deposit: 26380 theorems across 129 Lean 4 source
+files (26151 closed by exhaustion over stated finite domains and axiom-free; 229 proved for
 every value by tactic blocks over quantifiers; zero sorry, zero native_decide, zero Classical.choice, zero
-custom axioms), with a 28824-entry append-only ledger whose receipt chain is recomputed on every build.
+custom axioms), with a 28832-entry append-only ledger whose receipt chain is recomputed on every build.
 
 Author: Tsvetan Rouschev (ORCID https://orcid.org/0009-0000-7312-9778). Licence: **CC BY-NC-ND 4.0**. Concept DOI: 10.5281/zenodo.21819217.
 
@@ -69,7 +69,7 @@ Independently verifiable by a third party, without trusting the depositor — cl
   them. The git author field on every commit here is the repository owner, including for commits made by
   automated sessions acting on their behalf, so that field distinguishes nothing.
 - **It does not establish intent**, in any direction, about anyone.
-- **It does not establish novelty.** 121 of 128 source files record
+- **It does not establish novelty.** 122 of 129 source files record
   named prior art with the earlier author credited (7 unclassified, 0 claimed novel), and this deposit's own `priorart.lean` decides that
   novelty is claimed of no SOURCE. That is a measurement of this tree. It is not a limit on what the author
   claims, which is his to state and is recorded in his name: “captain claims all claimable by prior art precedence” — `src/receipts/5f56bdc7-2b2f-844d-b4a0-458dbd9b09e2.json`, signed `agent: "captain"`.
@@ -106,5 +106,5 @@ Machine-readable provenance for every claim is at `/forensic`, and per-theorem r
 statement and LaTeX are under `.zenodo/theorems/`.
 
 ---
-Ledger 28824 entries · 26372 standing · chain recomputed on every build.
-Notice content-address `aa2b4e0c-9857-8914-a1b5-0029ce99e89d`.
+Ledger 28832 entries · 26380 standing · chain recomputed on every build.
+Notice content-address `c14e9f12-0f71-8dbc-9a98-a09bbaeb6b58`.

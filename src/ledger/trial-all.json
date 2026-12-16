@@ -172942,5 +172942,53 @@
     "verdict": "UNVERIFIED",
     "ground": "no candidate in the current space — nothing to recompute",
     "receipt": "cff4d29c-0f52-8b72-a048-2aa73ef5311f"
+  },
+  {
+    "key": "lean_transition_unitary_adjoint_recovers_referrer_for_paulis_s_and_t",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "c1d2a05a-0f22-8c46-8197-58d816832601"
+  },
+  {
+    "key": "lean_transition_hadamard_adjoint_recovers_referrer_up_to_norm_scale",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "679dfeed-73c7-8110-ae52-b5571c97f82d"
+  },
+  {
+    "key": "lean_transition_next_superposition_chains_deterministically_from_referrer",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "661c2827-afa2-880e-9905-375fe7cd7ef8"
+  },
+  {
+    "key": "lean_transition_reversing_a_two_step_chain_walks_back_in_reverse_order",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "a9835b4f-d96a-8b2b-b0a6-8bc80b20e277"
+  },
+  {
+    "key": "lean_transition_distinct_referrers_yield_distinct_next_superpositions",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "afb4bb60-e029-8062-a42d-54ca421bf320"
+  },
+  {
+    "key": "lean_transition_oriented_direction_is_antisymmetric_between_forward_and_reverse",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "16dc5413-2e42-8189-ac48-1f120a56ea67"
+  },
+  {
+    "key": "lean_transition_doubling_chain_on_z9_units_comes_from_next_and_goes_to_next",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "c09322ce-de2d-8066-ae5c-b8f43a549d0d"
+  },
+  {
+    "key": "lean_transition_control_projection_destroys_reversibility_and_referrer",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "fdb0c13d-a131-83ac-bf34-54d140d1b6b7"
   }
 ]

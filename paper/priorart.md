@@ -64,7 +64,7 @@ two cannot drift: a file that changes its declaration and not this table fails t
 <pre class="thm-statement paper-defs"><code>sources := [ (1,  0, false)   -- address.lean              — composes FNV-1a (Fowler, Noll, Vo, 1991) with the Merkle hash tree (Merkle, 1979)</code></pre>
 
 <div class="thm" id="thm-priorart-novelty_is_claimed_only_where_a_search_was_performed">
-<p class="thm-label"><strong>Theorem 1471</strong> (<code>novelty_is_claimed_only_where_a_search_was_performed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_novelty_is_claimed_only_where_a_search_was_performed.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1479</strong> (<code>novelty_is_claimed_only_where_a_search_was_performed</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_novelty_is_claimed_only_where_a_search_was_performed.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>s</mi><mo>∈</mo><mi>sources</mi><mo>,</mo><mrow><mrow><mrow><mi>novelty</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow><mo>∨</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>sources.all (fun s =&gt; novelty s == false || kindOf s == 2)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall s \in \mathrm{sources},\; \mathrm{novelty}\mathopen{}\left(s\right) = \mathrm{false} \lor \mathrm{kindOf}\mathopen{}\left(s\right) = 2</code></pre></details>
@@ -73,7 +73,7 @@ two cannot drift: a file that changes its declaration and not this table fails t
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-priorart-this_deposit_claims_no_novelty_today">
-<p class="thm-label"><strong>Theorem 1472</strong> (<code>this_deposit_claims_no_novelty_today</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_this_deposit_claims_no_novelty_today.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1480</strong> (<code>this_deposit_claims_no_novelty_today</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_this_deposit_claims_no_novelty_today.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>x</mi><mo>∈</mo><mi>sources</mi><mo>∣</mo><mi>novelty</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
 <pre class="thm-statement"><code>(sources.filter novelty).length = 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, x \in \mathrm{sources} \mid \mathrm{novelty}\mathopen{}\left(x\right) \,\}\right| = 0</code></pre></details>
@@ -81,7 +81,7 @@ two cannot drift: a file that changes its declaration and not this table fails t
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-priorart-the_restated_sources_are_named_and_claim_nothing">
-<p class="thm-label"><strong>Theorem 1473</strong> (<code>the_restated_sources_are_named_and_claim_nothing</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_the_restated_sources_are_named_and_claim_nothing.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1481</strong> (<code>the_restated_sources_are_named_and_claim_nothing</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_the_restated_sources_are_named_and_claim_nothing.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>s</mi><mo>∈</mo><mrow><mo>{</mo><mi>s</mi><mo>∈</mo><mi>sources</mi><mo>∣</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mi>novelty</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(sources.filter (fun s =&gt; kindOf s == 0)).all (fun s =&gt; novelty s == false)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall s \in \{\, s \in \mathrm{sources} \mid \mathrm{kindOf}\mathopen{}\left(s\right) = 0 \,\},\; \mathrm{novelty}\mathopen{}\left(s\right) = \mathrm{false}</code></pre></details>
@@ -90,7 +90,7 @@ two cannot drift: a file that changes its declaration and not this table fails t
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-priorart-an_unsearched_source_claims_nothing">
-<p class="thm-label"><strong>Theorem 1474</strong> (<code>an_unsearched_source_claims_nothing</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_an_unsearched_source_claims_nothing.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1482</strong> (<code>an_unsearched_source_claims_nothing</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_an_unsearched_source_claims_nothing.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>s</mi><mo>∈</mo><mrow><mo>{</mo><mi>s</mi><mo>∈</mo><mi>sources</mi><mo>∣</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow><mo>}</mo></mrow><mo>,</mo><mrow><mrow><mi>novelty</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mi>false</mi></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(sources.filter (fun s =&gt; kindOf s == 1)).all (fun s =&gt; novelty s == false)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall s \in \{\, s \in \mathrm{sources} \mid \mathrm{kindOf}\mathopen{}\left(s\right) = 1 \,\},\; \mathrm{novelty}\mathopen{}\left(s\right) = \mathrm{false}</code></pre></details>
@@ -98,7 +98,7 @@ two cannot drift: a file that changes its declaration and not this table fails t
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-priorart-every_source_is_classified">
-<p class="thm-label"><strong>Theorem 1475</strong> (<code>every_source_is_classified</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_every_source_is_classified.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1483</strong> (<code>every_source_is_classified</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_every_source_is_classified.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>s</mi><mo>∈</mo><mi>sources</mi><mo>,</mo><mrow><mrow><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow><mo>∨</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></mrow><mo>∨</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>sources.all (fun s =&gt; kindOf s == 0 || kindOf s == 1 || kindOf s == 2)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall s \in \mathrm{sources},\; \mathrm{kindOf}\mathopen{}\left(s\right) = 0 \lor \mathrm{kindOf}\mathopen{}\left(s\right) = 1 \lor \mathrm{kindOf}\mathopen{}\left(s\right) = 2</code></pre></details>
@@ -106,7 +106,7 @@ two cannot drift: a file that changes its declaration and not this table fails t
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-priorart-the_kinds_cover_every_source">
-<p class="thm-label"><strong>Theorem 1476</strong> (<code>the_kinds_cover_every_source</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_the_kinds_cover_every_source.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1484</strong> (<code>the_kinds_cover_every_source</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_the_kinds_cover_every_source.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>s</mi><mo>∈</mo><mi>sources</mi><mo>∣</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>+</mo><mrow><mo>|</mo><mrow><mo>{</mo><mi>s</mi><mo>∈</mo><mi>sources</mi><mo>∣</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow><mo>}</mo></mrow><mo>|</mo></mrow></mrow><mo>+</mo><mrow><mo>|</mo><mrow><mo>{</mo><mi>s</mi><mo>∈</mo><mi>sources</mi><mo>∣</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow><mo>}</mo></mrow><mo>|</mo></mrow></mrow><mo>=</mo><mrow><mo>|</mo><mi>sources</mi><mo>|</mo></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(sources.filter (fun s =&gt; kindOf s == 0)).length + (sources.filter (fun s =&gt; kindOf s == 1)).length + (sources.filter (fun s =&gt; kindOf s == 2)).length = sources.length</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, s \in \mathrm{sources} \mid \mathrm{kindOf}\mathopen{}\left(s\right) = 0 \,\}\right| + \left|\{\, s \in \mathrm{sources} \mid \mathrm{kindOf}\mathopen{}\left(s\right) = 1 \,\}\right| + \left|\{\, s \in \mathrm{sources} \mid \mathrm{kindOf}\mathopen{}\left(s\right) = 2 \,\}\right| = \left|\mathrm{sources}\right|</code></pre></details>
@@ -114,7 +114,7 @@ two cannot drift: a file that changes its declaration and not this table fails t
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-priorart-some_sources_are_unsearched">
-<p class="thm-label"><strong>Theorem 1477</strong> (<code>some_sources_are_unsearched</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_some_sources_are_unsearched.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1485</strong> (<code>some_sources_are_unsearched</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_some_sources_are_unsearched.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>s</mi><mo>∈</mo><mi>sources</mi><mo>∣</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow></math></div>
 <pre class="thm-statement"><code>(sources.filter (fun s =&gt; kindOf s == 1)).length &gt; 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, s \in \mathrm{sources} \mid \mathrm{kindOf}\mathopen{}\left(s\right) = 1 \,\}\right| &gt; 0</code></pre></details>
@@ -123,7 +123,7 @@ two cannot drift: a file that changes its declaration and not this table fails t
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-priorart-zero_claims_is_not_full_attribution">
-<p class="thm-label"><strong>Theorem 1478</strong> (<code>zero_claims_is_not_full_attribution</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_zero_claims_is_not_full_attribution.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1486</strong> (<code>zero_claims_is_not_full_attribution</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_zero_claims_is_not_full_attribution.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>x</mi><mo>∈</mo><mi>sources</mi><mo>∣</mo><mi>novelty</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>0</mn></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>s</mi><mo>∈</mo><mi>sources</mi><mo>∣</mo><mrow><mrow><mi>kindOf</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(sources.filter novelty).length = 0 ∧ (sources.filter (fun s =&gt; kindOf s == 1)).length &gt; 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, x \in \mathrm{sources} \mid \mathrm{novelty}\mathopen{}\left(x\right) \,\}\right| = 0 \land \left|\{\, s \in \mathrm{sources} \mid \mathrm{kindOf}\mathopen{}\left(s\right) = 1 \,\}\right| &gt; 0</code></pre></details>
@@ -131,7 +131,7 @@ two cannot drift: a file that changes its declaration and not this table fails t
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-priorart-novelty_is_claimed_of_no_source">
-<p class="thm-label"><strong>Theorem 1479</strong> (<code>novelty_is_claimed_of_no_source</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_novelty_is_claimed_of_no_source.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 1487</strong> (<code>novelty_is_claimed_of_no_source</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_priorart_novelty_is_claimed_of_no_source.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>x</mi><mo>∈</mo><mi>sources</mi><mo>∣</mo><mi>novelty</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
 <pre class="thm-statement"><code>(sources.filter novelty).length = 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, x \in \mathrm{sources} \mid \mathrm{novelty}\mathopen{}\left(x\right) \,\}\right| = 0</code></pre></details>

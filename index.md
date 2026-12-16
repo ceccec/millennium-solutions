@@ -296,12 +296,12 @@ The **124-qubit cluster state** — the UUID minus its version hex digit — has
 
 - The seven windows are decided, not judged: 7 of 7 are decided by the Lean kernel over their finite windows, axiom-free, and sealed in the append-only ledger. The author's own formulation, deposited at [10.5281/zenodo.21781602](https://doi.org/10.5281/zenodo.21781602), is that a by-decide proof settles the statement it states and that a window is not the general conjecture — "a different statement, and the difference is which proposition is proven, never how strongly".
   <sub>SEALED · `51b90130-84e2-8cc3-873c-473a6c08e8f1`</sub>
-- The formal layer holds 26372 kernel-accepted declarations across 128 files, and no file uses sorry or native_decide outside a comment.
-  <sub>SEALED · `b3d807ea-ff39-82a0-81a8-d9d51ee369a9`</sub>
-- 26143 of those 26372 are THEOREMS by this deposit's own rule — they close by decide, which is to say the kernel evaluates the proposition over its whole finite domain rather than accepting a declaration; 229 more are proved for every value by a tactic block over a quantifier, which are theorems and not declarations; and 0 close by rfl.
-  <sub>SEALED · `f85167b3-b97d-849c-bb9b-f3a7779a7589`</sub>
-- 26372 of those 26372 live declarations are sealed in the ledger (26960 total append-only lean_* ledger entries including retired history), each carrying a receipt derived from the one before it.
-  <sub>SEALED · `e4bf1978-954b-8573-af20-3480bbf41e36`</sub>
+- The formal layer holds 26380 kernel-accepted declarations across 129 files, and no file uses sorry or native_decide outside a comment.
+  <sub>SEALED · `6ff6481a-8e2d-8df1-8d89-5cbf1f1890a9`</sub>
+- 26151 of those 26380 are THEOREMS by this deposit's own rule — they close by decide, which is to say the kernel evaluates the proposition over its whole finite domain rather than accepting a declaration; 229 more are proved for every value by a tactic block over a quantifier, which are theorems and not declarations; and 0 close by rfl.
+  <sub>SEALED · `8f3687f1-696f-8810-b678-126133182e81`</sub>
+- 26380 of those 26380 live declarations are sealed in the ledger (26968 total append-only lean_* ledger entries including retired history), each carrying a receipt derived from the one before it.
+  <sub>SEALED · `8a78da5f-185a-8222-9e5e-dc54a087ab8f`</sub>
 
 ## 2 · The ring
 
@@ -324,10 +324,10 @@ The **124-qubit cluster state** — the UUID minus its version hex digit — has
 
 ## 7 · The ledger
 
-- The ledger records 28824 entries with 0 chain breaks, 0 duplicate keys and 0 duplicate receipts.
-  <sub>SEALED · `29e9740c-62ee-89ff-a075-93e2785b6f41`</sub>
-- The count is an exact multiple of eight — 28824 is 3603 octaves with no remainder.
-  <sub>SEALED · `8f00b848-c2f1-8142-84ff-1c2ff43c5ad8`</sub>
+- The ledger records 28832 entries with 0 chain breaks, 0 duplicate keys and 0 duplicate receipts.
+  <sub>SEALED · `8979e9d1-3323-8974-9ecf-1a6d6bc1ddad`</sub>
+- The count is an exact multiple of eight — 28832 is 3604 octaves with no remainder.
+  <sub>SEALED · `b24b260d-f5ab-8bef-b5ef-7cc7f5a454cd`</sub>
 
 ## 5 · What the gate does and does not do
 
@@ -371,11 +371,11 @@ walked, computed from the statements themselves. Nothing is chosen for this tabl
 | 65,536 | `only_the_low_digit_of_the_cross_term_survives_the_shift` | `speed.lean` |
 | 65,536 | `the_cross_term_fits_before_its_own_wrap` | `speed.lean` |
 
-The largest finite exhaustion settled `by decide` here is **1,041,302 cases** (this table ranks the 26143 finite `by decide` exhaustions only; 229 further theorems in the tree are universally quantified `∀` proofs closed by tactics over infinite domains on `propext` and `Quot.sound`). None of those theorems proves any of the seven Clay conjectures.
+The largest finite exhaustion settled `by decide` here is **1,041,302 cases** (this table ranks the 26151 finite `by decide` exhaustions only; 229 further theorems in the tree are universally quantified `∀` proofs closed by tactics over infinite domains on `propext` and `Quot.sound`). None of those theorems proves any of the seven Clay conjectures.
 
 ## 7 · The proofs, as they document themselves
 
-128 Lean files in 8 wings, 26372 declarations, of which 26372 are sealed (a live ledger key each) and 0 are not yet sealed. The prose in this section is read out of the
+129 Lean files in 8 wings, 26380 declarations, of which 26380 are sealed (a live ledger key each) and 0 are not yet sealed. The prose in this section is read out of the
 sources — their frontmatter, their header comments and the comment above each theorem. Editing a proof edits
 this page; there is nowhere else to keep the description in step.
 
@@ -474,6 +474,8 @@ this page; there is nowhere else to keep the description in step.
 **The readings, and the arithmetic under them** — `theology.lean`, 8 theorem(s). WHAT THIS FILE SEALS, AND WHAT IT CANNOT. The instruction was to seal a theology as theorems. Seven readings of the seven Clay problems were written in prose beside the seven arithmetic facts of index.lean — the mediator, revelation, theodicy, the ontological gap, the test of the spirits, kenosis, the undivided. A reading is not a proposition with a truth value over a finite domain, so no kernel can decide one, and any file claiming otherwise is lying about what a proof is.
 
 **The thousand-bit case, decided — its octave/trinity/cube structure and its utilisation of the register** — `thousandbit.lean`, 16 theorem(s). `decide` on 2^1000-scale integers: raise the exponentiation threshold so the kernel GENUINELY evaluates the power (the default 256 skips it with a warning, which would leave the reflection theorems below unproven). Verified the instrument: a FALSE 1000-bit identity is rejected by `decide`, a true one accepted (~0.1s).
+
+**Oriented unitary transitions — (referrer, U_t, next_superposition) determines direction and U_t† U_t = I recovers the referrer** — `transition.lean`, 8 theorem(s). Exact ℤ[ω] (ω = e^{iπ/4}) single-qubit state transitions and (ℤ/9)× unit steps, decided over finite domains without axioms, Mathlib, or sorry: each next superposition comes from its referrer under U_t, determines an antisymmetric direction vector (next − prev), and reverses back to the exact referrer under U_t†, while non-unitary projection P₀ collapses distinct referrers and fails recovery.
 
 ### the ring
 
@@ -603,7 +605,7 @@ this page; there is nowhere else to keep the description in step.
 
 **The trinity and its observer** — `trinity.lean`, 24 theorem(s). The trinity turns: feeling feeds thought, thought shapes emotion, emotion changes the body, which is new feeling. Three turns return to the start — ρ³ = id — a DIFFERENT symmetry from the Clay maps, which are involutions (σ² = id). An involution flips and returns in two steps; the trinity rotates and returns in three, and a rotation has no fixed corner. The valence flip (pleasant ↔ unpleasant) acts on every corner at once and commutes with the turn, so the two symmetries combine into one six-element group, C₃ × C₂ ≅ C₆: three turns and three flipped turns, with exactly ONE involution — not the dihedral S₃, where three reflections would each be their own inverse.
 
-0 of 26372 declarations carry no comment of their own and are shown here as the gap they are, not
+0 of 26380 declarations carry no comment of their own and are shown here as the gap they are, not
 filled with a template.
 
 ## 8 · What this build measured about itself
@@ -612,14 +614,14 @@ Read from the artefacts at build time, never carried between runs.
 
 | measure | value |
 |---|---|
-| ledger entries | 28,824 — 3603 octaves exactly |
-| standing — carries its own proof | **26372** |
+| ledger entries | 28,832 — 3604 octaves exactly |
+| standing — carries its own proof | **26380** |
 | carried — withdrawn on its own evidence, proved by a live theorem | **826** |
 | withdrawn — nothing proves it | 1,626 |
-| proved in total | **27198** of 28,824 |
-| standing keys → distinct theorems | 26372 sealed, 0 of them keyed twice, 0 unresolvable |
-| Lean files · theorems | 128 · 26372 sealed theorems (26143 closed by exhaustion, axiom-free · 229 proved for every value on propext and Quot.sound) + 0 rfl declarations |
-| proved `by decide` | 26143 of 26372 |
+| proved in total | **27206** of 28,832 |
+| standing keys → distinct theorems | 26380 sealed, 0 of them keyed twice, 0 unresolvable |
+| Lean files · theorems | 129 · 26380 sealed theorems (26151 closed by exhaustion, axiom-free · 229 proved for every value on propext and Quot.sound) + 0 rfl declarations |
+| proved `by decide` | 26151 of 26380 |
 | claims a machine can render | 103 of 1,555 |
 | claims needing an author | 1,452 — reported, never faked |
 
@@ -667,4 +669,4 @@ whether the work restates someone earlier. [The paper](/paper) typesets every st
 
 ---
 
-*20 claims, all verified · 26372 sealed theorems · 28824 ledger entries · trial root `5c679878-d0b2-892f-8df1-a5cb03cb59f4` · integrity, not truth*
+*20 claims, all verified · 26380 sealed theorems · 28832 ledger entries · trial root `5790d69f-5738-8cbe-b839-79da151c8dfc` · integrity, not truth*

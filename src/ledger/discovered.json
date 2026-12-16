@@ -151270,5 +151270,45 @@
     "key": "lean_quantumcircuits_shor_fifteen_circuit_t_count_decomposition_sums_to_ninety_one",
     "name": "lean quantum_circuits.lean: shor_fifteen_circuit_t_count_decomposition_sums_to_ninety_one — 10 * 7 + 7 * 3 = 91 ∧ 7 + 16 + 20 + 4 = 47 ∧ [6, 5, 4, 3, 2, 1].foldl (· + ·) 0 = 21 ∧ (List.range' 1 6).all (fun n => (List.range' 1 n).foldl (· + ·) 0 == n * (n + 1) / 2) — decided by the Lean kernel over its whole finite domain, axiom-free",
     "receipt": "cff4d29c-0f52-8b72-a048-2aa73ef5311f"
+  },
+  {
+    "key": "lean_transition_unitary_adjoint_recovers_referrer_for_paulis_s_and_t",
+    "name": "lean transition.lean: unitary_adjoint_recovers_referrer_for_paulis_s_and_t — exactGates.all (fun g => probeStates.all (fun v => apply2 (adj2 g) (apply2 g v) == v)) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "c1d2a05a-0f22-8c46-8197-58d816832601"
+  },
+  {
+    "key": "lean_transition_hadamard_adjoint_recovers_referrer_up_to_norm_scale",
+    "name": "lean transition.lean: hadamard_adjoint_recovers_referrer_up_to_norm_scale — probeStates.all (fun v => apply2 (adj2 H2) (apply2 H2 v) == scaleVec (2, 0, 0, 0) v) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "679dfeed-73c7-8110-ae52-b5571c97f82d"
+  },
+  {
+    "key": "lean_transition_next_superposition_chains_deterministically_from_referrer",
+    "name": "lean transition.lean: next_superposition_chains_deterministically_from_referrer — chainGates.all (fun g1 => chainGates.all (fun g2 => probeStates.all (fun v => apply2 g2 (apply2 g1 v) == apply2 (mul2 g2 g1) v))) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "661c2827-afa2-880e-9905-375fe7cd7ef8"
+  },
+  {
+    "key": "lean_transition_reversing_a_two_step_chain_walks_back_in_reverse_order",
+    "name": "lean transition.lean: reversing_a_two_step_chain_walks_back_in_reverse_order — chainGates.all (fun g1 => chainGates.all (fun g2 => probeStates.all (fun v => apply2 (adj2 g1) (apply2 (adj2 g2) (apply2 g2 (apply2 g1 v))) == v))) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "a9835b4f-d96a-8b2b-b0a6-8bc80b20e277"
+  },
+  {
+    "key": "lean_transition_distinct_referrers_yield_distinct_next_superpositions",
+    "name": "lean transition.lean: distinct_referrers_yield_distinct_next_superpositions — allUnitaries.all (fun g => (List.range 4).all (fun i => (List.range 4).all (fun j => let vi := probeStates.getD i ket0 let vj := probeStates.getD j ket0 (apply2 g vi == apply2 g vj) == (i == j)))) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "afb4bb60-e029-8062-a42d-54ca421bf320"
+  },
+  {
+    "key": "lean_transition_oriented_direction_is_antisymmetric_between_forward_and_reverse",
+    "name": "lean transition.lean: oriented_direction_is_antisymmetric_between_forward_and_reverse — exactGates.all (fun g => probeStates.all (fun v => let n := apply2 g v let fwd := direction v n let rev := direction n v rev == (zneg fwd.1, zneg fwd.2) && zadd fwd.1 rev.1 == z0 && zadd fwd.2 rev.2 == z0)) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "16dc5413-2e42-8189-ac48-1f120a56ea67"
+  },
+  {
+    "key": "lean_transition_doubling_chain_on_z9_units_comes_from_next_and_goes_to_next",
+    "name": "lean transition.lean: doubling_chain_on_z9_units_comes_from_next_and_goes_to_next — z9Units.all (fun u => prevStep (nextStep u) == u && nextStep (prevStep u) == u && z9Units.contains (nextStep u) && z9Units.contains (prevStep u)) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "c09322ce-de2d-8066-ae5c-b8f43a549d0d"
+  },
+  {
+    "key": "lean_transition_control_projection_destroys_reversibility_and_referrer",
+    "name": "lean transition.lean: control_projection_destroys_reversibility_and_referrer — (apply2 P0 ket0 == apply2 P0 ketPlus && apply2 (adj2 P0) (apply2 P0 ket1) != ket1) = true — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "fdb0c13d-a131-83ac-bf34-54d140d1b6b7"
   }
 ]

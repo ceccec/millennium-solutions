@@ -8,6 +8,11 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/quantum_hardware#thm-quantum_hardware-one_count_below_s_two_is_not_above_classical"><code>one_count_below_s_two_is_not_above_classical</code> <span>quantum_hardware.lean</span></a>
+<a href="/paper/trinity#thm-trinity-one_element_generates_all_six"><code>one_element_generates_all_six</code> <span>trinity.lean</span></a>
+<a href="/paper/quantum_textbooks#thm-quantum_textbooks-one_grover_iteration_finds_every_marked_item_of_four_with_certainty"><code>one_grover_iteration_finds_every_marked_item_of_four_with_certainty</code> <span>quantum_textbooks.lean</span></a>
+<a href="/paper/energy#thm-energy-one_litre_split_returns_one_litre_burnt"><code>one_litre_split_returns_one_litre_burnt</code> <span>energy.lean</span></a>
+<a href="/paper/widths#thm-widths-one_more_bit_doubles_the_space_at_every_width"><code>one_more_bit_doubles_the_space_at_every_width</code> <span>widths.lean</span></a>
 <a href="/paper/nim#thm-nim-one_more_step_of_fuel_changes_nothing_once_it_exceeds_an_argument"><code>one_more_step_of_fuel_changes_nothing_once_it_exceeds_an_argument</code> <span>nim.lean</span></a>
 <a href="/paper/energy#thm-energy-one_part_in_three_is_a_third_at_every_scale_for_every_m"><code>one_part_in_three_is_a_third_at_every_scale_for_every_m</code> <span>energy.lean</span></a>
 <a href="/paper/quantum_textbooks#thm-quantum_textbooks-one_query_recovers_every_three_bit_hidden_string"><code>one_query_recovers_every_three_bit_hidden_string</code> <span>quantum_textbooks.lean</span></a>
@@ -72,6 +77,7 @@ aside: false
 <a href="/paper/extension#thm-extension-order_invariance_is_the_identity_a_hash_can_have"><code>order_invariance_is_the_identity_a_hash_can_have</code> <span>extension.lean</span></a>
 <a href="/paper/recovered#thm-recovered-order_of_2_is_6"><code>order_of_2_is_6</code> <span>recovered.lean</span></a>
 <a href="/paper/quantum_circuits#thm-quantum_circuits-oriented_cuboctahedral_transition_uniquely_determines_reversible_direction"><code>oriented_cuboctahedral_transition_uniquely_determines_reversible_direction</code> <span>quantum_circuits.lean</span></a>
+<a href="/paper/transition#thm-transition-oriented_direction_is_antisymmetric_between_forward_and_reverse"><code>oriented_direction_is_antisymmetric_between_forward_and_reverse</code> <span>transition.lean</span></a>
 <a href="/paper/index#thm-index-p_vs_np_gap_one_step_check_does_not_force_one_step_search"><code>p_vs_np_gap_one_step_check_does_not_force_one_step_search</code> <span>index.lean</span></a>
 <a href="/paper/merkle#thm-merkle-pair_fold_agrees"><code>pair_fold_agrees</code> <span>merkle.lean</span></a>
 <a href="/paper/reversal#thm-reversal-palindromes_are_the_fixed_points"><code>palindromes_are_the_fixed_points</code> <span>reversal.lean</span></a>
@@ -2338,6 +2344,7 @@ aside: false
 <a href="/paper/reversal#thm-reversal-reversal_preserves_digit_sum"><code>reversal_preserves_digit_sum</code> <span>reversal.lean</span></a>
 <a href="/paper/reversal#thm-reversal-reversal_preserves_the_digit_sum_for_every_n"><code>reversal_preserves_the_digit_sum_for_every_n</code> <span>reversal.lean</span></a>
 <a href="/paper/trinity#thm-trinity-reverse_turn_inverts_the_turn"><code>reverse_turn_inverts_the_turn</code> <span>trinity.lean</span></a>
+<a href="/paper/transition#thm-transition-reversing_a_two_step_chain_walks_back_in_reverse_order"><code>reversing_a_two_step_chain_walks_back_in_reverse_order</code> <span>transition.lean</span></a>
 <a href="/paper/rays#thm-rays-reversing_the_sense_twice_is_the_identity"><code>reversing_the_sense_twice_is_the_identity</code> <span>rays.lean</span></a>
 <a href="/paper/instruments#thm-instruments-reverting_once_leaves_nothing_further_to_attribute"><code>reverting_once_leaves_nothing_further_to_attribute</code> <span>instruments.lean</span></a>
 <a href="/paper/asymmetric#thm-asymmetric-rfc6962_domain_prefixes_separate_leaves_from_interior_nodes"><code>rfc6962_domain_prefixes_separate_leaves_from_interior_nodes</code> <span>asymmetric.lean</span></a>
@@ -2501,13 +2508,6 @@ aside: false
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_1_3"><code>tetB_is_closed_under_aff_1_3</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_1_6"><code>tetB_is_closed_under_aff_1_6</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_2_1"><code>tetB_is_closed_under_aff_2_1</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_2_4"><code>tetB_is_closed_under_aff_2_4</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_2_7"><code>tetB_is_closed_under_aff_2_7</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_3_2"><code>tetB_is_closed_under_aff_3_2</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_3_5"><code>tetB_is_closed_under_aff_3_5</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_3_8"><code>tetB_is_closed_under_aff_3_8</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_4_3"><code>tetB_is_closed_under_aff_4_3</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_4_6"><code>tetB_is_closed_under_aff_4_6</code> <span>imagined_22.lean</span></a>
 </div>
 
 </div>

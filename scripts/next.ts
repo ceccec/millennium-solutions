@@ -22,6 +22,23 @@ import { all as leanDocs } from './leandoc.ts'
 
 const message = process.argv.slice(2).join(' ').trim()
 
+const treeTransition = () => {
+  const files = execSync('git ls-files', { encoding: 'utf8' }).trim().split('\n').filter(Boolean).sort()
+  const currentAddr = merkleFold(files.map((f) => toUuid(f + ':' + readFileSync(f))))
+  let referrerAddr = '', referrerTag = ''
+  try {
+    publishedTags()
+    referrerTag = execSync('git tag --sort=version:refname', { encoding: 'utf8' }).trim().split('\n').filter(Boolean).pop() || ''
+    if (referrerTag) {
+      const msg = execSync("git for-each-ref '--format=%(contents)' refs/tags/" + referrerTag, { encoding: 'utf8' })
+      referrerAddr = (msg.match(/content-address ([0-9a-f-]+)/) || [])[1] || ''
+    }
+  } catch { /* no repo/tags */ }
+  const direction = currentAddr === referrerAddr ? 'stationary (whole)' : 'forward (delta -> next)'
+  const transitionReceipt = toUuid((referrerAddr || 'genesis') + '→' + currentAddr)
+  return { referrerTag, referrerAddr, currentAddr, direction, transitionReceipt }
+}
+
 // ── status mode: a read-only health report — version, ledger, chain-of-custody, floor. No ship. ──
 if (message === '--status' || message === 'status') {
   const ver = (() => { try { return execSync('git describe --tags --abbrev=0', { encoding: 'utf8' }).trim() } catch { return 'v0' } })()
@@ -30,10 +47,12 @@ if (message === '--status' || message === 'status') {
   let prev = 'axiom:TRINITY', newBreaks = 0
   for (const e of led) { if (toUuid(prev + '→' + e.key) !== e.receipt && !GENESIS.has(e.key)) newBreaks++; prev = e.receipt }
   const seal = led.length ? merkleFold(led.map((e) => e.receipt)) : 'none'
+  const tr = treeTransition()
   console.log('next — status (read-only health report):')
   console.log('  version:          ' + ver)
   console.log('  ledger:           ' + led.length + ' decidable facts, re-verified each build')
   console.log('  chain-of-custody: ' + (newBreaks === 0 ? 'intact' : newBreaks + ' NEW break(s) — legal trial') + ' · tamper-seal ' + seal.slice(0, 13) + '…')
+  console.log('  transition:       referrer ' + (tr.referrerTag || 'genesis') + ' (' + (tr.referrerAddr ? tr.referrerAddr.slice(0, 13) + '…' : 'none') + ') → current ' + tr.currentAddr.slice(0, 13) + '… · ' + tr.direction + ' · receipt ' + tr.transitionReceipt.slice(0, 13) + '…')
   // the disk the ship writes to — measured 2026-11-16 at 99% mid-build; the post-commit steward reports the same line after each seal
   try { execSync('node scripts/cache-clean.ts --report', { stdio: 'inherit' }) } catch { /* a report, never a verdict */ }
   process.exit(newBreaks === 0 ? 0 : 1)
@@ -151,17 +170,8 @@ if (message) {
 // content-address only TRACKED files (git ls-files) — DETERMINISTIC. excludes generated/gitignored files
 // (dashboard.md, boundaries.md) that regenerate each build and otherwise churn a false delta → phantom
 // versions. this is the churn root cause, fixed (must match release.ts, which uses the same source).
-const files = execSync('git ls-files', { encoding: 'utf8' }).trim().split('\n').filter(Boolean).sort()
-const address = merkleFold(files.map((f) => toUuid(f + ':' + readFileSync(f))))
-
-let lastAddr = '', lastTag = ''
-try {
-  // WHOLE MEANS RELEASED, AND RELEASED MEANS ON ORIGIN. An unpushed tag carrying this address made next rest on a
-  // release nobody had received; publishedTags() deletes such drafts first, so the release path mints and pushes.
-  publishedTags()
-  lastTag = execSync('git tag --sort=version:refname', { encoding: 'utf8' }).trim().split('\n').filter(Boolean).pop() || ''
-  if (lastTag) { const msg = execSync("git for-each-ref '--format=%(contents)' refs/tags/" + lastTag, { encoding: 'utf8' }); lastAddr = (msg.match(/content-address ([0-9a-f-]+)/) || [])[1] || '' }
-} catch { /* no repo/tags */ }
+const { referrerTag: lastTag, referrerAddr: lastAddr, currentAddr: address, direction: treeDirection, transitionReceipt } = treeTransition()
+console.log('next — oriented transition: referrer ' + (lastTag || 'genesis') + ' (' + (lastAddr ? lastAddr.slice(0, 13) + '…' : 'none') + ') → current ' + address.slice(0, 13) + '… · ' + treeDirection + ' · receipt ' + transitionReceipt.slice(0, 13) + '…')
 
 type GhItem = { number: number; title: string; url: string }
 const openGitHubWork = (): { measured: boolean; prs: GhItem[]; issues: GhItem[] } => {
