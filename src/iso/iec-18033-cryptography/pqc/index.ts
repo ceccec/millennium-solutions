@@ -231,3 +231,4 @@ export function verifyContainerHybrid(s: HybridSignedContainer): {
 
 export * from './sp800_208.ts'
 export * from './cbom.ts'
+export * from './akp.ts'

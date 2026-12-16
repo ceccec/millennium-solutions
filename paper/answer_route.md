@@ -25,14 +25,14 @@ theorem here says which question has which feature.
 allFeatures := allBools.flatMap fun i =&gt; allBools.flatMap fun l =&gt; allBools.flatMap fun p =&gt; allBools.flatMap fun c =&gt;</code></pre>
 
 <div class="thm" id="thm-answer_route-integer_wins">
-<p class="thm-label"><strong>Theorem 233</strong> (<code>integer_wins</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_integer_wins.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 213</strong> (<code>integer_wins</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_integer_wins.html">sealed</a>.</p>
 <pre class="thm-statement"><code>allFeatures.all (fun f =&gt; !f.integer || route f == Kind.integer) = true</code></pre>
 </div>
 <p class="thm-remark">── THE PRIORITY, PER RULE ─────────────────────────────────────────────────────────────────────────────── An integer is routed to the arithmetic kind whatever else the question holds.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-answer_route-lean_wins_over_the_rest">
-<p class="thm-label"><strong>Theorem 234</strong> (<code>lean_wins_over_the_rest</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_lean_wins_over_the_rest.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 214</strong> (<code>lean_wins_over_the_rest</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_lean_wins_over_the_rest.html">sealed</a>.</p>
 <pre class="thm-statement"><code>allFeatures.all (fun f =&gt; !(!f.integer &amp;&amp; f.lean) || route f == Kind.lean) = true</code></pre>
 </div>
 <p class="thm-remark">A Lean theorem is routed to Lean whenever it is not an integer.</p>
@@ -40,14 +40,14 @@ allFeatures := allBools.flatMap fun i =&gt; allBools.flatMap fun l =&gt; allBool
   decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-answer_route-publication_wins_over_clay_and_text">
-<p class="thm-label"><strong>Theorem 235</strong> (<code>publication_wins_over_clay_and_text</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_publication_wins_over_clay_and_text.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 215</strong> (<code>publication_wins_over_clay_and_text</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_publication_wins_over_clay_and_text.html">sealed</a>.</p>
 <pre class="thm-statement"><code>allFeatures.all (fun f =&gt; !(!f.integer &amp;&amp; !f.lean &amp;&amp; f.publication) || route f == Kind.publication) = true</code></pre>
 </div>
 <p class="thm-remark">A DOI is routed to publication when it is neither an integer nor a Lean theorem.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-answer_route-clay_wins_over_text">
-<p class="thm-label"><strong>Theorem 236</strong> (<code>clay_wins_over_text</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_clay_wins_over_text.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 216</strong> (<code>clay_wins_over_text</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_clay_wins_over_text.html">sealed</a>.</p>
 <pre class="thm-statement"><code>allFeatures.all (fun f =&gt; !(!f.integer &amp;&amp; !f.lean &amp;&amp; !f.publication &amp;&amp; f.clay) || route f == Kind.clay) = true</code></pre>
 </div>
 <p class="thm-remark">A Clay problem name is routed to Clay when nothing above it applies.</p>
@@ -55,7 +55,7 @@ allFeatures := allBools.flatMap fun i =&gt; allBools.flatMap fun l =&gt; allBool
   decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-answer_route-text_only_when_nothing_else_holds">
-<p class="thm-label"><strong>Theorem 237</strong> (<code>text_only_when_nothing_else_holds</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_text_only_when_nothing_else_holds.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 217</strong> (<code>text_only_when_nothing_else_holds</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_text_only_when_nothing_else_holds.html">sealed</a>.</p>
 <pre class="thm-statement"><code>allFeatures.all (fun f =&gt; (route f == Kind.text) == (!f.integer &amp;&amp; !f.lean &amp;&amp; !f.publication &amp;&amp; !f.clay)) = true</code></pre>
 </div>
 <p class="thm-remark">Text is the remainder, and only the remainder.</p>
@@ -63,7 +63,7 @@ allFeatures := allBools.flatMap fun i =&gt; allBools.flatMap fun l =&gt; allBool
   decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-answer_route-the_kinds_cover_the_sixteen">
-<p class="thm-label"><strong>Theorem 238</strong> (<code>the_kinds_cover_the_sixteen</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_the_kinds_cover_the_sixteen.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 218</strong> (<code>the_kinds_cover_the_sixteen</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_answerroute_the_kinds_cover_the_sixteen.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>f</mi><mo>∈</mo><mi>allFeatures</mi><mo>∣</mo><mrow><mrow><mi>route</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>=</mo><mi>Kind.integer</mi></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>8</mn></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>f</mi><mo>∈</mo><mi>allFeatures</mi><mo>∣</mo><mrow><mrow><mi>route</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>=</mo><mi>Kind.lean</mi></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>4</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>f</mi><mo>∈</mo><mi>allFeatures</mi><mo>∣</mo><mrow><mrow><mi>route</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>=</mo><mi>Kind.publication</mi></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>2</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>f</mi><mo>∈</mo><mi>allFeatures</mi><mo>∣</mo><mrow><mrow><mi>route</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>=</mo><mi>Kind.clay</mi></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>1</mn></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>f</mi><mo>∈</mo><mi>allFeatures</mi><mo>∣</mo><mrow><mrow><mi>route</mi><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mo>=</mo><mi>Kind.text</mi></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>=</mo><mn>1</mn></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(allFeatures.filter (fun f =&gt; route f == Kind.integer)).length = 8 ∧ (allFeatures.filter (fun f =&gt; route f == Kind.lean)).length = 4 ∧ (allFeatures.filter (fun f =&gt; route f == Kind.publication)).length = 2 ∧ (allFeatures.filter (fun f =&gt; route f == Kind.clay)).length = 1 ∧ (allFeatures.filter (fun f =&gt; route f == Kind.text)).length = 1</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\{\, f \in \mathrm{allFeatures} \mid \mathrm{route}\mathopen{}\left(f\right) = \mathrm{Kind.integer} \,\}\right| = 8 \land \left|\{\, f \in \mathrm{allFeatures} \mid \mathrm{route}\mathopen{}\left(f\right) = \mathrm{Kind.lean} \,\}\right| = 4 \land \left|\{\, f \in \mathrm{allFeatures} \mid \mathrm{route}\mathopen{}\left(f\right) = \mathrm{Kind.publication} \,\}\right| = 2 \land \left|\{\, f \in \mathrm{allFeatures} \mid \mathrm{route}\mathopen{}\left(f\right) = \mathrm{Kind.clay} \,\}\right| = 1 \land \left|\{\, f \in \mathrm{allFeatures} \mid \mathrm{route}\mathopen{}\left(f\right) = \mathrm{Kind.text} \,\}\right| = 1</code></pre></details>

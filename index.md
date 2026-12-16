@@ -375,7 +375,7 @@ The largest finite exhaustion settled `by decide` here is **1,041,302 cases** (t
 
 ## 7 · The proofs, as they document themselves
 
-128 Lean files in 9 wings, 26372 declarations, of which 26372 are sealed (a live ledger key each) and 0 are not yet sealed. The prose in this section is read out of the
+128 Lean files in 8 wings, 26372 declarations, of which 26372 are sealed (a live ledger key each) and 0 are not yet sealed. The prose in this section is read out of the
 sources — their frontmatter, their header comments and the comment above each theorem. Editing a proof edits
 this page; there is nowhere else to keep the description in step.
 
@@ -383,7 +383,7 @@ this page; there is nowhere else to keep the description in step.
 
 **Addressing** — `address.lean`, 33 theorem(s). The content-address itself, ported to Lean — toUuid, merge, the fold, and their properties.
 
-**What a signature is for, and where it cannot go** — `asymmetric.lean`, 27 theorem(s). WHAT THIS FILE IS FOR. Everything cryptographic in this deposit originally shipped symmetric — FNV, SHA-256, HMAC, ChaCha20-Poly1305 — where a shared secret proves possession without naming who produced a message. Classical Ed25519 (RFC 8032) solved attribution beside the container; alongside it, `src/iso/iec-18033-cryptography/pqc/index.ts` now implements native FIPS 203 (ML-KEM-512/768/1024 + HKDF-SHA512 + AES-256-GCM), FIPS 204 (ML-DSA-44/65/87), FIPS 205 (SLH-DSA-SHA2-128s/192s/256s), and hybrid Ed25519+ML-DSA-65 container signing, while §Post-Quantum below decides their exact parameter widths and Grover floors.
+**What a signature is for, and where it cannot go** — `asymmetric.lean`, 27 theorem(s). WHAT THIS FILE IS FOR. Everything cryptographic in this deposit originally shipped symmetric — FNV, SHA-256, HMAC, ChaCha20-Poly1305 — where a shared secret proves possession without naming who produced a message. Classical Ed25519 (RFC 8032) solved attribution beside the container; alongside it, `src/iso/iec-18033-cryptography/pqc/index.ts` now implements native FIPS 203 (ML-KEM-512/768/1024 + HKDF-SHA512 + AES-256-GCM), FIPS 204 (ML-DSA-44/65/87, defaulting to ML-DSA-87 under CNSA 2.0), FIPS 205 (SLH-DSA-SHA2-128s/192s/256s), NIST SP 800-208 stateful firmware verification (LMS/XMSS), Action 1/6 sharded CBOM + signed compliance dossiers, JWK decides parameter widths and Grover floors.
 
 **The capacity a reserved bit costs, and the birthday bound that follows** — `capacity.lean`, 16 theorem(s). WHY THIS FILE EXISTS.
 
@@ -399,23 +399,15 @@ this page; there is nowhere else to keep the description in step.
 
 **The rays, read forward and reverse, and the mark a life carries** — `rays.lean`, 13 theorem(s). A receipt is plotted as RAYS: two hex digits each. Seven of them read 14 of a receipt's 32 hex digits and discarded the other 18, and the extraction was written out twice — once in the page component that draws the figure on every theorem page and once in the script that builds the cluster lattice, with nothing comparing them. One derivation now (src/7/rays.ts), read forward AND reverse: the 2×7 the deposit's own signature lattice already stands on, 28 of 32 digits.
 
+**The content-address correspondence — the deposit's primitives and ZFS share one shape and one efficiency** — `sdk_correspondence.lean`, 8 theorem(s). Content-addressed UUID primitives (toUuid, merkleFold, handle cache, 304 validator) and ZFS share a six-primitive structural bijection and the O(1)-verify vs O(n)-recompute efficiency gap decided below.
+
 **The register is a dial — a wider hexbit width clears the ISO floor, and costs exactly that much more to simulate** — `width.lean`, 8 theorem(s). No axioms, no Mathlib, no sorry.
 
 **The byte constants and the bit constants are one fact, and neither file knew it** — `widths.lean`, 24 theorem(s). WHY THIS FILE EXISTS — TWO LEADS CROSSING.
 
-### unfiled
+### the floor
 
 **answer** — `answer.lean`, 8 theorem(s). lean/answer.lean — the pure decisions of the answer system (src/answer/verify-lean.ts and verify-arith.ts), stated and proved. These are the rules the TypeScript decision functions implement; the link between the two is a runtime test until the TypeScript is generated from this file.
-
-**arith** — `arith.lean`, 7 theorem(s). src/iso/80000-2-mathematics/arith.lean — the arithmetic decision of the answer system, as kernel-checked definitions.
-
-**diamond** — `diamond.lean`, 1 theorem(s). lean/diamond.lean — the diamond involution r(d) = 10 − d on the digits 1..9, as a theorem the kernel checks. The audit in scripts/mcp.ts reads its verdict from here (lean_ask), not from a JavaScript loop over a literal range. Decided over a finite list, so it depends on no axiom beyond the kernel.
-
-**The quantum-computer status as universal logic — incomplete, refuted, and complete over arbitrary gap lists** — `qc_status.lean`, 12 theorem(s). This file seals the LOGIC of the three-valued status (`refuted`, `incomplete`, `complete`) and the partition of any gap list `gs : List (Bool × Bool)` into software/proof criteria (`!isWorld`) and world criteria (`isWorld`).
-
-**The content-address correspondence — the deposit's primitives and ZFS share one shape and one efficiency** — `sdk_correspondence.lean`, 8 theorem(s) — *no summary in the source*
-
-### the floor
 
 **The certificate gate, as kernel-checked rules** — `answer_gate.lean`, 7 theorem(s). prior-art note: not applicable — rules of the answer system, docs/ANSWER-SYSTEM.md
 
@@ -485,6 +477,8 @@ this page; there is nowhere else to keep the description in step.
 
 ### the ring
 
+**arith** — `arith.lean`, 7 theorem(s). src/iso/80000-2-mathematics/arith.lean — the arithmetic decision of the answer system, as kernel-checked definitions.
+
 **Two kinds of cross formula — one that runs both ways and one that does not** — `asymmetry.lean`, 8 theorem(s). WHY THIS FILE EXISTS.
 
 **The named properties of this ring are not closed under their own diagonal** — `closure.lean`, 8 theorem(s). WHY THIS FILE EXISTS.
@@ -496,6 +490,8 @@ this page; there is nowhere else to keep the description in step.
 **Counting Rocks — the counting identities** — `counting-rocks.lean`, 9 theorem(s). Counting identities from Counting Rocks!, decided by the kernel over the ranges the theorems state.
 
 **No ring of labels addresses the subject built from its own diagonal** — `diagonal.lean`, 7 theorem(s). WHY THIS FILE EXISTS.
+
+**diamond** — `diamond.lean`, 1 theorem(s). lean/diamond.lean — the diamond involution r(d) = 10 − d on the digits 1..9, as a theorem the kernel checks. The audit in scripts/mcp.ts reads its verdict from here (lean_ask), not from a JavaScript loop over a literal range. Decided over a finite list, so it depends on no axiom beyond the kernel.
 
 **The reflection lifts digitwise, and the constant it adds to is ten times a repunit** — `digits.lean`, 8 theorem(s). WHY THIS FILE EXISTS.
 
@@ -563,13 +559,15 @@ this page; there is nowhere else to keep the description in step.
 
 **A fold that returns a lone leaf unchanged admits a second preimage** — `preimage.lean`, 8 theorem(s). WHY THIS FILE EXISTS.
 
+**The quantum-computer status as universal logic — incomplete, refuted, and complete over arbitrary gap lists** — `qc_status.lean`, 12 theorem(s). This file seals the LOGIC of the three-valued status (`refuted`, `incomplete`, `complete`) and the partition of any gap list `gs : List (Bool × Bool)` into software/proof criteria (`!isWorld`) and world criteria (`isWorld`).
+
 **The CHSH circuits sent to a quantum device give exactly 2√2, decided over the cyclotomic integers** — `quantum_circuits.lean`, 16 theorem(s). WHY ℤ[ω] AND NOT FLOATS. Every angle the circuits use is a multiple of π/4, so with each rz written as diag(1, ω^k) (it differs from the device's rz by a global phase, which no probability can see) and sx as ½[[1+i, 1−i], [1−i, 1+i]] with i = ω², every amplitude is an element of ℤ[ω] over a power of two. Probabilities are then elements of ℤ[√2] over 2¹⁴, and E = ±√2/2 is an equality of integer quadruples the kernel decides.
 
 **When a quantum device's counts are above the classical bound, decided on exact integers** — `quantum_hardware.lean`, 8 theorem(s). WHAT THIS DECIDES AND WHAT IT REFUSES TO SAY. Per CHSH setting i, D_i = n00 + n11 − n01 − n10 and N_i is its shots, so E_i = D_i / N_i. S > 2 is decided as D₀N₁N₂N₃ + D₁N₀N₂N₃ + D₂N₀N₁N₃ − D₃N₀N₁N₂ > 2·N₀N₁N₂N₃, with no division. The kernel decides the rule and the classical bound. It decides nothing about any device: whether a run's counts came from a quantum processor is the provider's job record, read by scripts/quantum-hardware.ts, never this file.
 
 **Every quantum computing model ISO/IEC 4879 names, one exact instance each, decided over the cyclotomic integers** — `quantum_models.lean`, 8 theorem(s). WHAT IT DECIDES. Each model at its known optimum: the one-way pattern for every π/4 angle and both outcomes, the whole group Ising braids generate (24 classes, closed), every balanced beam splitter, the adiabatic gap for every rational schedule point (proved for every value, not sampled), and the frustrated triangle's whole spectrum.
 
-**The 124-qubit Mermin sum — the UUID minus one hex digit — as eight UUID particles** — `quantum_octave_124.lean`, 8 theorem(s) — *no summary in the source*
+**The 124-qubit Mermin sum — the UUID minus one hex digit — as eight UUID particles** — `quantum_octave_124.lean`, 8 theorem(s). WHY EIGHT PARTICLES (124 QUBITS). On the UUID's 124 payload bits (128 minus its 4-bit version nibble), particle b holds the Pauli-string weights k with ⌊k/16⌋ = b (particle 7 covers 112..124). Each theorem verifies real GHZ expectations Re(iᵏ) and evaluates its partial sum of the 124-qubit Mermin polynomial for recombination in quantum_uuid_cluster.lean.
 
 **The 128-qubit octave, split into eight UUID particles — the Mermin lead 2⁶³ at the UUID width** — `quantum_octave_128.lean`, 9 theorem(s). WHY EIGHT PARTICLES. Particle b holds the weights k with ⌊k/16⌋ = b (the last one also k = 128). Each checks that its strings' GHZ expectations are real, Re(iᵏ), and sums its share of Σ C(128, k)·Re(iᵏ)·2⟨string_k⟩. Every particle stands alone within the kernel's default budget, and this file stands apart from the other quantum files, so scripts/lean.ts checks it in a lane of its own beside them, on the machine's cores. Nothing here is a device result.
 
@@ -605,7 +603,7 @@ this page; there is nowhere else to keep the description in step.
 
 **The trinity and its observer** — `trinity.lean`, 24 theorem(s). The trinity turns: feeling feeds thought, thought shapes emotion, emotion changes the body, which is new feeling. Three turns return to the start — ρ³ = id — a DIFFERENT symmetry from the Clay maps, which are involutions (σ² = id). An involution flips and returns in two steps; the trinity rotates and returns in three, and a rotation has no fixed corner. The valence flip (pleasant ↔ unpleasant) acts on every corner at once and commutes with the turn, so the two symmetries combine into one six-element group, C₃ × C₂ ≅ C₆: three turns and three flipped turns, with exactly ONE involution — not the dihedral S₃, where three reflections would each be their own inverse.
 
-161 of 26372 declarations carry no comment of their own and are shown here as the gap they are, not
+0 of 26372 declarations carry no comment of their own and are shown here as the gap they are, not
 filled with a template.
 
 ## 8 · What this build measured about itself

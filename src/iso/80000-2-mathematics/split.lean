@@ -60,10 +60,12 @@ def unitsOf9 : List Nat := [1, 2, 4, 5, 7, 8]
 -- the digits for which no such partner exists.
 def isUnit9 (d : Nat) : Bool := (List.range 9).any (fun e => (d * e) % 9 == 1)
 
+-- The digits not invertible mod 9 together with 0 are {0, 3, 6, 9}, matching the four single tokens.
 theorem the_singles_are_exactly_the_non_units :
   ((List.range 10).filter (fun d => ! isUnit9 d)) = [0, 3, 6, 9]
   ∧ singles = [0, 3, 6, 9] := by decide
 
+-- The invertible digits mod 9 in ascending order are {1, 2, 4, 5, 7, 8}.
 theorem the_pairs_are_exactly_the_units_in_order :
   ((List.range 10).filter isUnit9) = unitsOf9
   ∧ unitsOf9 = [1, 2, 4, 5, 7, 8] := by decide

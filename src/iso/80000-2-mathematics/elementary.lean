@@ -37,6 +37,7 @@ def properDivisorSum (n : Nat) : Nat := ((List.range' 1 (n - 1)).filter (fun d =
 --    The range stops at p = 7 for a reason worth stating: the next case, p = 13, is 33 550 336, and the
 --    divisor sum walks every number below it. That is a longer computation, not a harder theorem.
 set_option maxRecDepth 2000000 in
+-- Euclid's even perfect number formula 2^(p−1)(2^p − 1) equals its proper divisor sum at primes p ∈ {2, 3, 5, 7}.
 theorem euclids_form_is_perfect_at_every_mersenne_prime_to_seven :
   [2, 3, 5, 7].all (fun p =>
     !(isPrime (2 ^ p - 1)) || properDivisorSum (2 ^ (p - 1) * (2 ^ p - 1)) == 2 ^ (p - 1) * (2 ^ p - 1)) := by decide +kernel

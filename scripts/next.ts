@@ -18,6 +18,7 @@ import { computes } from './honesty-gate.ts'
 import { provable } from './discover.ts'
 import { report as rosettaReport } from '../src/the/rosetta/index.ts'
 import { ledger as __ledger, publishedTags } from '../src/api/index.ts'
+import { all as leanDocs } from './leandoc.ts'
 
 const message = process.argv.slice(2).join(' ').trim()
 
@@ -184,6 +185,23 @@ if (address === lastAddr) {
   // exhausted, the yacht comes about — reverse-verify the chain tail→genesis, invert to the sparsest region.
   console.log('next — forward is WHOLE (content-address = ' + lastTag + ' · ' + address.slice(0, 13) + '…). the procedure inverts.')
 
+  // README FIRST — always surface README.md TODOs and documentation gaps before open PRs/issues or leads.
+  const docs = leanDocs()
+  const noSummary = docs.filter((d) => !d.summary).map((d) => d.file)
+  const unfiled = docs.filter((d) => !d.wing).map((d) => d.file)
+  const undocCount = docs.reduce((s, d) => s + d.theorems.filter((t) => !t.doc).length, 0)
+  const readmeTodos = existsSync('README.md')
+    ? readFileSync('README.md', 'utf8').split('\n').filter((l) => /^\s*-\s*\[ \]|TODO/.test(l))
+    : []
+  const readmeGapTotal = noSummary.length + unfiled.length + undocCount + readmeTodos.length
+  if (readmeGapTotal > 0) {
+    console.log('\n  README FIRST — ' + noSummary.length + ' file(s) without summary, ' + unfiled.length + ' unfiled wing(s), ' + undocCount + ' undocumented theorem(s), ' + readmeTodos.length + ' README TODO(s):')
+    if (noSummary.length) console.log('    no summary: ' + noSummary.join(', '))
+    if (unfiled.length) console.log('    unfiled: ' + unfiled.join(', '))
+    if (readmeTodos.length) for (const t of readmeTodos.slice(0, 5)) console.log('    TODO: ' + t.trim())
+    console.log('  → address README gaps/TODOs first before resting.')
+  }
+
   // UNFINISHED WORK FIRST — open PRs and issues must be surfaced before derived leads or any rest verdict.
   const gh = openGitHubWork()
   if (!gh.measured) {
@@ -217,10 +235,10 @@ if (address === lastAddr) {
       console.log('\n  WHOLE BY CONTENT-ADDRESS, NOT BY OBLIGATION — ' + (total ? total[2] + ' item(s) across ' + total[1] + ' area(s)' : 'leads are open') + ':')
       for (const a of areas) console.log('  ' + a.trim().slice(0, 150))
       console.log('  → npm run leads for the whole list. Resting is right when these are empty and not before.')
-    } else if (gh.measured && gh.prs.length === 0 && gh.issues.length === 0) {
+    } else if (readmeGapTotal === 0 && gh.measured && gh.prs.length === 0 && gh.issues.length === 0) {
       console.log('\n  and the derived leads are empty — nothing is owed either. This is rest, earned.')
     } else {
-      console.log('\n  ○ derived leads are empty, but unfinished GitHub work or unmeasured PR/issue status blocks rest.')
+      console.log('\n  ○ derived leads are empty, but README gaps or unfinished GitHub PR/issue work block rest.')
     }
   } catch { console.log('\n  ○ leads did not run — obligation UNMEASURED, which is not the same as none owed.') }
   console.log('\n' + rosettaReport().split('\n').map((l) => '  ' + l).join('\n'))

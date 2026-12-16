@@ -63,7 +63,7 @@ Every statement below is a declaration the Lean~4 kernel accepts, sorry-free; th
 proofs carry only the standard axioms \texttt{propext} and \texttt{Quot.sound}, and the
 \LaTeX{} is generated from the Lean source and checked to read back symbol for symbol against it
 (\texttt{npm run latex-gate}). There are 26,372 of them across 128 files and
-9 wings; 26,143 close by exhaustion over a stated finite domain, 229 are proved
+8 wings; 26,143 close by exhaustion over a stated finite domain, 229 are proved
 for every value, and the remaining 0 close by \texttt{rfl} and are counted separately, never as theorems.
 
 \subsection{the address}
@@ -878,6 +878,51 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 \end{theorem}
 \noindent\emph{Proof.} \texttt{by decide} --- exhausting 729 cases. \hfill$\square$
 
+\paragraph{\texttt{sdk\_correspondence.lean}}
+
+\begin{theorem}[\texttt{verify\_is\_one\_step}]
+\[ \mathrm{verifyCost} = 1 \land \forall n \in \{0,\dots,63\},\; \mathrm{decide}\mathopen{}\left(1 \le n\right) = \mathrm{recomputeCost}\mathopen{}\left(n\right) - \mathrm{verifyCost} + \mathrm{verifyCost} = \mathrm{recomputeCost}\mathopen{}\left(n\right) \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 65 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{recompute\_is\_n\_steps}]
+\texttt{∀ n, recomputeCost n = n}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by intro} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{verify\_beats\_recompute\_from\_two}]
+\texttt{∀ n, 2 ≤ n → verifyCost < recomputeCost n}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by
+  intro} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{the\_advantage\_is\_n\_minus\_one}]
+\texttt{∀ n, 1 ≤ n → recomputeCost n - verifyCost = n - 1}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by
+  intro} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{the\_six\_primitives\_are\_zero\_to\_five}]
+\[ \left|\mathrm{corr}\right| = 6 \land \{\, r_{1} \mid r \in \mathrm{corr} \,\} = [0,\,1,\,2,\,3,\,4,\,5] \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{the\_correspondence\_is\_a\_bijection}]
+\[ \{\, r_{2}_{1} \mid r \in \mathrm{corr} \,\} = [0,\,1,\,2,\,3,\,4,\,5] \land \forall r \in \mathrm{corr},\; r_{1} = r_{2}_{1} = \mathrm{true} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{all\_six\_shapes\_are\_covered\_once}]
+\[ \{\, r_{2}_{2} \mid r \in \mathrm{corr} \,\} = [\mathrm{Shape.address},\,\mathrm{Shape.merkle},\,\mathrm{Shape.cache},\,\mathrm{Shape.involution},\,\mathrm{Shape.guid},\,\mathrm{Shape.verify}] \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{the\_two\_legs\_share\_shape\_and\_efficiency}]
+\texttt{corr.length = 6 ∧ corr.map (fun r => r.2.2) = [Shape.address, Shape.merkle, Shape.cache, Shape.involution, Shape.guid, Shape.verify] ∧ (∀ n, 2 ≤ n → verifyCost < recomputeCost n)}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by
+  refine} --- exhausting 3 cases. \hfill$\square$
+
 \paragraph{\texttt{width.lean}}
 
 \begin{theorem}[\texttt{the\_register\_at\_each\_width}]
@@ -1042,7 +1087,7 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 \end{theorem}
 \noindent\emph{Proof.} \texttt{by decide} --- exhausting 1,600 cases. \hfill$\square$
 
-\subsection{}
+\subsection{the floor}
 
 \paragraph{\texttt{answer.lean}}
 
@@ -1093,167 +1138,6 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 \end{theorem}
 \noindent\emph{Proof.} \texttt{by
   decide} --- by evaluation; no domain is walked. \hfill$\square$
-
-\paragraph{\texttt{arith.lean}}
-
-\begin{theorem}[\texttt{factor\_rules\_out\_prime}]
-\[ \mathrm{primeB}\mathopen{}\left(n\right) = \mathrm{false} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by
-  unfold} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{case\_91\_false}]
-\[ \mathrm{verdictOf}\mathopen{}\left(91,\,\mathrm{some}\mathopen{}\left(\left(7,\,13\right)\right)\right) = \mathrm{Value.FALSE} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{case\_97\_true}]
-\[ \mathrm{verdictOf}\mathopen{}\left(97,\,\mathrm{none}\right) = \mathrm{Value.TRUE} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{case\_91\_no\_witness\_unknown}]
-\[ \mathrm{verdictOf}\mathopen{}\left(91,\,\mathrm{none}\right) = \mathrm{Value.UNKNOWN} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{wrong\_witness\_refused}]
-\[ \mathrm{verdictOf}\mathopen{}\left(97,\,\mathrm{some}\mathopen{}\left(\left(7,\,13\right)\right)\right) = \mathrm{Value.UNKNOWN} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{no\_witness\_never\_false}]
-\[ \mathrm{verdictOf}\mathopen{}\left(n,\,\mathrm{none}\right) \neq \mathrm{Value.FALSE} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by
-  show} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{false\_implies\_not\_prime}]
-\[ \mathrm{primeB}\mathopen{}\left(n\right) = \mathrm{false} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by
-  obtain} --- by evaluation; no domain is walked. \hfill$\square$
-
-\paragraph{\texttt{diamond.lean}}
-
-\begin{theorem}[\texttt{diamond\_involution}]
-\[ \forall d \in \{1,\dots,9\},\; \mathrm{diamond}\mathopen{}\left(\mathrm{diamond}\mathopen{}\left(d\right)\right) = d = \mathrm{true} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 9 cases. \hfill$\square$
-
-\paragraph{\texttt{qc\_status.lean}}
-
-\begin{theorem}[\texttt{the\_status\_function\_covers\_its\_three\_cases}]
-\[ \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{false}\right) = \mathrm{Status.incomplete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{true}\right) = \mathrm{Status.complete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{true},\,\mathrm{false}\right) = \mathrm{Status.refuted} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{true},\,\mathrm{true}\right) = \mathrm{Status.refuted} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 4 cases. \hfill$\square$
-
-\begin{theorem}[\texttt{the\_three\_states\_are\_distinct}]
-\[ \mathrm{Status.refuted} \neq \mathrm{Status.incomplete} \land \mathrm{Status.incomplete} \neq \mathrm{Status.complete} \land \mathrm{Status.refuted} \neq \mathrm{Status.complete} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
-
-\begin{theorem}[\texttt{the\_boolean\_collapses\_refuted\_and\_incomplete}]
-\[ \mathrm{toBool}\mathopen{}\left(\mathrm{Status.refuted}\right) = \mathrm{false} \land \mathrm{toBool}\mathopen{}\left(\mathrm{Status.incomplete}\right) = \mathrm{false} \land \mathrm{Status.refuted} \neq \mathrm{Status.incomplete} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
-
-\begin{theorem}[\texttt{only\_complete\_reads\_true}]
-\[ \mathrm{toBool}\mathopen{}\left(\mathrm{Status.complete}\right) = \mathrm{true} \land \mathrm{toBool}\mathopen{}\left(\mathrm{Status.incomplete}\right) = \mathrm{false} \land \mathrm{toBool}\mathopen{}\left(\mathrm{Status.refuted}\right) = \mathrm{false} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
-
-\begin{theorem}[\texttt{the\_verdict\_has\_four\_cases}]
-\[ \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{true}\right) = \mathrm{Status.complete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{false}\right) = \mathrm{Status.incomplete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{true},\,\mathrm{true}\right) = \mathrm{Status.refuted} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{true},\,\mathrm{false}\right) = \mathrm{Status.refuted} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 4 cases. \hfill$\square$
-
-\begin{theorem}[\texttt{complete\_needs\_all\_evidence\_present}]
-\[ \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{true}\right) = \mathrm{Status.complete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{false}\right) \neq \mathrm{Status.complete} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
-
-\begin{theorem}[\texttt{incomplete\_needs\_some\_evidence\_absent}]
-\[ \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{false}\right) = \mathrm{Status.incomplete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{true}\right) \neq \mathrm{Status.incomplete} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
-
-\begin{theorem}[\texttt{all\_closed\_iff\_software\_and\_world\_closed}]
-\texttt{∀ (gs : List (Bool × Bool)), allClosed gs = (softwareClosed gs \&\& worldClosed gs)}
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by
-  intro} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{open\_world\_gap\_keeps\_all\_closed\_false}]
-\texttt{∀ (gs : List (Bool × Bool)), worldClosed gs = false → allClosed gs = false}
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by
-  intro} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{open\_software\_gap\_keeps\_all\_closed\_false}]
-\texttt{∀ (gs : List (Bool × Bool)), softwareClosed gs = false → allClosed gs = false}
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by
-  intro} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{complete\_iff\_not\_disproven\_and\_done}]
-\texttt{∀ (disproven done : Bool), statusOf disproven done = Status.complete ↔ disproven = false ∧ done = true}
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by
-  intro} --- exhausting 2 cases. \hfill$\square$
-
-\begin{theorem}[\texttt{toBool\_true\_iff\_complete}]
-\texttt{∀ (s : Status), toBool s = true ↔ s = Status.complete}
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by
-  intro} --- by evaluation; no domain is walked. \hfill$\square$
-
-\paragraph{\texttt{sdk\_correspondence.lean}}
-
-\begin{theorem}[\texttt{verify\_is\_one\_step}]
-\[ \mathrm{verifyCost} = 1 \land \forall n \in \{0,\dots,63\},\; \mathrm{decide}\mathopen{}\left(1 \le n\right) = \mathrm{recomputeCost}\mathopen{}\left(n\right) - \mathrm{verifyCost} + \mathrm{verifyCost} = \mathrm{recomputeCost}\mathopen{}\left(n\right) \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 65 cases. \hfill$\square$
-
-\begin{theorem}[\texttt{recompute\_is\_n\_steps}]
-\texttt{∀ n, recomputeCost n = n}
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by intro} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{verify\_beats\_recompute\_from\_two}]
-\texttt{∀ n, 2 ≤ n → verifyCost < recomputeCost n}
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by
-  intro} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{the\_advantage\_is\_n\_minus\_one}]
-\texttt{∀ n, 1 ≤ n → recomputeCost n - verifyCost = n - 1}
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by
-  intro} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{the\_six\_primitives\_are\_zero\_to\_five}]
-\[ \left|\mathrm{corr}\right| = 6 \land \{\, r_{1} \mid r \in \mathrm{corr} \,\} = [0,\,1,\,2,\,3,\,4,\,5] \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
-
-\begin{theorem}[\texttt{the\_correspondence\_is\_a\_bijection}]
-\[ \{\, r_{2}_{1} \mid r \in \mathrm{corr} \,\} = [0,\,1,\,2,\,3,\,4,\,5] \land \forall r \in \mathrm{corr},\; r_{1} = r_{2}_{1} = \mathrm{true} \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
-
-\begin{theorem}[\texttt{all\_six\_shapes\_are\_covered\_once}]
-\[ \{\, r_{2}_{2} \mid r \in \mathrm{corr} \,\} = [\mathrm{Shape.address},\,\mathrm{Shape.merkle},\,\mathrm{Shape.cache},\,\mathrm{Shape.involution},\,\mathrm{Shape.guid},\,\mathrm{Shape.verify}] \]
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
-
-\begin{theorem}[\texttt{the\_two\_legs\_share\_shape\_and\_efficiency}]
-\texttt{corr.length = 6 ∧ corr.map (fun r => r.2.2) = [Shape.address, Shape.merkle, Shape.cache, Shape.involution, Shape.guid, Shape.verify] ∧ (∀ n, 2 ≤ n → verifyCost < recomputeCost n)}
-\end{theorem}
-\noindent\emph{Proof.} \texttt{by
-  refine} --- exhausting 3 cases. \hfill$\square$
-
-\subsection{the floor}
 
 \paragraph{\texttt{answer\_gate.lean}}
 
@@ -3295,6 +3179,46 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 
 \subsection{the ring}
 
+\paragraph{\texttt{arith.lean}}
+
+\begin{theorem}[\texttt{factor\_rules\_out\_prime}]
+\[ \mathrm{primeB}\mathopen{}\left(n\right) = \mathrm{false} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by
+  unfold} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{case\_91\_false}]
+\[ \mathrm{verdictOf}\mathopen{}\left(91,\,\mathrm{some}\mathopen{}\left(\left(7,\,13\right)\right)\right) = \mathrm{Value.FALSE} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{case\_97\_true}]
+\[ \mathrm{verdictOf}\mathopen{}\left(97,\,\mathrm{none}\right) = \mathrm{Value.TRUE} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{case\_91\_no\_witness\_unknown}]
+\[ \mathrm{verdictOf}\mathopen{}\left(91,\,\mathrm{none}\right) = \mathrm{Value.UNKNOWN} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{wrong\_witness\_refused}]
+\[ \mathrm{verdictOf}\mathopen{}\left(97,\,\mathrm{some}\mathopen{}\left(\left(7,\,13\right)\right)\right) = \mathrm{Value.UNKNOWN} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{no\_witness\_never\_false}]
+\[ \mathrm{verdictOf}\mathopen{}\left(n,\,\mathrm{none}\right) \neq \mathrm{Value.FALSE} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by
+  show} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{false\_implies\_not\_prime}]
+\[ \mathrm{primeB}\mathopen{}\left(n\right) = \mathrm{false} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by
+  obtain} --- by evaluation; no domain is walked. \hfill$\square$
+
 \paragraph{\texttt{asymmetry.lean}}
 
 \begin{theorem}[\texttt{the\_reflection\_is\_its\_own\_inverse}]
@@ -3776,6 +3700,13 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 \[ 2^{28} = 268435456 \land 2^{0} = 1 \land 2^{28} - 2^{0} = 268435455 \]
 \end{theorem}
 \noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
+
+\paragraph{\texttt{diamond.lean}}
+
+\begin{theorem}[\texttt{diamond\_involution}]
+\[ \forall d \in \{1,\dots,9\},\; \mathrm{diamond}\mathopen{}\left(\mathrm{diamond}\mathopen{}\left(d\right)\right) = d = \mathrm{true} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 9 cases. \hfill$\square$
 
 \paragraph{\texttt{digits.lean}}
 
@@ -130968,6 +130899,73 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 \[ \mathrm{mergeStr}\mathopen{}\left([1,\,\mathrm{sep},\,2],\,[3]\right) = \mathrm{mergeStr}\mathopen{}\left([1],\,[2,\,\mathrm{sep},\,3]\right) \land [1,\,\mathrm{sep},\,2] \neq \left([1] : \mathrm{List}\mathopen{}\left(\mathrm{Nat}\right)\right) \land \left([3] : \mathrm{List}\mathopen{}\left(\mathrm{Nat}\right)\right) \neq [2,\,\mathrm{sep},\,3] \land \forall a \in \{0,\dots,11\},\; \forall b \in \{0,\dots,11\},\; \forall c \in \{0,\dots,11\},\; b = c \lor \mathrm{mergeStr}\mathopen{}\left([a],\,[b]\right) \neq \mathrm{mergeStr}\mathopen{}\left([a],\,[c]\right) \]
 \end{theorem}
 \noindent\emph{Proof.} \texttt{by decide} --- exhausting 1,731 cases. \hfill$\square$
+
+\paragraph{\texttt{qc\_status.lean}}
+
+\begin{theorem}[\texttt{the\_status\_function\_covers\_its\_three\_cases}]
+\[ \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{false}\right) = \mathrm{Status.incomplete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{true}\right) = \mathrm{Status.complete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{true},\,\mathrm{false}\right) = \mathrm{Status.refuted} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{true},\,\mathrm{true}\right) = \mathrm{Status.refuted} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 4 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{the\_three\_states\_are\_distinct}]
+\[ \mathrm{Status.refuted} \neq \mathrm{Status.incomplete} \land \mathrm{Status.incomplete} \neq \mathrm{Status.complete} \land \mathrm{Status.refuted} \neq \mathrm{Status.complete} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{the\_boolean\_collapses\_refuted\_and\_incomplete}]
+\[ \mathrm{toBool}\mathopen{}\left(\mathrm{Status.refuted}\right) = \mathrm{false} \land \mathrm{toBool}\mathopen{}\left(\mathrm{Status.incomplete}\right) = \mathrm{false} \land \mathrm{Status.refuted} \neq \mathrm{Status.incomplete} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{only\_complete\_reads\_true}]
+\[ \mathrm{toBool}\mathopen{}\left(\mathrm{Status.complete}\right) = \mathrm{true} \land \mathrm{toBool}\mathopen{}\left(\mathrm{Status.incomplete}\right) = \mathrm{false} \land \mathrm{toBool}\mathopen{}\left(\mathrm{Status.refuted}\right) = \mathrm{false} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{the\_verdict\_has\_four\_cases}]
+\[ \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{true}\right) = \mathrm{Status.complete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{false}\right) = \mathrm{Status.incomplete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{true},\,\mathrm{true}\right) = \mathrm{Status.refuted} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{true},\,\mathrm{false}\right) = \mathrm{Status.refuted} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 4 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{complete\_needs\_all\_evidence\_present}]
+\[ \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{true}\right) = \mathrm{Status.complete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{false}\right) \neq \mathrm{Status.complete} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{incomplete\_needs\_some\_evidence\_absent}]
+\[ \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{false}\right) = \mathrm{Status.incomplete} \land \mathrm{statusOf}\mathopen{}\left(\mathrm{false},\,\mathrm{true}\right) \neq \mathrm{Status.incomplete} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{all\_closed\_iff\_software\_and\_world\_closed}]
+\texttt{∀ (gs : List (Bool × Bool)), allClosed gs = (softwareClosed gs \&\& worldClosed gs)}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by
+  intro} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{open\_world\_gap\_keeps\_all\_closed\_false}]
+\texttt{∀ (gs : List (Bool × Bool)), worldClosed gs = false → allClosed gs = false}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by
+  intro} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{open\_software\_gap\_keeps\_all\_closed\_false}]
+\texttt{∀ (gs : List (Bool × Bool)), softwareClosed gs = false → allClosed gs = false}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by
+  intro} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{complete\_iff\_not\_disproven\_and\_done}]
+\texttt{∀ (disproven done : Bool), statusOf disproven done = Status.complete ↔ disproven = false ∧ done = true}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by
+  intro} --- exhausting 2 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{toBool\_true\_iff\_complete}]
+\texttt{∀ (s : Status), toBool s = true ↔ s = Status.complete}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by
+  intro} --- by evaluation; no domain is walked. \hfill$\square$
 
 \paragraph{\texttt{quantum\_circuits.lean}}
 

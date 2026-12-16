@@ -1,3 +1,4 @@
+-- wing: the ring
 -- prior_art: named
 -- prior_art_domain: elementary number theory — trial division and primality
 -- prior_art_note: trial division is the classical method for finding a prime factor (Wikipedia, "Integer factorization"); Fermat's factorization method is a second classical route (Wikipedia, "Fermat's factorization method"). The file's decisions are kernel-checked instances of these; neither method is new here.

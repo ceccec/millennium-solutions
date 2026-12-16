@@ -61,6 +61,7 @@ def encode (m : Nat) (v : List Int) : List Int :=
   if m / 2 == 1 then Z 0 v1 else v1
 def decode (v : List Int) : List Int := H 0 (CX 0 1 v)
 
+-- Superdense coding maps four two-bit messages onto distinct basis outcomes through one qubit of a Bell pair.
 theorem superdense_coding_sends_two_classical_bits_through_one_qubit :
   (List.range 4).all (fun m => (support (decode (encode m bell))).length == 1
       && ((decode (encode m bell)).map Int.natAbs).foldl (· + ·) 0 == 2)

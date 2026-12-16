@@ -46,14 +46,17 @@ def frac64 (k p : Nat) : Nat := iroot k (p * 2 ^ (64 * k)) % 2 ^ 64
 -- would still produce a table, still be self-consistent, and still be wrong. Each case is its own theorem
 -- because the kernel will not reduce six of these in one conjunction — stated rather than worked around.
 set_option maxRecDepth 100000 in
+-- Integer cube root floor bound for p = 2 scaled by 2^192: r^3 <= n.
 theorem the_cube_root_is_the_floor :
   iroot 3 (2 * 2 ^ 192) ^ 3 <= 2 * 2 ^ 192 := by decide
 
 set_option maxRecDepth 100000 in
+-- Upper strict bracket for p = 2 cube root: n < (r + 1)^3.
 theorem the_cube_root_is_not_one_short :
   2 * 2 ^ 192 < (iroot 3 (2 * 2 ^ 192) + 1) ^ 3 := by decide
 
 set_option maxRecDepth 100000 in
+-- Integer square root floor and upper strict bracket for p = 2 scaled by 2^128.
 theorem the_square_root_is_the_floor_and_not_one_short :
   iroot 2 (2 * 2 ^ 128) ^ 2 <= 2 * 2 ^ 128 ∧ 2 * 2 ^ 128 < (iroot 2 (2 * 2 ^ 128) + 1) ^ 2 := by decide
 
@@ -63,6 +66,7 @@ def isPrime (n : Nat) : Bool := n >= 2 && ((List.range' 2 (n - 2)).all (fun d =>
 def firstPrimes (bound count : Nat) : List Nat := ((List.range' 2 bound).filter isPrime).take count
 
 set_option maxRecDepth 100000 in
+-- First eight primes generated deterministically without gaps match [2, 3, 5, 7, 11, 13, 17, 19].
 theorem the_prime_generator_is_complete :
   firstPrimes 40 8 = [2, 3, 5, 7, 11, 13, 17, 19]
     ∧ (firstPrimes 40 8).all isPrime
@@ -73,10 +77,12 @@ theorem the_prime_generator_is_complete :
 -- against the derivation — the same shape as merkle.lean's merge_agrees, and the opposite of a typed
 -- constant standing in for a computation.
 set_option maxRecDepth 100000 in
+-- First FIPS 180-4 SHA-512 round constant K[0] matches derived frac64 3 2 = 0x428a2f98d728ae22.
 theorem the_first_round_constant_is_that_cube_root_fraction :
   frac64 3 2 = 0x428a2f98d728ae22 := by decide
 
 set_option maxRecDepth 100000 in
+-- First FIPS 180-4 SHA-512 initial hash word H[0] matches derived frac64 2 2 = 0x6a09e667f3bcc908.
 theorem the_first_initial_value_is_that_square_root_fraction :
   frac64 2 2 = 0x6a09e667f3bcc908 := by decide
 
@@ -84,6 +90,7 @@ theorem the_first_initial_value_is_that_square_root_fraction :
 -- Both tables come from the same primes and differ only in k. If the two agreed, the derivation would be
 -- deciding nothing about which root it took and the pins above would hold with the wrong one.
 set_option maxRecDepth 100000 in
+-- Cube-root fractions frac64 3 p differ from square-root fractions frac64 2 p for p ∈ {2, 3}.
 theorem the_cube_and_the_square_do_not_agree :
   frac64 3 2 != frac64 2 2 ∧ frac64 3 3 != frac64 2 3 := by decide
 

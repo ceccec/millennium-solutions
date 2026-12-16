@@ -54,6 +54,16 @@ import {
   createLegacyWaiver,
   signCnsa2Dossier,
   verifyCnsa2Dossier,
+  exportAkpPublicJwk,
+  exportAkpPrivateJwk,
+  importAkpPublicKey,
+  importAkpPrivateKey,
+  createAkpKeyRing,
+  verifyAkpRotationCertificate,
+  rotateAkpKey,
+  revokeAkpKey,
+  verifyWithAkpKeyRing,
+  exportAkpJwks,
   type CbomEntry,
   type MlKemVariant,
   type MlDsaVariant,
@@ -507,8 +517,16 @@ console.log('\npost-quantum — NSA PP-26-4956 Action 1 (Sharded CBOM + RFC 6962
     replacementDeadline: '2030-12-31',
     owner: 'platform-security',
   })
+  const evmWaiver = createLegacyWaiver({
+    host: 'x402-evm-settlement.example',
+    algorithm: '@noble/curves secp256k1 (@x402/evm)',
+    isolationControl: 'src/mcp/server.ts payment-boundary only (AST verified)',
+    replacementDeadline: '2030-12-31',
+    owner: 'platform-security',
+  })
   check(
     waiver.status === 'isolated' && waiver.id.length === 36
+      && evmWaiver.status === 'isolated' && evmWaiver.id.length === 36
       && throwMsg(() => createLegacyWaiver({
         host: 'late.example', algorithm: 'RSA-2048', isolationControl: 'vlan', replacementDeadline: '2031-01-01', owner: 'ops',
       })).includes('LEGACY_WAIVER_DEADLINE_EXCEEDED')
@@ -525,7 +543,7 @@ console.log('\npost-quantum — NSA PP-26-4956 Action 1 (Sharded CBOM + RFC 6962
     cbomSummary: { ok: run1.ok, totalHosts: run1.totalHosts, compliantHosts: 5, nonCompliantHosts: 0 },
     cbomMerkleRoot: run1.merkleRoot,
     weakCryptoSummary: telemetryClean,
-    waivers: [waiver],
+    waivers: [waiver, evmWaiver],
     nvdCveAlerts: [],
   })
   const tamperedRootDossier = { ...signedDossier, payload: { ...signedDossier.payload, cbomMerkleRoot: '0'.repeat(96) } }
@@ -539,6 +557,58 @@ console.log('\npost-quantum — NSA PP-26-4956 Action 1 (Sharded CBOM + RFC 6962
       && !verifyCnsa2Dossier(dossierKp.publicKey, tamperedSigDossier).valid
       && !verifyCnsa2Dossier(wrongDossierKp.publicKey, signedDossier).valid,
     'signCnsa2Dossier + verifyCnsa2Dossier (ML-DSA-87 + SHA-384) verifies dossier & refuses payload/signature/key forgery',
+  )
+}
+
+console.log('\nJWK kty: "AKP" key rotation & revocation (Action 4):')
+{
+  const k1 = generateMlDsaKeyPair('ml-dsa-87')
+  const k2 = generateMlDsaKeyPair('ml-dsa-87')
+  const pub1Jwk = exportAkpPublicJwk(k1.publicKey)
+  const priv1Jwk = exportAkpPrivateJwk(k1.privateKey)
+  const rtPub1 = importAkpPublicKey(pub1Jwk)
+  const rtPriv1 = importAkpPrivateKey(priv1Jwk)
+  const msg = Buffer.from('cnsa2-akp-lifecycle-payload', 'utf8')
+  const sig1 = mlDsaSign(rtPriv1, msg)
+  check(
+    pub1Jwk.kty === 'AKP'
+      && pub1Jwk.alg === 'ML-DSA-87'
+      && pub1Jwk.use === 'sig'
+      && priv1Jwk.kty === 'AKP'
+      && typeof priv1Jwk.priv === 'string'
+      && mlDsaVerify(rtPub1, msg, sig1),
+    'AKP JWK export/import round-trips ML-DSA-87 public and private keys with kty="AKP"',
+  )
+
+  const ring0 = createAkpKeyRing(k1.publicKey, '2026-12-16T00:00:00Z')
+  const ring1 = rotateAkpKey(ring0, k1.privateKey, k2.publicKey, '2026-12-16T01:00:00Z')
+  const pub2Jwk = exportAkpPublicJwk(k2.publicKey)
+  const rotCert = ring1.keys[pub2Jwk.kid]!.rotationCertificate!
+  const sig2 = mlDsaSign(k2.privateKey, msg)
+  const tamperedRotCert = { ...rotCert, rotatedAt: '2026-12-16T02:00:00Z' }
+  check(
+    ring1.activeKid === pub2Jwk.kid
+      && ring1.keys[pub1Jwk.kid]!.status === 'retired'
+      && ring1.keys[pub1Jwk.kid]!.supersededBy === pub2Jwk.kid
+      && verifyAkpRotationCertificate(pub1Jwk, pub2Jwk, rotCert)
+      && !verifyAkpRotationCertificate(pub1Jwk, pub2Jwk, tamperedRotCert)
+      && verifyWithAkpKeyRing(ring1, pub1Jwk.kid, msg, sig1).valid
+      && verifyWithAkpKeyRing(ring1, pub1Jwk.kid, msg, sig1).status === 'retired'
+      && verifyWithAkpKeyRing(ring1, pub2Jwk.kid, msg, sig2).valid
+      && exportAkpJwks(ring1).keys.length === 2,
+    'rotateAkpKey issues signed ML-DSA-87 rotation certificate, retires old key, and exports active+retired JWKS',
+  )
+
+  const ring2 = revokeAkpKey(ring1, pub1Jwk.kid, 'routine-key-decommission', '2026-12-16T03:00:00Z')
+  const revCheck = verifyWithAkpKeyRing(ring2, pub1Jwk.kid, msg, sig1)
+  const jwks2 = exportAkpJwks(ring2)
+  check(
+    !revCheck.valid
+      && revCheck.status === 'revoked'
+      && revCheck.reason === 'AKP_KEY_REVOKED'
+      && jwks2.keys.length === 1
+      && jwks2.keys[0]!.kid === pub2Jwk.kid,
+    'revokeAkpKey immediately blocks signature verification and removes revoked key from public JWKS',
   )
 }
 

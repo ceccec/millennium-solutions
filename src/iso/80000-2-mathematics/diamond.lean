@@ -1,3 +1,4 @@
+-- wing: the ring
 -- prior_art: named
 -- prior_art_domain: elementary algebra — involutions on a finite set
 -- prior_art_note: r(d) = 10 − d is a reflection of the digits 1..9 about 5, and every reflection x ↦ c − x is an involution (Wikipedia, "Involution (mathematics)"). The claim here is the kernel's decision of it over that finite list; the involution itself is not new.
@@ -8,4 +9,5 @@
 
 def diamond (d : Nat) : Nat := 10 - d
 
+/-- r(d) = 10 − d is an involution across the digits 1..9. -/
 theorem diamond_involution : (List.range' 1 9).all (fun d => diamond (diamond d) == d) = true := by decide

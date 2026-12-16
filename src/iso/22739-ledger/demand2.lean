@@ -40,6 +40,7 @@ def tri (n : Nat) : Nat := n * (n + 1) / 2
 -- exceeds the largest fourth-power sum tested here (Σ_{k≤20} k⁴ = 722666, whose root is under 851).
 def isSquareBelow (bound m : Nat) : Bool := (List.range bound).any (fun r => r * r == m)
 
+-- Nicomachus's sum-of-cubes identity verified against triangular squares up to n = 40, contrasted with fourth powers up to n = 20.
 theorem nicomachus_sum_of_cubes_is_the_square_of_the_triangular_number :
   (List.range' 1 40).all (fun n => sumPow 3 n == tri n * tri n) ∧
   (List.range' 1 40).all (fun n => sumPow 3 n == sumPow 1 n * sumPow 1 n) ∧
@@ -66,6 +67,7 @@ def boundaryCount (a b c : Int × Int) : Int :=
     cross a b q ≥ 0 && cross b c q ≥ 0 && cross c a q ≥ 0 &&
     (cross a b q == 0 || cross b c q == 0 || cross c a q == 0))).length
 
+-- Doubled Pick's area identity verified over all 1,548 positively oriented triangles on the 4×4 integer grid, with the constant offset checked against zero.
 theorem picks_theorem_holds_for_every_lattice_triangle_in_the_four_grid :
   pts.all (fun a => pts.all (fun b => pts.all (fun c =>
     cross a b c ≤ 0 || cross a b c == 2 * interiorCount a b c + boundaryCount a b c - 2))) ∧

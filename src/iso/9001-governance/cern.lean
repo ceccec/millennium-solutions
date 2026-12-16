@@ -55,6 +55,7 @@ def partition (parts : List Nat) (whole : Nat) : Bool := total parts == whole
 def exact (parts : List Nat) (whole : Nat) : Bool :=
   partition parts whole && !partition parts (whole + 1) && (whole == 0 || !partition parts (whole - 1))
 
+-- The measured corpus count partitions exactly into numeric ids and slug aliases.
 theorem records_are_numeric_plus_slug :
   exact [numericIds, slugAliases] records = true := by decide
 

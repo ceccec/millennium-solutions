@@ -42,7 +42,7 @@ bits := fun m =&gt; sealed.filter (fun i =&gt; (m &gt;&gt;&gt; i) % 2 == 1)
 cleared := [3, 4]</code></pre>
 
 <div class="thm" id="thm-authority-nothing_withdrawn_is_live">
-<p class="thm-label"><strong>Theorem 243</strong> (<code>nothing_withdrawn_is_live</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_nothing_withdrawn_is_live.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 223</strong> (<code>nothing_withdrawn_is_live</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_nothing_withdrawn_is_live.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>∀</mo><mi>k</mi><mo>∈</mo><mi>withdrawn</mi><mo>,</mo><mrow><mo>¬</mo><mrow><mi>k</mi><mo>∈</mo><mi>live</mi></mrow></mrow></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>k</mi><mo>∈</mo><mi>live</mi><mo>,</mo><mrow><mo>¬</mo><mrow><mi>k</mi><mo>∈</mo><mi>withdrawn</mi></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>withdrawn.all (fun k =&gt; ! live.contains k) ∧ live.all (fun k =&gt; ! withdrawn.contains k)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall k \in \mathrm{withdrawn},\; \lnot k \in \mathrm{live} \land \forall k \in \mathrm{live},\; \lnot k \in \mathrm{withdrawn}</code></pre></details>
@@ -51,7 +51,7 @@ cleared := [3, 4]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-authority-every_sealed_statement_is_live_or_withdrawn_and_not_both">
-<p class="thm-label"><strong>Theorem 244</strong> (<code>every_sealed_statement_is_live_or_withdrawn_and_not_both</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_every_sealed_statement_is_live_or_withdrawn_and_not_both.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 224</strong> (<code>every_sealed_statement_is_live_or_withdrawn_and_not_both</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_every_sealed_statement_is_live_or_withdrawn_and_not_both.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∀</mo><mi>k</mi><mo>∈</mo><mi>sealed</mi><mo>,</mo><mrow><mrow><mrow><mi>k</mi><mo>∈</mo><mi>live</mi></mrow><mo>∨</mo><mrow><mi>k</mi><mo>∈</mo><mi>withdrawn</mi></mrow></mrow><mo>∧</mo><mrow><mo>¬</mo><mrow><mrow><mi>k</mi><mo>∈</mo><mi>live</mi></mrow><mo>∧</mo><mrow><mi>k</mi><mo>∈</mo><mi>withdrawn</mi></mrow></mrow></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>sealed.all (fun k =&gt; (live.contains k || withdrawn.contains k) &amp;&amp; ! (live.contains k &amp;&amp; withdrawn.contains k))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall k \in \mathrm{sealed},\; k \in \mathrm{live} \lor k \in \mathrm{withdrawn} \land \lnot k \in \mathrm{live} \land k \in \mathrm{withdrawn}</code></pre></details>
@@ -60,7 +60,7 @@ cleared := [3, 4]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-authority-withdrawing_shrinks_the_live_set_and_never_the_record">
-<p class="thm-label"><strong>Theorem 245</strong> (<code>withdrawing_shrinks_the_live_set_and_never_the_record</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_withdrawing_shrinks_the_live_set_and_never_the_record.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 225</strong> (<code>withdrawing_shrinks_the_live_set_and_never_the_record</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_withdrawing_shrinks_the_live_set_and_never_the_record.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mrow><mo>|</mo><mi>live</mi><mo>|</mo></mrow><mo>+</mo><mrow><mo>|</mo><mi>withdrawn</mi><mo>|</mo></mrow></mrow><mo>=</mo><mrow><mo>|</mo><mi>sealed</mi><mo>|</mo></mrow></mrow><mo>∧</mo><mrow><mo>∀</mo><mi>k</mi><mo>∈</mo><mi>withdrawn</mi><mo>,</mo><mrow><mi>k</mi><mo>∈</mo><mi>sealed</mi></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>live.length + withdrawn.length = sealed.length ∧ withdrawn.all (fun k =&gt; sealed.contains k)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\mathrm{live}\right| + \left|\mathrm{withdrawn}\right| = \left|\mathrm{sealed}\right| \land \forall k \in \mathrm{withdrawn},\; k \in \mathrm{sealed}</code></pre></details>
@@ -69,7 +69,7 @@ cleared := [3, 4]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-authority-a_rider_and_a_verdict_are_different_things">
-<p class="thm-label"><strong>Theorem 246</strong> (<code>a_rider_and_a_verdict_are_different_things</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_a_rider_and_a_verdict_are_different_things.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 226</strong> (<code>a_rider_and_a_verdict_are_different_things</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_a_rider_and_a_verdict_are_different_things.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>∃</mo><mi>k</mi><mo>∈</mo><mi>carriesRider</mi><mo>:</mo><mrow><mo>¬</mo><mrow><mi>k</mi><mo>∈</mo><mi>isVerdict</mi></mrow></mrow></mrow><mo>∧</mo><mrow><mo>∃</mo><mi>k</mi><mo>∈</mo><mi>isVerdict</mi><mo>:</mo><mrow><mo>¬</mo><mrow><mi>k</mi><mo>∈</mo><mi>carriesRider</mi></mrow></mrow></mrow></mrow><mo>∧</mo><mrow><mo>∃</mo><mi>k</mi><mo>∈</mo><mi>carriesRider</mi><mo>:</mo><mrow><mi>k</mi><mo>∈</mo><mi>isVerdict</mi></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(carriesRider.any (fun k =&gt; ! isVerdict.contains k)) ∧ (isVerdict.any (fun k =&gt; ! carriesRider.contains k)) ∧ (carriesRider.any (fun k =&gt; isVerdict.contains k))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\exists k \in \mathrm{carriesRider} : \lnot k \in \mathrm{isVerdict} \land \exists k \in \mathrm{isVerdict} : \lnot k \in \mathrm{carriesRider} \land \exists k \in \mathrm{carriesRider} : k \in \mathrm{isVerdict}</code></pre></details>
@@ -77,13 +77,13 @@ cleared := [3, 4]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 3 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-authority-withdrawing_never_raises_the_frozen_count">
-<p class="thm-label"><strong>Theorem 247</strong> (<code>withdrawing_never_raises_the_frozen_count</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_withdrawing_never_raises_the_frozen_count.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 227</strong> (<code>withdrawing_never_raises_the_frozen_count</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_withdrawing_never_raises_the_frozen_count.html">sealed</a>.</p>
 <pre class="thm-statement"><code>(List.range 256).all (fun m =&gt; let taken := bits m let after := carriesRider.filter (fun k =&gt; ! taken.contains k) after.length ≤ carriesRider.length)</code></pre>
 </div>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 256 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-authority-clearing_changes_no_seal">
-<p class="thm-label"><strong>Theorem 248</strong> (<code>clearing_changes_no_seal</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_clearing_changes_no_seal.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 228</strong> (<code>clearing_changes_no_seal</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_clearing_changes_no_seal.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>∀</mo><mi>k</mi><mo>∈</mo><mi>cleared</mi><mo>,</mo><mrow><mi>k</mi><mo>∈</mo><mi>sealed</mi></mrow></mrow><mo>∧</mo><mrow><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>k</mi><mo>∈</mo><mi>sealed</mi><mo>∣</mo><mrow><mo>¬</mo><mrow><mi>k</mi><mo>∈</mo><mi>cleared</mi></mrow></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>+</mo><mrow><mo>|</mo><mi>cleared</mi><mo>|</mo></mrow></mrow><mo>=</mo><mrow><mo>|</mo><mi>sealed</mi><mo>|</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>cleared.all (fun k =&gt; sealed.contains k) ∧ (sealed.filter (fun k =&gt; ! cleared.contains k)).length + cleared.length = sealed.length</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall k \in \mathrm{cleared},\; k \in \mathrm{sealed} \land \left|\{\, k \in \mathrm{sealed} \mid \lnot k \in \mathrm{cleared} \,\}\right| + \left|\mathrm{cleared}\right| = \left|\mathrm{sealed}\right|</code></pre></details>
@@ -91,7 +91,7 @@ cleared := [3, 4]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-authority-a_cleared_statement_leaves_the_queue_and_stays_on_the_record">
-<p class="thm-label"><strong>Theorem 249</strong> (<code>a_cleared_statement_leaves_the_queue_and_stays_on_the_record</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_a_cleared_statement_leaves_the_queue_and_stays_on_the_record.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 229</strong> (<code>a_cleared_statement_leaves_the_queue_and_stays_on_the_record</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_a_cleared_statement_leaves_the_queue_and_stays_on_the_record.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>∀</mo><mi>k</mi><mo>∈</mo><mrow><mo>{</mo><mi>k</mi><mo>∈</mo><mi>isVerdict</mi><mo>∣</mo><mrow><mo>¬</mo><mrow><mi>k</mi><mo>∈</mo><mi>cleared</mi></mrow></mrow><mo>}</mo></mrow><mo>,</mo><mrow><mi>k</mi><mo>∈</mo><mi>sealed</mi></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mrow><mo>{</mo><mi>k</mi><mo>∈</mo><mi>isVerdict</mi><mo>∣</mo><mrow><mo>¬</mo><mrow><mi>k</mi><mo>∈</mo><mi>cleared</mi></mrow></mrow><mo>}</mo></mrow><mo>|</mo></mrow><mo>≤</mo><mrow><mo>|</mo><mi>isVerdict</mi><mo>|</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>(isVerdict.filter (fun k =&gt; ! cleared.contains k)).all (fun k =&gt; sealed.contains k) ∧ (isVerdict.filter (fun k =&gt; ! cleared.contains k)).length ≤ isVerdict.length</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall k \in \{\, k \in \mathrm{isVerdict} \mid \lnot k \in \mathrm{cleared} \,\},\; k \in \mathrm{sealed} \land \left|\{\, k \in \mathrm{isVerdict} \mid \lnot k \in \mathrm{cleared} \,\}\right| \le \left|\mathrm{isVerdict}\right|</code></pre></details>
@@ -100,7 +100,7 @@ cleared := [3, 4]</code></pre>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-authority-refusing_every_verdict_never_refuses_the_whole_record">
-<p class="thm-label"><strong>Theorem 250</strong> (<code>refusing_every_verdict_never_refuses_the_whole_record</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_refusing_every_verdict_never_refuses_the_whole_record.html">sealed</a>.</p>
+<p class="thm-label"><strong>Theorem 230</strong> (<code>refusing_every_verdict_never_refuses_the_whole_record</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_authority_refusing_every_verdict_never_refuses_the_whole_record.html">sealed</a>.</p>
 <div class="thm-math" role="math" aria-label="the statement, typeset"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mrow><mo>∀</mo><mi>k</mi><mo>∈</mo><mi>isVerdict</mi><mo>,</mo><mrow><mi>k</mi><mo>∈</mo><mi>sealed</mi></mrow></mrow><mo>∧</mo><mrow><mo>∃</mo><mi>k</mi><mo>∈</mo><mi>sealed</mi><mo>:</mo><mrow><mo>¬</mo><mrow><mi>k</mi><mo>∈</mo><mi>isVerdict</mi></mrow></mrow></mrow></mrow><mo>∧</mo><mrow><mrow><mo>|</mo><mi>isVerdict</mi><mo>|</mo></mrow><mo>&lt;</mo><mrow><mo>|</mo><mi>sealed</mi><mo>|</mo></mrow></mrow></mrow></math></div>
 <pre class="thm-statement"><code>isVerdict.all (fun k =&gt; sealed.contains k) ∧ sealed.any (fun k =&gt; ! isVerdict.contains k) ∧ isVerdict.length &lt; sealed.length</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall k \in \mathrm{isVerdict},\; k \in \mathrm{sealed} \land \exists k \in \mathrm{sealed} : \lnot k \in \mathrm{isVerdict} \land \left|\mathrm{isVerdict}\right| &lt; \left|\mathrm{sealed}\right|</code></pre></details>

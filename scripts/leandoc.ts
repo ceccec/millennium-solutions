@@ -28,8 +28,14 @@ export type LeanDoc = {
 
 
 const stripComment = (block: string) =>
-  block.split('\n').map((l) => l.replace(/^\s*--\s?/, '').replace(/^[─\s]*$/, '')).join('\n')
-    .replace(/\n{3,}/g, '\n\n').trim()
+  block
+    .replace(/^\s*\/--+/gm, '')
+    .replace(/-\/\s*$/gm, '')
+    .split('\n')
+    .map((l) => l.replace(/^\s*--\s?/, '').replace(/^[─\s]*$/, ''))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
 
 export function read(file: string): LeanDoc {
   const src = leanSource(file)
@@ -50,7 +56,7 @@ export function read(file: string): LeanDoc {
   // 'own' is a comment written for this theorem, 'section' is the heading it inherits, 'none' is a real gap.
   const theorems: Theorem[] = []
   let lastSection = ''
-  for (const m of src.matchAll(/((?:^[ \t]*--.*\n)*)^theorem\s+([A-Za-z_0-9]+)\s*((?:[({[](?:[^(){}\[\]]|\([^()]*\))*[)}\]]\s*)*):([\s\S]*?):=\s*(by decide|rfl|by\s+\w+)/gm)) {
+  for (const m of src.matchAll(/((?:(?:^[ \t]*--.*\n)|(?:^[ \t]*\/--(?:(?!-\/)[\s\S])*?-\/[ \t]*\n))*)^theorem\s+([A-Za-z_0-9]+)\s*((?:[({[](?:[^(){}\[\]]|\([^()]*\))*[)}\]]\s*)*):([\s\S]*?):=\s*(by decide|rfl|by\s+\w+)/gm)) {
     // binders before the colon are read (13 theorems were invisible to this reader at HEAD on 2026-11-03, and the front
     // page printed "-13 are not yet sealed"); the proof forms accepted are exactly those src/api/index.ts accepts
     // the statement is the text after the colon outside the binders — the same cut src/api/index.ts makes, so paper.ts's

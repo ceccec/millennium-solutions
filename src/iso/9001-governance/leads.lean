@@ -63,24 +63,29 @@ def isUnit15 (d : Nat) : Bool := (List.range 15).any (fun e => (d * e) % 15 == 1
 def span15 : List Nat := (List.range 4).map (fun k => (2 ^ k) % 15)
 def refl15 (d : Nat) : Nat := (15 - d) % 15
 
+-- The push gate allows a push if and only if closable lead count is zero, across c, d ∈ 0..15.
 theorem push_gate_allows_iff_closable_is_zero_independent_of_depositor :
   (List.range 16).all (fun c =>
     (List.range 16).all (fun d =>
       pushAllowed c d == (c == 0))) := by decide
 
+-- Any positive closable lead count c ∈ 1..32 causes the push gate to return false.
 theorem push_gate_refuses_every_positive_closable_count :
   (List.range' 1 32).all (fun c =>
     (List.range 16).all (fun d =>
       pushAllowed c d == false)) := by decide
 
+-- Adding octaveGap n < 8 rounds any natural n < 64 onto a multiple of 8.
 theorem adding_octave_gap_lands_on_an_exact_multiple_of_eight :
   (List.range 64).all (fun n =>
     (n + octaveGap n) % 8 == 0 && octaveGap n < 8) := by decide
 
+-- octaveGap n is zero across n < 64 if and only if 8 divides n.
 theorem octave_gap_is_zero_iff_already_an_exact_octave :
   (List.range 64).all (fun n =>
     (octaveGap n == 0) == (n % 8 == 0)) := by decide
 
+-- Total lead count is the disjoint sum closable + depositor + unbuilt on 0..7.
 theorem lead_partition_conserves_total_and_bounds_each_part :
   (List.range 8).all (fun c =>
     (List.range 8).all (fun d =>
@@ -88,6 +93,7 @@ theorem lead_partition_conserves_total_and_bounds_each_part :
         let t := totalLeads c d u
         c ≤ t && d ≤ t && u ≤ t && t - c - d == u))) := by decide
 
+-- Modulo 15, the 8 units split evenly between the doubling span {1,2,4,8} and its reflection {14,13,11,7}, leaving 7 non-units.
 theorem mod_fifteen_bridges_two_times_seven_and_eight_times_two_across_its_units :
   2 * 7 = 14 ∧ 15 = 2 * 7 + 1 ∧ 8 * 2 = 16 ∧ 15 + 1 = 8 * 2 ∧ 2 * 7 + 8 * 2 = 2 * 15
   ∧ ((List.range 15).filter isUnit15).length = 8

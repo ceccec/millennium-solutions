@@ -49,6 +49,7 @@ def precedes : Option Nat → Option Nat → Bool
   | some a, some b => a < b
   | _, _ => false
 
+-- Strict temporal admission checked on sample instants (4 < 5 admitted; 5 ≤ 5 and 6 > 5 refused).
 theorem the_strict_order_is_what_is_admitted :
   precedes (some 4) (some 5) = true ∧ precedes (some 5) (some 5) = false
     ∧ precedes (some 6) (some 5) = false := by decide

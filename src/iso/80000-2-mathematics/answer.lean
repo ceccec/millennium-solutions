@@ -1,3 +1,4 @@
+-- wing: the floor
 -- prior_art: named
 -- prior_art_domain: primality certificates — a probable prime is not a proved prime (Miller–Rabin, 1976/1980; a proof is a certificate or a deterministic test)
 -- prior_art_note: the c2 rules restate that distinction and claim nothing of it; the c1 rules and the gate's own agreement with
@@ -27,6 +28,7 @@ structure LeanReport where
 def decideC1 (r : LeanReport) : Value :=
   if r.answered && r.compiles && !r.hasSorry && r.noAxioms then Value.TRUE else Value.UNKNOWN
 
+-- C1 returns TRUE iff answered, compiles, has no sorry, and depends on no axioms.
 theorem c1_true_only_when_clean (r : LeanReport) (h : decideC1 r = Value.TRUE) :
     r.answered = true ∧ r.compiles = true ∧ r.hasSorry = false ∧ r.noAxioms = true := by
   unfold decideC1 at h

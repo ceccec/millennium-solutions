@@ -52,6 +52,7 @@ namespace Entangled
 def pureFifthNumer : Nat := 3
 def octaveRatio    : Nat := 2
 
+-- No power 3^k equals any power 2^j for k, j ∈ 1..24, pinning the Pythagorean comma 3^12 − 2^19 = 7153.
 theorem no_stack_of_pure_fifths_ever_closes_an_octave :
   (List.range' 1 24).all (fun k => (List.range' 1 24).all (fun j => 3 ^ k != 2 ^ j))
   ∧ 3 ^ 12 = 531441 ∧ 2 ^ 19 = 524288 ∧ 3 ^ 12 ≠ 2 ^ 19

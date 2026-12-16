@@ -39,6 +39,7 @@ def gateOut (k m : Nat) : Zw × Zw :=
   let h := (zadd psi0 b, zadd psi0 (zneg b))
   if m == 0 then h else (h.2, h.1)
 
+-- One-way measurement-based computation applies X^m · H · RZ(kπ/4) across all eight π/4 angles and both outcomes.
 theorem one_way_measurement_applies_h_rz_for_every_angle_and_both_outcomes :
   (List.range 8).all (fun k => (List.range 2).all (fun m => oneWay true k m == gateOut k m)) = true := by decide
 

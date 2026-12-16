@@ -30,20 +30,28 @@ def particleReal (b : Nat) : Bool :=
 def particleSum (b : Nat) : Int :=
   ((List.range 129).filter (inParticle b)).foldl (fun acc k => acc + ((row 128).getD k 0 : Int) * re4 k * (twiceExpect k 128).1) 0
 
+-- Particle 0 of the 128-qubit Mermin sum (weights 0..15): real expectations and partial weighted sum.
 theorem particle_zero_of_the_128_qubit_octave :
   particleReal 0 = true ∧ particleSum 0 = 3525990486864069858 := by decide
+-- Particle 1 of the 128-qubit Mermin sum (weights 16..31): real expectations and partial weighted sum.
 theorem particle_one_of_the_128_qubit_octave :
   particleReal 1 = true ∧ particleSum 1 = 337654250015596702913742461840 := by decide
+-- Particle 2 of the 128-qubit Mermin sum (weights 32..47): real expectations and partial weighted sum.
 theorem particle_two_of_the_128_qubit_octave :
   particleReal 2 = true ∧ particleSum 2 = 411324807959075400680218172572805400 := by decide
+-- Particle 3 of the 128-qubit Mermin sum (weights 48..63): real expectations and partial weighted sum.
 theorem particle_three_of_the_128_qubit_octave :
   particleReal 3 = true ∧ particleSum 3 = 145778712272927823445748804366324216880 := by decide
+-- Particle 4 of the 128-qubit Mermin sum (weights 64..79): real expectations and partial weighted sum.
 theorem particle_four_of_the_128_qubit_octave :
   particleReal 4 = true ∧ particleSum 4 = 192812936693211996284838821959307547180 := by decide
+-- Particle 5 of the 128-qubit Mermin sum (weights 80..95): real expectations and partial weighted sum.
 theorem particle_five_of_the_128_qubit_octave :
   particleReal 5 = true ∧ particleSum 5 = 1279389515917225289300042767401030000 := by decide
+-- Particle 6 of the 128-qubit Mermin sum (weights 96..111): real expectations and partial weighted sum.
 theorem particle_six_of_the_128_qubit_octave :
   particleReal 6 = true ∧ particleSum 6 = 3293268092833471993876167655640 := by decide
+-- Particle 7 of the 128-qubit Mermin sum (weights 112..128): real expectations and partial weighted sum.
 theorem particle_seven_of_the_128_qubit_octave :
   particleReal 7 = true ∧ particleSum 7 = 190212032889388424658 := by decide
 

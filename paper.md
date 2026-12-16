@@ -25,13 +25,13 @@ Each theorem is a proposition over a finite domain, discharged by exhaustion: th
 
 <h2 class="paper-h">How to read this document</h2>
 
-Sections are the Lean source files, ordered by the wing each declares in its own frontmatter; the prose under a section heading is that file's own header comment, and the remark under a theorem is the comment written above it in the source. Nothing here is authored: it is read out of the deposit's Lean sources on every build, so the paper cannot drift from the proofs it describes — a statement that differs from its source stops the build. A remark under a theorem is printed only when the source comment is that theorem's own: **25,746** of 26,372 have one. A comment that belongs to the enclosing section is not repeated under each theorem it precedes, because it is context for the section and not a statement about any one of them. Integrity, not truth.
+Sections are the Lean source files, ordered by the wing each declares in its own frontmatter; the prose under a section heading is that file's own header comment, and the remark under a theorem is the comment written above it in the source. Nothing here is authored: it is read out of the deposit's Lean sources on every build, so the paper cannot drift from the proofs it describes — a statement that differs from its source stops the build. A remark under a theorem is printed only when the source comment is that theorem's own: **25,896** of 26,372 have one. A comment that belongs to the enclosing section is not repeated under each theorem it precedes, because it is context for the section and not a statement about any one of them. Integrity, not truth.
 
 <h2 class="paper-h">Contents</h2>
 
 Each Lean source is its own page — the collected paper is an index, not an 11&nbsp;MB monolith.
 
-**the address** — 189 theorems
+**the address** — 197 theorems
 - [Addressing](/paper/address) · `address.lean` · 33
 - [What a signature is for, and where it cannot go](/paper/asymmetric) · `asymmetric.lean` · 27
 - [The capacity a reserved bit costs, and the birthday bound that follows](/paper/capacity) · `capacity.lean` · 16
@@ -41,17 +41,12 @@ Each Lean source is its own page — the collected paper is an index, not an 11&
 - [The fold](/paper/merkle) · `merkle.lean` · 16
 - [The uuid as a container — a checksum, a program, and a message](/paper/program) · `program.lean` · 21
 - [The rays, read forward and reverse, and the mark a life carries](/paper/rays) · `rays.lean` · 13
+- [The content-address correspondence — the deposit's primitives and ZFS share one shape and one efficiency](/paper/sdk_correspondence) · `sdk_correspondence.lean` · 8
 - [The register is a dial — a wider hexbit width clears the ISO floor, and costs exactly that much more to simulate](/paper/width) · `width.lean` · 8
 - [The byte constants and the bit constants are one fact, and neither file knew it](/paper/widths) · `widths.lean` · 24
 
-**unassigned** — 36 theorems
+**the floor** — 393 theorems
 - [answer](/paper/answer) · `answer.lean` · 8
-- [arith](/paper/arith) · `arith.lean` · 7
-- [diamond](/paper/diamond) · `diamond.lean` · 1
-- [The quantum-computer status as universal logic — incomplete, refuted, and complete over arbitrary gap lists](/paper/qc_status) · `qc_status.lean` · 12
-- [The content-address correspondence — the deposit's primitives and ZFS share one shape and one efficiency](/paper/sdk_correspondence) · `sdk_correspondence.lean` · 8
-
-**the floor** — 385 theorems
 - [The certificate gate, as kernel-checked rules](/paper/answer_gate) · `answer_gate.lean` · 7
 - [The router's priority, as kernel-checked rules](/paper/answer_route) · `answer_route.lean` · 6
 - [The API layer, as numbers the kernel decides](/paper/apis) · `apis.lean` · 4
@@ -86,13 +81,15 @@ Each Lean source is its own page — the collected paper is an index, not an 11&
 - [The readings, and the arithmetic under them](/paper/theology) · `theology.lean` · 8
 - [The thousand-bit case, decided — its octave/trinity/cube structure and its utilisation of the register](/paper/thousandbit) · `thousandbit.lean` · 16
 
-**the ring** — 536 theorems
+**the ring** — 544 theorems
+- [arith](/paper/arith) · `arith.lean` · 7
 - [Two kinds of cross formula — one that runs both ways and one that does not](/paper/asymmetry) · `asymmetry.lean` · 8
 - [The named properties of this ring are not closed under their own diagonal](/paper/closure) · `closure.lean` · 8
 - [Expressions that compute the same residues, clustered](/paper/coils) · `coils.lean` · 50
 - [The two-sided coin](/paper/coin) · `coin.lean` · 12
 - [Counting Rocks — the counting identities](/paper/counting-rocks) · `counting-rocks.lean` · 9
 - [No ring of labels addresses the subject built from its own diagonal](/paper/diagonal) · `diagonal.lean` · 7
+- [diamond](/paper/diamond) · `diamond.lean` · 1
 - [The reflection lifts digitwise, and the constant it adds to is ten times a repunit](/paper/digits) · `digits.lean` · 8
 - [The Planck exponents are the only ones the dimensions permit](/paper/dimensions) · `dimensions.lean` · 8
 - [A coverage figure is worth what its control does not already explain](/paper/discount) · `discount.lean` · 6
@@ -123,11 +120,12 @@ Each Lean source is its own page — the collected paper is an index, not an 11&
 - [The structure the statements live in](/paper/group) · `group.lean` · 8
 - [Sealed before the vocabulary moved, and still decided](/paper/retained) · `retained.lean` · 15
 
-**the machine** — 293 theorems
+**the machine** — 305 theorems
 - [Generated at scale](/paper/generated) · `generated.lean` · 13
 - [Mechanically translated](/paper/mechanical) · `mechanical.lean` · 127
 - [Nim](/paper/nim) · `nim.lean` · 28
 - [A fold that returns a lone leaf unchanged admits a second preimage](/paper/preimage) · `preimage.lean` · 8
+- [The quantum-computer status as universal logic — incomplete, refuted, and complete over arbitrary gap lists](/paper/qc_status) · `qc_status.lean` · 12
 - [The CHSH circuits sent to a quantum device give exactly 2√2, decided over the cyclotomic integers](/paper/quantum_circuits) · `quantum_circuits.lean` · 16
 - [When a quantum device's counts are above the classical bound, decided on exact integers](/paper/quantum_hardware) · `quantum_hardware.lean` · 8
 - [Every quantum computing model ISO/IEC 4879 names, one exact instance each, decided over the cyclotomic integers](/paper/quantum_models) · `quantum_models.lean` · 8

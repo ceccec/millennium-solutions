@@ -30,6 +30,7 @@ and the 2-qubit Bell test is CHSH, decided in quantum_circuits.lean. Nothing her
 <pre class="thm-statement"><code>zmul (root2 1) (wpow 1) = (1, 0, 1, 0) ∧ zmul (root2 1) (wpow 3) = (-1, 0, 1, 0) ∧ zmul (root2 1) (wpow 5) = (-1, 0, -1, 0) ∧ zmul (root2 1) (wpow 7) = (1, 0, -1, 0)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{zmul}\mathopen{}\left(\mathrm{root2}\mathopen{}\left(1\right),\,\mathrm{wpow}\mathopen{}\left(1\right)\right) = \left(1,\,0,\,1,\,0\right) \land \mathrm{zmul}\mathopen{}\left(\mathrm{root2}\mathopen{}\left(1\right),\,\mathrm{wpow}\mathopen{}\left(3\right)\right) = \left(-1,\,0,\,1,\,0\right) \land \mathrm{zmul}\mathopen{}\left(\mathrm{root2}\mathopen{}\left(1\right),\,\mathrm{wpow}\mathopen{}\left(5\right)\right) = \left(-1,\,0,\,-1,\,0\right) \land \mathrm{zmul}\mathopen{}\left(\mathrm{root2}\mathopen{}\left(1\right),\,\mathrm{wpow}\mathopen{}\left(7\right)\right) = \left(1,\,0,\,-1,\,0\right)</code></pre></details>
 </div>
+<p class="thm-remark">the classical answers x + iy, x, y ∈ {±1}, are √2·ω^e for e = 1, 3, 5, 7 (√2 = ω − ω³)</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum_octaves-octave_two_qubits_has_no_mermin_lead">
@@ -84,6 +85,7 @@ and the 2-qubit Bell test is CHSH, decided in quantum_circuits.lean. Nothing her
 <p class="thm-label"><strong>Theorem 1410</strong> (<code>the_classical_times_the_lead_is_the_quantum_at_every_width</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantumoctaves_the_classical_times_the_lead_is_the_quantum_at_every_width.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k, 1 ≤ k → 2 ^ k * 2 ^ (k - 1) = 2 ^ (2 * k - 1)</code></pre>
 </div>
+<p class="thm-remark">classical maximum × lead = quantum value, at EVERY even width 2k (k the half-width)</p>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
@@ -91,6 +93,7 @@ and the 2-qubit Bell test is CHSH, decided in quantum_circuits.lean. Nothing her
 <p class="thm-label"><strong>Theorem 1411</strong> (<code>the_lead_times_the_classical_is_the_quantum_at_every_width</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantumoctaves_the_lead_times_the_classical_is_the_quantum_at_every_width.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k, 1 ≤ k → 2 ^ (k - 1) * 2 ^ k = 2 ^ (2 * k - 1)</code></pre>
 </div>
+<p class="thm-remark">the lead × the classical maximum is the same quantum value — the factors commute</p>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
@@ -98,6 +101,7 @@ and the 2-qubit Bell test is CHSH, decided in quantum_circuits.lean. Nothing her
 <p class="thm-label"><strong>Theorem 1412</strong> (<code>the_lead_doubles_from_each_octave_to_the_next</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantumoctaves_the_lead_doubles_from_each_octave_to_the_next.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k, 1 ≤ k → 2 * 2 ^ (k - 1) = 2 ^ k</code></pre>
 </div>
+<p class="thm-remark">the lead doubles from each octave to the next — 2·2^(k-1) = 2^k, forever</p>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
@@ -105,6 +109,7 @@ and the 2-qubit Bell test is CHSH, decided in quantum_circuits.lean. Nothing her
 <p class="thm-label"><strong>Theorem 1413</strong> (<code>the_full_operator_is_the_classical_squared_at_every_width</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantumoctaves_the_full_operator_is_the_classical_squared_at_every_width.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k, 2 ^ (2 * k) = 2 ^ k * 2 ^ k</code></pre>
 </div>
+<p class="thm-remark">the full 2k-party operator is the classical maximum squared — 2^(2k) = 2^k · 2^k</p>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
@@ -112,6 +117,7 @@ and the 2-qubit Bell test is CHSH, decided in quantum_circuits.lean. Nothing her
 <p class="thm-label"><strong>Theorem 1414</strong> (<code>the_quantum_is_an_exact_multiple_of_the_classical_at_every_width</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantumoctaves_the_quantum_is_an_exact_multiple_of_the_classical_at_every_width.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k, 1 ≤ k → 2 ^ k ∣ 2 ^ (2 * k - 1)</code></pre>
 </div>
+<p class="thm-remark">the quantum value is an exact multiple of the classical maximum — no rounding, at every width</p>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
@@ -119,6 +125,7 @@ and the 2-qubit Bell test is CHSH, decided in quantum_circuits.lean. Nothing her
 <p class="thm-label"><strong>Theorem 1415</strong> (<code>the_lead_divides_the_quantum_at_every_width</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantumoctaves_the_lead_divides_the_quantum_at_every_width.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k, 1 ≤ k → 2 ^ (k - 1) ∣ 2 ^ (2 * k - 1)</code></pre>
 </div>
+<p class="thm-remark">the lead itself divides the quantum value — the advantage is a clean factor, at every width</p>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
@@ -126,6 +133,7 @@ and the 2-qubit Bell test is CHSH, decided in quantum_circuits.lean. Nothing her
 <p class="thm-label"><strong>Theorem 1416</strong> (<code>every_octave_past_the_uuid_width_contains_the_demo_lead</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantumoctaves_every_octave_past_the_uuid_width_contains_the_demo_lead.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k, 65 ≤ k → 2 ^ 63 ∣ 2 ^ (k - 1)</code></pre>
 </div>
+<p class="thm-remark">every octave past the 128-qubit UUID demo carries the demo's own 2^63 lead as a factor</p>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
@@ -133,6 +141,7 @@ and the 2-qubit Bell test is CHSH, decided in quantum_circuits.lean. Nothing her
 <p class="thm-label"><strong>Theorem 1417</strong> (<code>the_quantum_strictly_exceeds_the_classical_from_four_qubits_up</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantumoctaves_the_quantum_strictly_exceeds_the_classical_from_four_qubits_up.html">sealed</a>.</p>
 <pre class="thm-statement"><code>∀ k, 2 ≤ k → 2 ^ k &lt; 2 ^ (2 * k - 1)</code></pre>
 </div>
+<p class="thm-remark">the quantum value strictly exceeds the classical maximum from four qubits up — the advantage is real</p>
 <p class="thm-proof"><em>Proof.</em> <code>by
   intro</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 

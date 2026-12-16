@@ -1,7 +1,12 @@
 -- title: The content-address correspondence — the deposit's primitives and ZFS share one shape and one efficiency
+-- wing: the address
 -- prior_art: named
 -- prior_art_domain: content-addressable storage and Merkle trees (R. Merkle, 1979/1987); ZFS (Bonwick, Ahrens et al., 2005) — block checksums, copy-on-write snapshots, dedup; HTTP 304 Not Modified (RFC 7232) as serve-by-validator
 -- prior_art_note: ZFS's checksum-addressed Merkle block tree, copy-on-write and dedup are the SAME content-address shape this deposit builds in software (toUuid, merkleFold, the handle cache, the 304 involution). This file decides the shared EFFICIENCY (verify in one step vs recompute in n) and the bijection of the primitives — never any ZFS internal, which is documented in /sdk as architecture, not asserted here.
+-- Author: Tsvetan Rouschev · License: CC BY-NC-ND 4.0
+--
+-- Content-addressed UUID primitives (toUuid, merkleFold, handle cache, 304 validator) and ZFS share
+-- a six-primitive structural bijection and the O(1)-verify vs O(n)-recompute efficiency gap decided below.
 set_option maxRecDepth 4000
 
 namespace SdkCorrespondence

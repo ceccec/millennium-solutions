@@ -1,4 +1,5 @@
 -- title: The quantum-computer status as universal logic — incomplete, refuted, and complete over arbitrary gap lists
+-- wing: the machine
 -- prior_art: named
 -- prior_art_domain: D. P. DiVincenzo, "The Physical Implementation of Quantum Computation", Fortschr. Phys. 48,
 --   771 (2000), arXiv:quant-ph/0002077 — whether a physical system is a quantum computer, stated as a list of
@@ -46,20 +47,24 @@ def toBool : Status → Bool
   | .complete => true
   | _ => false
 
+-- statusOf maps (disproven, done) across its three output variants: incomplete, complete, and refuted.
 theorem the_status_function_covers_its_three_cases :
   statusOf false false = Status.incomplete
   ∧ statusOf false true = Status.complete
   ∧ statusOf true false = Status.refuted
   ∧ statusOf true true = Status.refuted := by decide
 
+-- Pairwise distinctness of refuted, incomplete, and complete.
 theorem the_three_states_are_distinct :
   Status.refuted ≠ Status.incomplete ∧ Status.incomplete ≠ Status.complete
   ∧ Status.refuted ≠ Status.complete := by decide
 
+-- toBool maps both refuted and incomplete to false despite their distinctness.
 theorem the_boolean_collapses_refuted_and_incomplete :
   toBool Status.refuted = false ∧ toBool Status.incomplete = false
   ∧ Status.refuted ≠ Status.incomplete := by decide
 
+-- toBool returns true only on Status.complete and false on the other two variants.
 theorem only_complete_reads_true :
   toBool Status.complete = true ∧ toBool Status.incomplete = false
   ∧ toBool Status.refuted = false := by decide
@@ -75,13 +80,16 @@ def kindIsComputed   : Kind → Bool | .computed => true | _ => false
 def kindIsMeasured   : Kind → Bool | .measured => true | _ => false
 def kindIsAccredited : Kind → Bool | .accredited => true | _ => false
 
+-- Exhaustive four-case table of statusOf over (disproven, done) booleans.
 theorem the_verdict_has_four_cases :
   statusOf false true = Status.complete ∧ statusOf false false = Status.incomplete
   ∧ statusOf true true = Status.refuted ∧ statusOf true false = Status.refuted := by decide
 
+-- complete requires done = true alongside disproven = false.
 theorem complete_needs_all_evidence_present :
   statusOf false true = Status.complete ∧ statusOf false false ≠ Status.complete := by decide
 
+-- incomplete arises when disproven = false and done = false.
 theorem incomplete_needs_some_evidence_absent :
   statusOf false false = Status.incomplete ∧ statusOf false true ≠ Status.incomplete := by decide
 

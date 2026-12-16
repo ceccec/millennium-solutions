@@ -26,6 +26,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>(units.foldl (· + ·) 0) = 27 ∧ (units.foldl (· + ·) 0) % 9 = 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\sum \mathrm{units} = 27 \land \sum \mathrm{units} \bmod 9 = 0</code></pre></details>
 </div>
+<p class="thm-remark">Units of ℤ/9 sum to 27 ≡ 0 (mod 9).</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-self_inverse_1_8">
@@ -34,6 +35,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>((List.range 9).filter (fun d =&gt; d * d % 9 == 1)) = [1, 8]</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\{\, d \in \{0,\dots,8\} \mid d \cdot d \bmod 9 = 1 \,\} = [1,\,8]</code></pre></details>
 </div>
+<p class="thm-remark">Residues squaring to 1 mod 9 are {1, 8}.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 9 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-triad_nilpotent">
@@ -42,6 +44,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>triad.all (fun d =&gt; d * d % 9 == 0)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall d \in \mathrm{triad},\; d \cdot d \bmod 9 = 0</code></pre></details>
 </div>
+<p class="thm-remark">Every member of the triad {3, 6, 9} squares to 0 mod 9.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-triad_sum_zero">
@@ -50,6 +53,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>(triad.foldl (· + ·) 0) = 18 ∧ (triad.foldl (· + ·) 0) % 9 = 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\sum \mathrm{triad} = 18 \land \sum \mathrm{triad} \bmod 9 = 0</code></pre></details>
 </div>
+<p class="thm-remark">The triad {3, 6, 9} sums to 18 ≡ 0 (mod 9).</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-units_product_neg1">
@@ -58,6 +62,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>(units.foldl (· * ·) 1) % 9 = 8</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\operatorname{fold}_{(\cdot\,\cdot\,\cdot)}\left(\mathrm{units},\, 1\right) \bmod 9 = 8</code></pre></details>
 </div>
+<p class="thm-remark">Product of the units of ℤ/9 is 8 ≡ −1 (mod 9).</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-order_of_2_is_6">
@@ -66,6 +71,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>pow9 2 6 = 1 ∧ ((List.range' 1 5).all (fun k =&gt; pow9 2 k != 1))</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{pow9}\mathopen{}\left(2,\,6\right) = 1 \land \forall k \in \{1,\dots,5\},\; \mathrm{pow9}\mathopen{}\left(2,\,k\right) \neq 1</code></pre></details>
 </div>
+<p class="thm-remark">Multiplicative order of 2 modulo 9 is 6.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 6 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-sum_1_to_9_zero">
@@ -74,6 +80,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>((List.range' 1 9).foldl (· + ·) 0) = 45 ∧ ((List.range' 1 9).foldl (· + ·) 0) % 9 = 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\sum \{1,\dots,9\} = 45 \land \sum \{1,\dots,9\} \bmod 9 = 0</code></pre></details>
 </div>
+<p class="thm-remark">Digits 1..9 sum to 45 ≡ 0 (mod 9).</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 18 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-doubling_digitroot_period6">
@@ -82,6 +89,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>((List.range 6).map (fun k =&gt; pow9 2 k)) = [1, 2, 4, 8, 7, 5] ∧ pow9 2 6 = pow9 2 0</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\{\, \mathrm{pow9}\mathopen{}\left(2,\,k\right) \mid k \in \{0,\dots,5\} \,\} = [1,\,2,\,4,\,8,\,7,\,5] \land \mathrm{pow9}\mathopen{}\left(2,\,6\right) = \mathrm{pow9}\mathopen{}\left(2,\,0\right)</code></pre></details>
 </div>
+<p class="thm-remark">Repeated doubling modulo 9 traces [1, 2, 4, 8, 7, 5] with period 6.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 7 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-unit_exp_id_k6">
@@ -90,6 +98,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>units.all (fun u =&gt; pow9 u 6 == 1)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall u \in \mathrm{units},\; \mathrm{pow9}\mathopen{}\left(u,\,6\right) = 1</code></pre></details>
 </div>
+<p class="thm-remark">Sixth power of every unit mod 9 equals 1.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-unit_exp_id_k12">
@@ -98,6 +107,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>units.all (fun u =&gt; pow9 u 12 == 1)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall u \in \mathrm{units},\; \mathrm{pow9}\mathopen{}\left(u,\,12\right) = 1</code></pre></details>
 </div>
+<p class="thm-remark">Twelfth power of every unit mod 9 equals 1.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-unit_exp_id_k18">
@@ -106,6 +116,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>units.all (fun u =&gt; pow9 u 18 == 1)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\forall u \in \mathrm{units},\; \mathrm{pow9}\mathopen{}\left(u,\,18\right) = 1</code></pre></details>
 </div>
+<p class="thm-remark">Eighteenth power of every unit mod 9 equals 1.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-powperm_k5">
@@ -114,6 +125,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>(units.map (fun u =&gt; pow9 u 5)).eraseDups.length = 6</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\operatorname{dedup}\left(\{\, \mathrm{pow9}\mathopen{}\left(u,\,5\right) \mid u \in \mathrm{units} \,\}\right)\right| = 6</code></pre></details>
 </div>
+<p class="thm-remark">Raising units mod 9 to power 5 permutes all 6 units bijectively.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-powperm_k7">
@@ -122,6 +134,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>(units.map (fun u =&gt; pow9 u 7)).eraseDups.length = 6</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\left|\operatorname{dedup}\left(\{\, \mathrm{pow9}\mathopen{}\left(u,\,7\right) \mid u \in \mathrm{units} \,\}\right)\right| = 6</code></pre></details>
 </div>
+<p class="thm-remark">Raising units mod 9 to power 7 acts identically on all 6 units.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-qr_u1">
@@ -130,6 +143,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>(List.range 9).any (fun d =&gt; d * d % 9 == 1)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\exists d \in \{0,\dots,8\} : d \cdot d \bmod 9 = 1</code></pre></details>
 </div>
+<p class="thm-remark">Residue 1 is a quadratic residue modulo 9.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 9 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-recovered-qr_u4">
@@ -138,6 +152,7 @@ triad := [3, 6, 9]</code></pre>
 <pre class="thm-statement"><code>(List.range 9).any (fun d =&gt; d * d % 9 == 4)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\exists d \in \{0,\dots,8\} : d \cdot d \bmod 9 = 4</code></pre></details>
 </div>
+<p class="thm-remark">Residue 4 is a quadratic residue modulo 9.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 9 cases. <span class="qed">□</span></p>
 
 </div>

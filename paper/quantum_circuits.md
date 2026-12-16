@@ -34,6 +34,7 @@ units15 := [1, 2, 4, 7, 8, 11, 13, 14]</code></pre>
 <pre class="thm-statement"><code>(run bell).2.1 = (0, 0, 0, 0) ∧ (run bell).2.2.1 = (0, 0, 0, 0) ∧ (run bell).1 = (run bell).2.2.2 ∧ zadd (norm (run bell).1) (norm (run bell).2.2.2) = (64, 0, 0, 0)</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{run}\mathopen{}\left(\mathrm{bell}\right)_{2}_{1} = \left(0,\,0,\,0,\,0\right) \land \mathrm{run}\mathopen{}\left(\mathrm{bell}\right)_{2}_{2}_{1} = \left(0,\,0,\,0,\,0\right) \land \mathrm{run}\mathopen{}\left(\mathrm{bell}\right)_{1} = \mathrm{run}\mathopen{}\left(\mathrm{bell}\right)_{2}_{2}_{2} \land \mathrm{zadd}\mathopen{}\left(\mathrm{norm}\mathopen{}\left(\mathrm{run}\mathopen{}\left(\mathrm{bell}\right)_{1}\right),\,\mathrm{norm}\mathopen{}\left(\mathrm{run}\mathopen{}\left(\mathrm{bell}\right)_{2}_{2}_{2}\right)\right) = \left(64,\,0,\,0,\,0\right)</code></pre></details>
 </div>
+<p class="thm-remark">THE PAIR: after the preparation the state is the Bell pair — no weight on 01 or 10, equal amplitudes on 00 and 11, and those two carry the whole norm (2⁶ over three sx).</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 4 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum_circuits-alice_zero_bob_plus_quarter_correlates_root_two_over_two">
@@ -74,6 +75,7 @@ units15 := [1, 2, 4, 7, 8, 11, 13, 14]</code></pre>
 <pre class="thm-statement"><code>zadd (zadd (corr (chsh 4 5)) (corr (chsh 4 3))) (zadd (corr (chsh 6 5)) (zneg (corr (chsh 6 3)))) = root2 32768</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{zadd}\mathopen{}\left(\mathrm{zadd}\mathopen{}\left(\mathrm{corr}\mathopen{}\left(\mathrm{chsh}\mathopen{}\left(4,\,5\right)\right),\,\mathrm{corr}\mathopen{}\left(\mathrm{chsh}\mathopen{}\left(4,\,3\right)\right)\right),\,\mathrm{zadd}\mathopen{}\left(\mathrm{corr}\mathopen{}\left(\mathrm{chsh}\mathopen{}\left(6,\,5\right)\right),\,\mathrm{zneg}\mathopen{}\left(\mathrm{corr}\mathopen{}\left(\mathrm{chsh}\mathopen{}\left(6,\,3\right)\right)\right)\right)\right) = \mathrm{root2}\mathopen{}\left(32768\right)</code></pre></details>
 </div>
+<p class="thm-remark">TSIRELSON, EXACTLY: E₀ + E₁ + E₂ − E₃ = 4 · √2/2 = 2√2 for the ideal device on the sent gates.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum_circuits-bob_at_angle_zero_correlates_fully_not_root_two_over_two">
@@ -82,12 +84,14 @@ units15 := [1, 2, 4, 7, 8, 11, 13, 14]</code></pre>
 <pre class="thm-statement"><code>corr (chsh 4 4) = (16384, 0, 0, 0) ∧ corr (chsh 4 4) ≠ root2 8192</code></pre>
 <details class="thm-tex"><summary>LaTeX source</summary><pre class="thm-latex"><code>\mathrm{corr}\mathopen{}\left(\mathrm{chsh}\mathopen{}\left(4,\,4\right)\right) = \left(16384,\,0,\,0,\,0\right) \land \mathrm{corr}\mathopen{}\left(\mathrm{chsh}\mathopen{}\left(4,\,4\right)\right) \neq \mathrm{root2}\mathopen{}\left(8192\right)</code></pre></details>
 </div>
+<p class="thm-remark">REFUTED CONTROL: Bob at angle 0 instead of π/4 gives E = 1, not √2/2 — the theorems above see the angle.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — exhausting 2 cases. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum_circuits-without_the_entangler_the_correlation_vanishes">
 <p class="thm-label"><strong>Theorem 1361</strong> (<code>without_the_entangler_the_correlation_vanishes</code>)<a class="thm-cite" href="/millennium-solutions/theorem/lean_quantumcircuits_without_the_entangler_the_correlation_vanishes.html">sealed</a>.</p>
 <pre class="thm-statement"><code>corr ((bell.filter (fun g =&gt; match g with | .cz =&gt; false | _ =&gt; true)) ++ [.rz 0 4, .sx 0, .rz 0 4, .sx 0, .rz 1 4, .sx 1, .rz 1 5, .sx 1]) = (0, 0, 0, 0)</code></pre>
 </div>
+<p class="thm-remark">REFUTED CONTROL: without the CZ there is no entanglement and the first setting's correlation is 0.</p>
 <p class="thm-proof"><em>Proof.</em> <code>by decide</code> — by evaluation; no domain is walked. <span class="qed">□</span></p>
 
 <div class="thm" id="thm-quantum_circuits-oriented_cuboctahedral_transition_uniquely_determines_reversible_direction">

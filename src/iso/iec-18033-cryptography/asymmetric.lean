@@ -15,8 +15,10 @@ set_option maxRecDepth 8000000
 -- HMAC, ChaCha20-Poly1305 — where a shared secret proves possession without naming who produced a message.
 -- Classical Ed25519 (RFC 8032) solved attribution beside the container; alongside it,
 -- `src/iso/iec-18033-cryptography/pqc/index.ts` now implements native FIPS 203 (ML-KEM-512/768/1024 + HKDF-SHA512 +
--- AES-256-GCM), FIPS 204 (ML-DSA-44/65/87), FIPS 205 (SLH-DSA-SHA2-128s/192s/256s), and hybrid Ed25519+ML-DSA-65
--- container signing, while §Post-Quantum below decides their exact parameter widths and Grover floors.
+-- AES-256-GCM), FIPS 204 (ML-DSA-44/65/87, defaulting to ML-DSA-87 under CNSA 2.0), FIPS 205 (SLH-DSA-SHA2-128s/192s/256s),
+-- NIST SP 800-208 stateful firmware verification (LMS/XMSS), Action 1/6 sharded CBOM + signed compliance dossiers, JWK
+-- kty: "AKP" key rotation and revocation, and hybrid Ed25519+ML-DSA-65/87 container signing, while §Post-Quantum below
+-- decides parameter widths and Grover floors.
 --
 -- Two facts are decidable, and they are the two that keep the container honest:
 --
