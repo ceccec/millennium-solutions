@@ -151230,5 +151230,45 @@
     "key": "lean_asymmetric_sp800_208_tamper_verdict_partitions_integrity_and_authenticity",
     "name": "lean asymmetric.lean: sp800_208_tamper_verdict_partitions_integrity_and_authenticity — ([false, true].foldl (fun acc intact => [false, true].foldl (fun n sig => n + if intact && sig then 1 else 0) acc) 0 = 1) ∧ ([false, true].foldl (fun acc intact => [false, true].foldl (fun n sig => n + if intact && !sig then 1 else 0) acc) … — decided by the Lean kernel over its whole finite domain, axiom-free",
     "receipt": "8ee8ef3f-01b8-89fd-85d5-dbf2a5993e58"
+  },
+  {
+    "key": "lean_quantumcircuits_oriented_cuboctahedral_transition_uniquely_determines_reversible_direction",
+    "name": "lean quantum_circuits.lean: oriented_cuboctahedral_transition_uniquely_determines_reversible_direction — (List.range 14).all (fun r => (List.range 14).all (fun n => let d := veDir r n (r + d) % 14 == n && (n + (14 - d) % 14) % 14 == r && (List.range 14).all (fun k => ((r + k) % 14 == n) == (k == d)) && (!(r != n && d != 7) || (veDir r n != veD… — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "dffe8293-fcb1-8359-bbf7-8ad5edca3dbc"
+  },
+  {
+    "key": "lean_quantumcircuits_unitary_step_dagger_recovers_prior_superposition_on_every_basis_state",
+    "name": "lean quantum_circuits.lean: unitary_step_dagger_recovers_prior_superposition_on_every_basis_state — basisStates.all (fun s => [0, 1].all (fun q => (List.range 8).all (fun k => stepDagger (step s (.rz q k)) (.rz q k) == s)) && [0, 1].all (fun q => stepDagger (step s (.sx q)) (.sx q) == scaleState 4 s) && stepDagger (step s .cz) .cz == s) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "ad6c03e1-7433-80af-8c29-b1fa217d0c09"
+  },
+  {
+    "key": "lean_quantumcircuits_shor_mod_fifteen_unitaries_u1_u4_u7_are_bijections_with_exact_inverses",
+    "name": "lean quantum_circuits.lean: shor_mod_fifteen_unitaries_u1_u4_u7_are_bijections_with_exact_inverses — units15.all (fun x => shorMul 1 x == x && shorMul 4 (shorMul 4 x) == x && shorMul 13 (shorMul 7 x) == x && shorMul 7 (shorMul 13 x) == x) ∧ shorPow7 4 = 1 ∧ shorPow7 1 ≠ 1 ∧ shorPow7 2 ≠ 1 ∧ shorPow7 3 ≠ 1 ∧ (List.range' 1 15).filter (fun d… — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "c9589ca6-fc46-807e-a275-33a897d8d154"
+  },
+  {
+    "key": "lean_quantumcircuits_shor_mod_fifteen_four_step_orbit_recovers_both_directions",
+    "name": "lean quantum_circuits.lean: shor_mod_fifteen_four_step_orbit_recovers_both_directions — (List.range 4).all (fun k => shorMul 7 (shorPow7 k) == shorPow7 ((k + 1) % 4) && shorMul 13 (shorPow7 ((k + 1) % 4)) == shorPow7 k) ∧ (List.range 4).all (fun i => (List.range 4).all (fun j => (shorPow7 i == shorPow7 j) == (i == j))) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "92c0d007-a6f0-8883-9252-0521628443c6"
+  },
+  {
+    "key": "lean_quantumcircuits_grover_two_qubit_oracle_and_diffusion_are_involutions_and_hit_target_in_one_step",
+    "name": "lean quantum_circuits.lean: grover_two_qubit_oracle_and_diffusion_are_involutions_and_hit_target_in_one_step — let u0 : Vec4 := (1, 1, 1, 1) let basis4 : List Vec4 := [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)] (List.range 4).all (fun t => basis4.all (fun v => groverOracle t (groverOracle t v) == v && groverDiff2 (groverDiff2 v) == (4 *… — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "74c2c478-82e7-8237-b472-4b3fb25ed0ab"
+  },
+  {
+    "key": "lean_quantumcircuits_qft_four_point_is_unitary_with_exact_inverse_and_period_four",
+    "name": "lean quantum_circuits.lean: qft_four_point_is_unitary_with_exact_inverse_and_period_four — basisStates.all (fun s => iqft4 (qft4 s) == scaleState 4 s && qft4 (iqft4 s) == scaleState 4 s && qft4 (qft4 (qft4 (qft4 s))) == scaleState 16 s) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "ab6c4e4f-cb2c-81bf-a1c3-778713f98560"
+  },
+  {
+    "key": "lean_quantumcircuits_loschmidt_echo_recovers_initial_state_and_detects_phase_perturbation",
+    "name": "lean quantum_circuits.lean: loschmidt_echo_recovers_initial_state_and_detects_phase_perturbation — (runDagger bell (run bell) == scaleState 64 init00) = true ∧ (runDagger bell (step (run bell) (.rz 0 4)) != scaleState 64 init00) = true ∧ (runDagger bell (step (run bell) (.rz 0 4))).1 = (0, 0, 0, 0) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "06002fcc-31d6-8206-b757-62024fee0770"
+  },
+  {
+    "key": "lean_quantumcircuits_shor_fifteen_circuit_t_count_decomposition_sums_to_ninety_one",
+    "name": "lean quantum_circuits.lean: shor_fifteen_circuit_t_count_decomposition_sums_to_ninety_one — 10 * 7 + 7 * 3 = 91 ∧ 7 + 16 + 20 + 4 = 47 ∧ [6, 5, 4, 3, 2, 1].foldl (· + ·) 0 = 21 ∧ (List.range' 1 6).all (fun n => (List.range' 1 n).foldl (· + ·) 0 == n * (n + 1) / 2) — decided by the Lean kernel over its whole finite domain, axiom-free",
+    "receipt": "cff4d29c-0f52-8b72-a048-2aa73ef5311f"
   }
 ]

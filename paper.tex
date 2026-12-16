@@ -62,8 +62,8 @@ TypeScript modules recompute every result; Lean~4 theorems (\texttt{decide},
 Every statement below is a declaration the Lean~4 kernel accepts, sorry-free; the exhaustions are axiom-free and the
 proofs carry only the standard axioms \texttt{propext} and \texttt{Quot.sound}, and the
 \LaTeX{} is generated from the Lean source and checked to read back symbol for symbol against it
-(\texttt{npm run latex-gate}). There are 26,364 of them across 128 files and
-9 wings; 26,135 close by exhaustion over a stated finite domain, 229 are proved
+(\texttt{npm run latex-gate}). There are 26,372 of them across 128 files and
+9 wings; 26,143 close by exhaustion over a stated finite domain, 229 are proved
 for every value, and the remaining 0 close by \texttt{rfl} and are counted separately, never as theorems.
 
 \subsection{the address}
@@ -131010,6 +131010,46 @@ for every value, and the remaining 0 close by \texttt{rfl} and are counted separ
 \texttt{corr ((bell.filter (fun g => match g with | .cz => false | \_ => true)) ++ [.rz 0 4, .sx 0, .rz 0 4, .sx 0, .rz 1 4, .sx 1, .rz 1 5, .sx 1]) = (0, 0, 0, 0)}
 \end{theorem}
 \noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{oriented\_cuboctahedral\_transition\_uniquely\_determines\_reversible\_direction}]
+\texttt{(List.range 14).all (fun r => (List.range 14).all (fun n => let d := veDir r n (r + d) \% 14 == n \&\& (n + (14 - d) \% 14) \% 14 == r \&\& (List.range 14).all (fun k => ((r + k) \% 14 == n) == (k == d)) \&\& (!(r != n \&\& d != 7) || (veDir r n != veDir n r))))}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 2,744 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{unitary\_step\_dagger\_recovers\_prior\_superposition\_on\_every\_basis\_state}]
+\texttt{basisStates.all (fun s => [0, 1].all (fun q => (List.range 8).all (fun k => stepDagger (step s (.rz q k)) (.rz q k) == s)) \&\& [0, 1].all (fun q => stepDagger (step s (.sx q)) (.sx q) == scaleState 4 s) \&\& stepDagger (step s .cz) .cz == s)}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 32 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{shor\_mod\_fifteen\_unitaries\_u1\_u4\_u7\_are\_bijections\_with\_exact\_inverses}]
+\[ \forall x \in \mathrm{units15},\; \mathrm{shorMul}\mathopen{}\left(1,\,x\right) = x \land \mathrm{shorMul}\mathopen{}\left(4,\,\mathrm{shorMul}\mathopen{}\left(4,\,x\right)\right) = x \land \mathrm{shorMul}\mathopen{}\left(13,\,\mathrm{shorMul}\mathopen{}\left(7,\,x\right)\right) = x \land \mathrm{shorMul}\mathopen{}\left(7,\,\mathrm{shorMul}\mathopen{}\left(13,\,x\right)\right) = x \land \mathrm{shorPow7}\mathopen{}\left(4\right) = 1 \land \mathrm{shorPow7}\mathopen{}\left(1\right) \neq 1 \land \mathrm{shorPow7}\mathopen{}\left(2\right) \neq 1 \land \mathrm{shorPow7}\mathopen{}\left(3\right) \neq 1 \land \{\, d \in \{1,\dots,15\} \mid 7^{2} - 1 \bmod d = 0 \land 15 \bmod d = 0 \,\} = [1,\,3] \land \{\, d \in \{1,\dots,15\} \mid 7^{2} + 1 \bmod d = 0 \land 15 \bmod d = 0 \,\} = [1,\,5] \land 3 \cdot 5 = 15 \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 36 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{shor\_mod\_fifteen\_four\_step\_orbit\_recovers\_both\_directions}]
+\[ \forall k \in \{0,\dots,3\},\; \mathrm{shorMul}\mathopen{}\left(7,\,\mathrm{shorPow7}\mathopen{}\left(k\right)\right) = \mathrm{shorPow7}\mathopen{}\left(k + 1 \bmod 4\right) \land \mathrm{shorMul}\mathopen{}\left(13,\,\mathrm{shorPow7}\mathopen{}\left(k + 1 \bmod 4\right)\right) = \mathrm{shorPow7}\mathopen{}\left(k\right) \land \forall i \in \{0,\dots,3\},\; \forall j \in \{0,\dots,3\},\; \mathrm{shorPow7}\mathopen{}\left(i\right) = \mathrm{shorPow7}\mathopen{}\left(j\right) = i = j \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 20 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{grover\_two\_qubit\_oracle\_and\_diffusion\_are\_involutions\_and\_hit\_target\_in\_one\_step}]
+\texttt{let u0 : Vec4 := (1, 1, 1, 1) let basis4 : List Vec4 := [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)] (List.range 4).all (fun t => basis4.all (fun v => groverOracle t (groverOracle t v) == v \&\& groverDiff2 (groverDiff2 v) == (4 * v.1, 4 * v.2.1, 4 * v.2.2.1, 4 * v.2.2.2)) \&\& groverDiff2 (groverOracle t u0) == (if t == 0 then (4, 0, 0, 0) else if t == 1 then (0, 4, 0, 0) else if t == 2 then (0, 0, 4, 0) else (0, 0, 0, 4)) \&\& groverOracle t (groverDiff2 (groverDiff2 (groverOracle t u0))) == (4, 4, 4, 4))}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 4 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{qft\_four\_point\_is\_unitary\_with\_exact\_inverse\_and\_period\_four}]
+\[ \forall s \in \mathrm{basisStates},\; \mathrm{iqft4}\mathopen{}\left(\mathrm{qft4}\mathopen{}\left(s\right)\right) = \mathrm{scaleState}\mathopen{}\left(4,\,s\right) \land \mathrm{qft4}\mathopen{}\left(\mathrm{iqft4}\mathopen{}\left(s\right)\right) = \mathrm{scaleState}\mathopen{}\left(4,\,s\right) \land \mathrm{qft4}\mathopen{}\left(\mathrm{qft4}\mathopen{}\left(\mathrm{qft4}\mathopen{}\left(\mathrm{qft4}\mathopen{}\left(s\right)\right)\right)\right) = \mathrm{scaleState}\mathopen{}\left(16,\,s\right) \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- by evaluation; no domain is walked. \hfill$\square$
+
+\begin{theorem}[\texttt{loschmidt\_echo\_recovers\_initial\_state\_and\_detects\_phase\_perturbation}]
+\texttt{(runDagger bell (run bell) == scaleState 64 init00) = true ∧ (runDagger bell (step (run bell) (.rz 0 4)) != scaleState 64 init00) = true ∧ (runDagger bell (step (run bell) (.rz 0 4))).1 = (0, 0, 0, 0)}
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 3 cases. \hfill$\square$
+
+\begin{theorem}[\texttt{shor\_fifteen\_circuit\_t\_count\_decomposition\_sums\_to\_ninety\_one}]
+\[ 10 \cdot 7 + 7 \cdot 3 = 91 \land 7 + 16 + 20 + 4 = 47 \land \sum [6,\,5,\,4,\,3,\,2,\,1] = 21 \land \forall n \in \{1,\dots,6\},\; \sum \{1,\dots,1+n-1\} = \frac{n \cdot n + 1}{2} \]
+\end{theorem}
+\noindent\emph{Proof.} \texttt{by decide} --- exhausting 14 cases. \hfill$\square$
 
 \paragraph{\texttt{quantum\_hardware.lean}}
 

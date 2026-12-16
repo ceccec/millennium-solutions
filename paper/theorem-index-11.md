@@ -8,6 +8,13 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_2_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_2_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_3_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_3_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_4_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_4_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_6_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_6_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_7_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_7_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_8_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_8_image_survives_reversal</code> <span>imagined_25.lean</span></a>
+<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_all_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_all_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_cubes_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_cubes_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_orbit_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_orbit_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_pow_2_fixed_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_pow_2_fixed_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
@@ -1278,6 +1285,7 @@ aside: false
 <a href="/paper/recovered#thm-recovered-unit_exp_id_k12"><code>unit_exp_id_k12</code> <span>recovered.lean</span></a>
 <a href="/paper/recovered#thm-recovered-unit_exp_id_k18"><code>unit_exp_id_k18</code> <span>recovered.lean</span></a>
 <a href="/paper/recovered#thm-recovered-unit_exp_id_k6"><code>unit_exp_id_k6</code> <span>recovered.lean</span></a>
+<a href="/paper/quantum_circuits#thm-quantum_circuits-unitary_step_dagger_recovers_prior_superposition_on_every_basis_state"><code>unitary_step_dagger_recovers_prior_superposition_on_every_basis_state</code> <span>quantum_circuits.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-units_and_aff_0_0_image_share_no_element"><code>units_and_aff_0_0_image_share_no_element</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-units_and_aff_0_3_image_share_no_element"><code>units_and_aff_0_3_image_share_no_element</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-units_and_aff_0_6_image_share_no_element"><code>units_and_aff_0_6_image_share_no_element</code> <span>imagined_25.lean</span></a>

@@ -8,6 +8,13 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_5_1"><code>tetB_is_closed_under_aff_5_1</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_5_4"><code>tetB_is_closed_under_aff_5_4</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_5_7"><code>tetB_is_closed_under_aff_5_7</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_6_2"><code>tetB_is_closed_under_aff_6_2</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_6_5"><code>tetB_is_closed_under_aff_6_5</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_6_8"><code>tetB_is_closed_under_aff_6_8</code> <span>imagined_22.lean</span></a>
+<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_7_3"><code>tetB_is_closed_under_aff_7_3</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_7_6"><code>tetB_is_closed_under_aff_7_6</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_8_1"><code>tetB_is_closed_under_aff_8_1</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_8_4"><code>tetB_is_closed_under_aff_8_4</code> <span>imagined_22.lean</span></a>
@@ -2501,13 +2508,6 @@ aside: false
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_7_over_units_ignores_the_listing_order"><code>the_chain_of_aff_8_7_over_units_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_0_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_0_image_survives_reversal</code> <span>imagined_25.lean</span></a>
 <a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_1_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_1_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_2_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_2_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_3_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_3_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_4_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_4_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_6_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_6_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_7_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_7_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_aff_0_8_image_survives_reversal"><code>the_chain_of_aff_8_8_over_aff_0_8_image_survives_reversal</code> <span>imagined_25.lean</span></a>
-<a href="/paper/imagined_25#thm-imagined_25-the_chain_of_aff_8_8_over_all_ignores_the_listing_order"><code>the_chain_of_aff_8_8_over_all_ignores_the_listing_order</code> <span>imagined_25.lean</span></a>
 </div>
 
 </div>

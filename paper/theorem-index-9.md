@@ -8,6 +8,8 @@ aside: false
 <p><a href="/paper/theorem-index">← theorem index</a> · <a href="/paper">collected paper</a></p>
 
 <div class="paper-index">
+<a href="/paper/nim#thm-nim-one_more_step_of_fuel_changes_nothing_once_it_exceeds_an_argument"><code>one_more_step_of_fuel_changes_nothing_once_it_exceeds_an_argument</code> <span>nim.lean</span></a>
+<a href="/paper/energy#thm-energy-one_part_in_three_is_a_third_at_every_scale_for_every_m"><code>one_part_in_three_is_a_third_at_every_scale_for_every_m</code> <span>energy.lean</span></a>
 <a href="/paper/quantum_textbooks#thm-quantum_textbooks-one_query_recovers_every_three_bit_hidden_string"><code>one_query_recovers_every_three_bit_hidden_string</code> <span>quantum_textbooks.lean</span></a>
 <a href="/paper/quantum_textbooks#thm-quantum_textbooks-one_query_separates_every_balanced_from_every_constant_function"><code>one_query_separates_every_balanced_from_every_constant_function</code> <span>quantum_textbooks.lean</span></a>
 <a href="/paper/coin#thm-coin-one_side_is_reflected_onto_itself"><code>one_side_is_reflected_onto_itself</code> <span>coin.lean</span></a>
@@ -69,6 +71,7 @@ aside: false
 <a href="/paper/z9#thm-z9-orbit_repeats_every_six"><code>orbit_repeats_every_six</code> <span>z9.lean</span></a>
 <a href="/paper/extension#thm-extension-order_invariance_is_the_identity_a_hash_can_have"><code>order_invariance_is_the_identity_a_hash_can_have</code> <span>extension.lean</span></a>
 <a href="/paper/recovered#thm-recovered-order_of_2_is_6"><code>order_of_2_is_6</code> <span>recovered.lean</span></a>
+<a href="/paper/quantum_circuits#thm-quantum_circuits-oriented_cuboctahedral_transition_uniquely_determines_reversible_direction"><code>oriented_cuboctahedral_transition_uniquely_determines_reversible_direction</code> <span>quantum_circuits.lean</span></a>
 <a href="/paper/index#thm-index-p_vs_np_gap_one_step_check_does_not_force_one_step_search"><code>p_vs_np_gap_one_step_check_does_not_force_one_step_search</code> <span>index.lean</span></a>
 <a href="/paper/merkle#thm-merkle-pair_fold_agrees"><code>pair_fold_agrees</code> <span>merkle.lean</span></a>
 <a href="/paper/reversal#thm-reversal-palindromes_are_the_fixed_points"><code>palindromes_are_the_fixed_points</code> <span>reversal.lean</span></a>
@@ -2246,6 +2249,7 @@ aside: false
 <a href="/paper/leads#thm-leads-push_gate_allows_iff_closable_is_zero_independent_of_depositor"><code>push_gate_allows_iff_closable_is_zero_independent_of_depositor</code> <span>leads.lean</span></a>
 <a href="/paper/leads#thm-leads-push_gate_refuses_every_positive_closable_count"><code>push_gate_refuses_every_positive_closable_count</code> <span>leads.lean</span></a>
 <a href="/paper/synthesis#thm-synthesis-qaoa_resource_counts_over_the_layers"><code>qaoa_resource_counts_over_the_layers</code> <span>synthesis.lean</span></a>
+<a href="/paper/quantum_circuits#thm-quantum_circuits-qft_four_point_is_unitary_with_exact_inverse_and_period_four"><code>qft_four_point_is_unitary_with_exact_inverse_and_period_four</code> <span>quantum_circuits.lean</span></a>
 <a href="/paper/qpu_crypto#thm-qpu_crypto-qpus_gl2_is_the_general_linear_group_over_two_elements_not_over_a_field_of_two_to_the_n"><code>qpus_gl2_is_the_general_linear_group_over_two_elements_not_over_a_field_of_two_to_the_n</code> <span>qpu_crypto.lean</span></a>
 <a href="/paper/qpu_crypto#thm-qpu_crypto-qpus_grover_count_carries_pi_as_zu_chongzhis_three_hundred_fifty_five_over_one_hundred_thirteen"><code>qpus_grover_count_carries_pi_as_zu_chongzhis_three_hundred_fifty_five_over_one_hundred_thirteen</code> <span>qpu_crypto.lean</span></a>
 <a href="/paper/recovered#thm-recovered-qr_u1"><code>qr_u1</code> <span>recovered.lean</span></a>
@@ -2372,6 +2376,9 @@ aside: false
 <a href="/paper/phenomena#thm-phenomena-seven_definitional_and_two_credited"><code>seven_definitional_and_two_credited</code> <span>phenomena.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-seven_divides_the_repunit_of_length_six"><code>seven_divides_the_repunit_of_length_six</code> <span>mechanical.lean</span></a>
 <a href="/paper/retained#thm-retained-sextuple_collapses_reflfixed_to_one_value"><code>sextuple_collapses_reflfixed_to_one_value</code> <span>retained.lean</span></a>
+<a href="/paper/quantum_circuits#thm-quantum_circuits-shor_fifteen_circuit_t_count_decomposition_sums_to_ninety_one"><code>shor_fifteen_circuit_t_count_decomposition_sums_to_ninety_one</code> <span>quantum_circuits.lean</span></a>
+<a href="/paper/quantum_circuits#thm-quantum_circuits-shor_mod_fifteen_four_step_orbit_recovers_both_directions"><code>shor_mod_fifteen_four_step_orbit_recovers_both_directions</code> <span>quantum_circuits.lean</span></a>
+<a href="/paper/quantum_circuits#thm-quantum_circuits-shor_mod_fifteen_unitaries_u1_u4_u7_are_bijections_with_exact_inverses"><code>shor_mod_fifteen_unitaries_u1_u4_u7_are_bijections_with_exact_inverses</code> <span>quantum_circuits.lean</span></a>
 <a href="/paper/qpu_crypto#thm-qpu_crypto-shor_on_ninety_one_splits_from_qpus_base_and_from_fifty_three_others"><code>shor_on_ninety_one_splits_from_qpus_base_and_from_fifty_three_others</code> <span>qpu_crypto.lean</span></a>
 <a href="/paper/qec#thm-qec-shors_nine_qubit_code_is_three_by_three_distance_three_correcting_one"><code>shors_nine_qubit_code_is_three_by_three_distance_three_correcting_one</code> <span>qec.lean</span></a>
 <a href="/paper/quantum_textbooks#thm-quantum_textbooks-simons_measured_strings_for_period_eleven_are_exactly_two_of_four"><code>simons_measured_strings_for_period_eleven_are_exactly_two_of_four</code> <span>quantum_textbooks.lean</span></a>
@@ -2501,13 +2508,6 @@ aside: false
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_3_8"><code>tetB_is_closed_under_aff_3_8</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_4_3"><code>tetB_is_closed_under_aff_4_3</code> <span>imagined_22.lean</span></a>
 <a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_4_6"><code>tetB_is_closed_under_aff_4_6</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_5_1"><code>tetB_is_closed_under_aff_5_1</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_5_4"><code>tetB_is_closed_under_aff_5_4</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_5_7"><code>tetB_is_closed_under_aff_5_7</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_6_2"><code>tetB_is_closed_under_aff_6_2</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_6_5"><code>tetB_is_closed_under_aff_6_5</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_6_8"><code>tetB_is_closed_under_aff_6_8</code> <span>imagined_22.lean</span></a>
-<a href="/paper/imagined_22#thm-imagined_22-tetB_is_closed_under_aff_7_3"><code>tetB_is_closed_under_aff_7_3</code> <span>imagined_22.lean</span></a>
 </div>
 
 </div>

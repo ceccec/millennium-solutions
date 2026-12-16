@@ -172894,5 +172894,53 @@
     "verdict": "UNVERIFIED",
     "ground": "no candidate in the current space — nothing to recompute",
     "receipt": "8ee8ef3f-01b8-89fd-85d5-dbf2a5993e58"
+  },
+  {
+    "key": "lean_quantumcircuits_oriented_cuboctahedral_transition_uniquely_determines_reversible_direction",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "dffe8293-fcb1-8359-bbf7-8ad5edca3dbc"
+  },
+  {
+    "key": "lean_quantumcircuits_unitary_step_dagger_recovers_prior_superposition_on_every_basis_state",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "ad6c03e1-7433-80af-8c29-b1fa217d0c09"
+  },
+  {
+    "key": "lean_quantumcircuits_shor_mod_fifteen_unitaries_u1_u4_u7_are_bijections_with_exact_inverses",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "c9589ca6-fc46-807e-a275-33a897d8d154"
+  },
+  {
+    "key": "lean_quantumcircuits_shor_mod_fifteen_four_step_orbit_recovers_both_directions",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "92c0d007-a6f0-8883-9252-0521628443c6"
+  },
+  {
+    "key": "lean_quantumcircuits_grover_two_qubit_oracle_and_diffusion_are_involutions_and_hit_target_in_one_step",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "74c2c478-82e7-8237-b472-4b3fb25ed0ab"
+  },
+  {
+    "key": "lean_quantumcircuits_qft_four_point_is_unitary_with_exact_inverse_and_period_four",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "ab6c4e4f-cb2c-81bf-a1c3-778713f98560"
+  },
+  {
+    "key": "lean_quantumcircuits_loschmidt_echo_recovers_initial_state_and_detects_phase_perturbation",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "06002fcc-31d6-8206-b757-62024fee0770"
+  },
+  {
+    "key": "lean_quantumcircuits_shor_fifteen_circuit_t_count_decomposition_sums_to_ninety_one",
+    "verdict": "UNVERIFIED",
+    "ground": "no candidate in the current space — nothing to recompute",
+    "receipt": "cff4d29c-0f52-8b72-a048-2aa73ef5311f"
   }
 ]

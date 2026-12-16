@@ -6,10 +6,10 @@ description: Every formula this deposit decides, as a schema.org ItemList, filte
 
 # Formulas
 
-26364 formulas, each the proposition the Lean 4 kernel accepted, character for character.
-26135 decided by exhaustion over a finite domain,
+26372 formulas, each the proposition the Lean 4 kernel accepted, character for character.
+26143 decided by exhaustion over a finite domain,
 229 proved for every value,
-26364 carrying a live ledger key.
+26372 carrying a live ledger key.
 
 The data is **[public/formulas.jsonld](/formulas.jsonld)** — one schema.org `ItemList` of
 `ScholarlyArticle`, the same structured data every theorem page carries. This page renders that file

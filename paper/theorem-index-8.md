@@ -2340,6 +2340,7 @@ aside: false
 <a href="/paper/interference#thm-interference-ghz_cancels_exactly_on_odd_parity"><code>ghz_cancels_exactly_on_odd_parity</code> <span>interference.lean</span></a>
 <a href="/paper/interference#thm-interference-ghz_reaches_exactly_the_four_even_outcomes"><code>ghz_reaches_exactly_the_four_even_outcomes</code> <span>interference.lean</span></a>
 <a href="/paper/mechanical#thm-mechanical-gravity_holds_prose_code_and_paths"><code>gravity_holds_prose_code_and_paths</code> <span>mechanical.lean</span></a>
+<a href="/paper/quantum_circuits#thm-quantum_circuits-grover_two_qubit_oracle_and_diffusion_are_involutions_and_hit_target_in_one_step"><code>grover_two_qubit_oracle_and_diffusion_are_involutions_and_hit_target_in_one_step</code> <span>quantum_circuits.lean</span></a>
 <a href="/paper/nim#thm-nim-grundy_of_a_single_heap_is_its_size"><code>grundy_of_a_single_heap_is_its_size</code> <span>nim.lean</span></a>
 <a href="/paper/nim#thm-nim-grundy_of_two_heaps_is_the_xor"><code>grundy_of_two_heaps_is_the_xor</code> <span>nim.lean</span></a>
 <a href="/paper/pauli_paths#thm-pauli_paths-hadamard_swaps_x_and_z_and_negates_y"><code>hadamard_swaps_x_and_z_and_negates_y</code> <span>pauli_paths.lean</span></a>
@@ -2404,6 +2405,7 @@ aside: false
 <a href="/paper/planck#thm-planck-length_times_mass_meets_the_quantum_in_the_digits"><code>length_times_mass_meets_the_quantum_in_the_digits</code> <span>planck.lean</span></a>
 <a href="/paper/quantum_textbooks#thm-quantum_textbooks-linearity_forbids_perfect_cloning_and_the_optimal_copy_has_fidelity_five_sixths"><code>linearity_forbids_perfect_cloning_and_the_optimal_copy_has_fidelity_five_sixths</code> <span>quantum_textbooks.lean</span></a>
 <a href="/paper/cern#thm-cern-listed_urls_are_records_plus_duplicates"><code>listed_urls_are_records_plus_duplicates</code> <span>cern.lean</span></a>
+<a href="/paper/quantum_circuits#thm-quantum_circuits-loschmidt_echo_recovers_initial_state_and_detects_phase_perturbation"><code>loschmidt_echo_recovers_initial_state_and_detects_phase_perturbation</code> <span>quantum_circuits.lean</span></a>
 <a href="/paper/nim#thm-nim-lost_positions_are_exactly_the_diagonal"><code>lost_positions_are_exactly_the_diagonal</code> <span>nim.lean</span></a>
 <a href="/paper/coils#thm-coils-lucas_and_fibonacci_share_a_recursion_and_not_a_sequence"><code>lucas_and_fibonacci_share_a_recursion_and_not_a_sequence</code> <span>coils.lean</span></a>
 <a href="/paper/sequences#thm-sequences-lucas_mod_two_is_the_and_rule"><code>lucas_mod_two_is_the_and_rule</code> <span>sequences.lean</span></a>
@@ -2506,8 +2508,6 @@ aside: false
 <a href="/paper/quantum_textbooks#thm-quantum_textbooks-one_grover_iteration_finds_every_marked_item_of_four_with_certainty"><code>one_grover_iteration_finds_every_marked_item_of_four_with_certainty</code> <span>quantum_textbooks.lean</span></a>
 <a href="/paper/energy#thm-energy-one_litre_split_returns_one_litre_burnt"><code>one_litre_split_returns_one_litre_burnt</code> <span>energy.lean</span></a>
 <a href="/paper/widths#thm-widths-one_more_bit_doubles_the_space_at_every_width"><code>one_more_bit_doubles_the_space_at_every_width</code> <span>widths.lean</span></a>
-<a href="/paper/nim#thm-nim-one_more_step_of_fuel_changes_nothing_once_it_exceeds_an_argument"><code>one_more_step_of_fuel_changes_nothing_once_it_exceeds_an_argument</code> <span>nim.lean</span></a>
-<a href="/paper/energy#thm-energy-one_part_in_three_is_a_third_at_every_scale_for_every_m"><code>one_part_in_three_is_a_third_at_every_scale_for_every_m</code> <span>energy.lean</span></a>
 </div>
 
 </div>
