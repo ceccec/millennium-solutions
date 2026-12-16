@@ -56,7 +56,7 @@ jobs:
         # than hiding it, which is why it exits 0; `--enforce` reads the rows it just wrote and fails the
         # build on any FAIL. Both properties kept, the chain run once.
         run: npm run metrics:enforce
-      - name: next (--status: oriented transition & chain-of-custody)
+      - name: "next --status (oriented transition and chain-of-custody)"
         run: node scripts/next.ts --status
       - name: disclosure (prior-art, attribution, Zenodo & 128-module ISO catalog)
         run: |
