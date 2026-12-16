@@ -197,7 +197,7 @@ function lmsOtsChainStep(
   init: Uint8Array,
   n: number,
 ): Uint8Array {
-  let tmp = Uint8Array.from(init)
+  let tmp: Uint8Array = Uint8Array.from(init)
   const qBytes = u32be(q)
   const iBytes = u16be(i)
   for (let j = startStep; j < endStep; j++) {
@@ -427,7 +427,7 @@ function xmssDigestSteps(digest: Uint8Array): number[] {
 }
 
 function wotsChain(pubSeed: Uint8Array, init: Uint8Array, start: number, steps: number, adrs: Uint8Array): Uint8Array {
-  let tmp = Uint8Array.from(init)
+  let tmp: Uint8Array = Uint8Array.from(init)
   const local = cloneAdrs(adrs)
   for (let i = start; i < start + steps; i++) {
     setAdrsWord(local, 6, i)
@@ -437,7 +437,7 @@ function wotsChain(pubSeed: Uint8Array, init: Uint8Array, start: number, steps: 
 }
 
 function wotsLeafFromPk(pubSeed: Uint8Array, pk: readonly Uint8Array[], otsIdx: number): Uint8Array {
-  const nodes = pk.map((el) => Uint8Array.from(el))
+  const nodes: Uint8Array[] = pk.map((el) => Uint8Array.from(el))
   const adrs = makeAdrs()
   setAdrsWord(adrs, 3, 1) // L-tree address
   setAdrsWord(adrs, 4, otsIdx)

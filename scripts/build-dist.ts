@@ -20,6 +20,7 @@ execFileSync(join('node_modules', '.bin', 'tsc'), ['-p', 'tsconfig.dist.json'], 
 // only file in it: mcp.bin.ts may know it is a process, and if anything under src/ ever needs to, the core
 // build says so instead of a reviewer having to notice.
 execFileSync(join('node_modules', '.bin', 'tsc'), ['-p', 'tsconfig.mcp.json'], { stdio: 'inherit' })
+execFileSync(join('node_modules', '.bin', 'tsc'), ['-p', 'tsconfig.pqc.json'], { stdio: 'inherit' })
 
 // ── AND THE LEDGER TRAVELS WITH IT ───────────────────────────────────────────────────────────────────────
 // The four evidence tools measure src/ledger/discovered.json, and the package did not carry it — so the
@@ -68,6 +69,14 @@ const names = Object.keys(built).sort().join(',')
 if (names !== Object.keys(source).sort().join(',')) throw new Error('dist/ exports a different set of names than mod.core.ts')
 const files = walk('dist')
 console.log(`✓ dist: ${files.filter((f) => f.endsWith('.js')).length} modules + ${files.filter((f) => f.endsWith('.d.ts')).length} declarations (${fixed} declaration specifier file(s) rewritten) · ${Object.keys(built).length} exports · toUuid agrees with the source`)
+
+const builtPqc = await import(pathToFileURL(join(process.cwd(), 'dist', 'src', 'iso', 'iec-18033-cryptography', 'pqc', 'index.js')).href)
+const sourcePqc = await import(pathToFileURL(join(process.cwd(), 'src', 'iso', 'iec-18033-cryptography', 'pqc', 'index.ts')).href)
+const pqcNames = Object.keys(builtPqc).sort().join(',')
+if (pqcNames !== Object.keys(sourcePqc).sort().join(',')) throw new Error('dist/pqc exports a different set of names than pqc/index.ts')
+if (builtPqc.sha384Hex('abc') !== sourcePqc.sha384Hex('abc')) throw new Error('dist/pqc disagrees with source on sha384Hex("abc")')
+if (builtPqc.CNSA2_PROFILE.kem !== 'ml-kem-1024' || builtPqc.CNSA2_PROFILE.dsa !== 'ml-dsa-87') throw new Error('dist/pqc CNSA2_PROFILE mismatch')
+console.log(`✓ dist/pqc: ${Object.keys(builtPqc).length} exports · sha384Hex & CNSA2_PROFILE agree with the source`)
 
 // ── THE BAKE: EVERY TOOL WHOSE BARE ANSWER CAN TRAVEL ─────────────────────────────────────────────────────
 // src/mcp/serve.ts BAKEABLE names the tools (tree/ledger-only, no writes, no required argument). Each is run

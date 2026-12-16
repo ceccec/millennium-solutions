@@ -346,7 +346,7 @@ function buildRfc6962Subtree(leafHashes: readonly Buffer[], start: number, end: 
 export function buildRfc6962MerkleTree(leaves: readonly (string | Uint8Array)[]): Rfc6962MerkleTree {
   if (leaves.length === 0) {
     return {
-      root: sha384Raw(Uint8Array.alloc(0)).toString('hex'),
+      root: sha384Raw(new Uint8Array(0)).toString('hex'),
       leafHashes: [],
       totalLeaves: 0,
       rootNode: null,

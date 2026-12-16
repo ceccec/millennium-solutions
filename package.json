@@ -18,6 +18,10 @@
     "./mcp": {
       "types": "./dist/src/mcp/serve.d.ts",
       "default": "./dist/src/mcp/serve.js"
+    },
+    "./pqc": {
+      "types": "./dist/src/iso/iec-18033-cryptography/pqc/index.d.ts",
+      "default": "./dist/src/iso/iec-18033-cryptography/pqc/index.js"
     }
   },
   "types": "./dist/mod.core.d.ts",

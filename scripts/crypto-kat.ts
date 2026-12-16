@@ -475,7 +475,7 @@ console.log('\npost-quantum — NSA PP-26-4956 Action 1 (Sharded CBOM + RFC 6962
   }
   const secondPreimageAttack = run1.tree.rootNode?.left && run1.tree.rootNode?.right
     ? Buffer.concat([Uint8Array.of(0x01), run1.tree.rootNode.left.hash, run1.tree.rootNode.right.hash])
-    : Uint8Array.alloc(0)
+    : new Uint8Array(0)
   check(
     allProofsValid
       && !verifyRfc6962InclusionProof('tampered-leaf', proof0, run1.merkleRoot)
