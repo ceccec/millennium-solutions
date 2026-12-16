@@ -38,9 +38,17 @@ import {
   sha384Hex,
   signContainerHybrid,
   verifyContainerHybrid,
+  SP800_208_SPEC,
+  createLmsSigner,
+  lmsVerify,
+  createXmssSigner,
+  xmssVerify,
+  sealFirmwareArtifact,
+  verifyArtifactTamper,
   type MlKemVariant,
   type MlDsaVariant,
   type SlhDsaVariant,
+  type LmsVariant,
 } from '../src/iso/iec-18033-cryptography/pqc/index.ts'
 
 let bad = 0
@@ -307,6 +315,95 @@ console.log('\npost-quantum — SHA-512 content address & Hybrid Ed25519 + ML-DS
   )
 }
 
+console.log('\npost-quantum — NIST SP 800-208 stateful LMS (SHA-256/192 & SHA-256/256) and XMSS:')
+{
+  const throwCode = (fn: () => unknown): string => {
+    try {
+      fn()
+      return ''
+    } catch (err) {
+      return (err as Error).message
+    }
+  }
+
+  for (const variant of Object.keys(SP800_208_SPEC.lms) as LmsVariant[]) {
+    const spec = SP800_208_SPEC.lms[variant]
+    const seedA = Buffer.alloc(32, 0x42)
+    const idA = Buffer.alloc(16, 0x24)
+    const signerA1 = createLmsSigner(variant, { seed: seedA, I: idA })
+    const signerA2 = createLmsSigner(variant, { seed: seedA, I: idA })
+    const wrongSigner = createLmsSigner(variant, { seed: Buffer.alloc(32, 0x99), I: idA })
+
+    check(
+      signerA1.publicKey.root.length === spec.m
+        && Buffer.from(signerA1.publicKey.root).equals(Buffer.from(signerA2.publicKey.root)),
+      `${variant} derives deterministic ${spec.m}B root (typecode 0x${spec.lmsType.toString(16).padStart(8, '0')})`,
+    )
+
+    const fw = Buffer.from('millennium-solutions:firmware-release:v10')
+    const sig0 = signerA1.sign(fw)
+    const badPath = { ...sig0, authPath: [Uint8Array.from(sig0.authPath[0]!, (b, i) => (i === 0 ? b ^ 1 : b)), ...sig0.authPath.slice(1)] }
+    const badOts = { ...sig0, otsY: [Uint8Array.from(sig0.otsY[0]!, (b, i) => (i === 0 ? b ^ 1 : b)), ...sig0.otsY.slice(1)] }
+    check(
+      lmsVerify(signerA1.publicKey, fw, sig0)
+        && !lmsVerify(signerA1.publicKey, 'tampered-firmware', sig0)
+        && !lmsVerify(signerA1.publicKey, fw, badPath)
+        && !lmsVerify(signerA1.publicKey, fw, badOts)
+        && !lmsVerify(wrongSigner.publicKey, fw, sig0),
+      `${variant} verifies authentic firmware and refuses altered payload, auth path, OTS chain, and wrong key`,
+    )
+
+    check(
+      throwCode(() => signerA1.sign('reuse-zero', 0)).includes('SP800_208_STATE_REUSE')
+        && throwCode(() => signerA1.sign('oob', spec.maxSignatures)).includes('SP800_208_STATE_EXHAUSTED'),
+      `${variant} enforces monotonic OTS state (refuses leaf reuse and out-of-range index)`,
+    )
+  }
+
+  const xSeed = Buffer.alloc(32, 0x51)
+  const xPub = Buffer.alloc(32, 0x15)
+  const xmss1 = createXmssSigner({ seed: xSeed, pubSeed: xPub })
+  const xmss2 = createXmssSigner({ seed: xSeed, pubSeed: xPub })
+  const wrongXmss = createXmssSigner({ seed: Buffer.alloc(32, 0x77), pubSeed: xPub })
+  check(
+    xmss1.publicKey.root.length === 32 && Buffer.from(xmss1.publicKey.root).equals(Buffer.from(xmss2.publicKey.root)),
+    'XMSS_SHA2_5_256 derives deterministic 32B Merkle root',
+  )
+  const xMsg = Buffer.from('millennium-solutions:xmss-firmware:v10')
+  const xSig = xmss1.sign(xMsg)
+  const xBadPath = { ...xSig, authPath: [Uint8Array.from(xSig.authPath[0]!, (b, i) => (i === 0 ? b ^ 1 : b)), ...xSig.authPath.slice(1)] }
+  const xBadOts = { ...xSig, wotsSig: [Uint8Array.from(xSig.wotsSig[0]!, (b, i) => (i === 0 ? b ^ 1 : b)), ...xSig.wotsSig.slice(1)] }
+  check(
+    xmssVerify(xmss1.publicKey, xMsg, xSig)
+      && !xmssVerify(xmss1.publicKey, 'tampered-xmss', xSig)
+      && !xmssVerify(xmss1.publicKey, xMsg, xBadPath)
+      && !xmssVerify(xmss1.publicKey, xMsg, xBadOts)
+      && !xmssVerify(wrongXmss.publicKey, xMsg, xSig),
+    'XMSS_SHA2_5_256 verifies authentic firmware and refuses altered payload, auth path, WOTS+, and wrong key',
+  )
+  check(
+    throwCode(() => xmss1.sign('reuse-zero', 0)).includes('SP800_208_STATE_REUSE')
+      && throwCode(() => xmss1.sign('oob', 32)).includes('SP800_208_STATE_EXHAUSTED'),
+    'XMSS_SHA2_5_256 enforces monotonic OTS state (refuses leaf reuse and exhaustion)',
+  )
+
+  const lmsArtifactSigner = createLmsSigner('LMS_SHA256_M24_H5', { seed: Buffer.alloc(32, 0x33), I: Buffer.alloc(16, 0x11) })
+  const payload = Buffer.from('firmware-image-binary-payload-v10')
+  const modifiedPayload = Buffer.from('firmware-image-binary-payload-v11')
+  const lmsBundle = sealFirmwareArtifact(lmsArtifactSigner, 'qpu-firmware.bin', payload)
+  const xmssBundle = sealFirmwareArtifact(xmss1, 'qpu-firmware-xmss.bin', payload)
+  const forgedWrongKey = createLmsSigner('LMS_SHA256_M24_H5', { seed: Buffer.alloc(32, 0x88), I: Buffer.alloc(16, 0x11) }).publicKey
+  check(
+    verifyArtifactTamper(lmsArtifactSigner.publicKey, lmsBundle, payload).status === 'authentic'
+      && verifyArtifactTamper(lmsArtifactSigner.publicKey, lmsBundle, modifiedPayload).status === 'modified'
+      && verifyArtifactTamper(forgedWrongKey, lmsBundle, payload).status === 'forged'
+      && verifyArtifactTamper(xmss1.publicKey, xmssBundle, payload).status === 'authentic'
+      && verifyArtifactTamper(xmss1.publicKey, xmssBundle, modifiedPayload).status === 'modified'
+      && verifyArtifactTamper(wrongXmss.publicKey, xmssBundle, payload).status === 'forged',
+    'sealFirmwareArtifact + verifyArtifactTamper classify authentic, modified, and forged bundles across LMS (SHA-256/192) and XMSS',
+  )
+}
+
 console.log('\nCloudflare Workers CNSA 2.0 runtime config (wrangler.jsonc):')
 {
   const rawWrangler = readFileSync('wrangler.jsonc', 'utf8')
@@ -330,6 +427,6 @@ console.log('\nCloudflare Workers CNSA 2.0 runtime config (wrangler.jsonc):')
 
 console.log(bad
   ? `\n✗ crypto-kat: ${bad} check(s) failed — a primitive here does not do what its name says`
-  : '\n✓ crypto-kat: SHA-384/SHA-512, Ed25519, FIPS 203 ML-KEM (512/768/1024 + AES-256-GCM AEAD), FIPS 204 ML-DSA (44/65/87), FIPS 205 SLH-DSA (128s/192s/256s), hybrid Ed25519+ML-DSA-65/87 containers, and wrangler.jsonc webcrypto_modern_algorithms agree with standards & refuse every forgery.'
+  : '\n✓ crypto-kat: SHA-384/SHA-512, Ed25519, FIPS 203 ML-KEM (512/768/1024 + AES-256-GCM AEAD), FIPS 204 ML-DSA (44/65/87), FIPS 205 SLH-DSA (128s/192s/256s), SP 800-208 LMS/XMSS, hybrid Ed25519+ML-DSA-65/87 containers, and wrangler.jsonc webcrypto_modern_algorithms agree with standards & refuse every forgery.'
     + '\n  Honest: backed by Node/OpenSSL native primitives and published standards (not FIPS 140-3 accredited lab certification), plus a partial integer factoriser on 2^999 + 1.')
 process.exit(bad ? 1 : 0)

@@ -375,7 +375,7 @@ const GATES: Record<GateName, (pool: EntropyPool) => GateOutcome> = {
       'EPC Art. 52(2)(a)', 'Elements IX.36',
       'RFC 9562', 'RFC 4231', 'RFC 8439', 'RFC-4122', 'RFC 7914', 'RFC 2104',
       'RFC 8018', 'RFC 6234', 'RFC 6070', 'RFC 4287', 'RFC-3339', 'RFC 8032',
-      'RFC 4122', 'RFC 6962', 'RFC-9562', 'RFC 7232',
+      'RFC 4122', 'RFC 6962', 'RFC-9562', 'RFC 7232', 'RFC 8554', 'RFC 9858', 'RFC 8391',
     ])
     const CITE = new RegExp([
       String.raw`Berne(?: Convention)?\s+Art\.\s*\d+[a-z]*(?:\(\d+\))?`,

@@ -1,8 +1,10 @@
-// PQC — NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), hybrid ML-KEM+HKDF-SHA512+AES-256-GCM AEAD,
-// hybrid Ed25519+ML-DSA-65/87 container signing (default ML-DSA-87 per CNSA 2.0), FIPS 180-4 SHA-384/SHA-512, and 512-bit post-quantum addressing.
+// PQC — NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), NIST SP 800-208 (stateful LMS/XMSS),
+// hybrid ML-KEM+HKDF-SHA512+AES-256-GCM AEAD, hybrid Ed25519+ML-DSA-65/87 container signing (default ML-DSA-87
+// per CNSA 2.0), FIPS 180-4 SHA-384/SHA-512, and 512-bit post-quantum addressing.
 //
-// HONEST SCOPE. Backed by Node.js / OpenSSL 3.5+ native FIPS 203/204/205 implementations — never hand-rolled lattice
-// arithmetic, never claiming FIPS 140-3 accredited lab certification. Verified on every run by scripts/crypto-kat.ts.
+// HONEST SCOPE. ML-KEM / ML-DSA / SLH-DSA are backed by Node.js / OpenSSL 3.5+ native implementations, while
+// SP 800-208 LMS/XMSS verification is pure Node SHA-256 software — never hand-rolled lattice arithmetic, never
+// claiming FIPS 140-3 accredited lab or hardware HSM validation. Verified on every run by scripts/crypto-kat.ts.
 import {
   createCipheriv,
   createDecipheriv,
@@ -47,6 +49,7 @@ export const CNSA2_PROFILE = {
   kem: 'ml-kem-1024',
   dsa: 'ml-dsa-87',
   slhDsa: 'slh-dsa-sha2-256s',
+  firmwareSigning: ['LMS_SHA256_M24_H5', 'XMSS_SHA2_5_256'],
   hashes: ['sha-384', 'sha-512'],
   symmetric: 'aes-256-gcm',
   tlsMinVersion: 'TLSv1.3',
@@ -225,3 +228,5 @@ export function verifyContainerHybrid(s: HybridSignedContainer): {
     hybridValid: intact && digestMatches && classicalSigned && pqcSigned,
   }
 }
+
+export * from './sp800_208.ts'
