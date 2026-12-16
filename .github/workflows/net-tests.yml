@@ -101,3 +101,5 @@ jobs:
           console.log(`repository(releasable).holds=${rel.holds} · ${rel.says}`)
           console.log('```')
           EOF
+      - name: Live QPU attest (CT STH, ACME v2, NIST Beacon 2.0, NVD ML-KEM CVEs, TLS 1.3)
+        run: node scripts/attest-live.ts | tee -a "$GITHUB_STEP_SUMMARY"

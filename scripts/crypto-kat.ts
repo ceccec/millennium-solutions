@@ -631,6 +631,15 @@ console.log('\nCloudflare Workers CNSA 2.0 runtime config (wrangler.jsonc):')
       && cfg.compatibility_flags.includes('webcrypto_modern_algorithms'),
     'wrangler.jsonc enables nodejs_compat and webcrypto_modern_algorithms',
   )
+  check(
+    CNSA2_PROFILE.tlsMinVersion === 'TLSv1.3'
+      && !/"min_tls_version"\s*:\s*"1\.[012]"/.test(cleanJsonc)
+      && ['TLSv1.2', 'TLSv1.1', 'TLSv1.0'].every((weakTls) => {
+        const res = evaluateCbomEntry({ host: 'weak-tls-control.example', tlsVersion: weakTls, algorithms: ['ML-KEM-1024', 'AES-256-GCM'] })
+        return !res.compliant && res.prohibited.includes(weakTls)
+      }),
+    'CNSA2_PROFILE requires TLSv1.3, wrangler.jsonc permits no TLS < 1.3, and gate rejects TLSv1.2/1.1/1.0 configs',
+  )
 }
 
 console.log(bad
