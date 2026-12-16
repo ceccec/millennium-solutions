@@ -532,13 +532,10 @@ const CONTROLS: Control[] = [
   // voice to use, which no build step and no link check would ever notice.
   { gate: 'seven', cmd: 'node scripts/seven.ts', file: '.vitepress/dist/zh/index.html',
     what: 'a direction whose page no longer declares its own language',
-    // RESTORE WHAT THE REBUILD TAKES WITH IT. `npm run docs:build` empties dist, and the 17,580 locale
-    // fallback stubs are written after it by locale-fold — so restoring this control with a build alone
-    // deleted a sixth of the site in the middle of the suite, and the next gate to read the build,
-    // sitemap-mesh, reported 17,580 broken links and was marked as failing on a clean tree. The gate was
-    // right both times; the control was the thing removing its input.
-    mutate: (s) => s.replace(/<html([^>]*)\blang="[^"]*"/i, '<html$1'),
-    restore: 'npm run docs:build && node scripts/locale-fold.ts' },
+    // No rebuild restore is needed here: `seven.ts` is read-only and `copyFileSync(backup, c.file)` puts
+    // `.vitepress/dist/zh/index.html` right back without wiping the `locale-fold` stubs that downstream
+    // controls (`sitemap-mesh`, `iso-audit`) depend on.
+    mutate: (s) => s.replace(/<html([^>]*)\blang="[^"]*"/i, '<html$1') },
 
   { gate: 'css', cmd: 'node scripts/css-gate.ts', file: '.vitepress/theme/custom.css',
     what: 'a custom property used on every page and defined nowhere',
@@ -945,8 +942,24 @@ const snapshot = (): Map<string, string> => {
   return m
 }
 rescue()
-// bring the tree to the state the chain would have it in before judging any gate that reads dist/
-try { execSync(PREREQ, { stdio: 'pipe' }) } catch { /* dist may not exist yet; the controls report that */ }
+for (const sig of ['SIGTERM', 'SIGINT'] as const) {
+  process.on(sig, () => {
+    rescue()
+    process.exit(sig === 'SIGINT' ? 130 : 143)
+  })
+}
+const onlyIdx = process.argv.indexOf('--only')
+const onlyFilter = onlyIdx >= 0 ? (process.argv[onlyIdx + 1] ?? '').trim() : ''
+const SELECTED = onlyFilter ? CONTROLS.filter((c) => c.gate.includes(onlyFilter)) : CONTROLS
+if (onlyFilter && SELECTED.length === 0) {
+  console.log(`✗ gates-fire: --only ${JSON.stringify(onlyFilter)} matched 0 controls`)
+  process.exit(1)
+}
+// bring the tree to the state the chain would have it in only when a selected control reads dist/
+const needsDist = !onlyFilter || SELECTED.some((c) => c.file.startsWith('.vitepress/dist') || Boolean(c.requires?.startsWith('.vitepress/dist')) || c.cmd.includes('locale-fold'))
+if (needsDist) {
+  try { execSync(PREREQ, { stdio: 'pipe' }) } catch { /* dist may not exist yet; the controls report that */ }
+}
 const before = snapshot()
 
 let broken = 0
@@ -954,7 +967,7 @@ let attributed = 0
 const unattributed: string[] = []
 let checked = 0
 console.log('gates-fire — each gate must reject its negative control:\n')
-for (const c of CONTROLS) {
+for (const c of SELECTED) {
   if (!existsSync(c.file)) { console.log(`  ? ${c.gate.padEnd(17)} ${c.file} absent — cannot control`); continue }
   if (c.requires && !existsSync(c.requires)) { console.log(`  ? ${c.gate.padEnd(17)} ${c.requires} absent — its clean run cannot pass, so it cannot be controlled`); continue }
   const backup = `/tmp/gf_${process.pid}_${c.file.replace(/[\/.]/g, '_')}`
@@ -1080,7 +1093,7 @@ if (leftover.length) {
   // outside it is REPORTED and left exactly as it is — a stranded mutation named loudly is recoverable, and
   // a destroyed edit is not. Files a control's GATE writes rather than its mutation are outside the set by
   // design and are what the `restore:` commands are for; if one is ever missed it now shows up here by name.
-  const DECLARED = new Set(CONTROLS.map((c) => c.file))
+  const DECLARED = new Set(SELECTED.map((c) => c.file))
   const mine = leftover.filter((p) => DECLARED.has(p))
   const foreign = leftover.filter((p) => !DECLARED.has(p))
   if (mine.length) {
@@ -1161,16 +1174,18 @@ if (unwired.length) {
   process.exit(1)
 }
 
-const rest = inChain.filter((g) => !controlled.has(g) && g !== 'gates-fire' && g !== 'release')
-const uncontrolled = rest.filter(canFail)
-const generators = rest.filter((g) => !canFail(g))
-if (uncontrolled.length) {
-  console.log(`\n· ${controlled.size} of ${controlled.size + uncontrolled.length} release GATES have a negative control. Without one, trusted only because they pass:`)
-  console.log('    ' + uncontrolled.join(' '))
-}
-if (generators.length) {
-  console.log(`· ${generators.length} chain steps are GENERATORS, not gates — they exit 0 unconditionally, so there is nothing for them to reject:`)
-  console.log('    ' + generators.join(' '))
+if (!onlyFilter) {
+  const rest = inChain.filter((g) => !controlled.has(g) && g !== 'gates-fire' && g !== 'release')
+  const uncontrolled = rest.filter(canFail)
+  const generators = rest.filter((g) => !canFail(g))
+  if (uncontrolled.length) {
+    console.log(`\n· ${controlled.size} of ${controlled.size + uncontrolled.length} release GATES have a negative control. Without one, trusted only because they pass:`)
+    console.log('    ' + uncontrolled.join(' '))
+  }
+  if (generators.length) {
+    console.log(`· ${generators.length} chain steps are GENERATORS, not gates — they exit 0 unconditionally, so there is nothing for them to reject:`)
+    console.log('    ' + generators.join(' '))
+  }
 }
 
 // ATTRIBUTION, REPORTED AND NOT ENFORCED, BECAUSE THE CRITERION IS NARROWER THAN THE PROPERTY. hitsol-8d's

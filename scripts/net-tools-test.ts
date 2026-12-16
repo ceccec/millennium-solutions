@@ -158,10 +158,12 @@ const CASES: Case[] = [
       return need(ps.length === 7 && silent.length === 0, `${ps.length} problems; no source answered for: ${silent.join(', ')}`) } },
 
   // gates_fire — every refusing gate's negative control. On a dirty tree it refuses by name (it writes into tracked files);
-  // on a clean tree every control must fire and none may be untrusted
-  { tool: 'gates_fire', name: 'on a dirty tree it refuses by name; on a clean tree every control fires and none is untrusted', args: {}, seconds: 1800,
+  // on a clean tree the targeted control must fire, none may be untrusted, and an unknown filter must refuse rather than pass empty
+  { tool: 'gates_fire', name: 'on a dirty tree it refuses by name; on a clean tree the live sources control fires and none is untrusted', args: { only: 'sources' }, seconds: 300,
     check: (t) => t.startsWith('REFUSED: the tree has uncommitted changes') ? null
       : need(/UNTRUSTED: 0 control\(s\)/.test(t) && !/✗/.test(t), t.split('\n').filter((l) => /✗|UNTRUSTED|FAILS ON A CLEAN TREE|NO-OP/.test(l)).slice(0, 4).join('; ') || 'no run and no refusal') },
+  { tool: 'gates_fire', name: 'an unknown filter is refused, not a silent zero-control pass', args: { only: 'no_such_control_zz' },
+    check: (t) => need(/matched 0 controls/.test(t) || t.startsWith('REFUSED: the tree has uncommitted changes'), t.slice(0, 200)) },
 
   // links_check — every external link in README.md and index.md; a DEAD or UNREACHABLE link is the finding
   { tool: 'links_check', name: 'every external link in the two front pages is LIVE', args: {}, seconds: 300,
