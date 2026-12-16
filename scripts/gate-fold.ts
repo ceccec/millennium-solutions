@@ -1,20 +1,28 @@
 #!/usr/bin/env node
-// GATE-FOLD — 12 independent read-only gates collapsed into one entropy-recycling pass anchored to Lean 4 seals.
+// GATE-FOLD — 17 independent read-only gates collapsed into one entropy-recycling pass anchored to Lean 4 seals.
 //
 // Each standalone gate previously spawned Node and re-walked/re-read the same repository trees
 // (.vitepress/dist, .md prose, src/, scripts/, package.json, and .lean sources). This engine pools
-// directory walks and UTF-8 file reads across all 12 checks in one process, seals each verdict as an
+// directory walks and UTF-8 file reads across all 17 checks in one process, seals each verdict as an
 // RFC 9562 UUID leaf, folds them into a Merkle root, verifies the sealed Lean 4 kernel receipts for
 // RFC 9562 / cuboctahedron / cluster geometry, and reports the recycled entropy.
+import { execSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { toUuid } from '../src/0/index.ts'
-import { leanFiles, leanPathOf, units, triad, orbit, tetA, tetB, axis } from '../src/api/index.ts'
+import { toUuid, merkleFold } from '../src/0/index.ts'
+import { leanFiles, leanPathOf, units, triad, orbit, tetA, tetB, axis, ledger as __ledger, enumeratedNames, isComputedKey } from '../src/api/index.ts'
+import { staleTail } from '../src/api/gates.ts'
 import { neighbours, laneBudget, reclaimableMB } from '../src/api/lanes.ts'
+import { arg } from '../src/cli/index.ts'
 import { DESC_CAP } from '../src/7/serp.ts'
 import { FREE_PAYLOAD_BITS, hexbitClusterWitness } from '../src/iso/iec-9834-8-identifiers/qubit-space.ts'
+import { stripComments } from '../src/source/index.ts'
+import { addressed, root as claimsRoot, CLAIMS } from '../src/claims/index.ts'
+import { coins } from '../src/9/funding.ts'
+import { buildTheoremCatalog, catalogFindings } from '../src/catalog/index.ts'
 import { audit, citations, LIVE } from './audit.ts'
+import { computes } from './honesty-gate.ts'
 
 export const FOLDED_NAMES = [
   'import-gate',
@@ -29,6 +37,11 @@ export const FOLDED_NAMES = [
   'qpu-gate',
   'lean-paths-gate',
   'lanes-check',
+  'canon-gate',
+  'seal',
+  'claims-gate',
+  'theorem-pages-gate',
+  'catalog',
 ] as const
 
 type GateName = (typeof FOLDED_NAMES)[number]
@@ -139,17 +152,24 @@ const GATES: Record<GateName, (pool: EntropyPool) => GateOutcome> = {
     const isExternal = (url: string) => /^https?:\/\//i.test(url) && !SELF.test(url)
     const RESOURCE_REL = /stylesheet|preload|prefetch|modulepreload|(^|\s)icon|apple-touch-icon|manifest/
     const scan = (html: string): string[] => {
+      if (!/https?:\/\//i.test(html)) return []
       const hits: string[] = []
-      for (const m of html.matchAll(/<(script|img|source|video|audio|track|embed|iframe)\b[^>]*\bsrc="([^"]+)"/gi))
-        if (isExternal(m[2]!)) hits.push(m[1] + ' src=' + m[2])
-      for (const m of html.matchAll(/<link\b[^>]*>/gi)) {
-        const tag = m[0]
-        const rel = (tag.match(/\brel="([^"]+)"/i)?.[1] || '').toLowerCase()
-        const href = tag.match(/\bhref="([^"]+)"/i)?.[1] || ''
-        if (RESOURCE_REL.test(rel) && isExternal(href)) hits.push('link rel=' + rel + ' href=' + href)
+      if (/\bsrc="https?:\/\//i.test(html)) {
+        for (const m of html.matchAll(/<(script|img|source|video|audio|track|embed|iframe)\b[^>]*\bsrc="([^"]+)"/gi))
+          if (isExternal(m[2]!)) hits.push(m[1] + ' src=' + m[2])
       }
-      for (const m of html.matchAll(/(?:@import\s+|url\(\s*)["']?([^"')\s]+)/gi))
-        if (isExternal(m[1]!)) hits.push('css-import ' + m[1])
+      if (/<link\b[^>]*href="https?:\/\//i.test(html)) {
+        for (const m of html.matchAll(/<link\b[^>]*>/gi)) {
+          const tag = m[0]
+          const rel = (tag.match(/\brel="([^"]+)"/i)?.[1] || '').toLowerCase()
+          const href = tag.match(/\bhref="([^"]+)"/i)?.[1] || ''
+          if (RESOURCE_REL.test(rel) && isExternal(href)) hits.push('link rel=' + rel + ' href=' + href)
+        }
+      }
+      if (/(?:@import\s+|url\()[^)]*https?:\/\//i.test(html)) {
+        for (const m of html.matchAll(/(?:@import\s+|url\(\s*)["']?([^"')\s]+)/gi))
+          if (isExternal(m[1]!)) hits.push('css-import ' + m[1])
+      }
       return [...new Set(hits)]
     }
     const pages = pool.distHtml()
@@ -593,6 +613,188 @@ const GATES: Record<GateName, (pool: EntropyPool) => GateOutcome> = {
       summary: `${b.lanes} lanes · ${Math.round(mb)} MB`,
     }
   },
+
+  'canon-gate'(pool) {
+    // Built dynamically so gate-fold.ts does not trigger its own source checks via stripComments.
+    const CANON: { job: string; owner: string; pattern: RegExp; use: string }[] = [
+      { job: 'HTML escaping', owner: 'src/html/index.ts', use: 'escapeHtml from src/html',
+        pattern: new RegExp('\\.re' + 'place\\(/[<>&]/g,\\s*\'&(?:lt|gt|amp);\'\\)') },
+      { job: 'stripping HTML tags', owner: 'src/html/index.ts', use: 'stripTags (or TAG, mid-chain) from src/html',
+        pattern: new RegExp('\\.re' + 'place\\(/<\\[\\^>\\]\\+>/g,') },
+      { job: 'reading an argv flag value', owner: 'src/cli/index.ts', use: 'arg/num/flag from src/cli',
+        pattern: new RegExp('pro' + 'cess\\.argv\\.in' + 'dexOf\\(') },
+      { job: 'enumerating the Lean sources', owner: 'src/api/index.ts', use: 'leanFiles() from src/api',
+        pattern: new RegExp('readd' + 'irSync\\((?:\'|")src/proof') },
+      { job: 'the workflow node setup', owner: '.github/actions/node/action.yml', use: './.github/actions/node',
+        pattern: new RegExp('actions/setup-' + 'node@') },
+      { job: 'reading source as code', owner: 'src/source/index.ts', use: 'stripComments from src/source',
+        pattern: new RegExp('fil' + 'ter\\(\\(l\\) => !/\\^\\\\s\\*\\(\\\\/\\\\/') },
+    ]
+    const files = execSync('git ls-files "*.ts" "*.vue" ".github/**/*.yml"', { encoding: 'utf8' })
+      .split('\n').filter(Boolean).filter((f) => !f.startsWith('packages/'))
+    const lines: string[] = []
+    let bad = 0
+    for (const c of CANON) {
+      const copies = files.filter((f) => {
+        if (f === c.owner) return false
+        const txt = pool.tryReadText(f)
+        return txt !== null && c.pattern.test(stripComments(txt))
+      })
+      if (copies.length) {
+        bad += copies.length
+        lines.push(`  ✗ ${copies.length} file(s) carry their own ${c.job} instead of using ${c.use}:`)
+        for (const f of copies) lines.push(`      ${f}`)
+      } else {
+        lines.push(`  ✓ ${c.job.padEnd(22)} one implementation, in ${c.owner}`)
+      }
+    }
+    if (bad) {
+      lines.push(`\n✗ canon: ${bad} second implementation(s) of a job this tree derives once — fold them into the owner`)
+      return { ok: false, lines, summary: `${bad} duplicate(s)` }
+    }
+    lines.push(`\n✓ canon: ${CANON.length} job(s) checked over ${files.length} files — each has exactly one implementation, in the module that owns it`)
+    return { ok: true, lines, summary: `${CANON.length} jobs · ${files.length} files` }
+  },
+
+  'seal'(pool) {
+    const EXCLUDE = /(^|[/\\])(node_modules|\.git|\.claude|evidence)([/\\]|$)|\.vitepress[/\\](dist|cache)[/\\]|[/\\](en|bg|de|es|fr|ru|zh)[/\\]/
+    const FILES = [
+      ...pool.walk('.', new Set(['node_modules', '.git', '.claude', 'evidence']))
+        .filter((f) => f.endsWith('.md') && !EXCLUDE.test(f)),
+      '.zenodo.json', 'CITATION.cff', 'paper.tex',
+    ].filter((f, i, a) => a.indexOf(f) === i).sort()
+    const leaves: string[] = []
+    const flagged: { f: string; hit?: string; why?: string }[] = []
+    const lines: string[] = []
+    for (const f of FILES) {
+      const txt = pool.tryReadText(f)
+      if (txt === null) continue
+      const { binary, hit, why } = audit(txt)
+      const seal = toUuid(f + ':' + txt)
+      if (!binary) flagged.push({ f, hit, why })
+      leaves.push(seal)
+      lines.push((binary ? ' seal ' : ' FLAG ') + f.padEnd(22) + seal.slice(0, 13) + (binary ? '' : '   ← ' + hit + '  (' + why + ')'))
+    }
+    const root = merkleFold(leaves)
+    lines.push(`\ndeposit merkle root: ${root}`)
+    lines.push(flagged.length === 0
+      ? '\n✓ ALL SEALED — every citation live in the ledger.'
+      : '\n✗ ' + flagged.length + ' file(s) FLAGGED — reconcile before sealing:\n  ' + flagged.map((x) => x.f).join(', '))
+    return { ok: flagged.length === 0, lines, summary: `${leaves.length} files · ${flagged.length} flagged` }
+  },
+
+  'claims-gate'(pool) {
+    const ledger: { key: string }[] = __ledger()
+    const ledgerKeys = new Set(ledger.map((e) => e.key))
+    let bad = 0
+    const rows = addressed()
+    const lines: string[] = ['claims — recompute · gate · theorem-backing:']
+    for (const r of rows) {
+      const gate = computes(r.text).binary
+      const missing = r.theorems.filter((k) => !ledgerKeys.has(k))
+      const ok = r.ok && gate === 1 && missing.length === 0
+      if (!ok) bad++
+      const notes: string[] = []
+      if (!r.ok) notes.push('MISMATCH got "' + r.got + '" ≠ expect "' + r.expect + '"')
+      if (gate === 0) notes.push('TEXT DRAINS the honesty gate')
+      if (missing.length) notes.push('missing theorem(s): ' + missing.join(', '))
+      lines.push('  ' + (ok ? '✓' : '✗') + ' ' + r.id.padEnd(8) + (r.ok ? r.got.padEnd(16) : '') + (r.theorems.length ? '⊢ ' + r.theorems.length + ' theorem(s)' : '') + (notes.length ? '  — ' + notes.join('; ') : ''))
+    }
+    lines.push('\ncounts harmonise:')
+    const N = rows.length
+    const check = (label: string, got: unknown, want: unknown) => {
+      const ok = String(got) === String(want)
+      if (!ok) bad++
+      lines.push('  ' + (ok ? '✓' : '✗') + ' ' + label.padEnd(34) + got + (ok ? ' = ' : ' ≠ ') + want)
+    }
+    const val = (id: string) => rows.find((r) => r.id === id)?.got
+    check('the two coins (110 − 108)', val('coins'), 2)
+    check('|units of Z/9| = |S3|', val('unitn'), 6)
+    check('content-addressed boundaries', val('bounds'), (CLAIMS.find((c) => c.id === 'bounds')?.text.match(/\d+/) ?? [])[0])
+    for (const f of ['README.md', 'index.md']) {
+      const md = pool.tryReadText(f)
+      if (md === null) { lines.push('  ✗ ' + f + ': not found'); bad++; continue }
+      const m = md.match(/(\d+)\s+registered claims?/i)
+      if (!m) { lines.push('  ✗ ' + f.padEnd(34).slice(0, 34) + 'no "<N> registered claims" line'); bad++ }
+      else check(f + ' prose count', Number(m[1]), N)
+    }
+    lines.push('\nthe coins accounted (each receipt costs 2 coins, or the math does not continue):')
+    const fare = coins()
+    const receipts = pool.walk('src/receipts', new Set()).filter((f) => f.endsWith('.json')).length
+    const priceOk = fare === 2
+    if (!priceOk) bad++
+    lines.push('  ' + (priceOk ? '✓' : '✗') + ' price per receipt = coins() = ' + fare + (priceOk ? ' = 2 (the fare holds)' : ' ≠ 2 — the math does not continue'))
+    lines.push('  · receipts on file: ' + receipts + '  → cost = ' + receipts + ' × ' + fare + ' = ' + receipts * fare + ' coins, accounted into development')
+    lines.push(bad
+      ? '\n✗ claims-gate: ' + bad + ' finding(s) — a registered claim does not recompute, drains, lacks its theorem, a count is off, or the fare broke'
+      : '\n✓ claims-gate: all ' + N + ' registered claims recompute from src/ · counts harmonise · theorems backed · registry root ' + claimsRoot().slice(0, 13) + '… — "every claim recomputes" is TRUE over the registry (bounded, gated, accounted), not a slogan')
+    return { ok: bad === 0, lines, summary: `${N} claims · ${receipts} receipts` }
+  },
+
+  'theorem-pages-gate'(pool) {
+    const DIST = '.vitepress/dist/theorem'
+    const names = enumeratedNames()
+    const all: { key: string }[] = __ledger()
+    const ledger = all.filter((e) => !isComputedKey(e.key, names))
+    const lines: string[] = [`  · ${all.length - ledger.length} key(s) are computed from their name and are not pre-rendered — not holes`]
+    const present = ledger.map((e) => pool.exists(DIST + '/' + e.key + '.html'))
+    const { built, holes: holeAt, tail: tailAt } = staleTail(present)
+    const holes = holeAt.map((i) => ledger[i]!)
+    const tail = tailAt.map((i) => ledger[i]!)
+    let bad = 0
+    for (const e of holes) { lines.push('  ✗ no page: ' + e.key); bad++ }
+    for (const [i, e] of ledger.entries()) {
+      if (!present[i]) continue
+      const html = pool.readText(DIST + '/' + e.key + '.html')
+      if (!html.includes('itemprop="identifier"')) { lines.push('  ✗ no microdata: ' + e.key); bad++ }
+      if (!html.includes('animateTransform')) { lines.push('  ✗ no 7D animation: ' + e.key); bad++ }
+    }
+    if (tail.length) {
+      lines.push(built < 0
+        ? '\n✗ theorem-pages: nothing is built — ' + DIST + ' holds no page for any of the ' + ledger.length + ' ledger entries.'
+        : '\n✗ theorem-pages: the build is ' + tail.length + ' entr' + (tail.length === 1 ? 'y' : 'ies') + ' behind the ledger — pages stop at '
+          + ledger[built]!.key + ' and the ' + tail.length + ' sealed after it have none.')
+      lines.push('  This is the state of the BUILD, not a defect in those theorems: run `npm run docs:build`')
+      lines.push('  and run this again. ' + (bad ? bad + ' finding(s) above are about pages that ARE built.' : 'Nothing is wrong with any page that is built.'))
+      return { ok: false, lines, summary: `${tail.length} behind dist · ${bad} defect(s)` }
+    }
+    lines.push(bad
+      ? '\n✗ theorem-pages: ' + bad + ' finding(s) — a theorem lacks its referrer-able page, microdata, or 7D animation'
+      : '\n✓ theorem-pages: all ' + ledger.length + ' theorems have a referrer-able page with microdata + 7D animation')
+    return { ok: bad === 0, lines, summary: `${ledger.length} built · ${bad} defect(s)` }
+  },
+
+  'catalog'() {
+    const catalog = buildTheoremCatalog()
+    const findings = catalogFindings(catalog)
+    const unverified: string[] = []
+    let totalVariants = 0
+    let verifiedVariants = 0
+    const byStandard = new Map<string, { products: number; variants: number; verified: number }>()
+    for (const product of catalog.products) {
+      let okCount = 0
+      for (const variant of product.variants) {
+        totalVariants++
+        if (variant.verified) { verifiedVariants++; okCount++ }
+        else unverified.push(`${product.slug}:${String(variant.params.theorem ?? variant.address)}`)
+      }
+      const agg = byStandard.get(product.standard) ?? { products: 0, variants: 0, verified: 0 }
+      agg.products++
+      agg.variants += product.variants.length
+      agg.verified += okCount
+      byStandard.set(product.standard, agg)
+    }
+    const lines = [`catalog: ${catalog.products.length} products (${totalVariants} theorem variants · ${verifiedVariants}/${totalVariants} Lean-sealed) · pin ${catalog.pin.slice(0, 12)}…`]
+    for (const [std, agg] of [...byStandard.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+      lines.push(`  ✓ ${std.padEnd(30)} ${String(agg.products).padStart(3)} module(s) · ${agg.verified}/${agg.variants} Lean-sealed`)
+    }
+    if (findings.length > 0 || unverified.length > 0) {
+      for (const f of findings) lines.push(`  ✗ finding (src/catalog/index.ts): ${f}`)
+      for (const u of unverified) lines.push(`  ✗ unverified variant (src/catalog/index.ts): ${u}`)
+      return { ok: false, lines, summary: `${findings.length + unverified.length} finding(s)` }
+    }
+    return { ok: true, lines, summary: `${catalog.products.length} products · ${verifiedVariants} sealed` }
+  },
 }
 
 export function runGate(name: GateName): never {
@@ -642,4 +844,14 @@ const isMain = (() => {
     return Boolean(process.argv[1]) && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]!))
   } catch { return false }
 })()
-if (isMain) runFold()
+if (isMain) {
+  const g = arg('--gate')
+  if (g) {
+    if (!(FOLDED_NAMES as readonly string[]).includes(g)) {
+      console.log(`✗ gate-fold: unknown gate "${g}" — known: ${FOLDED_NAMES.join(', ')}`)
+      process.exit(1)
+    }
+    runGate(g as GateName)
+  }
+  runFold()
+}

@@ -22,8 +22,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SUITES = ['mcp-gate', 'hardcode-gate', 'mcp-check', 'environment', 'clay-conditions-self-test']
 const QPU_AUDIT_SHARDS = 32
 const QPU_AUDIT_CONCURRENCY = 2
-const QPU_AUDIT_TIMEOUT_S = 90
-const QPU_AUDIT_RETRIES = 2
+const QPU_AUDIT_TIMEOUT_S = 120
+const QPU_AUDIT_RETRIES = 3
 
 type Line = { court: string; verdict: 'PASS' | 'FAIL' | 'SKIPPED'; detail: string }
 type ParsedShard = {
@@ -49,7 +49,7 @@ const viaMcpAsync = (tool: string, args: object): Promise<string> =>
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
 
 const isTransientAuditStatus = (text: string): boolean =>
-  /"status":\s*(429|502|503|504|"TIMEOUT"|"UNREACHABLE")\b/.test(text) && !/"status":\s*"ANSWERED"/.test(text)
+  /"status":\s*(?:(?:429|502|503|504)\b|"(?:TIMEOUT|UNREACHABLE)")/.test(text) && !/"status":\s*"ANSWERED"/.test(text)
 
 const fetchAuditShard = async (i: number): Promise<string> => {
   let last = ''

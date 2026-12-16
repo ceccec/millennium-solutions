@@ -159,7 +159,7 @@ const CASES: Case[] = [
 
   // gates_fire — every refusing gate's negative control. On a dirty tree it refuses by name (it writes into tracked files);
   // on a clean tree the targeted control must fire, none may be untrusted, and an unknown filter must refuse rather than pass empty
-  { tool: 'gates_fire', name: 'on a dirty tree it refuses by name; on a clean tree the live sources control fires and none is untrusted', args: { only: 'sources' }, seconds: 300,
+  { tool: 'gates_fire', name: 'on a dirty tree it refuses by name; on a clean tree the targeted control fires and none is untrusted', args: { only: 'api-gates' }, seconds: 300,
     check: (t) => t.startsWith('REFUSED: the tree has uncommitted changes') ? null
       : need(/UNTRUSTED: 0 control\(s\)/.test(t) && !/✗/.test(t), t.split('\n').filter((l) => /✗|UNTRUSTED|FAILS ON A CLEAN TREE|NO-OP/.test(l)).slice(0, 4).join('; ') || 'no run and no refusal') },
   { tool: 'gates_fire', name: 'an unknown filter is refused, not a silent zero-control pass', args: { only: 'no_such_control_zz' },

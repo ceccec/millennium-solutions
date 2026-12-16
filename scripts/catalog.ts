@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 // CATALOG — verify the theorem-only QPU product catalog from all live Lean 4 modules and live ledger receipts.
 import { buildTheoremCatalog, catalogFindings } from '../src/catalog/index.ts'
+import { flag } from '../src/cli/index.ts'
+import { runGate } from './gate-fold.ts'
+
+if (!flag('--json') && !flag('--verbose')) runGate('catalog')
 
 const catalog = buildTheoremCatalog()
 const findings = catalogFindings(catalog)

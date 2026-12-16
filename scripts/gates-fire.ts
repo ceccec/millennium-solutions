@@ -21,6 +21,7 @@ import { readFileSync, writeFileSync, existsSync, copyFileSync, unlinkSync } fro
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { execSync } from 'node:child_process'
+import { arg } from '../src/cli/index.ts'
 
 // Returns BOTH the verdict and what the gate said. hitsol-8d's upgrade: a gate going red for the wrong
 // reason is indistinguishable from one going red for the right reason at the exit-code layer, so they assert
@@ -841,6 +842,9 @@ const CONTROLS: Control[] = [
       const e = l.find((x: { key: string; revoked?: boolean }) => !x.revoked && x.key.startsWith('lean_'))
       if (e) e.name += ' — proved by /theorem/a_key_that_was_never_sealed'
       return JSON.stringify(l, null, 2) + '\n' } },
+  { gate: 'qpu-benchmark', cmd: 'node scripts/qpu-benchmark.ts', file: 'src/iso/iec-9834-8-identifiers/binding.ts',
+    what: 'an unbound src/ prefix removed from the ISO filename-binding registry',
+    mutate: (s) => s.replace("  '0': { standard: 'ISO/IEC 9834-8', binding: 'iso/iec-9834-8-identifiers', domain: 'content-address' },\n", '') },
 
   // the control reintroduces the exact bug that nearly sealed a false statement: a shadow guard that matches
   // `=` but not the `:=` the binding chain has already been rewritten into.
@@ -948,8 +952,7 @@ for (const sig of ['SIGTERM', 'SIGINT'] as const) {
     process.exit(sig === 'SIGINT' ? 130 : 143)
   })
 }
-const onlyIdx = process.argv.indexOf('--only')
-const onlyFilter = onlyIdx >= 0 ? (process.argv[onlyIdx + 1] ?? '').trim() : ''
+const onlyFilter = (arg('--only') ?? '').trim()
 const SELECTED = onlyFilter ? CONTROLS.filter((c) => c.gate.includes(onlyFilter)) : CONTROLS
 if (onlyFilter && SELECTED.length === 0) {
   console.log(`✗ gates-fire: --only ${JSON.stringify(onlyFilter)} matched 0 controls`)

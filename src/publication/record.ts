@@ -27,8 +27,14 @@ import { serpTitle, fit } from '../7/serp.ts'
 // through the same matcher the ledger uses (theoremOfKey), so a page cannot show a formula that is not
 // the one the kernel checked, and a key with no theorem shows no formula rather than a template.
 const THMS = leanTheorems()
+const THMS_BY_NAME = new Map<string, (typeof THMS)[number][]>()
+for (const x of THMS) {
+  const arr = THMS_BY_NAME.get(x.name)
+  if (arr) arr.push(x)
+  else THMS_BY_NAME.set(x.name, [x])
+}
 const formulaOf = (key: string) => {
-  const t = theoremOfKey(key, THMS)
+  const t = theoremOfKey(key)
   if (t) return {
     statement: t.statement, tactic: t.tactic, leanFile: t.file, cases: domainOf(t.statement), ambiguous: '',
     mathml: toMathML(t.statement) ?? '', latex: toLatex(t.statement) ?? '',
@@ -63,7 +69,7 @@ const formulaOf = (key: string) => {
   // be resolved to one statement. Showing nothing is correct and unhelpful; the page says which keys DO
   // resolve, so the reader can cite one of them instead of guessing the way the matcher used to.
   const bare = key.replace(/^lean_/, '')
-  const shared = THMS.filter((x) => x.name === bare)
+  const shared = THMS_BY_NAME.get(bare) ?? []
   return {
     statement: '', tactic: '', leanFile: '', cases: 0, mathml: '', latex: '', publication: '', treeNodes: '[]', jsonld: '',
     ambiguous: shared.length > 1 ? shared.map((x) => `lean_${x.namespace.toLowerCase()}_${x.name} (${leanPathOf(x.file)})`).join(' · ') : '',
@@ -142,54 +148,53 @@ export const theoremRoutes = (): TheoremParams[] => {
     // the walk lives in src/api — one owner, so this builder, the gate that checks it and the feed
     // that advertises it cannot disagree about which keys exist.
     const paged = new Set(theoremKeys())
-    const discovered = ledger.map((e, i) => ({
-      params: {
-        // THE NAME AS SHOWN, NOT AS SEALED (2026-09-14): 1,017 revoked names were sealed carrying the Clay floor the author
-        // ordered removed. The ledger is append-only, so they stay as sealed; the page shows them without it and says so.
-        // THE HEADING, SHORT ENOUGH TO BE A HEADING. The ledger name carries the file, the declaration, up
-        // to 240 characters of Lean statement and the tactic that closed it — everything a record needs and
-        // far too much for an <h1>. VitePress derives <title> from the heading, so 2,828 theorem pages had
-        // shipped titles over the 60-character limit this repository enforces elsewhere, the longest of them
-        // 700. On a phone the heading was a wall of `(List.range 6).all (fun i => …)` where a title belongs.
-        //
-        // The statement is not lost: it is on the page, in its own <pre>, where it can be read as code. What
-        // is dropped from the HEADING is the part that was never a title. The ledger name is untouched —
-        // it is append-only, and rewriting 2,880 of them to tidy a page would be tampering with the record
-        // to fix the presentation of it.
-        short: shortHeading(withoutFloor(e.name)), b0: firstByte(e.receipt),
-        key: e.key, name: withoutFloor(e.name), floorStripped: withoutFloor(e.name) !== e.name, receipt: e.receipt, hues: withHues(ledger, i, N),
-        revoked: e.revoked === true, reason: e.reason ?? '', supersededBy: e.supersededBy ?? '',
-        // THE STATUS BELONGS IN THE TITLE, NOT ONLY IN THE BODY. 1,754 of 2,441 pages here serve a WITHDRAWN
-        // claim. Each says so in its body — and a search result shows the TITLE. So the URL said /theorem/,
-        // the title stated the claim, and only the body carried the status: two of the three surfaces a
-        // reader meets overclaimed, and the two that overclaimed are the two seen without opening the page.
-        //
-        // The address itself cannot move — the ledger is append-only and a resolvable URL is the point — so
-        // the title is where this is fixable. Interpolated as a PARAM beside the name, because that is what
-        // the title is built from; a Vue conditional in the heading would render for a human and leave the
-        // <title> untouched.
-        // OPEN, NOT WITHDRAWN, AND THE DIFFERENCE IS THE AUDIT. Every revoked row read "WITHDRAWN" — 1,676
-        // of them — which tells a reader the claim is dead. It is not. Audited by the reason recorded at
-        // the time: only 21 rest on FALSITY or CIRCULARITY, where no theorem could ever carry them. The
-        // rest computed, and were revoked because nobody wrote the proof.
-        //
-        // A claim that computes and lacks a proof is OPEN WORK. Publishing it as withdrawn hides the
-        // largest recoverable asset in this deposit behind a word that means the opposite, and fifteen of
-        // them were closed today in one file to show the label was wrong.
-        statusPrefix: e.revoked !== true ? ''
-          : e.supersededBy ? 'CARRIED — '
-          : /circular by construction|no longer in src\/proof|orphaned|recomputes FALSE|does not recompute/i.test(String(e.reason ?? ''))
-            ? 'WITHDRAWN — '
-            : 'OPEN — ',
-        openForProof: e.revoked === true && !e.supersededBy
-          && !/circular by construction|no longer in src\/proof|orphaned|recomputes FALSE|does not recompute/i.test(String(e.reason ?? '')),
-        ...formulaOf(e.key),
-      },
-    }))
-      // filtered AFTER the map so each entry keeps its LEDGER index: withHues reads a row's neighbours by
-      // position, and filtering first renumbered them — the page would have shown the colours of a different
-      // row and nothing would have said so.
-      .filter((p) => paged.has(p.params.key))
+    const discovered: { params: Record<string, unknown> }[] = []
+    for (let i = 0; i < N; i++) {
+      const e = ledger[i]!
+      if (!paged.has(e.key)) continue
+      const withdrawn = /circular by construction|no longer in src\/proof|orphaned|recomputes FALSE|does not recompute/i.test(String(e.reason ?? ''))
+      discovered.push({
+        params: {
+          // THE NAME AS SHOWN, NOT AS SEALED (2026-09-14): 1,017 revoked names were sealed carrying the Clay floor the author
+          // ordered removed. The ledger is append-only, so they stay as sealed; the page shows them without it and says so.
+          // THE HEADING, SHORT ENOUGH TO BE A HEADING. The ledger name carries the file, the declaration, up
+          // to 240 characters of Lean statement and the tactic that closed it — everything a record needs and
+          // far too much for an <h1>. VitePress derives <title> from the heading, so 2,828 theorem pages had
+          // shipped titles over the 60-character limit this repository enforces elsewhere, the longest of them
+          // 700. On a phone the heading was a wall of `(List.range 6).all (fun i => …)` where a title belongs.
+          //
+          // The statement is not lost: it is on the page, in its own <pre>, where it can be read as code. What
+          // is dropped from the HEADING is the part that was never a title. The ledger name is untouched —
+          // it is append-only, and rewriting 2,880 of them to tidy a page would be tampering with the record
+          // to fix the presentation of it.
+          short: shortHeading(withoutFloor(e.name)), b0: firstByte(e.receipt),
+          key: e.key, name: withoutFloor(e.name), floorStripped: withoutFloor(e.name) !== e.name, receipt: e.receipt, hues: withHues(ledger, i, N),
+          revoked: e.revoked === true, reason: e.reason ?? '', supersededBy: e.supersededBy ?? '',
+          // THE STATUS BELONGS IN THE TITLE, NOT ONLY IN THE BODY. 1,754 of 2,441 pages here serve a WITHDRAWN
+          // claim. Each says so in its body — and a search result shows the TITLE. So the URL said /theorem/,
+          // the title stated the claim, and only the body carried the status: two of the three surfaces a
+          // reader meets overclaimed, and the two that overclaimed are the two seen without opening the page.
+          //
+          // The address itself cannot move — the ledger is append-only and a resolvable URL is the point — so
+          // the title is where this is fixable. Interpolated as a PARAM beside the name, because that is what
+          // the title is built from; a Vue conditional in the heading would render for a human and leave the
+          // <title> untouched.
+          // OPEN, NOT WITHDRAWN, AND THE DIFFERENCE IS THE AUDIT. Every revoked row read "WITHDRAWN" — 1,676
+          // of them — which tells a reader the claim is dead. It is not. Audited by the reason recorded at
+          // the time: only 21 rest on FALSITY or CIRCULARITY, where no theorem could ever carry them. The
+          // rest computed, and were revoked because nobody wrote the proof.
+          //
+          // A claim that computes and lacks a proof is OPEN WORK. Publishing it as withdrawn hides the
+          // largest recoverable asset in this deposit behind a word that means the opposite, and fifteen of
+          // them were closed today in one file to show the label was wrong.
+          statusPrefix: e.revoked !== true ? ''
+            : e.supersededBy ? 'CARRIED — '
+            : withdrawn ? 'WITHDRAWN — ' : 'OPEN — ',
+          openForProof: e.revoked === true && !e.supersededBy && !withdrawn,
+          ...formulaOf(e.key),
+        },
+      })
+    }
 
     // 2 · the seven Millennium-floor theorems — Lean proof (from index.lean) + qualified outlet, one template
     const seven = Object.keys(MILLENNIUM).map((key) => {

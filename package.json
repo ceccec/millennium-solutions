@@ -119,6 +119,7 @@
     "metrics": "node scripts/metrics.ts",
     "metrics:verify": "node scripts/metrics.ts --verify",
     "attest:live": "node scripts/attest-live.ts",
+    "qpu:bench": "node scripts/qpu-benchmark.ts",
     "quantum-field": "node scripts/quantum-field.ts",
     "zenodo": "node scripts/zenodo-gate.ts",
     "zenodo:write": "node scripts/zenodo-theorems.ts --write",

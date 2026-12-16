@@ -145,6 +145,7 @@ export const runByChain = (): Set<string> => {
 export const UNRUN_BY_DESIGN: Record<string, string> = {
   'bench-hex': 'a benchmark: its output is a measurement, not a verdict, and timings vary by machine',
   'bench-hexbit': 'the same — and its result is sealed in speed.lean, which every chain does check',
+  'qpu-benchmark': 'a benchmark: measures classical throughput, ISO entropy and optional live QPU telemetry; timings vary by machine',
   cern: 'reaches opendata.cern.ch; ~15 minutes of network, and the portal is not ours to poll on each commit',
   'doi-resolve': 'resolves external DOIs; a registry outage would fail a build about this tree',
   'zenodo-verify': 'reaches Zenodo; same reason',
