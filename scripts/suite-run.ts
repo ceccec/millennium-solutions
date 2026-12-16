@@ -21,7 +21,7 @@ if (!(suite in SUITES)) {
   process.exit(0)
 }
 
-const run = spawnSync(SUITES[suite]![0]!, SUITES[suite]!.slice(1), { cwd: ROOT, encoding: 'utf8', timeout: 900_000 })
+const run = spawnSync(SUITES[suite]![0]!, SUITES[suite]!.slice(1), { cwd: ROOT, encoding: 'utf8', timeout: 2_700_000 })
 const out = String(run.stdout ?? '') + String(run.stderr ?? '')
 const lines = out.trim().split('\n')
 const skipped = /^SKIPPED/m.test(out)

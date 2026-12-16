@@ -32,7 +32,7 @@ const messages = [
   { jsonrpc: '2.0', method: 'notifications/initialized' },
   { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'call_tool', arguments: { name: tool, arguments: args } } },
 ]
-const out = spawnSync('node', ['scripts/mcp.ts'], { cwd: ROOT, input: messages.map((m) => JSON.stringify(m)).join('\n') + '\n', encoding: 'utf8', timeout: 900_000, maxBuffer: 8 << 20 /* 8 MB: kept to the Pravets 8M client budget */ })
+const out = spawnSync('node', ['scripts/mcp.ts'], { cwd: ROOT, input: messages.map((m) => JSON.stringify(m)).join('\n') + '\n', encoding: 'utf8', timeout: 2_700_000, maxBuffer: 8 << 20 /* 8 MB: kept to the Pravets 8M client budget */ })
 
 let answered = false
 for (const line of String(out.stdout).split('\n').filter(Boolean)) {

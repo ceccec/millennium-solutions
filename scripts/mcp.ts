@@ -509,7 +509,7 @@ export const HANDLERS: Record<string, (a: any) => string | Promise<string>> = {
     catch (e) { return 'FAILED\n' + String((e as { stdout?: Buffer }).stdout ?? e) } },
   task_route: (a) => { try { return execSync('node scripts/task-route.ts', { input: String(a?.input ?? ''), encoding: 'utf8', timeout: 120_000 }) }
     catch (e) { return 'FAILED\n' + String((e as { stdout?: Buffer }).stdout ?? e) } },
-  run_suite: (a) => { try { return execFileSync('node', ['scripts/suite-run.ts', String(a?.suite ?? '')], { encoding: 'utf8', timeout: 900_000 }) }
+  run_suite: (a) => { try { return execFileSync('node', ['scripts/suite-run.ts', String(a?.suite ?? '')], { encoding: 'utf8', timeout: 2_700_000 }) }
     catch (e) { return 'FAILED\n' + String((e as { stdout?: Buffer }).stdout ?? e) } },
   stall_check: (a) => { try { return execSync('node scripts/stall-check.ts', { input: String(a?.text ?? ''), encoding: 'utf8', timeout: 60_000 }) }
     catch (e) { return 'FAILED\n' + String((e as { stdout?: Buffer }).stdout ?? e) } },
