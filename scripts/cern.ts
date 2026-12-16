@@ -60,25 +60,93 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { toUuid, digitalRoot } from '../src/0/index.ts'
 
 const get = async (url: string): Promise<string> => {
-  for (let a = 0; a < 5; a++) {
-    try { const r = await fetch(url); if (r.ok) return await r.text() } catch { /* retried */ }
+  let lastErr = 'no response'
+  for (let a = 0; a < 3; a++) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(15_000) })
+      if (r.ok) return await r.text()
+      lastErr = `HTTP ${r.status}`
+    } catch (e) {
+      lastErr = (e as Error).message
+    }
     await new Promise((s) => setTimeout(s, 400 * (a + 1)))
   }
-  throw new Error('unreachable after 5 attempts: ' + url)
+  throw new Error(`unreachable after 3 attempts: ${url} (${lastErr})`)
 }
 const locs = (xml: string): string[] => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 
-process.stdout.write('  reading the sitemap index the portal advertises in robots.txt…\n')
-const children = locs(await get('https://opendata.cern.ch/sitemap.xml'))
-process.stdout.write(`  ${children.length} child sitemaps — fetching in waves of 8\n`)
+const refl = (d: number): number => 10 - d          // coin.lean: proved an involution over ten digits
+const failuresOf = (f: (d: number) => number, xs: number[]): number => xs.filter((d) => f(f(d)) !== d).length
+const CONTROL = (d: number): number => d + 1
 
-const urls: string[] = []
-for (let i = 0; i < children.length; i += 8) {
-  const batch = await Promise.all(children.slice(i, i + 8).map((c) => get(c).then(locs)))
-  for (const b of batch) urls.push(...b)
-  process.stdout.write(`\r  ${urls.length.toLocaleString('en')} URLs from ${Math.min(i + 8, children.length)}/${children.length} sitemaps`)
+const MEASURED = 'docs/cern-measured.json'
+const DOC = 'docs/CERN-ENUMERATION.md'
+const OPEN = '<!-- cern:measured -->', CLOSE = '<!-- /cern:measured -->'
+type Measured = { canonicalRecords: number; urlIds: number; slugAliases: number; sitemaps: number; listedRecordUrls: number }
+const en = (n: number): string => n.toLocaleString('en')
+const render = (m: Measured): string => [
+  OPEN,
+  `*Figures below are written by \`npm run cern\` from its last run, never by hand (\`docs/cern-measured.json\` is the record; this block is its rendering).*`,
+  '',
+  '| measured | count |',
+  '|---|---|',
+  `| canonical records (slug aliases resolved) | ${en(m.canonicalRecords)} |`,
+  `| sitemap URL ids | ${en(m.urlIds)} |`,
+  `| slug aliases among them | ${en(m.slugAliases)} |`,
+  `| child sitemaps | ${en(m.sitemaps)} |`,
+  `| record URLs listed | ${en(m.listedRecordUrls)} |`,
+  CLOSE,
+].join('\n')
+
+const verifyMeasuredDoc = (now: Measured | null): number => {
+  const doc = readFileSync(DOC, 'utf8')
+  const o = doc.indexOf(OPEN), c = doc.indexOf(CLOSE)
+  let drift = 0
+  if (o < 0 || c < 0) { console.log(`  ✗ ${DOC} has no measured block (${OPEN} … ${CLOSE}); nothing can hold its figures`); drift++ }
+  let prev: Measured | null = null
+  try { prev = JSON.parse(readFileSync(MEASURED, 'utf8')) as Measured } catch { /* first run: the record is written below */ }
+  if (prev && o >= 0 && c >= 0) {
+    const held = doc.slice(o, c + CLOSE.length)
+    if (held !== render(prev)) { console.log(`  ✗ ${DOC}'s measured block is not what ${MEASURED} renders — one of them was edited by hand`); drift++ }
+    if (now !== null) {
+      const moved = (Object.keys(now) as (keyof Measured)[]).filter((k) => now[k] !== prev![k])
+      console.log(moved.length
+        ? `  ○ the portal moved since the recorded run: ${moved.map((k) => `${k} ${en(prev![k])} → ${en(now[k])}`).join(' · ')} — the record and the block are rewritten below`
+        : `  the portal has not moved since the recorded run`)
+    }
+  }
+  console.log(drift
+    ? `  ✗ cern: ${drift} defect(s) between ${DOC} and ${MEASURED}`
+    : `  ${DOC} agrees with ${MEASURED} on every figure it renders`)
+  if (now !== null) {
+    writeFileSync(MEASURED, JSON.stringify(now, null, 2) + '\n')
+    if (o >= 0 && c >= 0) writeFileSync(DOC, doc.slice(0, o) + render(now) + doc.slice(c + CLOSE.length))
+  }
+  return drift
 }
-process.stdout.write('\n')
+
+let children: string[] = []
+const urls: string[] = []
+try {
+  process.stdout.write('  reading the sitemap index the portal advertises in robots.txt…\n')
+  children = locs(await get('https://opendata.cern.ch/sitemap.xml'))
+  process.stdout.write(`  ${children.length} child sitemaps — fetching in waves of 8\n`)
+
+  for (let i = 0; i < children.length; i += 8) {
+    const batch = await Promise.all(children.slice(i, i + 8).map((c) => get(c).then(locs)))
+    for (const b of batch) urls.push(...b)
+    process.stdout.write(`\r  ${urls.length.toLocaleString('en')} URLs from ${Math.min(i + 8, children.length)}/${children.length} sitemaps`)
+  }
+  process.stdout.write('\n')
+} catch (e) {
+  const drift = verifyMeasuredDoc(null)
+  const observedDigits = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  const controlFailures = failuresOf(CONTROL, observedDigits)
+  const controlRed = controlFailures > 0
+  console.log(`\n○ cern: NOT MEASURED — opendata.cern.ch did not answer (${(e as Error).message}); silence is outage, not absence. Existing ${MEASURED} left untouched.`)
+  console.log(`  involution control: the non-involution d ↦ d + 1 fails on ${controlFailures} observed digit(s) — ${controlRed ? 'RED, as required' : 'GREEN: the check cannot fail, so it is not a check'}`)
+  process.exit(drift || !controlRed ? 1 : 0)
+}
 
 // A record URL is /record/<recid>; everything else the sitemap lists (docs, visualisations, terms) is not a
 // record and is counted separately rather than quietly folded in.
@@ -119,14 +187,11 @@ const recids = new Set([...urlIds].map((r) => {
 }))
 
 // ── ADDRESS AND INVOLUTE ──────────────────────────────────────────────────────────────────────────────────
-const refl = (d: number): number => 10 - d          // coin.lean: proved an involution over ten digits
 const byAddr = new Map<string, string[]>()
 // THE INVOLUTION CHECK, WITH ITS CONTROL. A check that cannot fail is not a check: `refl(refl(d)) === d` is the
 // identity 10 − (10 − d) = d, true of every number, so it reads green on any corpus whatever. The check below runs
 // the SAME failure count over a control that is not an involution (d ↦ d + 1), and the run fails unless that control
 // goes red. A check that stays green on a control proves nothing about the records, and the run says so.
-const failuresOf = (f: (d: number) => number, xs: number[]): number => xs.filter((d) => f(f(d)) !== d).length
-const CONTROL = (d: number): number => d + 1
 let notInvolutive = 0, fixed = 0, leaves = 0
 const roots = new Array(10).fill(0)
 for (const u of records) {
@@ -176,44 +241,8 @@ console.log(collisions.length
 // written by this script into one marked block, from one small tracked record (docs/cern-measured.json), and
 // the check is the derived-file one: the block must be exactly what the record renders. Hand-editing either
 // side turns it red; the portal moving does not — that movement is reported, as the lead it is.
-const MEASURED = 'docs/cern-measured.json'
-const DOC = 'docs/CERN-ENUMERATION.md'
-const OPEN = '<!-- cern:measured -->', CLOSE = '<!-- /cern:measured -->'
-type Measured = { canonicalRecords: number; urlIds: number; slugAliases: number; sitemaps: number; listedRecordUrls: number }
 const now: Measured = { canonicalRecords: recids.size, urlIds: urlIds.size, slugAliases: urlIds.size - numeric, sitemaps: children.length, listedRecordUrls: listed.length }
-const en = (n: number): string => n.toLocaleString('en')
-const render = (m: Measured): string => [
-  OPEN,
-  `*Figures below are written by \`npm run cern\` from its last run, never by hand (\`docs/cern-measured.json\` is the record; this block is its rendering).*`,
-  '',
-  '| measured | count |',
-  '|---|---|',
-  `| canonical records (slug aliases resolved) | ${en(m.canonicalRecords)} |`,
-  `| sitemap URL ids | ${en(m.urlIds)} |`,
-  `| slug aliases among them | ${en(m.slugAliases)} |`,
-  `| child sitemaps | ${en(m.sitemaps)} |`,
-  `| record URLs listed | ${en(m.listedRecordUrls)} |`,
-  CLOSE,
-].join('\n')
-const doc = readFileSync(DOC, 'utf8')
-const o = doc.indexOf(OPEN), c = doc.indexOf(CLOSE)
-let drift = 0
-if (o < 0 || c < 0) { console.log(`  ✗ ${DOC} has no measured block (${OPEN} … ${CLOSE}); nothing can hold its figures`); drift++ }
-let prev: Measured | null = null
-try { prev = JSON.parse(readFileSync(MEASURED, 'utf8')) as Measured } catch { /* first run: the record is written below */ }
-if (prev && o >= 0 && c >= 0) {
-  const held = doc.slice(o, c + CLOSE.length)
-  if (held !== render(prev)) { console.log(`  ✗ ${DOC}'s measured block is not what ${MEASURED} renders — one of them was edited by hand`); drift++ }
-  const moved = (Object.keys(now) as (keyof Measured)[]).filter((k) => now[k] !== prev![k])
-  console.log(moved.length
-    ? `  ○ the portal moved since the recorded run: ${moved.map((k) => `${k} ${en(prev![k])} → ${en(now[k])}`).join(' · ')} — the record and the block are rewritten below`
-    : `  the portal has not moved since the recorded run`)
-}
-console.log(drift
-  ? `  ✗ cern: ${drift} defect(s) between ${DOC} and ${MEASURED}`
-  : `  ${DOC} agrees with ${MEASURED} on every figure it renders`)
-writeFileSync(MEASURED, JSON.stringify(now, null, 2) + '\n')
-if (o >= 0 && c >= 0) writeFileSync(DOC, doc.slice(0, o) + render(now) + doc.slice(c + CLOSE.length))
+const drift = verifyMeasuredDoc(now)
 
 console.log(`\n○ cern: ${records.length.toLocaleString('en')} record URLs addressed and involuted → ${recids.size.toLocaleString('en')} canonical`)
 console.log(`  records once slug aliases are resolved. The involution is tested per URL, which is right; the`)

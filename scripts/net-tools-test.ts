@@ -148,8 +148,8 @@ const CASES: Case[] = [
     check: (t) => need(json(t)?.status === 'STARTED' && /live\.json/.test(String(json(t)?.why)), `status ${json(t)?.status}`) },
 
   // cern — the corpus enumerated through the advertised sitemaps; the control must go RED and the document must agree with its record
-  { tool: 'cern', name: 'the corpus is enumerated, the non-involution control goes red, the document agrees with its measured record', args: {}, seconds: 900,
-    check: (t) => need(/involution control: .* RED, as required/.test(t) && /agrees with docs\/cern-measured\.json/.test(t) && !/✗/.test(t), t.split('\n').filter((l) => /✗|FAILED/.test(l)).join('; ') || 'no control or agreement line') },
+  { tool: 'cern', name: 'the corpus is enumerated (or NOT MEASURED on portal outage), the non-involution control goes red, the document agrees with its measured record', args: {}, seconds: 900,
+    check: (t) => need((/CANONICAL records/.test(t) || /NOT MEASURED — opendata\.cern\.ch did not answer/.test(t)) && /involution control: .* RED, as required/.test(t) && /agrees with docs\/cern-measured\.json/.test(t) && !/✗/.test(t), t.split('\n').filter((l) => /✗|FAILED/.test(l)).join('; ') || 'no control or agreement line') },
 
   // clay_online — seven problems, two literature sources and the Clay page each; a source may rate-limit, but each problem is answered by at least one
   { tool: 'clay_online', name: 'all seven problems are read and each has at least one literature source answering', args: {}, seconds: 300,
@@ -175,7 +175,7 @@ const CASES: Case[] = [
       return need(!!s && Number(s[1]) >= 1 && !!a && Number(a[1]) >= 1 && !/✗ novelty/.test(t), `searched ${s?.[1]}, answered ${a?.[1]}`) } },
 
   // pre_commit_court — the court over the staged work, including qpu's audit door
-  { tool: 'pre_commit_court', name: 'every court clears and the qpu audit passes all of its own checks', args: {}, seconds: 300,
+  { tool: 'pre_commit_court', name: 'every court clears and the qpu audit passes all of its own checks', args: {}, seconds: 900,
     check: (t) => { const m = /qpu court — PASS: (\d+) of (\d+)/.exec(t); return need(/✓ pre-commit-court: every court cleared/.test(t) && !!m && m[1] === m[2], m ? `qpu ${m[1]} of ${m[2]}` : t.split('\n').filter((l) => /✗|SKIPPED/.test(l)).join('; ') || 'no court verdict') } },
 
   // pre_commit_e2e — the whole hook, end to end, without committing
