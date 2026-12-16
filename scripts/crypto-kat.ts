@@ -45,6 +45,16 @@ import {
   xmssVerify,
   sealFirmwareArtifact,
   verifyArtifactTamper,
+  NSA_PROHIBITED_ALGORITHMS,
+  evaluateCbomEntry,
+  runShardedCbom,
+  getRfc6962InclusionProof,
+  verifyRfc6962InclusionProof,
+  detectWeakCryptoEvents,
+  createLegacyWaiver,
+  signCnsa2Dossier,
+  verifyCnsa2Dossier,
+  type CbomEntry,
   type MlKemVariant,
   type MlDsaVariant,
   type SlhDsaVariant,
@@ -404,6 +414,134 @@ console.log('\npost-quantum — NIST SP 800-208 stateful LMS (SHA-256/192 & SHA-
   )
 }
 
+console.log('\npost-quantum — NSA PP-26-4956 Action 1 (Sharded CBOM + RFC 6962 SHA-384 proofs) & Action 6 (Weak-Crypto + ML-DSA-87 Dossier):')
+{
+  const throwMsg = (fn: () => unknown): string => {
+    try {
+      fn()
+      return ''
+    } catch (err) {
+      return (err as Error).message
+    }
+  }
+
+  const allProhibitedFlagged = NSA_PROHIBITED_ALGORITHMS.every((alg) => {
+    const isTls = alg.startsWith('TLSv1.')
+    const ev = evaluateCbomEntry({
+      host: `prohibited-${alg.toLowerCase()}.example`,
+      tlsVersion: isTls ? alg : 'TLSv1.3',
+      algorithms: isTls ? ['ML-KEM-1024', 'AES-256-GCM'] : ['ML-KEM-1024', alg],
+    })
+    return !ev.compliant && ev.prohibited.includes(alg) && ev.violations.some((v) => v.includes(alg))
+  })
+  check(
+    allProhibitedFlagged,
+    `evaluateCbomEntry flags every one of ${NSA_PROHIBITED_ALGORITHMS.length} NSA-prohibited algorithms & weak TLS versions`,
+  )
+
+  const transitionalEval = evaluateCbomEntry({
+    host: 'transitional.example',
+    tlsVersion: 'TLSv1.3',
+    algorithms: ['ECDSA-P384', 'SHA-384', 'AES-256-GCM'],
+  })
+  check(
+    !transitionalEval.compliant && transitionalEval.cnsa1TransitionalOnly && transitionalEval.transitional.includes('ECDSA-P384'),
+    'evaluateCbomEntry distinguishes CNSA 1.0 P-384 transitional profile from full CNSA 2.0 compliance',
+  )
+
+  const cleanFleet: CbomEntry[] = [
+    { host: 'alpha.example', tlsVersion: 'TLSv1.3', algorithms: ['ML-KEM-1024', 'ML-DSA-87', 'AES-256-GCM', 'SHA-384'] },
+    { host: 'beta.example', tlsVersion: 'TLSv1.3', algorithms: ['ML-DSA-87', 'SHA-512', 'LMS_SHA256_M24_H5'] },
+    { host: 'gamma.example', tlsVersion: 'TLSv1.3', algorithms: ['ML-KEM-1024', 'XMSS_SHA2_5_256', 'AES-256-GCM'] },
+    { host: 'delta.example', tlsVersion: 'TLSv1.3', algorithms: ['ML-KEM-1024', 'ML-DSA-87', 'SHA-384'] },
+    { host: 'epsilon.example', tlsVersion: 'TLSv1.3', algorithms: ['ML-KEM-1024', 'LMS', 'AES-256-GCM', 'SHA-512'] },
+  ]
+  const cbomCache = new Map()
+  const run1 = runShardedCbom(cleanFleet, 3, cbomCache)
+  const run2 = runShardedCbom(cleanFleet, 3, cbomCache)
+  check(
+    run1.ok && run1.totalHosts === 5 && run1.recomputed === 5 && run1.cacheHits === 0
+      && run2.ok && run2.totalHosts === 5 && run2.cacheHits === 5 && run2.recomputed === 0
+      && run1.merkleRoot === run2.merkleRoot && run1.merkleRoot.length === 96,
+    'runShardedCbom covers 5 hosts once across 3 shards and hits 100% content-addressed cache on re-run',
+  )
+
+  const allProofsValid = run1.leaves.every((leaf, idx) =>
+    verifyRfc6962InclusionProof(leaf, getRfc6962InclusionProof(run1.tree, idx), run1.merkleRoot))
+  const proof0 = getRfc6962InclusionProof(run1.tree, 0)
+  const badSiblingProof = {
+    ...proof0,
+    steps: proof0.steps.map((s, i) => (i === 0 ? { ...s, siblingHash: (s.siblingHash[0] === '0' ? '1' : '0') + s.siblingHash.slice(1) } : s)),
+  }
+  const secondPreimageAttack = run1.tree.rootNode?.left && run1.tree.rootNode?.right
+    ? Buffer.concat([Uint8Array.of(0x01), run1.tree.rootNode.left.hash, run1.tree.rootNode.right.hash])
+    : Uint8Array.alloc(0)
+  check(
+    allProofsValid
+      && !verifyRfc6962InclusionProof('tampered-leaf', proof0, run1.merkleRoot)
+      && !verifyRfc6962InclusionProof(run1.leaves[0]!, badSiblingProof, run1.merkleRoot)
+      && !verifyRfc6962InclusionProof(
+        secondPreimageAttack,
+        { leafIndex: 0, totalLeaves: 1, leafHash: run1.merkleRoot, steps: [] },
+        run1.merkleRoot,
+      ),
+    'RFC 6962 §2.1 SHA-384 inclusion proofs verify all 5 leaves & refuse altered leaf, sibling, and 0x00/0x01 forgery',
+  )
+
+  const telemetryClean = detectWeakCryptoEvents([
+    { host: 'alpha.example', tlsVersion: 'TLSv1.3', cipherSuite: 'TLS_AES_256_GCM_SHA384', keyExchange: 'ML-KEM-1024' },
+  ])
+  const telemetryWeak = detectWeakCryptoEvents([
+    { host: 'alpha.example', tlsVersion: 'TLSv1.3', cipherSuite: 'TLS_AES_256_GCM_SHA384', keyExchange: 'ML-KEM-1024' },
+    { host: 'legacy-tls.example', tlsVersion: 'TLSv1.2', cipherSuite: 'TLS_RSA_WITH_AES_128_CBC_SHA', keyExchange: 'secp256k1' },
+  ])
+  check(
+    telemetryClean.clean && telemetryClean.flaggedCount === 0 && !telemetryWeak.clean && telemetryWeak.flaggedCount === 1,
+    'detectWeakCryptoEvents clears clean TLSv1.3/AES-256-GCM telemetry and flags residual TLSv1.2/CBC/secp256k1',
+  )
+
+  const waiver = createLegacyWaiver({
+    host: 'legacy-evm.example',
+    algorithm: 'secp256k1',
+    isolationControl: 'network-isolated-settlement-vlan',
+    replacementDeadline: '2030-12-31',
+    owner: 'platform-security',
+  })
+  check(
+    waiver.status === 'isolated' && waiver.id.length === 36
+      && throwMsg(() => createLegacyWaiver({
+        host: 'late.example', algorithm: 'RSA-2048', isolationControl: 'vlan', replacementDeadline: '2031-01-01', owner: 'ops',
+      })).includes('LEGACY_WAIVER_DEADLINE_EXCEEDED')
+      && throwMsg(() => createLegacyWaiver({
+        host: 'unisolated.example', algorithm: 'RSA-2048', isolationControl: '   ', replacementDeadline: '2030-06-01', owner: 'ops',
+      })).includes('LEGACY_WAIVER_UNISOLATED'),
+    'createLegacyWaiver validates isolated legacy waivers (<= 2030-12-31) and refuses late or unisolated systems',
+  )
+
+  const dossierKp = generateMlDsaKeyPair('ml-dsa-87')
+  const wrongDossierKp = generateMlDsaKeyPair('ml-dsa-87')
+  const signedDossier = signCnsa2Dossier(dossierKp.privateKey, dossierKp.publicKey, {
+    generatedAt: '2026-12-16T00:00:00Z',
+    cbomSummary: { ok: run1.ok, totalHosts: run1.totalHosts, compliantHosts: 5, nonCompliantHosts: 0 },
+    cbomMerkleRoot: run1.merkleRoot,
+    weakCryptoSummary: telemetryClean,
+    waivers: [waiver],
+    nvdCveAlerts: [],
+  })
+  const tamperedRootDossier = { ...signedDossier, payload: { ...signedDossier.payload, cbomMerkleRoot: '0'.repeat(96) } }
+  const tamperedSigDossier = { ...signedDossier, signature: Buffer.from(signedDossier.signature) }
+  tamperedSigDossier.signature[0] ^= 1
+  check(
+    signedDossier.algorithm === 'ml-dsa-87'
+      && signedDossier.signature.length === PQC_SPEC.dsa['ml-dsa-87'].signatureBytes
+      && verifyCnsa2Dossier(dossierKp.publicKey, signedDossier).valid
+      && !verifyCnsa2Dossier(dossierKp.publicKey, tamperedRootDossier).valid
+      && !verifyCnsa2Dossier(dossierKp.publicKey, tamperedSigDossier).valid
+      && !verifyCnsa2Dossier(wrongDossierKp.publicKey, signedDossier).valid,
+    'signCnsa2Dossier + verifyCnsa2Dossier (ML-DSA-87 + SHA-384) verifies dossier & refuses payload/signature/key forgery',
+  )
+}
+
 console.log('\nCloudflare Workers CNSA 2.0 runtime config (wrangler.jsonc):')
 {
   const rawWrangler = readFileSync('wrangler.jsonc', 'utf8')
@@ -427,6 +565,6 @@ console.log('\nCloudflare Workers CNSA 2.0 runtime config (wrangler.jsonc):')
 
 console.log(bad
   ? `\n✗ crypto-kat: ${bad} check(s) failed — a primitive here does not do what its name says`
-  : '\n✓ crypto-kat: SHA-384/SHA-512, Ed25519, FIPS 203 ML-KEM (512/768/1024 + AES-256-GCM AEAD), FIPS 204 ML-DSA (44/65/87), FIPS 205 SLH-DSA (128s/192s/256s), SP 800-208 LMS/XMSS, hybrid Ed25519+ML-DSA-65/87 containers, and wrangler.jsonc webcrypto_modern_algorithms agree with standards & refuse every forgery.'
+  : '\n✓ crypto-kat: SHA-384/SHA-512, Ed25519, FIPS 203 ML-KEM (512/768/1024 + AES-256-GCM AEAD), FIPS 204 ML-DSA (44/65/87), FIPS 205 SLH-DSA (128s/192s/256s), SP 800-208 LMS/XMSS, Action 1 sharded CBOM + RFC 6962 SHA-384 proofs, Action 6 weak-crypto + ML-DSA-87 dossier, hybrid Ed25519+ML-DSA-65/87 containers, and wrangler.jsonc webcrypto_modern_algorithms agree with standards & refuse every forgery.'
     + '\n  Honest: backed by Node/OpenSSL native primitives and published standards (not FIPS 140-3 accredited lab certification), plus a partial integer factoriser on 2^999 + 1.')
 process.exit(bad ? 1 : 0)
