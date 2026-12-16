@@ -78,6 +78,25 @@ if (builtPqc.sha384Hex('abc') !== sourcePqc.sha384Hex('abc')) throw new Error('d
 if (builtPqc.CNSA2_PROFILE.kem !== 'ml-kem-1024' || builtPqc.CNSA2_PROFILE.dsa !== 'ml-dsa-87') throw new Error('dist/pqc CNSA2_PROFILE mismatch')
 console.log(`✓ dist/pqc: ${Object.keys(builtPqc).length} exports · sha384Hex & CNSA2_PROFILE agree with the source`)
 
+const jsFiles = files.filter((f) => f.endsWith('.js')).sort()
+const distManifest = JSON.stringify({
+  package: '@ceccec/millennium-solutions',
+  modules: jsFiles.map((f) => ({ path: f, sha384: builtPqc.sha384Hex(readFileSync(f)) })),
+})
+const manifestBytes = Buffer.from(distManifest, 'utf8')
+const lmsSigner = builtPqc.createLmsSigner('LMS_SHA256_M24_H5')
+const lmsBundle = builtPqc.sealFirmwareArtifact(lmsSigner, 'dist-release-manifest.json', manifestBytes)
+const authenticCheck = builtPqc.verifyArtifactTamper(lmsSigner.publicKey, lmsBundle, manifestBytes)
+if (authenticCheck.status !== 'authentic') throw new Error(`dist/sp800-208 expected authentic, got ${authenticCheck.status}`)
+const tamperedBytes = Buffer.from(manifestBytes)
+tamperedBytes[0] ^= 0x01
+const modifiedCheck = builtPqc.verifyArtifactTamper(lmsSigner.publicKey, lmsBundle, tamperedBytes)
+if (modifiedCheck.status !== 'modified') throw new Error(`dist/sp800-208 failed to block modified bundle: ${modifiedCheck.status}`)
+const wrongSigner = builtPqc.createLmsSigner('LMS_SHA256_M24_H5')
+const forgedCheck = builtPqc.verifyArtifactTamper(wrongSigner.publicKey, lmsBundle, manifestBytes)
+if (forgedCheck.status !== 'forged') throw new Error(`dist/sp800-208 failed to block forged signature: ${forgedCheck.status}`)
+console.log(`✓ dist/sp800-208: LMS_SHA256_M24_H5 sealed ${jsFiles.length} dist modules (authentic verified; modified & forged blocked)`)
+
 // ── THE BAKE: EVERY TOOL WHOSE BARE ANSWER CAN TRAVEL ─────────────────────────────────────────────────────
 // src/mcp/serve.ts BAKEABLE names the tools (tree/ledger-only, no writes, no required argument). Each is run
 // here through the full server's own handler, in a child process with a time budget — a handler that hangs

@@ -1,10 +1,10 @@
 {
   "repo": "millennium-solutions",
   "specWitness": {
-    "seed": "theorems\ndeclarations closing by exhaustion or by a proof for every value — the deposit's definition of a theorem\n26021\nnode -e \"import('./src/api/index.ts').then(m=>console.log(m.theoremCount()))\"",
-    "receipt": "0015558f-fd30-8323-8eb4-86e75884d7c6"
+    "seed": "theorems\ndeclarations closing by exhaustion or by a proof for every value — the deposit's definition of a theorem\n26372\nnode -e \"import('./src/api/index.ts').then(m=>console.log(m.theoremCount()))\"",
+    "receipt": "ca924c49-48e6-8be4-89e5-22ae17b30012"
   },
-  "definition": "a declaration in src/proof that the Lean kernel accepts — sorry-free — and closes either by exhaustion over a stated finite domain with no axiom, or by a proof for every value on the standard axioms propext and Quot.sound",
+  "definition": "a declaration in the deposit's Lean sources that the Lean kernel accepts — sorry-free — and closes either by exhaustion over a stated finite domain with no axiom, or by a proof for every value on the standard axioms propext and Quot.sound",
   "protocol": {
     "id": "millennium-solutions/metric-face/2",
     "covers": [
@@ -25,9 +25,9 @@
     {
       "key": "theorems",
       "claim": "declarations closing by exhaustion or by a proof for every value — the deposit's definition of a theorem",
-      "value": "26021",
+      "value": "26372",
       "command": "node -e \"import('./src/api/index.ts').then(m=>console.log(m.theoremCount()))\"",
-      "receipt": "0015558f-fd30-8323-8eb4-86e75884d7c6"
+      "receipt": "ca924c49-48e6-8be4-89e5-22ae17b30012"
     },
     {
       "key": "rfl-declarations",
@@ -39,37 +39,37 @@
     {
       "key": "kernel-accepted",
       "claim": "declarations the Lean kernel accepts, sorry-free and axiom-free",
-      "value": "26021",
+      "value": "26372",
       "command": "node scripts/lean.ts",
-      "receipt": "ddc15c9e-e795-8b9b-ba55-42b4a7182412"
+      "receipt": "92528bf9-1535-826c-b042-70f155137c1b"
     },
     {
       "key": "lean-files",
       "claim": "source files in src/proof",
-      "value": "105",
+      "value": "128",
       "command": "ls src/proof/*.lean | wc -l",
-      "receipt": "291d40c8-8f8c-88d0-b057-861425d1b74b"
+      "receipt": "d4fb9839-a2a5-8c8d-b203-1c20ba7835f4"
     },
     {
       "key": "live-keys",
       "claim": "live ledger keys — ADDRESSES, not theorems; some theorems carry two",
-      "value": "26021",
+      "value": "26372",
       "command": "node -e \"import('./src/api/index.ts').then(m=>console.log(m.census().liveKeys))\"",
-      "receipt": "fb3a62ab-b4b5-82b2-b350-2810d4e20fb5"
+      "receipt": "2992d571-2c1f-8325-8d66-a4ac68b408ac"
     },
     {
       "key": "ledger-entries",
       "claim": "entries in the append-only ledger — RECEIPTS, most of them withdrawn",
-      "value": "28440",
+      "value": "28824",
       "command": "node scripts/forensics.ts",
-      "receipt": "d44a6dbe-b569-82d4-96a0-6a9e49deb21c"
+      "receipt": "19ee37bc-8eca-84dc-82b7-0dcf19446c7f"
     },
     {
       "key": "census-closes",
       "claim": "liveKeys = sealed + keyed-twice + unresolvable, asserted not reconciled by a reader",
-      "value": "26021 = 26021 + 0 + 0",
+      "value": "26372 = 26372 + 0 + 0",
       "command": "node scripts/contradictions.ts",
-      "receipt": "1cbea56b-f703-8b4a-9559-80c9ace32cca"
+      "receipt": "60bf23b5-4fc6-8364-ab6f-d824d7d5ec7a"
     },
     {
       "key": "verify-advantage",
@@ -102,9 +102,9 @@
     {
       "key": "typeset",
       "claim": "statements rendering as mathematics, each round-trip clean against its source",
-      "value": "26021/26021",
+      "value": "26372/26372",
       "command": "node scripts/latex-gate.ts",
-      "receipt": "476ec0a6-0333-81c1-9da2-1a4f5c396eab"
+      "receipt": "be79324a-6448-8b7d-af79-c1d23adc3f2b"
     },
     {
       "key": "coin-unlock",
@@ -112,6 +112,13 @@
       "value": "128/2 = 64, 2^6 mod 9 = 1",
       "command": "node scripts/split-check.ts || node scripts/lean.ts",
       "receipt": "61793808-475d-8705-920d-e3d7c2d3b694"
+    },
+    {
+      "key": "cnsa2-hash-and-uuid-boundary",
+      "claim": "CNSA 2.0 default digest and PQC profile alongside the 122-bit RFC 9562 UUID addressing boundary",
+      "value": "122 free bits (61-bit Grover floor); CNSA 2.0 SHA-384/SHA-512 + ml-kem-1024 + ml-dsa-87 + slh-dsa-sha2-256s",
+      "command": "npm run crypto-kat",
+      "receipt": "c8c1ef3a-d8ff-8434-bb97-17e0a08cba3c"
     },
     {
       "key": "gate:contradictions",
@@ -151,10 +158,10 @@
     {
       "key": "gate:gates",
       "claim": "the gates gate, run now rather than remembered",
-      "value": "FAIL",
+      "value": "pass",
       "command": "npm run gates",
-      "receipt": "576a57a2-120b-835d-93d2-aab1b52c7d4b"
+      "receipt": "14c3168a-49d2-82b3-becf-5fb228c872ff"
     }
   ],
-  "root": "16e184d7-5144-8d79-b009-f4c9e05e28a6"
+  "root": "e92415c0-f026-88c8-87e8-1597bada9842"
 }

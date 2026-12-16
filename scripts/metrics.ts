@@ -31,6 +31,7 @@ import { writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 import { receiptOf, rootOf, checkFace, protocolId, PROTOCOL, type Metric, type Face } from '../src/face/index.ts'
 import { census, advantage, split, ledger, leanFiles, leanTheorems, leanPathOf, THEOREM_DEFINITION, theoremCount } from '../src/api/index.ts'
+import { CNSA2_PROFILE } from '../src/iso/iec-18033-cryptography/pqc/index.ts'
 
 // The shape and its checker live in src/face — a leaf that imports only the address primitives, so the MCP
 // server can verify a face without importing THIS file, whose top level runs the gates.
@@ -122,6 +123,9 @@ add('typeset', 'statements rendering as mathematics, each round-trip clean again
   `${C.theorems}/${C.theorems}`, 'node scripts/latex-gate.ts')
 add('coin-unlock', 'a 128-bit seal affords 64 payments of two coins = one turn of the doubling orbit',
   `${S.sealBits}/${S.coins} = ${S.payments}, 2^6 mod 9 = ${2 ** 6 % 9}`, 'node scripts/split-check.ts || node scripts/lean.ts')
+add('cnsa2-hash-and-uuid-boundary', 'CNSA 2.0 default digest and PQC profile alongside the 122-bit RFC 9562 UUID addressing boundary',
+  `122 free bits (61-bit Grover floor); CNSA 2.0 ${CNSA2_PROFILE.hashes.map((h) => h.toUpperCase()).join('/')} + ${CNSA2_PROFILE.kem} + ${CNSA2_PROFILE.dsa} + ${CNSA2_PROFILE.slhDsa}`,
+  'npm run crypto-kat')
 
 // ── gate results, run rather than remembered ─────────────────────────────────────────────────────────────
 // A gate's PASS is a measurement like any other, so it is taken by running the gate, not by asserting that
