@@ -158,10 +158,10 @@
     {
       "key": "gate:gates",
       "claim": "the gates gate, run now rather than remembered",
-      "value": "FAIL",
+      "value": "pass",
       "command": "npm run gates",
-      "receipt": "576a57a2-120b-835d-93d2-aab1b52c7d4b"
+      "receipt": "14c3168a-49d2-82b3-becf-5fb228c872ff"
     }
   ],
-  "root": "f7992395-049e-8d18-ae2a-d75a9624d3d8"
+  "root": "e0aeccc1-c874-8158-993c-b71fc605a7b7"
 }

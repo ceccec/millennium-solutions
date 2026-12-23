@@ -177,8 +177,29 @@ const newest = (file: string, seen = new Set<string>()): number => {
 // built it into OLEAN_DIR first; Merkaba, which no file imports, never was, and on a cold runner the probe
 // failed with `unknown module prefix 'Merkaba'` (release run 43987770824, 2026-11-17).
 mkdirSync(OLEAN_DIR, { recursive: true })
+// A MODULE IS BUILT AFTER WHAT IT IMPORTS, OR LEAN NEVER REACHES ITS KERNEL. The Merkaba note above says the
+// probe must make its own .oleans rather than assume them, and it built exactly the modules PAIRS names. But
+// address.lean and program.lean import Fnv, which PAIRS names nowhere, so Fnv.olean was never written and
+// `lean -o … address.lean` failed with `unknown module prefix 'Fnv'` — reported here as "the kernel rejects
+// address.lean", the very misreport the note two comments up warns against. The kernel never saw the file.
+// merkaba.lean had the same hole with Z9, hidden only while a stale Z9.olean happened to be left behind: Z9 is
+// last in PAIRS, so a cold run reached Merkaba first. Every push from this repository was refused by it
+// (measured on origin/main at fbc9ab94, 2026-12-23). The closure is walked the way `newest` above already
+// walks it, so what the freshness check reads and what the build writes cannot drift apart.
+const buildOrder = (m: string, seen: Set<string>, out: string[]): string[] => {
+  if (seen.has(m)) return out
+  seen.add(m)
+  let text = ''
+  try { text = readFileSync(leanPathOf(`${m.toLowerCase()}.lean`), 'utf8') } catch { out.push(m); return out }
+  for (const im of text.matchAll(/^import\s+(\w+)/gm)) buildOrder(im[1]!, seen, out)
+  out.push(m)
+  return out
+}
+const seenMods = new Set<string>()
+const order: string[] = []
+for (const m of mods) buildOrder(m, seenMods, order)
 let built = 0, reused = 0
-for (const m of mods) {
+for (const m of order) {
   const file = m.toLowerCase() + '.lean'
   const olean = `${OLEAN_DIR}/${m}.olean`
   let fresh = false
