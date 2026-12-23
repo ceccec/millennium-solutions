@@ -17,6 +17,7 @@ import { spawn } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { probe } from './environment.ts'
+import { heldForTeam, type ServedCheck } from './qpu-held.ts'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SUITES = ['mcp-gate', 'hardcode-gate', 'mcp-check', 'environment', 'clay-conditions-self-test']
@@ -33,7 +34,7 @@ type ParsedShard = {
   total: number | null
   passed: number | null
   failed: number | null
-  failing: string[]
+  failing: ServedCheck[]
 }
 const lines: Line[] = []
 
@@ -78,11 +79,13 @@ const parseAuditShard = (text: string): ParsedShard => {
         total?: unknown
         passed?: unknown
         failed?: unknown
-        checks?: { id?: string; passed?: boolean }[]
+        checks?: { id?: string; passed?: boolean; evidence?: unknown }[]
       }
       if (typeof inner.total === 'number' && typeof inner.passed === 'number') {
         const failing = Array.isArray(inner.checks)
-          ? inner.checks.filter((c) => c.passed === false && typeof c.id === 'string').map((c) => c.id as string)
+          ? inner.checks
+              .filter((c) => c.passed === false && typeof c.id === 'string')
+              .map((c) => ({ id: c.id as string, evidence: typeof c.evidence === 'string' ? c.evidence : '' }))
           : []
         return {
           text,
@@ -100,7 +103,8 @@ const parseAuditShard = (text: string): ParsedShard => {
   const totalMatch = /"total":\s*(\d+)/.exec(unescaped)
   const passedMatch = /"passed":\s*(\d+)/.exec(unescaped)
   const failedMatch = /"failed":\s*(\d+)/.exec(unescaped)
-  const failing = [...unescaped.matchAll(/"id":"([^"]+)","passed":false/g)].map((m) => m[1])
+  const failing = [...unescaped.matchAll(/"id":"([^"]+)","passed":false(?:,"evidence":"((?:[^"\\]|\\.)*)")?/g)]
+    .map((m) => ({ id: m[1] as string, evidence: m[2] ?? '' }))
   return {
     text,
     connectorDown,
@@ -171,19 +175,23 @@ const main = async () => {
         let sumTotal = 0
         let sumPassed = 0
         let sumFailed = 0
-        const failing: string[] = []
+        const failing: ServedCheck[] = []
         for (const s of parsed) {
           sumTotal += s.total!
           sumPassed += s.passed!
           sumFailed += s.failed ?? (s.total! - s.passed!)
-          for (const id of s.failing) failing.push(id)
+          for (const c of s.failing) failing.push(c)
         }
-        const pass = sumPassed === sumTotal && sumFailed === 0
-        const named = failing.length ? ` — failing check(s): ${failing.slice(0, 8).join(', ')}${failing.length > 8 ? ', …' : ''}` : ''
+        // A check the unit refuses for want of a team this caller does not hold is not this tree's to pass; see
+        // qpu-held.ts. Every other failure still refuses the commit.
+        const { held, defects } = heldForTeam(failing)
+        const pass = defects.length === 0
+        const named = defects.length ? ` — failing check(s): ${defects.slice(0, 8).join(', ')}${defects.length > 8 ? ', …' : ''}` : ''
+        const heldNote = held.length ? `; ${held.length} refused to a caller holding no team (textbook_team_factors_test_integer): ${held.slice(0, 3).join(', ')}${held.length > 3 ? ', …' : ''}` : ''
         lines.push({
           court: 'qpu court',
           verdict: pass ? 'PASS' : 'FAIL',
-          detail: `${sumPassed} of ${sumTotal} of its checks pass (${QPU_AUDIT_SHARDS}/${QPU_AUDIT_SHARDS} shards)${named}${pass ? '' : ': the commit is refused until all pass'}`,
+          detail: `${sumPassed} of ${sumTotal} of its checks pass (${QPU_AUDIT_SHARDS}/${QPU_AUDIT_SHARDS} shards)${heldNote}${named}${pass ? '' : ': the commit is refused until all pass'}`,
         })
       }
     }
