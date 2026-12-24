@@ -1,8 +1,8 @@
 {
   "repo": "millennium-solutions",
   "specWitness": {
-    "seed": "theorems\ndeclarations closing by exhaustion or by a proof for every value — the deposit's definition of a theorem\n26372\nnode -e \"import('./src/api/index.ts').then(m=>console.log(m.theoremCount()))\"",
-    "receipt": "ca924c49-48e6-8be4-89e5-22ae17b30012"
+    "seed": "theorems\ndeclarations closing by exhaustion or by a proof for every value — the deposit's definition of a theorem\n26388\nnode -e \"import('./src/api/index.ts').then(m=>console.log(m.theoremCount()))\"",
+    "receipt": "cad338da-c5dd-8d13-9480-f190ed924736"
   },
   "definition": "a declaration in the deposit's Lean sources that the Lean kernel accepts — sorry-free — and closes either by exhaustion over a stated finite domain with no axiom, or by a proof for every value on the standard axioms propext and Quot.sound",
   "protocol": {
@@ -25,9 +25,9 @@
     {
       "key": "theorems",
       "claim": "declarations closing by exhaustion or by a proof for every value — the deposit's definition of a theorem",
-      "value": "26372",
+      "value": "26388",
       "command": "node -e \"import('./src/api/index.ts').then(m=>console.log(m.theoremCount()))\"",
-      "receipt": "ca924c49-48e6-8be4-89e5-22ae17b30012"
+      "receipt": "cad338da-c5dd-8d13-9480-f190ed924736"
     },
     {
       "key": "rfl-declarations",
@@ -39,37 +39,37 @@
     {
       "key": "kernel-accepted",
       "claim": "declarations the Lean kernel accepts, sorry-free and axiom-free",
-      "value": "26372",
+      "value": "26388",
       "command": "node scripts/lean.ts",
-      "receipt": "92528bf9-1535-826c-b042-70f155137c1b"
+      "receipt": "1be248ef-a8f3-8462-9148-cd7d46f513ae"
     },
     {
       "key": "lean-files",
       "claim": "source files in src/proof",
-      "value": "128",
+      "value": "130",
       "command": "ls src/proof/*.lean | wc -l",
-      "receipt": "d4fb9839-a2a5-8c8d-b203-1c20ba7835f4"
+      "receipt": "271de0ba-8d80-84b4-a1d5-cfe635a39970"
     },
     {
       "key": "live-keys",
       "claim": "live ledger keys — ADDRESSES, not theorems; some theorems carry two",
-      "value": "26372",
+      "value": "26388",
       "command": "node -e \"import('./src/api/index.ts').then(m=>console.log(m.census().liveKeys))\"",
-      "receipt": "2992d571-2c1f-8325-8d66-a4ac68b408ac"
+      "receipt": "f7ae1980-ef26-806f-b410-46ee1eed815e"
     },
     {
       "key": "ledger-entries",
       "claim": "entries in the append-only ledger — RECEIPTS, most of them withdrawn",
-      "value": "28824",
+      "value": "28840",
       "command": "node scripts/forensics.ts",
-      "receipt": "19ee37bc-8eca-84dc-82b7-0dcf19446c7f"
+      "receipt": "6468961e-4f53-87b5-b35a-28d7e2703211"
     },
     {
       "key": "census-closes",
       "claim": "liveKeys = sealed + keyed-twice + unresolvable, asserted not reconciled by a reader",
-      "value": "26372 = 26372 + 0 + 0",
+      "value": "26388 = 26388 + 0 + 0",
       "command": "node scripts/contradictions.ts",
-      "receipt": "60bf23b5-4fc6-8364-ab6f-d824d7d5ec7a"
+      "receipt": "0336fce8-fd83-80fb-937f-21bdff29965c"
     },
     {
       "key": "verify-advantage",
@@ -102,9 +102,9 @@
     {
       "key": "typeset",
       "claim": "statements rendering as mathematics, each round-trip clean against its source",
-      "value": "26372/26372",
+      "value": "26388/26388",
       "command": "node scripts/latex-gate.ts",
-      "receipt": "be79324a-6448-8b7d-af79-c1d23adc3f2b"
+      "receipt": "938e687d-7120-85ff-8a79-cb4476956583"
     },
     {
       "key": "coin-unlock",
@@ -163,5 +163,5 @@
       "receipt": "14c3168a-49d2-82b3-becf-5fb228c872ff"
     }
   ],
-  "root": "e92415c0-f026-88c8-87e8-1597bada9842"
+  "root": "e0aeccc1-c874-8158-993c-b71fc605a7b7"
 }
